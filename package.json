@@ -1,0 +1,17 @@
+{
+  "name": "design-site-elevation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Handoff for elevating the design system site: artboards, Markdown blocks and how to add them to the app",
+  "type": "module",
+  "scripts": {
+    "artboards": "node scripts/render-artboards.mjs && node scripts/capture-artboards.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "markdown-it": "^14.3.4",
+    "playwright-core": "^1.55.0",
+    "vitest": "^3.2.4"
+  }
+}

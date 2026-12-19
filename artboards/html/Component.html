@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Button component page, elevated</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:rgba(0,0,0,.88);background:#fff}
+a{color:#2f5ea8;text-decoration:none}a:hover{color:#264d8b;text-decoration:underline}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+button{font:inherit;cursor:pointer}
+</style>
+<style>html,body{margin:0}body>div:first-child{width:1440px}</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 2720px; display: flex; flex-direction: column; background: #fff">
+
+  <!-- Top bar -->
+  <header style="height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: 1px solid rgba(0,0,0,.08)">
+    <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.01em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f5ea8" stroke-width="2" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></svg>DESIGN.COM</div>
+    <div style="flex: 1; display: flex; justify-content: center">
+      <div style="width: 420px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 999px; background: #f4f4f5; color: rgba(0,0,0,.56); font-size: 14px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span style="flex: 1">Search components, tokens, patterns…</span>
+        <span class="mono" style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1)">⌘K</span>
+      </div>
+    </div>
+    <div style="width: 32px; height: 32px; border-radius: 999px; background: #dce8fb; color: #2f5ea8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">SJ</div>
+  </header>
+  <div style="height: 3px; background: #f2f6fd"><div style="width: 18%; height: 3px; background: #2f5ea8; border-radius: 0 3px 3px 0"></div></div>
+
+  <div style="display: flex; flex: 1">
+    <nav style="width: 96px; border-right: 1px solid rgba(0,0,0,.06); padding: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 11px; color: rgba(0,0,0,.56)" aria-label="Main">
+      <span>Start</span><span>Guidelines</span><span>HCD</span><span style="padding: 8px 10px; border-radius: 10px; background: #f2f6fd; color: #2f5ea8; font-weight: 600">Components</span><span>Tokens</span><span>Patterns</span><span>Tools</span>
+    </nav>
+
+    <main style="flex: 1; min-width: 0; display: flex; justify-content: center; gap: 56px; padding: 32px 48px 96px">
+      <article style="flex: 1; max-width: 760px; min-width: 0">
+        <div style="font-size: 13px; color: rgba(0,0,0,.56)">Home  ›  Components  ›  Actions  ›  <span style="color: rgba(0,0,0,.88)">Button</span></div>
+
+        <!-- Hero -->
+        <section style="margin-top: 28px; padding: 32px 36px; border-radius: 20px; background: #f2f6fd; border: 1px solid #dce8fb; display: flex; gap: 24px; align-items: center">
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 13px; font-weight: 600; color: #2f5ea8; letter-spacing: .02em">COMPONENT · ACTIONS</div>
+            <h1 style="margin: 12px 0 10px; font-size: 52px; line-height: 1.05; letter-spacing: -.03em">Button</h1>
+            <p style="margin: 0; font-size: 18px; line-height: 1.55; color: rgba(0,0,0,.68)">Starts an action: save, submit, open. Primary, secondary and ghost variants in two sizes.</p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; color: rgba(0,0,0,.56)">
+              <span style="padding: 3px 10px; border-radius: 999px; background: #e7f4ec; color: #18794e; font-weight: 600">Stable</span>
+              <span style="padding: 3px 10px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1)">WCAG 2.2 AA</span>
+              <span class="mono" style="padding: 3px 10px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1)">v[x.y.z]</span>
+              <span>Updated [date]</span>
+            </div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="180" height="180" aria-hidden="true" style="flex-shrink: 0"><defs><filter id="btn-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter></defs><ellipse cx="100" cy="150" rx="46" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#btn-glow)"/><rect x="30" y="48" width="140" height="96" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/><path d="M50 68 H118" fill="none" stroke="#e6e9ee" stroke-width="6" stroke-linecap="round"/><rect x="50" y="84" width="96" height="36" rx="18" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5"/><path d="M78 102 H118" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round"/><path d="M132 110 V138 L139 131 L145 142 L151 139 L145 128 L155 128 Z" fill="#ffffff" stroke="#2f5ea8" stroke-width="4" stroke-linejoin="round"/></svg>
+        </section>
+
+        <!-- Page tabs -->
+        <div role="tablist" aria-label="Button documentation" style="display: flex; gap: 28px; margin-top: 28px; border-bottom: 1px solid rgba(0,0,0,.1); font-size: 15px; font-weight: 600">
+          <span role="tab" aria-selected="true" style="padding: 12px 0; margin-bottom: -1px; border-bottom: 2px solid #2f5ea8; color: #2f5ea8">Overview</span>
+          <span role="tab" aria-selected="false" style="padding: 12px 0; color: rgba(0,0,0,.6)">Code</span>
+          <span role="tab" aria-selected="false" style="padding: 12px 0; color: rgba(0,0,0,.6)">Accessibility</span>
+          <span role="tab" aria-selected="false" style="padding: 12px 0; color: rgba(0,0,0,.6)">Changelog</span>
+        </div>
+
+        <!-- Try it -->
+        <h2 style="margin: 40px 0 6px; font-size: 28px; letter-spacing: -.02em">Try it</h2>
+        <p style="margin: 0 0 16px; color: rgba(0,0,0,.68); line-height: 1.6">The real component in both themes. Change it, then copy the code.</p>
+        <div style="border-radius: 20px; border: 1px solid rgba(0,0,0,.1); overflow: hidden">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+            <div style="height: 200px; display: flex; align-items: center; justify-content: center; background-color: #fbfbfc; background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px); background-size: 18px 18px">
+              <span style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; background: #2f5ea8; color: #fff; box-shadow: none">New project</span>
+            </div>
+            <div style="height: 200px; display: flex; align-items: center; justify-content: center; background-color: #141416; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 18px 18px">
+              <span style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; background: #9dbcf0; color: #0b1220; box-shadow: none">New project</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 16px; border-top: 1px solid rgba(0,0,0,.08); font-size: 13px">
+            <span style="color: rgba(0,0,0,.6)">Variant</span>
+            <div style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.05)">
+              <button aria-pressed="true" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; color: rgba(0,0,0,.88); font-size: 13px; font-weight: 600">primary</button><button aria-pressed="false" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(0,0,0,.6); font-size: 13px; font-weight: 600">secondary</button><button aria-pressed="false" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(0,0,0,.6); font-size: 13px; font-weight: 600">ghost</button>
+            </div>
+            <span style="color: rgba(0,0,0,.6)">Size</span>
+            <div style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.05)">
+              <button aria-pressed="false" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(0,0,0,.6); font-size: 13px; font-weight: 600">sm</button><button aria-pressed="true" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; color: rgba(0,0,0,.88); font-size: 13px; font-weight: 600">md</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: #16181d; color: #d7dbe3; font: 13px/1.6 'JetBrains Mono',monospace">
+            <span style="flex: 1; white-space: pre-wrap">&lt;UiButton variant=&quot;primary&quot; size=&quot;md&quot;&gt;New project&lt;/UiButton&gt;</span>
+            <span style="padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.1); font-family: Inter; font-size: 12px; font-weight: 600">Copy</span>
+          </div>
+        </div>
+
+        <!-- When to use -->
+        <h2 style="margin: 56px 0 16px; font-size: 28px; letter-spacing: -.02em">When to use it</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 15px; line-height: 1.5">
+          <div style="padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); border-top: 3px solid #18794e">
+            <div style="font-size: 13px; font-weight: 700; color: #18794e">✓  USE A BUTTON TO</div>
+            <ul style="margin: 10px 0 0; padding-left: 0; list-style: none; color: rgba(0,0,0,.75); display: flex; flex-direction: column; gap: 6px"><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #18794e; font-weight: 700">✓</span><span>Submit or save a form</span></li><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #18794e; font-weight: 700">✓</span><span>Start a task, like Export or Run</span></li><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #18794e; font-weight: 700">✓</span><span>Open a dialog or a menu</span></li></ul>
+          </div>
+          <div style="padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); border-top: 3px solid #c2331f">
+            <div style="font-size: 13px; font-weight: 700; color: #c2331f">✕  USE SOMETHING ELSE TO</div>
+            <ul style="margin: 10px 0 0; padding-left: 0; list-style: none; color: rgba(0,0,0,.75); display: flex; flex-direction: column; gap: 6px"><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #c2331f; font-weight: 700">✕</span><span>Go to another page: use a <a href="#">Link</a></span></li><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #c2331f; font-weight: 700">✕</span><span>Switch a setting: use a <a href="#">Switch</a></span></li><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #c2331f; font-weight: 700">✕</span><span>Pick one of a few views: use <a href="#">Segmented</a></span></li></ul>
+          </div>
+        </div>
+
+        <!-- Variants -->
+        <h2 style="margin: 56px 0 6px; font-size: 28px; letter-spacing: -.02em">Variants</h2>
+        <p style="margin: 0 0 16px; color: rgba(0,0,0,.68); line-height: 1.6">Emphasis goes down from left to right. One primary per view.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+          <div style="border-radius: 16px; border: 1px solid rgba(0,0,0,.08); overflow: hidden"><div style="height: 96px; background: #f7f7f7; display: flex; align-items: center; justify-content: center"><span style="padding: 10px 20px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 14px; font-weight: 600">Save</span></div><div style="padding: 14px 16px"><div style="font-weight: 600">Primary</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.5; color: rgba(0,0,0,.68)">The one main action on the screen.</div></div></div>
+          <div style="border-radius: 16px; border: 1px solid rgba(0,0,0,.08); overflow: hidden"><div style="height: 96px; background: #f7f7f7; display: flex; align-items: center; justify-content: center"><span style="padding: 10px 20px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); font-size: 14px; font-weight: 600">Cancel</span></div><div style="padding: 14px 16px"><div style="font-weight: 600">Secondary</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.5; color: rgba(0,0,0,.68)">Alternatives next to a primary.</div></div></div>
+          <div style="border-radius: 16px; border: 1px solid rgba(0,0,0,.08); overflow: hidden"><div style="height: 96px; background: #f7f7f7; display: flex; align-items: center; justify-content: center"><span style="padding: 10px 20px; border-radius: 999px; color: #2f5ea8; font-size: 14px; font-weight: 600">Show more</span></div><div style="padding: 14px 16px"><div style="font-weight: 600">Ghost</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.5; color: rgba(0,0,0,.68)">Low-stakes actions in toolbars and lists.</div></div></div>
+        </div>
+
+        <!-- Anatomy -->
+        <h2 style="margin: 56px 0 16px; font-size: 28px; letter-spacing: -.02em">Anatomy</h2>
+        <div style="display: flex; gap: 24px; align-items: stretch; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); overflow: hidden">
+          <div style="flex: 1; min-width: 0; height: 300px; display: flex; align-items: center; justify-content: center; background-color: #fbfbfc; background-image: linear-gradient(to right, rgba(47,94,168,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(47,94,168,.08) 1px, transparent 1px); background-size: 24px 24px">
+            <span style="position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 16px 32px; margin-right: 64px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 22px; font-weight: 600; outline: 2px dashed #2f5ea8; outline-offset: 6px">
+              <span style="position: relative; display: inline-flex; outline: 1.5px dashed rgba(255,255,255,.9); outline-offset: 3px; border-radius: 4px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span style="position: absolute; left: 50%; bottom: calc(100% + 4px); width: 1.5px; height: 40px; margin-left: -0.75px; background: #2f5ea8"></span>
+                <span style="position: absolute; left: 50%; bottom: calc(100% + 44px); margin-left: -12px; width: 24px; height: 24px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff">2</span>
+              </span>
+              <span style="position: relative; outline: 1.5px dashed rgba(255,255,255,.9); outline-offset: 3px; border-radius: 4px">New project
+                <span style="position: absolute; left: 50%; top: calc(100% + 4px); width: 1.5px; height: 40px; margin-left: -0.75px; background: #2f5ea8"></span>
+                <span style="position: absolute; left: 50%; top: calc(100% + 44px); margin-left: -12px; width: 24px; height: 24px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff">3</span>
+              </span>
+              <span style="position: absolute; left: calc(100% + 8px); top: 50%; width: 30px; height: 1.5px; margin-top: -0.75px; background: #2f5ea8"></span>
+              <span style="position: absolute; left: calc(100% + 38px); top: 50%; margin-top: -12px; width: 24px; height: 24px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff">1</span>
+            </span>
+          </div>
+          <ol style="width: 250px; margin: 0; padding: 24px 24px 24px 0; list-style: none; display: flex; flex-direction: column; justify-content: center; gap: 16px; font-size: 14px; line-height: 1.5; color: rgba(0,0,0,.72)">
+            <li style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff">1</span><div><div style="font-weight: 600; color: rgba(0,0,0,.88)">Container</div>Pill shaped, at least 44px tall. Its fill sets the variant.</div></li>
+            <li style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff">2</span><div><div style="font-weight: 600; color: rgba(0,0,0,.88)">Icon</div>Optional, before the label. Decorative, so hidden from screen readers.</div></li>
+            <li style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff">3</span><div><div style="font-weight: 600; color: rgba(0,0,0,.88)">Label</div>A verb in sentence case. Never cut off.</div></li>
+          </ol>
+        </div>
+
+        <!-- Writing labels -->
+        <h2 style="margin: 56px 0 16px; font-size: 28px; letter-spacing: -.02em">Writing labels</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="border-radius: 16px; border: 1px solid rgba(0,0,0,.08); overflow: hidden"><div style="height: 96px; background: #f7f7f7; display: flex; align-items: center; justify-content: center"><span style="padding: 10px 20px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 14px; font-weight: 600">Save draft</span></div><div style="padding: 14px 16px; border-top: 3px solid #18794e"><div style="font-size: 13px; font-weight: 700; color: #18794e">✓  DO</div><div style="margin-top: 4px; font-size: 14px; color: rgba(0,0,0,.68)">Say what happens, as a verb.</div></div></div>
+          <div style="border-radius: 16px; border: 1px solid rgba(0,0,0,.08); overflow: hidden"><div style="height: 96px; background: #f7f7f7; display: flex; align-items: center; justify-content: center"><span style="padding: 10px 20px; border-radius: 999px; background: #2f5ea8; color: #fff; font-size: 14px; font-weight: 600">Submit</span></div><div style="padding: 14px 16px; border-top: 3px solid #c2331f"><div style="font-size: 13px; font-weight: 700; color: #c2331f">✕  DON'T</div><div style="margin-top: 4px; font-size: 14px; color: rgba(0,0,0,.68)">Use vague words like OK, Submit or Click here.</div></div></div>
+        </div>
+
+        <!-- Accessibility -->
+        <h2 style="margin: 56px 0 16px; font-size: 28px; letter-spacing: -.02em">Accessibility</h2>
+        <div style="display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; background: #f2f6fd; border: 1px solid #dce8fb">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5ea8" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8h14M12 8v13M8 21l4-7 4 7"/></svg>
+          <div style="font-size: 15px; line-height: 1.6; color: rgba(0,0,0,.75)">Reached with Tab, pressed with Enter or Space, with a visible focus ring. An icon-only button needs an <code class="mono" style="font-size: 13px">aria-label</code>. While loading it stays focusable and says so to screen readers. <a href="#">Full checklist on the Accessibility tab</a></div>
+        </div>
+
+        <!-- Next -->
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px">
+          <a href="#" style="padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); color: inherit; text-decoration: none"><div style="font-size: 13px; color: rgba(0,0,0,.56)">← Previous</div><div style="margin-top: 4px; font-size: 18px; font-weight: 600">Badge</div></a>
+          <a href="#" style="padding: 18px 20px; border-radius: 16px; border: 1px solid #dce8fb; background: #f2f6fd; color: inherit; text-decoration: none; text-align: right"><div style="font-size: 13px; color: #2f5ea8">Next: Code tab →</div><div style="margin-top: 4px; font-size: 18px; font-weight: 600">Props, events and import</div></a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.08); font-size: 14px; color: rgba(0,0,0,.68)">
+          <div style="display: flex; align-items: center; gap: 10px">Was this page helpful?
+            <button style="height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,.14); background: #fff">Yes</button>
+            <button style="height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,.14); background: #fff">No</button>
+          </div>
+          <a href="#">Suggest an edit to this page</a>
+        </div>
+      </article>
+
+      <!-- Right rail -->
+      <aside style="width: 220px; flex-shrink: 0; padding-top: 52px; display: flex; flex-direction: column; gap: 24px">
+        <div>
+          <div style="font-size: 12px; font-weight: 600; color: rgba(0,0,0,.56); letter-spacing: .06em">ON THIS PAGE</div>
+          <div style="margin-top: 12px; border-left: 2px solid rgba(0,0,0,.08); display: flex; flex-direction: column; font-size: 14px">
+            <span style="padding: 6px 12px; margin-left: -2px; border-left: 2px solid #2f5ea8; color: #2f5ea8; font-weight: 600">Try it</span>
+            <span style="padding: 6px 12px; color: rgba(0,0,0,.68)">When to use it</span>
+            <span style="padding: 6px 12px; color: rgba(0,0,0,.68)">Variants</span>
+            <span style="padding: 6px 12px; color: rgba(0,0,0,.68)">Anatomy</span>
+            <span style="padding: 6px 12px; color: rgba(0,0,0,.68)">Writing labels</span>
+            <span style="padding: 6px 12px; color: rgba(0,0,0,.68)">Accessibility</span>
+          </div>
+        </div>
+        <div style="padding: 16px; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); font-size: 13px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 12px; font-weight: 600; color: rgba(0,0,0,.56); letter-spacing: .06em">AT A GLANCE</div>
+          <div style="display: flex; justify-content: space-between"><span style="color: rgba(0,0,0,.6)">Package</span><span class="mono" style="font-size: 12px">button</span></div>
+          <div style="display: flex; justify-content: space-between"><span style="color: rgba(0,0,0,.6)">Used in</span><span>[N] products</span></div>
+          <div style="display: flex; justify-content: space-between"><span style="color: rgba(0,0,0,.6)">Owner</span><span>[team]</span></div>
+          <div style="display: flex; gap: 8px; margin-top: 4px"><a href="#" style="flex: 1; text-align: center; padding: 7px 0; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); color: inherit; text-decoration: none; font-weight: 600">Figma</a><a href="#" style="flex: 1; text-align: center; padding: 7px 0; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); color: inherit; text-decoration: none; font-weight: 600">Source</a></div>
+        </div>
+        <div style="padding: 16px; border-radius: 16px; background: #f7f7f7">
+          <div style="font-size: 12px; font-weight: 600; color: rgba(0,0,0,.56); letter-spacing: .06em">RELATED</div>
+          <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><a href="#">Link</a><a href="#">Button group</a><a href="#">Writing for actions</a></div>
+        </div>
+        <div style="padding: 16px; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); font-size: 13px">
+          <div style="font-size: 12px; font-weight: 600; color: rgba(0,0,0,.56); letter-spacing: .06em">LATEST CHANGE</div>
+          <div style="margin-top: 8px; line-height: 1.5; color: rgba(0,0,0,.72)"><span class="mono" style="font-size: 12px">[x.y]</span> [What changed, one line]</div>
+          <a href="#" style="display: inline-block; margin-top: 8px">Full changelog</a>
+        </div>
+      </aside>
+    </main>
+  </div>
+</div>
+</body>
+</html>

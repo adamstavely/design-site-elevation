@@ -1,0 +1,173 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T17:24:33Z"
+  },
+  "title": "Elevating the design system site",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2560,
+      "title": "1 \u00b7 Guideline page, elevated (Colors)",
+      "expand": "fill"
+    },
+    "Blocks.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2480,
+      "title": "2 \u00b7 Markdown blocks: write this, get that"
+    },
+    "Component.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2720,
+      "title": "3 \u00b7 Component page, elevated (Button)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Chrome.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1440,
+      "title": "4 \u00b7 Site chrome and small delights"
+    },
+    "Blocks2.dc.html": {
+      "x": 1520,
+      "y": 2600,
+      "w": 1440,
+      "h": 2600,
+      "title": "2b \u00b7 More Markdown blocks: eight to add next"
+    },
+    "Blocks3.dc.html": {
+      "x": 1520,
+      "y": 5320,
+      "w": 1440,
+      "h": 2360,
+      "title": "2c \u00b7 Markdown blocks for component pages"
+    },
+    "ExTabs.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 3680,
+      "title": "5a \u00b7 Example: Tabs component page"
+    },
+    "ExEmpty.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 3560,
+      "title": "5b \u00b7 Example: Empty states pattern page"
+    },
+    "ExContrast.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 3300,
+      "title": "5c \u00b7 Example: Contrast guideline page"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Blocks.dc.html",
+    "Blocks2.dc.html",
+    "Blocks3.dc.html",
+    "Component.dc.html",
+    "Chrome.dc.html",
+    "ExTabs.dc.html",
+    "ExEmpty.dc.html",
+    "ExContrast.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -320,
+      "text": "Elevating the design system site: four directions, all buildable on today's Markdown",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "why": {
+      "x": -600,
+      "y": 0,
+      "w": 480,
+      "size": "m",
+      "fill": "orange",
+      "text": "Why it feels bland\n\n\u2022 Markdown pages render as one long column of bullets and h2 rules: no colour, no examples, no rhythm.\n\u2022 Content drifts from the system: the Colors page still lists indigo hex codes the tokens no longer use.\n\u2022 Nothing on a page is alive. The site documents components without showing them working.\n\u2022 Index pages got heroes, spots and cards; the pages people actually read did not."
+    },
+    "lever": {
+      "x": -600,
+      "y": 640,
+      "w": 480,
+      "size": "m",
+      "fill": "blue",
+      "text": "The lever: we own the renderer\n\nGuideline pages go through MarkdownViewer.vue (marked), not a locked theme. A marked extension can turn fenced blocks and ::: containers into real kit components. Writers keep writing Markdown; the page gets swatches, do and don't panels, live previews and callouts. Board 2 shows each block's source next to what it renders."
+    },
+    "order1": {
+      "x": -600,
+      "y": 1280,
+      "w": 480,
+      "size": "m",
+      "fill": "green",
+      "text": "Suggested order\n\n1. Markdown blocks (board 2): callout, do/don't, swatches, token table, steps. Biggest lift, every page benefits.\n2. Guideline page frame (board 1): meta row, at-a-glance strip, rail with progress, prev/next, feedback.\n3. Live previews on component pages (board 3).\n4. Chrome polish (board 4): copy feedback, heading anchors, command palette, motion."
+    },
+    "guard": {
+      "x": -600,
+      "y": 1920,
+      "w": 480,
+      "size": "m",
+      "fill": "purple",
+      "text": "Guard rails\n\n\u2022 Polish comes from the kit and tokens, never per-page CSS, so check:styles still holds.\n\u2022 Every block degrades to plain Markdown (GitHub, VitePress preview still read fine).\n\u2022 Motion respects reduced motion; colour never carries meaning alone.\n\u2022 Swatches and token tables read the live tokens, so docs cannot drift again."
+    },
+    "pins": {
+      "x": 0,
+      "y": 2680,
+      "w": 1440,
+      "size": "m",
+      "fill": "blue",
+      "text": "Board 1, top to bottom\n\u2022 Hero: the blue rounded panel with the app's blueprint grid paper layered on it, fading out from the top right, with the real Colors spot, a status chip, accessibility level, owner, date and read time: the page states its own trust.\n\u2022 At a glance: three facts a reader can stop at.\n\u2022 Swatch grid from the live tokens, with contrast on each and copy on click. Replaces the stale indigo hex list.\n\u2022 Do and don't, drawn as real UI instead of bullets.\n\u2022 Contrast table that proves the guidance with numbers.\n\u2022 Sources: numbered markers in the text and a list at the end, each marked Quoted or Adapted.\n\u2022 Previous and next, a helpful yes/no, and Suggest an edit.\n\u2022 Right rail: on this page with the current section marked, plus related tools; a reading progress line under the top bar."
+    },
+    "comp": {
+      "x": 3040,
+      "y": 2840,
+      "w": 1440,
+      "size": "m",
+      "fill": "blue",
+      "text": "Board 3, in reading order\nOverview tab: Try it (live, both themes, copy the code) \u2192 When to use it, and what to use instead \u2192 Variants \u2192 Anatomy (numbered outlines on the part, matching the numbered list) \u2192 Writing labels (do and don't) \u2192 Accessibility summary \u2192 on to the Code tab.\nProps, events and import live on the Code tab; the full checklist on Accessibility; history on Changelog. The right rail repeats the Colors page: on this page, at a glance, related, latest change."
+    },
+    "ex_tabs": {
+      "x": 6080,
+      "y": 3800,
+      "w": 1440,
+      "size": "m",
+      "fill": "teal",
+      "text": "Example 5a, Tabs (component page)\nBlocks used, top to bottom: key points \u2192 which one to use \u2192 anatomy \u2192 code tabs \u2192 keyboard table \u2192 status badges (Beta, New in, Deprecated) \u2192 migration \u2192 questions and answers \u2192 related cards \u2192 sources.\nThe Tabs spot is drawn in the house style for this mock-up; the repo has no Tabs spot yet."
+    },
+    "ex_empty": {
+      "x": 7600,
+      "y": 3680,
+      "w": 1440,
+      "size": "m",
+      "fill": "teal",
+      "text": "Example 5b, Empty states (pattern page)\nBlocks used: key points \u2192 three example cards \u2192 figure, before and after \u2192 motion example (skeleton shimmer) \u2192 do and don't \u2192 pattern in the wild (drop screenshots on the slots) \u2192 checklist \u2192 downloads \u2192 related cards.\nUses the real empty-loading-states spot."
+    },
+    "ex_contrast": {
+      "x": 9120,
+      "y": 3420,
+      "w": 1440,
+      "size": "m",
+      "fill": "teal",
+      "text": "Example 5c, Contrast (guideline page)\nBlocks used: key points \u2192 glossary term (shown open) with footnote citations \u2192 embedded contrast checker \u2192 token table: colours \u2192 do and don't \u2192 questions and answers \u2192 checklist \u2192 sources.\nUses the real color-contrast spot. Ratios and WCAG thresholds are real; owner and dates are placeholders."
+    }
+  },
+  "designSystems": []
+}

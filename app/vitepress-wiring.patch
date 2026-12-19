@@ -1,0 +1,87 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index f30c061..93c46f5 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -1,5 +1,11 @@
+ import { fileURLToPath } from 'node:url'
+ import { defineConfig } from 'vitepress'
++import { designBlocks } from './design-blocks/plugin.js'
++import { pagesFrom } from './design-blocks/pages.js'
++import glossary from './glossary.js'
++
++const base = '/guidelines/'
++const docsDir = fileURLToPath(new URL('..', import.meta.url))
+ 
+ // The pages' illustrations live in the app's public/svgs, which the app serves too
+ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+@@ -7,7 +13,19 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+ export default defineConfig({
+   title: 'Design System Guidelines',
+   description: 'Design guidelines, best practices, and usage documentation',
+-  base: '/guidelines/',
++  base,
++
++  // Markdown blocks (::: hero, ::: do, ```tokens…): see design-blocks/plugin.js
++  markdown: {
++    config: (md) => {
++      md.use(designBlocks, {
++        base,
++        glossary,
++        resolvePage: pagesFrom(docsDir, { base }),
++      })
++    },
++  },
++
+   // The folder's own README is for contributors, not a page of the site
+   srcExclude: ['README.md'],
+   
+diff --git a/frontend/docs/.vitepress/theme/Layout.vue b/frontend/docs/.vitepress/theme/Layout.vue
+index fc79bd0..a702a61 100644
+--- a/frontend/docs/.vitepress/theme/Layout.vue
++++ b/frontend/docs/.vitepress/theme/Layout.vue
+@@ -2,8 +2,11 @@
+ import { useData, Content } from 'vitepress'
+ import DefaultTheme from 'vitepress/theme'
+ import { onMounted, onBeforeUnmount, ref } from 'vue'
++import { useDesignBlocks } from './design-blocks/install.js'
++import DocHero from './design-blocks/DocHero.vue'
+ 
+ const { Layout: DefaultLayout } = DefaultTheme
++useDesignBlocks()
+ const { frontmatter } = useData()
+ 
+ // Use ref for embedded check to ensure reactivity
+@@ -193,7 +196,9 @@ onMounted(() => {
+ </script>
+ 
+ <template>
+-  <DefaultLayout v-if="!isEmbedded" />
++  <DefaultLayout v-if="!isEmbedded">
++    <template #doc-before><DocHero /></template>
++  </DefaultLayout>
+   <div v-else class="vp-embedded-content">
+     <Content />
+   </div>
+diff --git a/frontend/docs/.vitepress/theme/index.js b/frontend/docs/.vitepress/theme/index.js
+index 042d3ae..0c16873 100644
+--- a/frontend/docs/.vitepress/theme/index.js
++++ b/frontend/docs/.vitepress/theme/index.js
+@@ -1,11 +1,18 @@
+ import DefaultTheme from 'vitepress/theme'
+ import Layout from './Layout.vue'
++import '../../../src/styles/tokens.css'
+ import './custom.css'
++import { installDesignBlocks } from './design-blocks/install.js'
++// Kit components that pages' previews may use. AppIcon is global in the app, and the kit relies on it
++import AppIcon from '../../../src/components/ui/AppIcon.vue'
++import UiButton from '../../../src/components/ui/UiButton.vue'
+ 
+ export default {
+   extends: DefaultTheme,
+   Layout,
+   enhanceApp({ app, router }) {
++    // Before the browser-only code below: pages are also rendered at build time
++    installDesignBlocks(app, { AppIcon, UiButton })
+     if (typeof window === 'undefined') return;
+     
+     // Check if embedded
