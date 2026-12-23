@@ -1,0 +1,154 @@
+/*
+ * Shared styles for the homepage sections in this folder. Imported once, by
+ * src/views/Home.vue. Everything is prefixed home- so it can't touch other pages.
+ *
+ * Colors the app has no token for live here, as light-dark() pairs, so the
+ * components themselves use tokens only (scripts/check-styles.mjs).
+ * Sizes are in rem, so they follow --app-root-font-size.
+ */
+:root {
+  --home-panel: light-dark(#f2f6fd, #1a2233); /* the light blue behind the hero, the footer and every grid */
+  --home-edge: light-dark(#c9daf5, #2c3d5e); /* borders on and around blue panels */
+  --home-guide: light-dark(#8fb0e8, #6f93d1); /* dashed guides around the button */
+  --home-shadow-lift: 0 1rem 2rem -1.125rem light-dark(rgba(47, 94, 168, 0.45), rgba(0, 0, 0, 0.8));
+
+  /* The code panel is dark in both themes */
+  --home-code-bg: light-dark(#14233f, #101826);
+  --home-code-line: rgba(157, 188, 240, 0.18);
+  --home-code-text: #dbe6fa;
+  --home-code-muted: #9fb4d8;
+  --home-code-tag: #8fb8ff;
+  --home-code-string: #a9e3c1;
+  --home-code-swatch-ring: rgba(255, 255, 255, 0.35);
+
+  /* A sample tonal ramp for the tool previews: the same in both themes */
+  --home-ramp-1: #f2f6fd;
+  --home-ramp-2: #dce8fb;
+  --home-ramp-3: #b9cff4;
+  --home-ramp-4: #8fb0e8;
+  --home-ramp-5: #5f88cc;
+  --home-ramp-6: #2f5ea8;
+  --home-ramp-7: #264d8b;
+  --home-ramp-8: #1c3a69;
+  --home-ramp-9: #12264a;
+  --home-on-ramp: #ffffff;
+  --home-bar: light-dark(#b9cff4, #3a5888);
+  --home-track: light-dark(#dce8fb, #2b4166);
+
+  /* The footer compass: the illustrations' colors */
+  --home-rose-edge: light-dark(#cdd7e6, #4b5568);
+  --home-rose-side: light-dark(#e8f0fd, #2a3958);
+  --home-rose-top: light-dark(#ffffff, #2a2a2e);
+  --home-rose-face: light-dark(#f3f7fe, #22293a);
+  --home-rose-pale: light-dark(#dce8fb, #2b4166);
+  --home-rose-facet: light-dark(#b9cff4, #3a5888);
+  --home-rose-mid: light-dark(#8fb0e8, #6f93d1);
+  --home-rose-ink: light-dark(#2f5ea8, #cfdffb);
+
+  /* One fade for both ends of the page: clear to solid over 24rem, eased so no edge shows */
+  --home-fade:
+    rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.038) 3rem, rgba(0, 0, 0, 0.146) 6rem, rgba(0, 0, 0, 0.309) 9rem, rgba(0, 0, 0, 0.5) 12rem,
+    rgba(0, 0, 0, 0.691) 15rem, rgba(0, 0, 0, 0.854) 18rem, rgba(0, 0, 0, 0.962) 21rem, #000 24rem;
+}
+
+/* The page column every section lines up to */
+.home-wrap {
+  box-sizing: border-box;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .home-wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Graph paper: the same grid PageHero uses, from the same tokens */
+.home-grid,
+.home-paper::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --major: calc(var(--app-hero-grid-cell) * 5);
+  background-image:
+    linear-gradient(to right, var(--app-hero-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--app-hero-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--app-hero-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--app-hero-grid-minor) 1px, transparent 1px);
+  background-size:
+    var(--major) var(--major),
+    var(--major) var(--major),
+    var(--app-hero-grid-cell) var(--app-hero-grid-cell),
+    var(--app-hero-grid-cell) var(--app-hero-grid-cell);
+}
+
+/* A blue panel with the grid on it, strongest in the middle */
+.home-paper {
+  position: relative;
+  isolation: isolate;
+  background: var(--home-panel);
+}
+.home-paper::before {
+  content: '';
+  mask-image: radial-gradient(ellipse 90% 110% at 50% 45%, #000, rgba(0, 0, 0, 0.6) 45%, transparent);
+}
+
+/* The blue and grid at each end of the page. -down fades out below the hero, -up fades in above the footer */
+.home-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+  pointer-events: none;
+  background: var(--home-panel);
+}
+.home-wash-down {
+  bottom: -13rem; /* runs on behind "Made for how you work" */
+  mask-image: linear-gradient(to top, var(--home-fade));
+}
+.home-wash-up {
+  mask-image: linear-gradient(to bottom, var(--home-fade));
+}
+
+/* The card used by Popular tools and Go further: the whole card is one link */
+.home-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--home-edge);
+  border-radius: var(--tc-radius-3xl);
+  background: var(--tc-surface-base);
+  transition:
+    border-color var(--tc-duration-moderate),
+    box-shadow var(--tc-duration-moderate);
+}
+.home-card:hover {
+  border-color: var(--tc-accent);
+  box-shadow: var(--home-shadow-lift);
+}
+.home-card:focus-visible {
+  outline: 2px solid var(--tc-focus-ring);
+  outline-offset: 2px;
+}
+.home-card-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--tc-text-strong);
+}
+.home-card:hover .home-card-title {
+  color: var(--tc-accent-text);
+}
+.home-card-body {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--tc-text-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-card {
+    transition: none;
+  }
+}

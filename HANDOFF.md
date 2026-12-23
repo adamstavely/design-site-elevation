@@ -67,8 +67,8 @@ homepage in the same style as the illustrations, with a hero that builds
 itself: the kit appears piece by piece, lines up as a finished screen, and
 the screen becomes the compass rose. Further down are a live button with its
 code, tool cards that show sample results, and an ending that mirrors the hero.
-What changes from today's page, and how
-to use the animation, is in [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md).
+It is finished code. What changes from
+today's page, and how to add it to the app, is in [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md).
 
 ## Design decisions
 
@@ -93,7 +93,6 @@ to use the animation, is in [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md).
 
 ## What the boards show that the code doesn't (yet)
 
-- The homepage (board 6), apart from its hero animation, which is ready to use.
 - Board 4 (site chrome), and board 3's playground controls and page tabs.
 - Real product screenshots for "In the wild" and "Before and after": the
   example pages use placeholders (`[Product]`, `[date]`, `[size]`).

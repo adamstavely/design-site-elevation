@@ -15,7 +15,7 @@ h1 { margin: 0; font-size: 20px; }
 main > .hero-compass { margin: 16px auto 40px; }
 ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; text-align: center; font-size: 13px; }
 li .hero-compass { box-sizing: border-box; margin-bottom: 8px; padding: 10px; border: 1px solid light-dark(#c9daf5, #2c3d5e); border-radius: 12px; }
-/* Not scoped: the drawing is built in JavaScript, so Vue can't tag it */
+/* HeroCompass.vue's styles. A plain file, not scoped: the drawing is built in JavaScript, so Vue can't tag it */
 .hero-compass {
   --hc-paper: light-dark(#f2f6fd, #1a2233); /* the hero's own background, seen through the letter A */
   --hc-white: light-dark(#fff, #2a2a2e);
@@ -33,7 +33,7 @@ li .hero-compass { box-sizing: border-box; margin-bottom: 8px; padding: 10px; bo
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 380px;
+  max-width: 23.75rem;
 }
 .hc-picture {
   width: 100%;
@@ -70,14 +70,14 @@ li .hero-compass { box-sizing: border-box; margin-bottom: 8px; padding: 10px; bo
 .hc-button {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 12px;
+  gap: 0.4375rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
   border: 0;
   border-radius: 999px;
   background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--tc-text-secondary, light-dark(#525252, #bdbdc3));
   cursor: pointer;
@@ -90,8 +90,8 @@ li .hero-compass { box-sizing: border-box; margin-bottom: 8px; padding: 10px; bo
   outline-offset: 2px;
 }
 .hc-button svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;

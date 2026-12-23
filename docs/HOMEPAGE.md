@@ -1,86 +1,155 @@
-# The new homepage
+# Add the new homepage
 
-![The new homepage](../artboards/png/Home.png)
+The new homepage is finished Vue code. **Copy it in, look at it, open a pull
+request.** One existing file is replaced, nothing else in the app is edited,
+and there is nothing to install.
 
-Open [`artboards/html/Home.html`](../artboards/html/Home.html) in a browser to
-see it live, or [`Home-dark.png`](../artboards/png/Home-dark.png) for dark mode.
+![The new homepage, running in the app](screenshots/homepage-light.png)
 
-The homepage is part of the Vue app (`frontend/src/views/Home.vue`), not the
-VitePress site. **The page itself is a design, not code yet.** The hero
-animation is finished code.
+Also: [dark](screenshots/homepage-dark.png) ·
+[tablet](screenshots/homepage-tablet.png) ·
+[phone](screenshots/homepage-phone.png)
+
+## Steps
+
+Run everything from the root of `cautious-lamp`, on a new branch off `main`.
+
+**1. Get this repo**, next to the app:
+
+```bash
+git clone https://github.com/adamstavely/design-site-elevation ../design-site-elevation
+```
+
+**2. Copy the homepage in:**
+
+```bash
+cp -R ../design-site-elevation/app/frontend/src ../design-site-elevation/app/frontend/tests frontend/
+```
+
+`git status` should now show one changed file, `frontend/src/views/Home.vue`,
+and two new things: `frontend/src/components/home/` and
+`frontend/tests/home.test.js`.
+
+**3. Look at it.** This runs the app with sample data, so you don't need the
+backend or a sign-in:
+
+```bash
+VITE_USE_MOCKS=true npm run dev --prefix frontend
+```
+
+Open <http://localhost:5174> and compare it with the pictures above.
+
+**4. Run the checks:**
+
+```bash
+npm test --prefix frontend
+```
+
+```bash
+npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend
+```
+
+**5. Commit and open the pull request.** There's a
+[description to paste](#pull-request-description) below.
+
+**To undo it**, revert the commit. Nothing else depends on it.
+
+## What to look at in review
+
+- [ ] The compass animation plays once and stops. Skip and Replay work.
+- [ ] Each role shows its own picture, three links and a button. Arrow keys move between roles.
+- [ ] Variant, Size and Loading change the button, its measurements and its code together.
+- [ ] Dark mode, and a phone-sized window.
 
 ## What changes from today's page
 
-In order, top to bottom:
-
 | Section | Change |
 | --- | --- |
-| Hero | The animation replaces the compass illustration. No Search button (search is in the top bar). The light blue and the grid run behind the whole hero, words included, then fade out behind the next section. |
-| Start with the foundations | Removed. |
-| Made for how you work | Moves up to second. The three cards become a picker: choose a role on the left, see its illustration, three tools and a button on the right. |
-| What you see is what you build | One card built around a live button. Variant, size and loading controls change the button, its code and the tokens listed. The button's measurements are drawn around it. The three steps run along the bottom. Removed: the color note, the extra status labels and the "Read the guide" link. |
-| Popular tools | Same six tools. Each card shows a sample of what the tool makes instead of an illustration. |
-| Go further | Same four links, as a 2×2 of cards beside a large compass. The hero's blue and grid fade back in behind them, so the page ends the way it starts. A "Made with love" line closes the page. |
+| Hero | The animation replaces the compass illustration. No Search button (search is in the top bar). The light blue and the grid run behind the whole hero, then fade out behind the next section. |
+| Start with the foundations | Removed. The pages are still in the side nav. |
+| Made for how you work | Moves up to second. The three cards become a picker: choose a role, see its illustration, three links and a button. |
+| What you see is what you build | One card around the real button, with controls, measurements, code and tokens. The three steps run along the bottom. The description now says two sizes; today's page says three, but the button has two. Removed: the color note, the extra status labels and the "Read the guide" link. |
+| Popular tools | Same six tools. Each card shows a sample of what the tool makes. |
+| Go further | Same four links, as a 2×2 beside a large compass. The hero's blue and grid fade back in, so the page ends the way it starts. |
 
-The role picker is a set of tabs: arrow keys move between roles.
+## I want to change…
 
-### Building the new sections
+| To change | Edit |
+| --- | --- |
+| Any role, tool or "Go further" text, link or illustration | `home-content.js` |
+| The headline, intro or hero buttons | `HomeHero.vue` |
+| Section titles, or their order | `views/Home.vue` |
+| The three steps under the button | `HomeButtonDemo.vue` |
+| The "Made with love" line | `HomeGoFurther.vue` |
+| A color, the grid or the fades | `home.css` |
+| When each piece of the animation appears and moves | `PARTS` in `hero-compass.js` |
 
-- **Use the real button.** The design draws its own. In the app, use
-  `UiButton`, so the demo can't drift from the component. The measurements shown
-  are its real ones: 44px tall with 20px sides (`md`), 32px with 14px (`sm`).
-- **Fix the description.** Today's homepage says the button comes in three
-  sizes. It has two.
-- **Tool results are samples.** The contrast score, APCA value, color scale and
-  the rest are fixed pictures, not live output.
-- **Footer fade.** It is the hero's fade turned upside down: same blue, same
-  grid, same 385px. The grid doesn't show through the compass.
-- **Small screens.** Below 900px the compass moves under the links instead of
-  beside them. Below 700px the button shows only its padding and height.
+## The files
 
-## The hero animation
-
-Blank, tokens, the whole kit, a finished screen, the compass. It takes 7.4
-seconds, plays once, then rests on the compass.
-
-To watch it on its own, open
-[`animation/hero-compass.html`](../animation/hero-compass.html).
-
-### Use it
-
-Copy `app/frontend/src/components/home/` to the same place in the app:
-
-```bash
-cp -R ../design-site-elevation/app/frontend/src/components/home frontend/src/components/
-```
-
-```vue
-<script setup>
-import HeroCompass from '../components/home/HeroCompass.vue'
-</script>
-
-<template>
-  <HeroCompass />
-</template>
-```
-
-It fills its container, up to 380px wide. It has no dependencies beyond Vue,
-and also works on a VitePress page.
+All in `frontend/src/components/home/`, except the first and last.
 
 | File | What it does |
 | --- | --- |
-| `HeroCompass.vue` | The component: the picture, the Skip / Replay button, and the colors. |
-| `hero-compass.js` | The drawing and timing, in plain JavaScript. |
+| `views/Home.vue` | The page: puts the sections in order. **Replaces today's file.** |
+| `home-content.js` | The words and links in the lists. |
+| `home.css` | What the sections share: the colors with no app token, the grid, the fades and the card. Every name starts with `home-`. |
+| `HomeHero.vue` | The headline, buttons and animation. |
+| `HeroCompass.vue`, `hero-compass.js`, `hero-compass.css` | The animation: component, drawing and timing, colors. |
+| `HomeRoles.vue` | The role picker. |
+| `HomeButtonDemo.vue` | The live button. |
+| `HomeToolPreview.vue` | The small samples on the tool cards. |
+| `HomeGoFurther.vue` | The last section, with the large compass. |
+| `tests/home.test.js` | Tests for all of it. |
 
-### Good to know
+## Good to know
 
+- **It uses your components**: `UiButton`, `UiChip`, `UiSegmented`, `UiSwitch`,
+  `UiLink`, `SpotArt` and `PageSection`. If they are restyled, the homepage follows.
+- **The button's measurements are written down, not measured.** They are
+  `UiButton`'s own (44px with 20px sides, 32px with 14px). If someone changes
+  `UiButton`, a test fails and says which file to update.
+- **Links are tested.** A link to a page that isn't in the router, or an
+  illustration that doesn't exist, fails the test.
+- **Tool samples are drawings**, not live results, so screen readers skip them.
 - **Reduced motion.** People who ask their device for less motion see the
-  finished compass straight away, with no button.
-- **Light and dark.** Colors are `light-dark()` pairs, like the app's tokens, so
-  it follows the site's theme switch.
-- **Background.** The holes in the letter A are filled with the hero's
-  background color. If that changes, change `--hc-paper` to match.
-- **Screen readers.** The picture is hidden, because the headline already
-  says it. The button is not.
-- **Changing it.** When each piece appears and moves is set in
-  `PARTS` in `hero-compass.js`. After a change, run `npm run animation` to rebuild the demo.
+  finished compass straight away, with no Skip or Replay.
+- **`PageHero` isn't used here** because its picture and background work
+  differently. `HomeHero` sets the page title the same way.
+- **Large screens only:** the compass is full size from 1400px, smaller
+  below that so it doesn't run under the links, and below the links on tablets
+  and phones.
+
+## If something looks wrong
+
+| You see | Why |
+| --- | --- |
+| A sign-in page | The app started without `VITE_USE_MOCKS=true`. Stop it and run step 3 again. |
+| The old homepage | The copy went to another folder. Run step 2 from the root of `cautious-lamp`. |
+| The compass, but no animation | Your computer is set to reduce motion. That's the intended result. |
+| `home.test.js` fails on a link or a size | A route or `UiButton` changed since this was written. The message names it; fix it in `home-content.js`. |
+
+## Pull request description
+
+```markdown
+Replace the homepage with the new design.
+
+- Hero with a compass that builds itself; plays once, respects reduced motion
+- "Made for how you work" is now a role picker
+- "What you see is what you build" is one card around the real UiButton
+- Tool cards show a sample of what each tool makes
+- "Go further" closes the page with the hero's compass and grid
+
+Only `views/Home.vue` is replaced. Everything else is new, in
+`components/home/`. No new dependencies, no changes to shared components or tokens.
+
+Design and notes: https://github.com/adamstavely/design-site-elevation/blob/main/docs/HOMEPAGE.md
+```
+
+## The design files
+
+- [`artboards/html/Home.html`](../artboards/html/Home.html): the approved design, live. Open it in a browser.
+- [`artboards/png/Home.png`](../artboards/png/Home.png) and [`Home-dark.png`](../artboards/png/Home-dark.png): the same, as pictures.
+- [`animation/hero-compass.html`](../animation/hero-compass.html): the animation on its own. After changing it in this repo, run `npm run animation` to rebuild this file.
+
+The app's version differs from the design in small ways, because it uses the
+app's own buttons, labels and spacing. **The app's version is the one to match.**

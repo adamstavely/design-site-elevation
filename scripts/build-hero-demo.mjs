@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const read = (file) => readFileSync(new URL(`../app/frontend/src/components/home/${file}`, import.meta.url), 'utf8');
 const code = read('hero-compass.js').replace(/^export /gm, '');
-const css = read('HeroCompass.vue').match(/<style>([\s\S]*?)<\/style>/)[1].trim();
+const css = read('hero-compass.css').trim();
 
 const MOMENTS = [[0, 'Blank'], [0.62, 'Tokens'], [2.4, 'The whole kit'], [3.25, 'Lining up'], [4.5, 'A finished screen'], [5.35, 'Changing shape'], [7.4, 'The compass']];
 
