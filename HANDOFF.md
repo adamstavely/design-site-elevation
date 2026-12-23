@@ -65,7 +65,9 @@ are in `docs/screenshots/`.
 `Home.png`, `Home-dark.png`, and live in `artboards/html/Home.html`. The
 homepage in the same style as the illustrations, with a hero that builds
 itself: the kit appears piece by piece, lines up as a finished screen, and
-the screen becomes the compass rose. What changes from today's page, and how
+the screen becomes the compass rose. Further down are a live button with its
+code, tool cards that show sample results, and an ending that mirrors the hero.
+What changes from today's page, and how
 to use the animation, is in [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md).
 
 ## Design decisions

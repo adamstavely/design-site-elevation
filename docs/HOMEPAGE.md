@@ -15,13 +15,28 @@ In order, top to bottom:
 
 | Section | Change |
 | --- | --- |
-| Hero | The animation replaces the compass illustration. No Search button (search is in the top bar). The grid runs behind the whole hero, words included. |
+| Hero | The animation replaces the compass illustration. No Search button (search is in the top bar). The light blue and the grid run behind the whole hero, words included, then fade out behind the next section. |
 | Start with the foundations | Removed. |
 | Made for how you work | Moves up to second. The three cards become a picker: choose a role on the left, see its illustration, three tools and a button on the right. |
-| What you see is what you build | **No change.** Exactly as it is today. |
-| Popular tools, Go further | Same content, in the new style. |
+| What you see is what you build | One card built around a live button. Variant, size and loading controls change the button, its code and the tokens listed. The button's measurements are drawn around it. The three steps run along the bottom. Removed: the color note, the extra status labels and the "Read the guide" link. |
+| Popular tools | Same six tools. Each card shows a sample of what the tool makes instead of an illustration. |
+| Go further | Same four links, as a 2×2 of cards beside a large compass. The hero's blue and grid fade back in behind them, so the page ends the way it starts. A "Made with love" line closes the page. |
 
 The role picker is a set of tabs: arrow keys move between roles.
+
+### Building the new sections
+
+- **Use the real button.** The design draws its own. In the app, use
+  `UiButton`, so the demo can't drift from the component. The measurements shown
+  are its real ones: 44px tall with 20px sides (`md`), 32px with 14px (`sm`).
+- **Fix the description.** Today's homepage says the button comes in three
+  sizes. It has two.
+- **Tool results are samples.** The contrast score, APCA value, color scale and
+  the rest are fixed pictures, not live output.
+- **Footer fade.** It is the hero's fade turned upside down: same blue, same
+  grid, same 385px. The grid doesn't show through the compass.
+- **Small screens.** Below 900px the compass moves under the links instead of
+  beside them. Below 700px the button shows only its padding and height.
 
 ## The hero animation
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Homepage in the house style</title>
+<title>Homepage</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif}
@@ -245,7 +245,41 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
 .gl{fill:light-dark(rgba(80,125,205,.26),rgba(120,160,230,.12));filter:blur(12px)}
 .pause{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--soft);font:inherit;font-size:13px;font-weight:500;cursor:pointer}.pause:hover{color:var(--accent)}
 .pg .heroin{grid-template-columns:minmax(0,400px) minmax(0,1fr);column-gap:120px;justify-content:stretch;padding-block:36px 24px}.act{max-width:380px}@media(max-width:1100px){.pg .heroin{column-gap:40px}}@media(max-width:900px){.pg .heroin{grid-template-columns:minmax(0,1fr);row-gap:20px}.act{max-width:320px}}
-</style>
+.hero13{position:relative}.wash{position:absolute;inset:0 0 -208px;z-index:-1;isolation:isolate;background:var(--panel);-webkit-mask-image:linear-gradient(rgba(0,0,0,1.000) calc(100% - 385px),rgba(0,0,0,0.989) calc(100% - 361px),rgba(0,0,0,0.957) calc(100% - 337px),rgba(0,0,0,0.908) calc(100% - 313px),rgba(0,0,0,0.844) calc(100% - 289px),rgba(0,0,0,0.768) calc(100% - 265px),rgba(0,0,0,0.684) calc(100% - 241px),rgba(0,0,0,0.593) calc(100% - 217px),rgba(0,0,0,0.500) calc(100% - 193px),rgba(0,0,0,0.407) calc(100% - 168px),rgba(0,0,0,0.316) calc(100% - 144px),rgba(0,0,0,0.232) calc(100% - 120px),rgba(0,0,0,0.156) calc(100% - 96px),rgba(0,0,0,0.092) calc(100% - 72px),rgba(0,0,0,0.043) calc(100% - 48px),rgba(0,0,0,0.011) calc(100% - 24px),rgba(0,0,0,0.000) calc(100% - 0px));mask-image:linear-gradient(rgba(0,0,0,1.000) calc(100% - 385px),rgba(0,0,0,0.989) calc(100% - 361px),rgba(0,0,0,0.957) calc(100% - 337px),rgba(0,0,0,0.908) calc(100% - 313px),rgba(0,0,0,0.844) calc(100% - 289px),rgba(0,0,0,0.768) calc(100% - 265px),rgba(0,0,0,0.684) calc(100% - 241px),rgba(0,0,0,0.593) calc(100% - 217px),rgba(0,0,0,0.500) calc(100% - 193px),rgba(0,0,0,0.407) calc(100% - 168px),rgba(0,0,0,0.316) calc(100% - 144px),rgba(0,0,0,0.232) calc(100% - 120px),rgba(0,0,0,0.156) calc(100% - 96px),rgba(0,0,0,0.092) calc(100% - 72px),rgba(0,0,0,0.043) calc(100% - 48px),rgba(0,0,0,0.011) calc(100% - 24px),rgba(0,0,0,0.000) calc(100% - 0px))}
+@keyframes sp{to{transform:rotate(1turn)}}
+.low{
+.low{isolation:isolate;position:relative}& .sec .wrap::before{display:none}.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}.all{font-size:15px;font-weight:600}.ar{display:inline-block;transition:transform .2s}a:hover>.ar,a:hover .ar{transform:translateX(4px)}
+.lift{transition:transform .25s,box-shadow .25s,border-color .25s}.lift:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 16px 32px -18px light-dark(rgba(47,94,168,.45),rgba(0,0,0,.8))}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.crd{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:20px;background:var(--bg);overflow:hidden;color:var(--ink)}.crd .tx{padding:18px 22px 22px}.crd .t{font-size:17px}.crd:hover .t{color:var(--accent)}
+.stg{display:grid;place-items:center;border-bottom:1px solid var(--edge)}
+.rise{position:absolute;inset:auto 0 0;height:640px;z-index:-1;background:var(--panel);-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.5) 45%,#000 85%);mask-image:linear-gradient(transparent,rgba(0,0,0,.5) 45%,#000 85%)}
+.endA{padding-bottom:96px}.endA .crd{padding:24px 22px 24px;border-radius:20px}.endA .crd svg{margin:-6px 0 10px -8px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.g3,.g4{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){& *{transition:none!important}}.q{--c-white:light-dark(#fff,#2a2a2e);--c-edge:light-dark(#cdd7e6,#4b5568);--c-face:light-dark(#f3f7fe,#22293a);--c-soft:light-dark(#e8f0fd,#2a3958);--c-pale:light-dark(#dce8fb,#2b4166);--c-facet:light-dark(#b9cff4,#3a5888);--c-mid:light-dark(#8fb0e8,#6f93d1);--c-ink:light-dark(#2f5ea8,#cfdffb);--qln:light-dark(#c3d5f3,#354869);position:relative;isolation:isolate;overflow:hidden;padding-top:72px;margin-top:0}
+.q h2{margin:0;font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.2}.q .in{margin:6px 0 0;font-size:16px;color:var(--soft)}.q a{color:var(--ink)}.q a:hover .t{color:var(--accent)}
+.q .qbg{position:absolute;inset:0;z-index:-2;background:linear-gradient(transparent,var(--panel) 38%,light-dark(#dfeafc,#1c2942))}
+.bigc{position:absolute;z-index:-1;left:-180px;bottom:-330px;width:720px;height:720px;opacity:.6}.cmp path,.cmp circle{stroke-width:3;stroke-linejoin:round}.cs{fill:var(--c-soft);stroke:var(--c-edge)}.ct{fill:var(--c-white);stroke:var(--c-edge)}.cf{fill:var(--c-face);stroke:var(--c-mid)}.ch{fill:var(--c-white);stroke:var(--c-ink)}
+.spl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px}.spl ul{margin:0;padding:0;list-style:none}.spl li{border-top:1px solid var(--qln)}.spl li:last-child{border-bottom:1px solid var(--qln)}.spl a{display:grid;grid-template-columns:76px 190px minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 8px;transition:background .2s}.spl a:hover{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.05))}.spl .t{font-size:24px;letter-spacing:-.02em}.spl .b{margin:0;font-size:15px}.spl .ar{font-size:22px;color:var(--accent)}
+.made{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:26px 8px 30px;font-size:14px;color:var(--soft)}.made p{margin:0}.ht{width:15px;height:15px;margin:0 2px;vertical-align:-2px;fill:var(--accent)}
+@media(max-width:900px){.spl{grid-template-columns:minmax(0,1fr)}.spl a{grid-template-columns:64px minmax(0,1fr) auto}.spl .b{grid-column:2}.bigc{opacity:.2}}
+
+.lab{margin-top:32px;border:1px solid var(--edge);border-radius:20px;overflow:hidden;background:var(--bg)}.abt{display:flex;align-items:center;gap:14px;padding:16px 24px 16px 16px;border-bottom:1px solid var(--edge)}.abi{flex-shrink:0;height:64px}.abt>div{flex:1;min-width:0}.abn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.abn .t{font-size:18px}.pk{font:12.5px 'JetBrains Mono',monospace;color:var(--mute)}.abt p{margin:5px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}.abt .all{font-size:14px;white-space:nowrap}@media(max-width:700px){.abt{flex-wrap:wrap}}.lbt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.lstage{display:flex;flex-direction:column;height:424px}.lshow{position:relative;flex:1;display:grid;place-items:center}.x2{position:absolute;right:16px;top:12px;font:12px 'JetBrains Mono',monospace;color:var(--mute)}
+.ana{position:relative}.ana b{display:block;font:500 13px/1.3 'JetBrains Mono',monospace;color:var(--accent);white-space:nowrap}.ana small{display:block;font:12.5px/1.4 Inter,sans-serif;color:var(--soft)}.ana i{position:absolute;pointer-events:none}.gh{inset:0 -46px;border:dashed light-dark(#8fb0e8,#6f93d1);border-width:1px 0}.gv{inset:-46px 0;border:dashed light-dark(#8fb0e8,#6f93d1);border-width:0 1px}
+.dx{position:absolute;left:0;right:0;top:-34px;height:9px;border:solid var(--accent);border-width:0 1.5px}.dx::before{content:"";position:absolute;left:0;right:0;top:4px;height:1.5px;background:var(--accent)}.dx b{position:absolute;left:0;right:0;bottom:15px;text-align:center}
+.dy{position:absolute;top:0;bottom:0;right:-38px;width:9px;border:solid var(--accent);border-width:1.5px 0}.dy::before{content:"";position:absolute;top:0;bottom:0;left:4px;width:1.5px;background:var(--accent)}.dy b{position:absolute;left:20px;top:50%;transform:translateY(-50%)}
+.nl{position:absolute;display:flex;gap:8px}.nl svg{overflow:visible;flex-shrink:0}.nl path{fill:none;stroke:var(--accent);stroke-width:1.5}.nl circle{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}.n1{right:calc(100% - 20px);top:-26px;text-align:right}.n2{right:calc(100% - 64px);top:calc(100% - 6px);text-align:right}.n2 b{margin-top:33px}.n3{left:calc(50% + 34px);top:calc(100% - 6px)}.n3 b{margin-top:49px}.lbt .ana{margin-bottom:14px}
+@media(max-width:700px){.nl,.dy b small{display:none}}.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;padding:14px 16px;border-top:1px solid var(--edge);background:var(--bg)}
+.sg{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--soft)}.sg div{display:flex;padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}.sg button{height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--soft);font:inherit;font-weight:500;cursor:pointer}.sg [aria-pressed=true]{background:var(--bg);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.big1{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:500;transition:all .25s}.spin{width:1em;height:1em;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.cd{display:flex;flex-direction:column;background:light-dark(#14233f,#101826);color:#dbe6fa;border-left:1px solid var(--edge)}.cdh{display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(157,188,240,.18);font:12px 'JetBrains Mono',monospace;color:#9fb4d8}.cd pre{margin:0;padding:22px;font:14px/1.8 'JetBrains Mono',monospace;white-space:pre-wrap}.cd em{font-style:normal;color:#8fb8ff}.cd u{text-decoration:none;color:#a9e3c1}
+.tks{margin:auto 0 0;padding:16px 22px 20px;border-top:1px solid rgba(157,188,240,.18);display:grid;gap:8px;font:12.5px 'JetBrains Mono',monospace;list-style:none}.tks li{display:flex;align-items:center;gap:10px}.tks i{width:14px;height:14px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--edge)}.st3 li{display:flex;gap:12px;padding:22px;font-size:14px;line-height:1.6;color:var(--soft)}.st3 li+li{border-left:1px solid var(--edge)}.st3 strong{font-weight:600;color:var(--ink)}
+.lv{height:150px;padding:0 26px;align-items:center;justify-items:stretch}.lv b{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.lvc{display:flex;align-items:center;gap:20px}.aa{display:grid;place-items:center;width:92px;height:92px;border-radius:18px;background:#2f5ea8;color:#fff;font-size:38px;font-weight:600}.lvc b{display:block;margin-bottom:6px}.ok{display:inline-block;margin-right:6px;padding:3px 9px;border-radius:999px;background:light-dark(#dff3e6,#173a26);color:light-dark(#17683a,#8fdcae);font-size:12px;font-weight:600}.no{background:var(--sunk);color:var(--mute)}
+.lvp{display:grid;gap:10px}.bar{height:12px;border-radius:9px;background:light-dark(#dce8fb,#2b4166);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--accent)}.tk{position:relative;height:14px;font-size:12px;color:var(--mute)}.tk span{position:absolute;transform:translateX(-50%)}.tk span:nth-child(1){left:42.5%}.tk span:nth-child(2){left:56.6%}.tk span:nth-child(3){left:70.8%}.tk span:nth-child(4){left:84.9%}
+.lvs{display:flex;height:76px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--edge)}.lvs i{flex:1;transition:flex .3s}.lvs i:hover{flex:2.2}.lvf{display:flex;align-items:baseline;justify-content:space-between;font-weight:600;letter-spacing:-.02em;color:var(--accent)}.lvb{display:flex;align-items:flex-end;gap:12px;height:100px;border-bottom:1px solid var(--line2)}.lvb i{flex:1;border-radius:6px 6px 0 0}.lvg{height:84px;border-radius:16px;background:linear-gradient(100deg,#dce8fb,#8fb0e8 40%,#2f5ea8 75%,#1c3a69)}
+@media(max-width:900px){.lbt,.st3{grid-template-columns:minmax(0,1fr)}.st3 li+li{border-left:0;border-top:1px solid var(--edge)}}.q .spl ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}.q .spl li,.q .spl li:last-child{border:0}.q .spl a{display:block;height:100%;box-sizing:border-box;padding:18px 22px 22px;border:1px solid var(--edge);border-radius:20px;background:var(--bg)}.q .spl a:hover{background:var(--bg);border-color:var(--accent)}.q .spl a svg{display:block;width:96px;height:96px;margin:-8px 0 4px -10px}.q .spl .t{font-size:17px;letter-spacing:normal}.q .spl .b{display:block;margin-top:4px;font-size:14px}.q .spl .ar{font-size:inherit;color:inherit}.q .made{padding:28px 2px 30px}@media(max-width:560px){.q .spl ul{grid-template-columns:minmax(0,1fr)}}&{overflow:clip}.sec{position:relative;z-index:1}.q{overflow:visible}.q .qbg{inset:0;isolation:isolate;background:var(--panel);-webkit-mask-image:linear-gradient(rgba(0,0,0,0.000) 0px,rgba(0,0,0,0.011) 24px,rgba(0,0,0,0.043) 48px,rgba(0,0,0,0.092) 72px,rgba(0,0,0,0.156) 96px,rgba(0,0,0,0.232) 120px,rgba(0,0,0,0.316) 144px,rgba(0,0,0,0.407) 168px,rgba(0,0,0,0.500) 193px,rgba(0,0,0,0.593) 217px,rgba(0,0,0,0.684) 241px,rgba(0,0,0,0.768) 265px,rgba(0,0,0,0.844) 289px,rgba(0,0,0,0.908) 313px,rgba(0,0,0,0.957) 337px,rgba(0,0,0,0.989) 361px,rgba(0,0,0,1.000) 385px);mask-image:linear-gradient(rgba(0,0,0,0.000) 0px,rgba(0,0,0,0.011) 24px,rgba(0,0,0,0.043) 48px,rgba(0,0,0,0.092) 72px,rgba(0,0,0,0.156) 96px,rgba(0,0,0,0.232) 120px,rgba(0,0,0,0.316) 144px,rgba(0,0,0,0.407) 168px,rgba(0,0,0,0.500) 193px,rgba(0,0,0,0.593) 217px,rgba(0,0,0,0.684) 241px,rgba(0,0,0,0.768) 265px,rgba(0,0,0,0.844) 289px,rgba(0,0,0,0.908) 313px,rgba(0,0,0,0.957) 337px,rgba(0,0,0,0.989) 361px,rgba(0,0,0,1.000) 385px)}.q .bigc{left:-193px;bottom:-382px;width:860px;height:860px;opacity:1}.q .bigc .cmp{opacity:.6}.q .back{fill:var(--panel);stroke:var(--panel);stroke-width:3}.q .made{padding-bottom:54px}@media(max-width:900px){.q .made{padding-bottom:216px}.q .bigc{left:-70px;bottom:-216px;width:430px;height:430px}}@media(max-width:700px){.abt{gap:10px 14px}.abt>div{flex:1 1 calc(100% - 100px)}.abt .all{padding-left:4px}.lbt .ana{margin-right:64px}}}</style>
 <style>html,body{margin:0}</style>
 </head>
 <body>
@@ -269,11 +303,10 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
     <div style="flex: 1; min-width: 0; display: flex; justify-content: center"><div style="width: 100%; max-width: 605px; min-width: 0; height: 36px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--sunk); color: var(--mute); font-size: 12.6px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span style="flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">Search components, tokens, patterns…</span></div></div>
     <div class="util" style="display: flex; align-items: center; gap: 28px; color: var(--soft)"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span style="display: grid; place-items: center; width: 29px; height: 29px; border-radius: 999px; background: light-dark(#dce8fb, #263a5c); color: var(--accent); font-size: 12px; font-weight: 600">SJ</span></div>
   </header>
-    <main style="zoom: .9">
+    <main style="zoom: .9; isolation: isolate">
 
       <!-- Hero: the blue panel runs edge to edge, grid layered on it. The stack is the site map -->
-      <section style="position: relative; isolation: isolate; overflow: hidden; background: var(--panel); border-bottom: 1px solid var(--edge)">
-        <div class="grid" aria-hidden="true" style="-webkit-mask-image: radial-gradient(ellipse 104% 130% at 54% 50%, rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.998) 6.3%,rgba(0,0,0,0.984) 12.5%,rgba(0,0,0,0.951) 18.8%,rgba(0,0,0,0.896) 25.0%,rgba(0,0,0,0.820) 31.3%,rgba(0,0,0,0.725) 37.5%,rgba(0,0,0,0.616) 43.8%,rgba(0,0,0,0.500) 50.0%,rgba(0,0,0,0.384) 56.3%,rgba(0,0,0,0.275) 62.5%,rgba(0,0,0,0.180) 68.8%,rgba(0,0,0,0.104) 75.0%,rgba(0,0,0,0.049) 81.3%,rgba(0,0,0,0.016) 87.5%,rgba(0,0,0,0.002) 93.8%,rgba(0,0,0,0.000) 100.0%); mask-image: radial-gradient(ellipse 104% 130% at 54% 50%, rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.998) 6.3%,rgba(0,0,0,0.984) 12.5%,rgba(0,0,0,0.951) 18.8%,rgba(0,0,0,0.896) 25.0%,rgba(0,0,0,0.820) 31.3%,rgba(0,0,0,0.725) 37.5%,rgba(0,0,0,0.616) 43.8%,rgba(0,0,0,0.500) 50.0%,rgba(0,0,0,0.384) 56.3%,rgba(0,0,0,0.275) 62.5%,rgba(0,0,0,0.180) 68.8%,rgba(0,0,0,0.104) 75.0%,rgba(0,0,0,0.049) 81.3%,rgba(0,0,0,0.016) 87.5%,rgba(0,0,0,0.002) 93.8%,rgba(0,0,0,0.000) 100.0%)"></div>
+      <section class="hero13"><div class="wash" aria-hidden="true"><div class="grid"></div></div>
         <div class="wrap heroin">
           <div style="min-width: 0">
             <div style="font-size: 14px; font-weight: 500; letter-spacing: .02em; color: var(--accent)">The Agency's design system</div>
@@ -471,14 +504,7 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
       </div></section>
 
       <!-- As it is on today's homepage -->
-      <section class="sec"><div class="wrap">
-        <h2>What you see is what you build</h2>
-        <p class="in">These components use the same tokens the products ship with, so the docs can't drift from production.</p>
-        <div class="two">
-          <div class="pan"><div class="bod">
-            <div inert style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span class="btn" style="min-width: 0; padding: 0 22px">Primary</span><span class="btn" style="min-width: 0; padding: 0 22px; background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line)">Secondary</span><span class="btn" style="min-width: 0; padding: 0 22px; background: none; color: var(--soft)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>Ghost</span></div>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chp acc">Stable</span><span class="chp wrn">Beta</span><span class="chp ">Deprecated</span><span class="chp "><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6M6 8l6 2 6-2M12 10v4"/></svg>WCAG 2.1 AA</span></div>
-            <a class="cat" href="#"><span style="display: flex; align-items: flex-start; gap: 12px"><span style="margin: -6px 0 -10px -6px"><svg width="48" height="48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-foundations-component-button">
+      <div class="low"><section class="sec "><div class="wrap"><div class="hd"><div><h2>What you see is what you build</h2><p class="in">These components use the same tokens the products ship with, so the docs can't drift from production.</p></div></div><div class="lab"><div class="abt"><span class="abi"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-foundations-component-button">
   
   <defs>
     <filter id="tcs-foundations-component-button-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
@@ -490,127 +516,12 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
   <rect class="mark" x="50" y="84" width="96" height="36" rx="18" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="ink" d="M78 102 H118" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="ink-box" d="M132 110 V138 L139 131 L145 142 L151 139 L145 128 L155 128 Z" fill="#ffffff" stroke="#2f5ea8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</span><span style="flex: 1; min-width: 0"><span class="t" style="font-size: 16px; line-height: 1.3">Button</span><span style="font: 12px 'JetBrains Mono', monospace; color: var(--mute)">@design-system/button</span></span><span class="chp acc">Stable</span></span><span class="b" style="margin: 0">Triggers an action. Primary, secondary and ghost variants in three sizes, with loading and icon states.</span><span style="display: flex; gap: 6px"><span class="cod">variant</span><span class="cod">size</span><span class="cod">loading</span></span></a>
-          </div><div class="fot"><span>Live components</span><a class="lk" href="#">Browse components <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
-          <div class="pan"><div class="bod">
-            <div class="cal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Color is <strong>information, not decoration.</strong> Every color in the system is a named token with one job, from text and surfaces to status and focus.</span></div>
-            <ol class="stp"><li><span class="n">1</span><span><strong>Install the tokens</strong> so color, type and space come from one place.</span></li><li><span class="n">2</span><span><strong>Compose the components</strong> rather than restyling them, and pass props like <span class="cod">variant</span> and <span class="cod">size</span>.</span></li><li><span class="n">3</span><span><strong>Check accessibility</strong> with the contrast and APCA tools before you ship.</span></li></ol>
-          </div><div class="fot"><span>Getting started</span><a class="lk" href="#">Read the guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
-        </div>
-      </div></section>
-
-      <section class="sec"><div class="wrap">
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px"><div><h2>Popular tools</h2><p class="in">Check, generate and convert without leaving the system.</p></div><a href="#" style="font-size: 15px; font-weight: 600">All tools <span aria-hidden="true">→</span></a></div>
-        <div class="tools">
-<a class="tool" href="#"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-color-contrast-checker">
-  
-  <defs>
-    <filter id="tcs-tools-color-contrast-checker-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
-    
-  </defs>
-  <ellipse class="glow" cx="100" cy="154" rx="46" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-color-contrast-checker-glow)"/>
-  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
-  <circle class="ink-fill" cx="82" cy="90" r="30" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="mark" cx="118" cy="90" r="30" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ink" d="M106 104 Q116 110 128 104" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="line" d="M52 138 H104" fill="none" stroke="#e6e9ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-box" cx="136" cy="134" r="11" fill="#ffffff" stroke="#2f5ea8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ink" style="stroke-width:3.5" d="M131 134 L135 138 L142 130" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span><span class="t">Color contrast checker</span><span class="b">Check color pairs against WCAG.</span></span></a>
-<a class="tool" href="#"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-apca-calculator">
-  
-  <defs>
-    <filter id="tcs-tools-apca-calculator-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
-    
-  </defs>
-  <ellipse class="glow" cx="100" cy="154" rx="48" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-apca-calculator-glow)"/>
-  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
-  <rect class="sub-box" x="46" y="54" width="20" height="20" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="ink-fill" x="134" y="54" width="20" height="20" rx="6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="mark" d="M52 126 A48 48 0 0 1 148 126 H124 A24 24 0 0 0 76 126 Z" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ink" d="M100 126 L126 96" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-fill" cx="100" cy="126" r="5" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="line" d="M64 140 H136" fill="none" stroke="#e6e9ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span><span class="t">APCA calculator</span><span class="b">Perceptual contrast for modern readability.</span></span></a>
-<a class="tool" href="#"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-color-scale-generator">
-  
-  <defs>
-    <filter id="tcs-tools-color-scale-generator-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
-    
-  </defs>
-  <ellipse class="glow" cx="104" cy="154" rx="50" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-color-scale-generator-glow)"/>
-  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
-  <rect class="sub-box" x="44" y="106" width="18" height="30" rx="5" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="line-fill" x="68" y="92" width="18" height="44" rx="5" fill="#e6e9ee"/>
-  <rect class="mark" x="92" y="78" width="18" height="58" rx="5" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="ink-box" x="116" y="66" width="18" height="70" rx="5" fill="#ffffff" stroke="#2f5ea8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="ink-fill" x="140" y="54" width="18" height="82" rx="5" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ink-fill" d="M95 64 H107 L101 71 Z" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span><span class="t">Color scale generator</span><span class="b">Build even, accessible tonal ramps.</span></span></a>
-<a class="tool" href="#"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-font-scale">
-  
-  <defs>
-    <filter id="tcs-tools-font-scale-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
-    
-  </defs>
-  <ellipse class="glow" cx="126" cy="154" rx="34" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-font-scale-glow)"/>
-  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
-  <path class="line" style="stroke-width:2" d="M42 136 H158" fill="none" stroke="#e6e9ee" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="sub" d="M44 132 L52 108 L60 132 M47 124 H57" fill="none" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="sub" d="M66 132 L79 92 L92 132 M71 118 H87" fill="none" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="mark" x="100" y="54" width="56" height="78" rx="10" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ink" d="M110 120 L128 66 L146 120 M116 102 H140" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span><span class="t">Font scale</span><span class="b">Generate a modular type scale.</span></span></a>
-<a class="tool" href="#"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-chart-builder">
-  
-  <defs>
-    <filter id="tcs-tools-chart-builder-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
-    
-  </defs>
-  <ellipse class="glow" cx="78" cy="154" rx="38" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-chart-builder-glow)"/>
-  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
-  <circle class="mark" cx="78" cy="96" r="32" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ink-fill" d="M78 96 V64 A32 32 0 0 1 108.4 106 Z" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="sub-box" cx="78" cy="96" r="12" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="sub-box" x="122" y="54" width="34" height="26" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="line" style="stroke-width:5" d="M132 74 V66 M139 74 V62 M146 74 V68" fill="none" stroke="#e6e9ee" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="sub-box" x="122" y="88" width="34" height="26" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="sub" d="M130 106 L137 98 L142 102 L149 94" fill="none" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="sub-box" x="122" y="122" width="34" height="20" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="line" style="stroke-width:5" d="M131 132 H147" fill="none" stroke="#e6e9ee" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span><span class="t">Chart builder</span><span class="b">Make on-brand charts from your data.</span></span></a>
-<a class="tool" href="#"><svg width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-gradient-generator">
-  
-  <defs>
-    <filter id="tcs-tools-gradient-generator-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
-    
-  </defs>
-  <ellipse class="glow" cx="100" cy="154" rx="48" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-gradient-generator-glow)"/>
-  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
-  <rect class="mark" x="44" y="56" width="112" height="44" rx="12" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-fill" cx="88" cy="70" r="1.2" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ink-fill" cx="88" cy="86" r="1.2" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-fill" cx="104" cy="66" r="2" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ink-fill" cx="104" cy="78" r="2" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ink-fill" cx="104" cy="90" r="2" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-fill" cx="120" cy="70" r="2.8" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ink-fill" cx="120" cy="86" r="2.8" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-fill" cx="136" cy="64" r="3.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ink-fill" cx="136" cy="78" r="3.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ink-fill" cx="136" cy="92" r="3.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="line" d="M52 126 H148" fill="none" stroke="#e6e9ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="sub-box" cx="56" cy="126" r="8" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-box" cx="102" cy="126" r="8" fill="#ffffff" stroke="#2f5ea8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ink-fill" cx="144" cy="126" r="8" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span><span class="t">Gradient generator</span><span class="b">Compose gradients from system colors.</span></span></a>
-        </div>
-        </div></section>
-
-      <section class="sec"><div class="wrap">
-        <h2>Go further</h2>
-        <div class="mores">
-<a class="more" href="#"><svg width="72" height="72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-ai-artificial-intelligence">
+</svg></span><div><div class="abn"><span class="t">Button</span><span class="pk">@design-system/button</span><span class="chp acc">Stable</span></div><p>Triggers an action. Primary, secondary and ghost variants in two sizes, with loading and icon states.</p></div><a class="all" href="#">Browse components <span class="ar" aria-hidden="true">→</span></a></div><div class="lbt"><div class="lstage paper"><div class="lshow"><div class="ana"><i class="gh" aria-hidden="true"></i><i class="gv" aria-hidden="true"></i><span class="big1" style="{{ btn }}"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if><span class="txl">Get started</span></span><span class="dx"><b>{{ apad }}</b></span><span class="dy"><b>{{ ah }}<small>{{ ahn }}</small></b></span><span class="nl n1"><b>rounded-pill<small>Always a pill</small></b><svg width="62" height="44" aria-hidden="true"><path d="M0 8H16L56 38"/><circle cx="56" cy="38" r="4.5"/></svg></span><span class="nl n2"><b>{{ bgt }}<small>{{ bgn }}</small></b><svg width="110" height="50" aria-hidden="true"><path d="M0 42H52L104 6"/><circle cx="104" cy="6" r="4.5"/></svg></span><span class="nl n3"><svg width="96" height="66" aria-hidden="true"><path d="M6 6 52 58H96"/><circle cx="6" cy="6" r="4.5"/></svg><b>14px / 500<small>Inter, from the type scale</small></b></span></div><span class="x2">Shown at 2×</span></div><div class="ctl"><div class="sg" role="group" aria-label="Variant"><div><button type="button" aria-pressed="{{ v0 }}" onClick="{{ setv0 }}">Primary</button><button type="button" aria-pressed="{{ v1 }}" onClick="{{ setv1 }}">Secondary</button><button type="button" aria-pressed="{{ v2 }}" onClick="{{ setv2 }}">Ghost</button></div></div><div class="sg" role="group" aria-label="Size"><div><button type="button" aria-pressed="{{ s0 }}" onClick="{{ sets0 }}">Small</button><button type="button" aria-pressed="{{ s1 }}" onClick="{{ sets1 }}">Medium</button></div></div><div class="sg" role="group" aria-label="Loading"><span>Loading</span><div><button type="button" aria-pressed="{{ l0 }}" onClick="{{ setl0 }}">Off</button><button type="button" aria-pressed="{{ l1 }}" onClick="{{ setl1 }}">On</button></div></div></div></div><div class="cd"><div class="cdh"><span>Code</span></div><pre>&lt;<em>Button</em>
+  variant=<u>"{{ vname }}"</u>
+  size=<u>"{{ sname }}"</u>{{ lcode }}
+&gt;
+  Get started
+&lt;/<em>Button</em>&gt;</pre><ul class="tks" aria-label="Tokens in use"><li><i style="background: {{ bgc }}"></i>{{ bgt }}</li><li><i style="background: {{ fgc }}"></i>{{ fgt }}</li></ul></div></div><ol class="st3"><li><span class="n">1</span><span><strong>Install the tokens</strong> so color, type and space come from one place.</span></li><li><span class="n">2</span><span><strong>Compose the components</strong> rather than restyling them, and pass props like <span class="cod">variant</span> and <span class="cod">size</span>.</span></li><li><span class="n">3</span><span><strong>Check accessibility</strong> with the contrast and APCA tools before you ship.</span></li></ol></div></div></section><section class="sec "><div class="wrap"><div class="hd"><div><h2>Popular tools</h2><p class="in">Check, generate and convert without leaving the system.</p></div><a class="all" href="#">All tools <span class="ar" aria-hidden="true">→</span></a></div><div class="g3"><a class="crd lift" href="#"><span class="paper stg lv" aria-hidden="true"><span class="lvc"><span class="aa">Aa</span><span><b>6.39:1</b><span class="ok">✓ AA</span><span class="ok no">AAA</span></span></span></span><span class="tx"><span class="t">Color contrast checker</span><span class="b">Check color pairs against WCAG.</span></span></a><a class="crd lift" href="#"><span class="paper stg lv" aria-hidden="true"><span class="lvp"><b>Lc 81</b><span class="bar"><i style="width:76.41509433962264%"></i></span><span class="tk"><span>45</span><span>60</span><span>75</span><span>90</span></span></span></span><span class="tx"><span class="t">APCA calculator</span><span class="b">Perceptual contrast for modern readability.</span></span></a><a class="crd lift" href="#"><span class="paper stg lv" aria-hidden="true"><span class="lvs"><i style="background:#f2f6fd"></i><i style="background:#dce8fb"></i><i style="background:#b9cff4"></i><i style="background:#8fb0e8"></i><i style="background:#5f88cc"></i><i style="background:#2f5ea8"></i><i style="background:#264d8b"></i><i style="background:#1c3a69"></i><i style="background:#12264a"></i></span></span><span class="tx"><span class="t">Color scale generator</span><span class="b">Build even, accessible tonal ramps.</span></span></a><a class="crd lift" href="#"><span class="paper stg lv" aria-hidden="true"><span class="lvf"><span style="font-size:14px">Aa</span><span style="font-size:18px">Aa</span><span style="font-size:22px">Aa</span><span style="font-size:28px">Aa</span><span style="font-size:35px">Aa</span><span style="font-size:44px">Aa</span></span></span><span class="tx"><span class="t">Font scale</span><span class="b">Generate a modular type scale.</span></span></a><a class="crd lift" href="#"><span class="paper stg lv" aria-hidden="true"><span class="lvb"><i style="height:38%;background:light-dark(#b9cff4,#3a5888)"></i><i style="height:62%;background:light-dark(#b9cff4,#3a5888)"></i><i style="height:48%;background:light-dark(#b9cff4,#3a5888)"></i><i style="height:84%;background:light-dark(#b9cff4,#3a5888)"></i><i style="height:70%;background:light-dark(#b9cff4,#3a5888)"></i><i style="height:96%;background:var(--accent)"></i></span></span><span class="tx"><span class="t">Chart builder</span><span class="b">Make on-brand charts from your data.</span></span></a><a class="crd lift" href="#"><span class="paper stg lv" aria-hidden="true"><span class="lvg"></span></span><span class="tx"><span class="t">Gradient generator</span><span class="b">Compose gradients from system colors.</span></span></a></div></div></section><section class="ft q qa"><div class="qbg" aria-hidden="true"><div class="grid"></div></div><svg class="bigc" viewBox="-170 -170 340 340" aria-hidden="true"><path class="back" d="M-147 0V15A147 147 0 0 0 147 15V0A147 147 0 0 0 -147 0Z"/><g class="cmp"><path d="M-147 0V15A147 147 0 0 0 147 15V0Z" class="cs"/><circle r="147" class="ct"/><circle r="113" class="cf"/><path d="M97.0 -0.0L19.0 -19.0L0.0 0.0Z" style="fill:var(--c-pale);stroke:var(--c-mid)"/><path d="M97.0 -0.0L19.0 19.0L0.0 0.0Z" style="fill:var(--c-facet);stroke:var(--c-mid)"/><path d="M0.0 97.0L19.0 19.0L0.0 0.0Z" style="fill:var(--c-pale);stroke:var(--c-mid)"/><path d="M0.0 97.0L-19.0 19.0L0.0 0.0Z" style="fill:var(--c-facet);stroke:var(--c-mid)"/><path d="M-97.0 0.0L-19.0 19.0L0.0 0.0Z" style="fill:var(--c-pale);stroke:var(--c-mid)"/><path d="M-97.0 0.0L-19.0 -19.0L0.0 0.0Z" style="fill:var(--c-facet);stroke:var(--c-mid)"/><path d="M0.0 -105.0L-20.0 -20.0L0.0 0.0Z" style="fill:var(--c-ink);stroke:var(--c-ink)"/><path d="M0.0 -105.0L20.0 -20.0L0.0 0.0Z" style="fill:var(--c-facet);stroke:var(--c-ink)"/><circle r="14.500" class="ch"/></g></svg><div class="wrap"><div class="spl"><div><h2>Go further</h2><p class="in">Where would you like to go next?</p></div><div><ul><li><a href="#"><svg width="76" height="76" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-ai-artificial-intelligence">
   
   <defs>
     <filter id="tcs-ai-artificial-intelligence-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
@@ -625,9 +536,7 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
   <rect class="sub-box" x="34" y="84" width="22" height="22" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <circle class="sub-box" cx="146" cy="68" r="10" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="sub-box" d="M134 120 L146 140 H122 Z" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span class="t">AI <span aria-hidden="true">→</span></span><span class="b">Patterns and components for AI experiences.</span></a>
-<a class="more" href="#"><svg width="72" height="72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-laws-of-ux">
+</svg><span class="t">AI <span class="ar" aria-hidden="true">→</span></span><span class="b">Patterns and components for AI experiences.</span></a></li><li><a href="#"><svg width="76" height="76" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-laws-of-ux">
   
   <defs>
     <filter id="tcs-site-laws-of-ux-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
@@ -640,9 +549,7 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
   <path class="mark" d="M122 104 H158 Q154 120 140 120 Q126 120 122 104 Z" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="ink" d="M100 56 V134 M80 136 H120 M58 68 H142" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle class="ink-fill" cx="100" cy="56" r="5" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span class="t">Laws of UX <span aria-hidden="true">→</span></span><span class="b">The psychology behind good interfaces.</span></a>
-<a class="more" href="#"><svg width="72" height="72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-contribute">
+</svg><span class="t">Laws of UX <span class="ar" aria-hidden="true">→</span></span><span class="b">The psychology behind good interfaces.</span></a></li><li><a href="#"><svg width="76" height="76" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-contribute">
   
   <defs>
     <filter id="tcs-site-contribute-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
@@ -655,9 +562,7 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
   <path class="ink" d="M62 132 Q62 98 108 98" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle class="mark" cx="128" cy="98" r="22" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="ink" d="M128 88 V108 M118 98 H138" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span class="t">Contribute <span aria-hidden="true">→</span></span><span class="b">Propose, build and improve the system.</span></a>
-<a class="more" href="#"><svg width="72" height="72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-roadmap-feedback">
+</svg><span class="t">Contribute <span class="ar" aria-hidden="true">→</span></span><span class="b">Propose, build and improve the system.</span></a></li><li><a href="#"><svg width="76" height="76" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-roadmap-feedback">
   
   <defs>
     <filter id="tcs-site-roadmap-feedback-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
@@ -672,10 +577,7 @@ a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent)}
   <circle class="sub-box" cx="150" cy="116" r="7" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <circle class="mark" cx="112" cy="116" r="15" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle class="ink-fill" cx="112" cy="116" r="5" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span class="t">Roadmap <span aria-hidden="true">→</span></span><span class="b">See what's next and share feedback.</span></a>
-        </div>
-      </div></section>
+</svg><span class="t">Roadmap <span class="ar" aria-hidden="true">→</span></span><span class="b">See what's next and share feedback.</span></a></li></ul><div class="made"><p>Made with <svg class="ht" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg> and 24px squares by the design system team</p><p>Unifying the mission, by design.</p></div></div></div></div></section></div>
     </main>
   </div>
 </div>
@@ -858,7 +760,7 @@ const stage = (host, n) => {
 };
 
 
-class Component extends DCLogic {
+class Top extends DCLogic {
   state = { dark: false, role: 0 };
   els = {};
   refs = {};
@@ -893,6 +795,16 @@ class Component extends DCLogic {
     const { dark, role } = this.state, v = {};
     [0, 1, 2].forEach((i) => { v['sel' + i] = String(role === i); v['tab' + i] = role === i ? '0' : '-1'; v['is' + i] = role === i; v['pick' + i] = this.pickers[i]; });
     return { ...v, keys: this.keys, labelled: 'role-tab-' + role, toggle: this.toggle, scheme: dark ? 'dark' : 'light', pic0: this.hold('pic0'), btn0: this.hold('btn0'), replay0: this.again };
+  }
+}
+class Component extends Top {
+  state = { ...this.state, v: 0, s: 1, l: 0 };
+  pick = Object.fromEntries([['v', 3], ['s', 2], ['l', 2]].flatMap(([k, n]) => Array.from({ length: n }, (_, i) => ['set' + k + i, () => this.setState({ [k]: i })])));
+  renderVals() {
+    const { v, s, l } = this.state, on = {}; [['v', 3], ['s', 2], ['l', 2]].forEach(([k, n]) => { for (let i = 0; i < n; i++) on[k + i] = String(this.state[k] === i); });
+    const look = [['var(--accent)', 'var(--onaccent)', 'accent', 'ink-on-accent', 'none', 'The main action'], ['var(--bg)', 'var(--ink)', 'surface-control', 'ink', 'inset 0 0 0 2px var(--line)', 'Other actions'], ['transparent', 'var(--soft)', 'transparent', 'ink-secondary', 'none', 'Fills on hover']][v];
+    const h = [32, 44][s], pad = [14, 20][s], Z = 2; // the real component's sizes, drawn at twice the size
+    return { ...super.renderVals(), ...on, ...this.pick, busy: !!l, vname: ['primary', 'secondary', 'ghost'][v], sname: ['sm', 'md'][s], lcode: l ? '\n  loading' : '', bgc: look[0], fgc: look[1], bgt: look[2], fgt: look[3], bgn: look[5], apad: 'padding 0 ' + pad + 'px', ah: h + 'px', ahn: s ? 'Easy to tap' : 'For tight spaces', btn: 'height: ' + h * Z + 'px; padding: 0 ' + pad * Z + 'px; font-size: ' + 14 * Z + 'px; gap: ' + 8 * Z + 'px; box-sizing: border-box; background: ' + look[0] + '; color: ' + look[1] + '; box-shadow: ' + look[4] + (l ? '; opacity: .7' : '') };
   }
 }
 runBoard(Component);

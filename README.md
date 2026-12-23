@@ -16,7 +16,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | Folder | What it is |
 | --- | --- |
 | [`artboards/png/`](artboards/png) | The ten design boards, as images. Start here. |
-| [`artboards/html/Home.html`](artboards/html/Home.html) | The new homepage, live: open it in a browser to see the animation, the role picker and dark mode. |
+| [`artboards/html/Home.html`](artboards/html/Home.html) | The new homepage, live: open it in a browser to see the animation, the role picker, the live button and dark mode. |
 | [`animation/hero-compass.html`](animation/hero-compass.html) | The hero animation on its own, in one file that opens in any browser. |
 | [`artboards/source/`](artboards/source) | The boards' source, from the design canvas. `npm run artboards` re-renders the PNGs. |
 | [`HANDOFF.md`](HANDOFF.md) | The design: what each board proposes and why. |
