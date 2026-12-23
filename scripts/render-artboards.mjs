@@ -9,6 +9,10 @@
  * output is a static snapshot of each board (interactive bits show their
  * starting state).
  *
+ * A board that runs code when it opens (it has a componentDidMount, like the
+ * homepage and its hero animation) is kept live instead: scripts/live-board.js
+ * goes into the page and runs the board's own class.
+ *
  *   node scripts/render-artboards.mjs
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
@@ -22,6 +26,8 @@ mkdirSync(out, { recursive: true });
 
 const canvas = JSON.parse(readFileSync(path.join(src, 'canvas.json'), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const live = readFileSync(path.join(root, 'scripts/live-board.js'), 'utf8');
 
 const lookup = (expr, scope) =>
   expr.trim().split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
@@ -62,17 +68,19 @@ for (const file of readdirSync(src).filter((f) => f.endsWith('.dc.html'))) {
   const helmet = html.match(/<helmet>([\s\S]*?)<\/helmet>/)?.[1] ?? '';
   const body = html.match(/<x-dc>([\s\S]*?)<\/x-dc>/)?.[1].replace(/<helmet>[\s\S]*?<\/helmet>/, '') ?? '';
   const board = canvas.boards[file] ?? {};
+  const code = html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '';
+  const isLive = code.includes('componentDidMount');
   const page = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=${board.w ?? 1440}">
+<meta name="viewport" content="width=${isLive ? 'device-width' : board.w ?? 1440}">
 <title>${title}</title>
 ${helmet.trim()}
-<style>html,body{margin:0}body>div:first-child{width:${board.w ?? 1440}px}</style>
+<style>html,body{margin:0}${isLive ? '' : `body>div:first-child{width:${board.w ?? 1440}px}`}</style>
 </head>
 <body>
-${fill(body, values(html)).trim()}
+${isLive ? `${body.trim()}\n<script>\n${live}\n${code.trim()}\nrunBoard(Component);\n</script>` : fill(body, values(html)).trim()}
 </body>
 </html>
 `;

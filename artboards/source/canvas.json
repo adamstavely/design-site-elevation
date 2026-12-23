@@ -75,6 +75,15 @@
       "w": 1440,
       "h": 3300,
       "title": "5c \u00b7 Example: Contrast guideline page"
+    },
+    "Home.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 2240,
+      "title": "6 \u00b7 Homepage",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [

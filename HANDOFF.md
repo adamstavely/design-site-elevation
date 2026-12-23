@@ -61,6 +61,13 @@ blocks, to show the rhythm of a whole page. The same pages, written in the
 new Markdown, are in `app/frontend/docs/examples/`, and their real builds
 are in `docs/screenshots/`.
 
+### 6 · Homepage
+`Home.png`, `Home-dark.png`, and live in `artboards/html/Home.html`. The
+homepage in the same style as the illustrations, with a hero that builds
+itself: the kit appears piece by piece, lines up as a finished screen, and
+the screen becomes the compass rose. What changes from today's page, and how
+to use the animation, is in [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md).
+
 ## Design decisions
 
 - **Markdown first.** Every idea had to be writable in Markdown by someone
@@ -84,6 +91,7 @@ are in `docs/screenshots/`.
 
 ## What the boards show that the code doesn't (yet)
 
+- The homepage (board 6), apart from its hero animation, which is ready to use.
 - Board 4 (site chrome), and board 3's playground controls and page tabs.
 - Real product screenshots for "In the wild" and "Before and after": the
   example pages use placeholders (`[Product]`, `[date]`, `[size]`).

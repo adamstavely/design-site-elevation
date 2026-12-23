@@ -5,6 +5,7 @@
   "description": "Handoff for elevating the design system site: artboards, Markdown blocks and how to add them to the app",
   "type": "module",
   "scripts": {
+    "animation": "node scripts/build-hero-demo.mjs",
     "artboards": "node scripts/render-artboards.mjs && node scripts/capture-artboards.mjs",
     "test": "vitest run"
   },

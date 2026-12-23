@@ -2,7 +2,8 @@
 
 Design handoff for making the design system's guidance site
 (`cautious-lamp/frontend/docs`, served by **VitePress** at `/guidelines/`)
-richer to read, without leaving Markdown.
+richer to read, without leaving Markdown. It also holds the design for the
+new homepage and its hero animation.
 
 Writers keep writing Markdown. A markdown-it plugin turns a small set of new
 blocks into designed components at build time, a hero sits above every page,
@@ -14,13 +15,17 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 
 | Folder | What it is |
 | --- | --- |
-| [`artboards/png/`](artboards/png) | The nine design boards, as images. Start here. |
+| [`artboards/png/`](artboards/png) | The ten design boards, as images. Start here. |
+| [`artboards/html/Home.html`](artboards/html/Home.html) | The new homepage, live: open it in a browser to see the animation, the role picker and dark mode. |
+| [`animation/hero-compass.html`](animation/hero-compass.html) | The hero animation on its own, in one file that opens in any browser. |
 | [`artboards/source/`](artboards/source) | The boards' source, from the design canvas. `npm run artboards` re-renders the PNGs. |
 | [`HANDOFF.md`](HANDOFF.md) | The design: what each board proposes and why. |
 | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) | How to add the code to the VitePress site, step by step. |
+| [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md) | The new homepage: what changes, and how to use the animation. |
 | [`docs/BLOCKS.md`](docs/BLOCKS.md) | The writer's reference: every block's syntax. |
 | [`docs/screenshots/`](docs/screenshots) | The example pages, built by the real site with this code, light and dark. |
-| [`app/frontend/docs/`](app/frontend/docs) | The code, laid out exactly where it goes in the app repo. |
+| [`app/frontend/docs/`](app/frontend/docs) | The Markdown blocks' code, laid out exactly where it goes in the app repo. |
+| [`app/frontend/src/components/home/`](app/frontend/src/components/home) | The hero animation, as a Vue component. |
 | [`app/vitepress-wiring.patch`](app/vitepress-wiring.patch) | The edits to `config.js`, `theme/index.js` and `Layout.vue`. |
 | [`test/`](test) | Tests for the Markdown plugin. |
 
