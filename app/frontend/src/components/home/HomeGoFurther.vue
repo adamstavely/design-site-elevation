@@ -3,19 +3,21 @@
     <div class="home-wash home-wash-up" aria-hidden="true"><div class="home-grid"></div></div>
 
     <!-- The hero's compass again, running off the corner. The first path is a solid backing, so the grid doesn't show through -->
-    <svg class="rose" viewBox="-170 -170 340 340" aria-hidden="true" focusable="false">
-      <path class="rose-backing" d="M-147 0V15A147 147 0 0 0 147 15V0A147 147 0 0 0-147 0Z" />
-      <g class="rose-drawing">
-        <path class="side" d="M-147 0V15A147 147 0 0 0 147 15V0Z" />
-        <circle class="top" r="147" />
-        <circle class="face" r="113" />
-        <path class="pale" d="M97 0 19-19 0 0ZM0 97 19 19 0 0ZM-97 0-19 19 0 0Z" />
-        <path class="facet" d="M97 0 19 19 0 0ZM0 97-19 19 0 0ZM-97 0-19-19 0 0Z" />
-        <path class="north" d="M0-105-20-20 0 0Z" />
-        <path class="north-facet" d="M0-105 20-20 0 0Z" />
-        <circle class="hub" r="14.5" />
-      </g>
-    </svg>
+    <div class="rose-clip">
+      <svg class="rose" viewBox="-170 -170 340 340" aria-hidden="true" focusable="false">
+        <path class="rose-backing" d="M-147 0V15A147 147 0 0 0 147 15V0A147 147 0 0 0-147 0Z" />
+        <g class="rose-drawing">
+          <path class="side" d="M-147 0V15A147 147 0 0 0 147 15V0Z" />
+          <circle class="top" r="147" />
+          <circle class="face" r="113" />
+          <path class="pale" d="M97 0 19-19 0 0ZM0 97 19 19 0 0ZM-97 0-19 19 0 0Z" />
+          <path class="facet" d="M97 0 19 19 0 0ZM0 97-19 19 0 0ZM-97 0-19-19 0 0Z" />
+          <path class="north" d="M0-105-20-20 0 0Z" />
+          <path class="north-facet" d="M0-105 20-20 0 0Z" />
+          <circle class="hub" r="14.5" />
+        </g>
+      </svg>
+    </div>
 
     <div class="home-wrap further-columns">
       <div>
@@ -56,7 +58,7 @@ const headingId = useId();
 
 <style scoped>
 .further {
-  @apply relative isolate overflow-hidden pt-16;
+  @apply relative pt-7 md:pt-8;
 }
 .further-columns {
   @apply grid gap-10;
@@ -77,9 +79,13 @@ const headingId = useId();
   fill: var(--tc-accent);
 }
 
+/* Trims the compass to the page, but not the blue, which starts above this section */
+.rose-clip {
+  @apply absolute inset-0 overflow-hidden pointer-events-none;
+  z-index: -1;
+}
 .rose {
   @apply absolute;
-  z-index: -1;
   left: -4.375rem;
   bottom: -13.5rem;
   width: 26.875rem;
@@ -136,10 +142,10 @@ const headingId = useId();
     padding-bottom: var(--app-launcher-clearance);
   }
   .rose {
-    left: -7.5rem;
-    bottom: -14.875rem;
-    width: 33.5rem;
-    height: 33.5rem;
+    left: -8.5rem;
+    bottom: -13.75rem;
+    width: 31.25rem;
+    height: 31.25rem;
   }
 }
 /* Full size only where it clears the links */
@@ -148,10 +154,10 @@ const headingId = useId();
     padding-bottom: 3.375rem;
   }
   .rose {
-    left: -12rem;
-    bottom: -23.875rem;
-    width: 53.75rem;
-    height: 53.75rem;
+    left: -13rem;
+    bottom: -22rem;
+    width: 50rem;
+    height: 50rem;
   }
 }
 </style>

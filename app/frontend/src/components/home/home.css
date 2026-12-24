@@ -109,6 +109,7 @@
   mask-image: linear-gradient(to top, var(--home-fade));
 }
 .home-wash-up {
+  top: -10rem; /* starts behind "Popular tools", so there is as much blue here as at the top */
   mask-image: linear-gradient(to bottom, var(--home-fade));
 }
 

@@ -2,7 +2,7 @@
   <div class="home">
     <HomeHero />
 
-    <div class="home-wrap">
+    <div class="home-wrap home-sections">
       <PageSection title="Made for how you work" description="Paths through the system for each discipline.">
         <HomeRoles />
       </PageSection>
@@ -48,5 +48,13 @@ import '../components/home/home.css';
 /* isolate: the hero's blue sits behind the page's content but in front of its background */
 .home {
   @apply min-h-full isolate bg-surface text-ink;
+}
+
+/* Half of PageSection's usual space between sections. The first keeps its full space below the hero */
+.home .home-sections > * {
+  @apply pb-7 md:pb-8;
+}
+.home .home-sections > :not(:first-child) {
+  @apply pt-7 md:pt-8;
 }
 </style>
