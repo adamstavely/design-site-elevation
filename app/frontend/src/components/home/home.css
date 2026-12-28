@@ -14,15 +14,6 @@
   --home-guide: light-dark(#8fb0e8, #6f93d1); /* dashed guides around the button */
   --home-ink: light-dark(#2f5ea8, #9dbcf0); /* the illustrations' blue, for drawings and samples */
 
-  /* The code panel is dark in both themes */
-  --home-code-bg: light-dark(#14233f, #101826);
-  --home-code-line: rgba(157, 188, 240, 0.18);
-  --home-code-text: #dbe6fa;
-  --home-code-muted: #9fb4d8;
-  --home-code-tag: #8fb8ff;
-  --home-code-string: #a9e3c1;
-  --home-code-swatch-ring: rgba(255, 255, 255, 0.35);
-
   /* A sample tonal ramp for the tool previews: the same in both themes */
   --home-ramp-1: #f2f6fd;
   --home-ramp-2: #dce8fb;

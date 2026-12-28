@@ -2,9 +2,10 @@ diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/confi
 index f30c061..93c46f5 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -1,5 +1,11 @@
+@@ -1,5 +1,12 @@
  import { fileURLToPath } from 'node:url'
  import { defineConfig } from 'vitepress'
++import codeTheme from './design-blocks/code-theme.js'
 +import { designBlocks } from './design-blocks/plugin.js'
 +import { pagesFrom } from './design-blocks/pages.js'
 +import glossary from './glossary.js'
@@ -14,7 +15,7 @@ index f30c061..93c46f5 100644
  
  // The pages' illustrations live in the app's public/svgs, which the app serves too
  const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
-@@ -7,7 +13,19 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+@@ -7,7 +14,20 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
  export default defineConfig({
    title: 'Design System Guidelines',
    description: 'Design guidelines, best practices, and usage documentation',
@@ -23,6 +24,7 @@ index f30c061..93c46f5 100644
 +
 +  // Markdown blocks (::: hero, ::: do, ```tokens…): see design-blocks/plugin.js
 +  markdown: {
++    theme: codeTheme,
 +    config: (md) => {
 +      md.use(designBlocks, {
 +        base,

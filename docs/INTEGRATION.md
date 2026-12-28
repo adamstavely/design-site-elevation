@@ -40,6 +40,7 @@ each file goes to the same path in the app.
 | --- | --- | --- |
 | `.vitepress/design-blocks/plugin.js` | same | The markdown-it plugin. Registers the block, fence, inline and image rules, and the hero and sources passes. |
 | `.vitepress/design-blocks/blocks.js` | same | What each block renders. |
+| `.vitepress/design-blocks/code-theme.js` | same | The code blocks' syntax colors, the same as the homepage's. |
 | `.vitepress/design-blocks/hero.js` | same | Reads `::: hero`, counts reading time. |
 | `.vitepress/design-blocks/sources.js` | same | Citations: `[^id]` and the Sources list. |
 | `.vitepress/design-blocks/pages.js` | same | Looks up a page's title, description and spot for related cards, from its Markdown file. |
@@ -76,6 +77,7 @@ changed since), make them by hand:
 **`.vitepress/config.js`**: run the plugin on every page.
 
 ```js
+import codeTheme from './design-blocks/code-theme.js'
 import { designBlocks } from './design-blocks/plugin.js'
 import { pagesFrom } from './design-blocks/pages.js'
 import glossary from './glossary.js'
@@ -86,6 +88,7 @@ const docsDir = fileURLToPath(new URL('..', import.meta.url))
 export default defineConfig({
   base,
   markdown: {
+    theme: codeTheme,                           // dark code blocks, as in the app
     config: (md) => {
       md.use(designBlocks, {
         base,                                   // added to site links inside blocks

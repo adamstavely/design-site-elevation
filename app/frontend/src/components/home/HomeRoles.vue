@@ -26,17 +26,18 @@
         <div class="min-w-0">
           <h3 class="roles-heading">{{ role.heading }}</h3>
           <ul>
-            <li v-for="link in role.links" :key="link.to">
+            <li v-for="(link, index) in role.links" :key="link.to" class="last:w-fit">
               <router-link :to="link.to" class="roles-link group">
-                <SpotArt :name="link.art" size="xs" />
+                <SpotArt :name="link.art" class="roles-link-art" />
                 <span class="min-w-0">
                   <span class="roles-link-title">{{ link.title }}</span>
                   <span class="roles-link-body">{{ link.body }}</span>
                 </span>
               </router-link>
+              <!-- In the last row, so its arrow ends where that row's text ends -->
+              <UiButton v-if="index === role.links.length - 1" variant="ghost" :to="role.cta.to" trailing-icon="arrow-right" class="roles-cta">{{ role.cta.label }}</UiButton>
             </li>
           </ul>
-          <UiButton variant="primary" :to="role.cta.to" trailing-icon="arrow-right" class="ml-2 mt-4">{{ role.cta.label }}</UiButton>
         </div>
       </div>
     </div>
@@ -110,8 +111,12 @@ const onKey = async (event, index) => {
   @apply mb-2 ml-2 text-lg font-semibold tracking-tight text-ink-strong;
 }
 .roles-link {
-  @apply flex items-center gap-2.5 p-2 rounded-tile;
+  @apply flex items-center gap-3 p-2 rounded-tile;
   @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 outline-focus;
+}
+/* The drawings have empty space around them: draw them large, and let that space overlap the row */
+.roles-link .roles-link-art {
+  @apply w-20 h-20 -my-3 -ml-3 -mr-2;
 }
 .roles-link-title {
   @apply block font-medium leading-snug text-ink-strong transition-colors group-hover:text-link;
@@ -119,9 +124,18 @@ const onKey = async (event, index) => {
 .roles-link-body {
   @apply block text-sm leading-snug text-ink-secondary;
 }
+/* A ghost button in link blue; the negative margin takes its own padding off, so the arrow lines up with the text above */
+.roles .roles-cta.roles-cta {
+  @apply flex w-fit ml-auto mt-3 text-link;
+  margin-right: calc(0.5rem - 0.75rem - 1px);
+}
 @media (min-width: 1024px) {
   .roles {
     grid-template-columns: 20rem minmax(0, 1fr);
+  }
+  /* Puts a grid line exactly under the divider (the 15th line, 1px inside the 20rem column) */
+  .roles::before {
+    background-position-x: calc(20rem - 1px - var(--app-hero-grid-cell) * 15);
   }
   .roles-tabs {
     @apply border-b-0 border-r;

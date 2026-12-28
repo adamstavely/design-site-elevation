@@ -14,6 +14,22 @@
   --vp-c-text-2: var(--tc-text-secondary);
   --vp-c-divider: var(--app-border);
   --vp-font-family-base: var(--tc-font-sans);
+  /* Code blocks: the same dark panel as the app's, in both themes. The syntax colors are in design-blocks/code-theme.js */
+  --vp-code-block-bg: var(--app-code-bg);
+  --vp-code-block-color: var(--app-code-text);
+  --vp-code-block-divider-color: var(--app-code-line);
+  --vp-code-lang-color: var(--app-code-muted);
+  --vp-code-line-number-color: var(--app-code-muted);
+  --vp-code-line-highlight-color: var(--app-code-line);
+  --vp-code-tab-text-color: var(--app-code-muted);
+  --vp-code-tab-hover-text-color: var(--app-code-text);
+  --vp-code-tab-active-text-color: var(--app-code-text);
+  --vp-code-tab-active-bar-color: var(--app-code-tag);
+  --vp-code-copy-code-bg: var(--app-code-bg);
+  --vp-code-copy-code-hover-bg: var(--app-code-bg);
+  --vp-code-copy-code-border-color: var(--app-code-line);
+  --vp-code-copy-code-hover-border-color: var(--app-code-muted);
+  --vp-code-copy-code-active-text: var(--app-code-text);
 }
 .VPSidebarItem.is-active > .item .link > .text { color: var(--tc-accent-text); }
 
@@ -170,7 +186,7 @@
     .md-rule__title { margin-left: 4px; font-weight: 600; color: var(--tc-text-strong); }
     .md-rule__body { display: flex; flex-direction: column; }
     /* An image or example first becomes the card's picture */
-    .md-rule__body > :first-child:is(.md-figure, div[class*='language-'], p:has(> img:only-child)) {
+    .md-rule__body > :first-child:is(.md-figure, p:has(> img:only-child)) {
       order: -1;
       margin: 0;
       padding: 20px;
@@ -453,7 +469,7 @@
     overflow: hidden;
     border-radius: var(--app-radius-lg);
     background: var(--vp-code-block-bg);
-    .md-codetabs__bar { display: flex; align-items: center; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--vp-c-divider); }
+    .md-codetabs__bar { display: flex; align-items: center; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--app-code-line); color-scheme: dark; }
     [role='tablist'] { flex: 1; display: flex; gap: 4px; }
     [role='tab'] { padding: 5px 12px; border: 0; border-radius: var(--app-radius-md); background: none; font-size: 13px; font-weight: 500; color: var(--tc-text-secondary); }
     [role='tab'][aria-selected='true'] { background: var(--tc-surface-raised); color: var(--tc-accent-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--tc-border-control); }
@@ -473,7 +489,8 @@
     .md-preview__scheme { position: absolute; top: 10px; left: 12px; font-size: 12px; font-weight: 500; color: var(--md-muted); }
     .md-preview__code { border-top: 1px solid var(--md-line); }
     .md-preview__code summary { padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--app-link); cursor: pointer; }
-    .md-preview__codebar { display: flex; justify-content: flex-end; padding: 0 12px 8px; }
+    .md-preview__codebar { display: flex; justify-content: flex-end; padding: 8px 12px; background: var(--app-code-bg); border-bottom: 1px solid var(--app-code-line); }
+    .md-preview__codebar .md-copy { color-scheme: dark; }
     .md-preview__code div[class*='language-'] { margin: 0; border-radius: 0; }
   }
 
@@ -525,7 +542,7 @@
     background: var(--md-card);
     .md-migrate__head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--md-line); }
     .md-migrate__title { font-weight: 600; color: var(--tc-text-strong); }
-    .md-migrate__line { display: flex; gap: 12px; padding: 4px 16px; font: 13px/1.7 var(--tc-font-mono); }
+    .md-migrate__line { display: flex; gap: 12px; padding: 4px 16px; font: 13px/1.7 var(--tc-font-mono); color: var(--app-code-text); color-scheme: dark; }
     .md-migrate__line code { padding: 0; background: none; color: inherit; font-size: inherit; }
     .md-migrate__line--del { background: var(--tc-status-danger-bg); }
     .md-migrate__line--ins { background: var(--tc-status-success-bg); }
@@ -645,3 +662,6 @@
 @keyframes md-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes md-slide { from { transform: translateX(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes md-shimmer { from { background-position: -150px 0; } to { background-position: 150px 0; } }
+
+/* The dark page is close to the code panel's color, so the panel gets an outline */
+.dark :is(.vp-doc > div > div[class*='language-'], .md-codetabs) { box-shadow: 0 0 0 1px var(--app-code-line); }

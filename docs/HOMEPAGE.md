@@ -67,7 +67,7 @@ npm run check:styles --prefix frontend && npm run check:icons --prefix frontend 
 
 | Section | Change |
 | --- | --- |
-| Hero | The animation replaces the compass illustration. No Search button (search is in the top bar). The light blue and the grid run behind the whole hero, then fade out behind the next section. |
+| Hero | The animation replaces the compass illustration. The buttons are the standard ones, not pills. No Search button (search is in the top bar). The light blue and the grid run behind the whole hero, then fade out behind the next section. |
 | Start with the foundations | Removed. The pages are still in the side nav. |
 | Made for how you work | Moves up to second. The three cards become a picker: choose a role, see its illustration, three links and a button. |
 | What you see is what you build | One card around the real button, with controls, measurements, code and tokens. The three steps run along the bottom. The description now says one size, which is what the button has. Removed: the color note, the extra status labels and the "Read the guide" link. |
@@ -106,7 +106,7 @@ All in `frontend/src/components/home/`, except the first and last.
 ## Good to know
 
 - **The hero, the blue and grid at each end, and the footer compass keep their
-  approved look.** The sections between them follow the style guide.
+  approved look.** The hero's two buttons are the app's standard buttons. The sections between them follow the style guide.
 - **It uses your components**: `UiButton`, `UiPill`, `UiSegmented`, `UiSwitch`,
   `UiLink`, `SpotArt` and `PageSection`. If they are restyled, the homepage follows.
 - **The button's measurements are written down, not measured.** They are

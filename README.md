@@ -67,5 +67,5 @@ cleanly with `git apply`.
 
 With the homepage in, the app's full test suite, its style, icon and component
 checks and its build all pass. An automated accessibility scan (axe, WCAG 2.2 AA)
-finds no problems on the homepage in light, dark or at tablet and phone size. On
-the example pages it finds one: VitePress's own green in code samples, at 4.28:1 in light.
+finds no problems on the homepage (light, dark, tablet and phone) or the example
+pages (light and dark).

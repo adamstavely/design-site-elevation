@@ -28,7 +28,7 @@
         <ul class="further-links">
           <li v-for="item in more" :key="item.to">
             <router-link :to="item.to" class="home-card further-card group">
-              <SpotArt :name="item.art" size="lg" class="-ml-2.5 -mt-2 mb-1" />
+              <SpotArt :name="item.art" size="lg" class="further-art" />
               <span class="home-card-title inline-flex items-center gap-1.5">{{ item.title }}<AppIcon name="arrow-right" class="text-base transition-transform group-hover:translate-x-1" /></span>
               <span class="home-card-body">{{ item.body }}</span>
             </router-link>
@@ -69,6 +69,16 @@ const headingId = useId();
 }
 .further-card {
   @apply px-6 pt-5 pb-6;
+}
+/* The drawings are white tiles on a white card: the style guide's large shadow and the card's border lift them off it */
+.further-art {
+  @apply -ml-2.5 -mt-2 mb-1;
+}
+.further-art :deep(svg) {
+  filter: drop-shadow(var(--app-shadow-lg));
+}
+.further-art :deep(.tile) {
+  stroke: var(--home-edge);
 }
 .further-made {
   @apply flex flex-wrap justify-between gap-x-6 gap-y-2 pt-7 text-xs text-ink-secondary;

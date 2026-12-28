@@ -14,38 +14,35 @@
     </div>
 
     <div class="demo-body">
-      <div class="demo-left">
-        <div class="demo-stage home-paper">
-          <!-- The real component, shown rather than used. The measurements are drawn around it -->
-          <div class="specimen" inert>
-            <span class="guide guide-x"></span>
-            <span class="guide guide-y"></span>
-            <div class="specimen-button">
-              <UiButton :variant="variant.value" :loading="loading" trailing-icon="arrow-right">Get started</UiButton>
-            </div>
-            <span class="rule-x"><b>padding 0 {{ buttonSize.padding }}px</b></span>
-            <span class="rule-y"><b>{{ buttonSize.height }}px<small>One size</small></b></span>
-            <span class="note note-shape">
-              <b>rounded-control<small>6px corners</small></b>
-              <svg viewBox="0 0 40 44"><path d="M0 8H10L34 38" /><circle cx="34" cy="38" r="4.5" /></svg>
-            </span>
-            <span class="note note-fill">
-              <b>{{ variant.fill }}<small>{{ variant.note }}</small></b>
-              <svg viewBox="0 0 110 50"><path d="M0 42H52L104 6" /><circle cx="104" cy="6" r="4.5" /></svg>
-            </span>
-            <span class="note note-type">
-              <svg viewBox="0 0 96 66"><path d="M6 6 52 58H96" /><circle cx="6" cy="6" r="4.5" /></svg>
-              <b>14px / 500<small>Inter, from the type scale</small></b>
-            </span>
+      <div class="demo-stage home-paper">
+        <!-- The real component, shown rather than used. The measurements are drawn around it -->
+        <div class="specimen" inert>
+          <span class="guide guide-x"></span>
+          <span class="guide guide-y"></span>
+          <div class="specimen-button">
+            <UiButton :variant="variant.value" :loading="loading" trailing-icon="arrow-right">Get started</UiButton>
           </div>
-          <span class="absolute right-4 top-3 font-code text-xs text-ink-muted">Shown at 2×</span>
+          <span class="rule-x"><b>padding 0 {{ buttonSize.padding }}px</b></span>
+          <span class="rule-y"><b>{{ buttonSize.height }}px<small>One size</small></b></span>
+          <span class="note note-shape">
+            <b>rounded-control<small>6px corners</small></b>
+            <svg viewBox="0 0 40 44"><path d="M0 8H10L34 38" /><circle cx="34" cy="38" r="4.5" /></svg>
+          </span>
+          <span class="note note-fill">
+            <b>{{ variant.fill }}<small>{{ variant.note }}</small></b>
+            <svg viewBox="0 0 110 50"><path d="M0 42H52L104 6" /><circle cx="104" cy="6" r="4.5" /></svg>
+          </span>
+          <span class="note note-type">
+            <svg viewBox="0 0 96 66"><path d="M6 6 52 58H96" /><circle cx="6" cy="6" r="4.5" /></svg>
+            <b>14px / 500<small>Inter, from the type scale</small></b>
+          </span>
         </div>
-        <div class="demo-controls">
-          <UiSegmented v-model="variantName" :options="buttonVariants" aria-label="Variant" />
-          <UiSwitch v-model="loading" label="Loading" />
-        </div>
+        <span class="absolute right-4 top-3 font-code text-xs text-ink-muted">Shown at 2×</span>
       </div>
-
+      <div class="demo-controls">
+        <UiSegmented v-model="variantName" :options="buttonVariants" aria-label="Variant" />
+        <UiSwitch v-model="loading" label="Loading" />
+      </div>
       <div class="demo-code">
         <p class="demo-code-head">Code</p>
         <pre class="demo-pre"><code>&lt;<span class="tag">Button</span>
@@ -54,11 +51,11 @@
 &gt;
   Get started
 &lt;/<span class="tag">Button</span>&gt;</code></pre>
-        <ul class="demo-tokens" aria-label="Tokens in use">
-          <li><span class="swatch" :class="variant.fillClass"></span>{{ variant.fill }}</li>
-          <li><span class="swatch" :class="variant.textClass"></span>{{ variant.text }}</li>
-        </ul>
       </div>
+      <ul class="demo-tokens" aria-label="Tokens in use">
+        <li><span class="swatch" :class="variant.fillClass"></span>{{ variant.fill }}</li>
+        <li><span class="swatch" :class="variant.textClass"></span>{{ variant.text }}</li>
+      </ul>
     </div>
 
     <ol class="demo-steps">
@@ -97,16 +94,28 @@ const variant = computed(() => buttonVariants.find((v) => v.value === variantNam
 .demo-body {
   @apply grid;
 }
-.demo-left {
-  @apply flex flex-col min-w-0;
-}
 .demo-stage {
-  @apply flex-1 grid place-items-center overflow-hidden;
+  @apply grid place-items-center min-w-0 overflow-hidden;
   min-height: 21.5rem;
 }
-.demo-controls {
-  @apply flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 border-t bg-surface;
+/* The strip under the button and its code */
+.demo-controls,
+.demo-tokens {
+  @apply flex flex-wrap items-center gap-y-3 py-3.5 border-t bg-surface;
   border-color: var(--home-edge);
+}
+
+.demo-controls {
+  @apply gap-x-4 px-4;
+}
+.demo-tokens {
+  @apply gap-x-6 px-6 font-code text-xs text-ink-secondary;
+}
+.demo-tokens li {
+  @apply flex items-center gap-2;
+}
+.swatch {
+  @apply w-5 h-5 rounded-mark border border-line-control;
 }
 
 /* The drawing. Lengths outside .specimen-button are the drawing's own */
@@ -217,33 +226,22 @@ const variant = computed(() => buttonVariants.find((v) => v.value === variantNam
 /* Code, dark in both themes */
 .demo-code {
   @apply flex flex-col min-w-0 font-code;
-  background: var(--home-code-bg);
-  color: var(--home-code-text);
+  background: var(--app-code-bg);
+  color: var(--app-code-text);
 }
 .demo-code-head {
   @apply px-6 py-3.5 text-xs border-b;
-  border-color: var(--home-code-line);
-  color: var(--home-code-muted);
+  border-color: var(--app-code-line);
+  color: var(--app-code-muted);
 }
 .demo-pre {
   @apply p-6 text-sm leading-relaxed whitespace-pre-wrap;
 }
 .tag {
-  color: var(--home-code-tag);
+  color: var(--app-code-tag);
 }
 .string {
-  color: var(--home-code-string);
-}
-.demo-tokens {
-  @apply grid gap-2 mt-auto px-6 pt-4 pb-5 text-xs border-t;
-  border-color: var(--home-code-line);
-}
-.demo-tokens li {
-  @apply flex items-center gap-2.5;
-}
-.swatch {
-  @apply w-3.5 h-3.5 rounded-mark;
-  box-shadow: 0 0 0 1px var(--home-code-swatch-ring);
+  color: var(--app-code-string);
 }
 
 .demo-steps {
@@ -270,8 +268,22 @@ const variant = computed(() => buttonVariants.find((v) => v.value === variantNam
 @media (min-width: 1024px) {
   .demo-body {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: 'stage code' 'controls tokens'; /* one row, so the strip is one height */
+  }
+  .demo-stage {
+    grid-area: stage;
+  }
+  .demo-controls {
+    grid-area: controls;
   }
   .demo-code {
+    grid-area: code;
+  }
+  .demo-tokens {
+    grid-area: tokens;
+  }
+  .demo-code,
+  .demo-tokens {
     @apply border-l;
     border-color: var(--home-edge);
   }

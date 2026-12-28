@@ -1,12 +1,12 @@
 diff --git a/frontend/RESKIN_GUIDE.md b/frontend/RESKIN_GUIDE.md
-index aed25d9..50952c1 100644
+index aed25d9..7358e6e 100644
 --- a/frontend/RESKIN_GUIDE.md
 +++ b/frontend/RESKIN_GUIDE.md
 @@ -1,6 +1,6 @@
  # Reskin guide: tokens and components
  
 -Pages use the clean design: a plain surface, hairline borders, one accent blue (the ink of the Trench Coat spot illustrations), pill buttons, and a spot illustration where a page used to have a big icon or banner. `src/views/Tools.vue` is the reference page.
-+Pages follow the style guide: a white page with white cards, hairline borders, navy buttons, an accent blue that only marks what is selected or focused, and a hero with a spot illustration at the top of the page. Heroes keep their own approved look (`.hero-look` in `src/style.css` and `src/styles/tokens.css`): don't restyle them. `src/views/Tools.vue` is the reference page.
++Pages follow the style guide: a white page with white cards, hairline borders, navy buttons, an accent blue that only marks what is selected or focused, and a hero with a spot illustration at the top of the page. Heroes keep their own approved look (`.hero-look` in `src/style.css` and `src/styles/tokens.css`): don't restyle them. Their buttons are the standard ones. `src/views/Tools.vue` is the reference page.
  
  **The rule:** pages compose the components in `src/components/ui` and use the token names below. A reskinned page has:
  - no inline styles: no `style=`, `:style` or `v-bind:style`;
@@ -67,10 +67,11 @@ index aed25d9..50952c1 100644
  | `UiStat` | A figure with its label; `#footer` for a trend, meter or link |
  | `UiEmptyState` | Nothing yet, or not set up: spot, title, body, actions |
 -| `UiSpinner` | Loading |
+-| `UiCode`, `UiCodeBlock` | Inline code, and generated code with a copy button |
+-| `UiDialog` | Modals (`v-model:open`, `#footer`; `size="full"` for full-screen editors) |
 +| `UiLoading` | Content that is still loading: a skeleton after 300ms; `variant="rows \| cards \| text"` |
 +| `UiSpinner` | An action in progress: a scan, an upload |
- | `UiCode`, `UiCodeBlock` | Inline code, and generated code with a copy button |
--| `UiDialog` | Modals (`v-model:open`, `#footer`; `size="full"` for full-screen editors) |
++| `UiCode`, `UiCodeBlock` | Inline code, and code with a copy button. Code blocks are dark in both themes; for one the kit can't draw, use `bg-codeblock` with `text-codeblock-ink` |
 +| `UiDialog` | Modals (`v-model:open`, `#footer`; `size="sm \| md \| lg \| full"`, `side="right"` for a drawer). A click outside closes it unless something was typed; `hold-open` for something shown only once, such as a new password |
  | `UiSwatch` | A colour from data or user input (`flush` for edge-to-edge strips) |
  | `UiColorSample` | An element filled with a data colour that holds content (a palette cell, a demo button) |
@@ -1520,7 +1521,7 @@ index 67c5b12..f6bf33a 100644
  
  const request = useConfirmRequest();
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 9b6a64b..119c077 100644
+index 9b6a64b..f707a20 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
 @@ -51,7 +51,7 @@
@@ -1919,7 +1920,7 @@ index 9b6a64b..119c077 100644
                  <span class="font-medium">{{ item.text }}</span>
                </router-link>
              </nav>
-@@ -1645,19 +1645,19 @@ onBeforeUnmount(() => {
+@@ -1645,22 +1645,22 @@ onBeforeUnmount(() => {
  <style scoped>
  /* The closed rail and the open panel sit beside the side nav, under the top bar */
  .drawer-rail {
@@ -1943,7 +1944,11 @@ index 9b6a64b..119c077 100644
 +  @apply mb-2 px-4 text-xs font-semibold text-ink-muted;
  }
  .drawer-icon-btn {
-   @apply p-2 rounded-pill text-ink-muted transition-colors hover:bg-fill-hover hover:text-ink-strong;
+-  @apply p-2 rounded-pill text-ink-muted transition-colors hover:bg-fill-hover hover:text-ink-strong;
++  @apply p-2 rounded-control text-ink-muted transition-colors hover:bg-fill-hover hover:text-ink-strong;
+   @apply focus-visible:outline focus-visible:outline-2 outline-focus;
+ }
+ .drawer-item {
 diff --git a/frontend/src/components/Dropdown.vue b/frontend/src/components/Dropdown.vue
 index 51ca41e..2b40da0 100644
 --- a/frontend/src/components/Dropdown.vue
@@ -2176,7 +2181,7 @@ index 141a719..2573286 100644
  }
  .breakpoint-message {
 diff --git a/frontend/src/components/MarkdownViewer.vue b/frontend/src/components/MarkdownViewer.vue
-index 608c497..5d0d785 100644
+index 608c497..b854b6f 100644
 --- a/frontend/src/components/MarkdownViewer.vue
 +++ b/frontend/src/components/MarkdownViewer.vue
 @@ -20,7 +20,7 @@
@@ -2232,6 +2237,19 @@ index 608c497..5d0d785 100644
  }
  .md-prose :deep(strong) {
    @apply font-semibold text-ink;
+@@ -889,10 +889,10 @@ onBeforeUnmount(() => {
+   @apply rounded-control bg-surface-sunken px-1.5 py-0.5 font-mono text-sm text-ink;
+ }
+ .md-prose :deep(pre) {
+-  @apply my-6 overflow-x-auto rounded-card border border-line bg-surface-sunken p-5 text-sm leading-relaxed;
++  @apply my-6 overflow-x-auto rounded-tile bg-codeblock p-4 text-xs leading-relaxed;
+ }
+ .md-prose :deep(pre code) {
+-  @apply bg-transparent p-0 text-ink;
++  @apply bg-transparent p-0 text-xs text-codeblock-ink;
+ }
+ .md-prose :deep(blockquote) {
+   @apply my-6 border-l-4 border-accent bg-accent-subtle rounded-control px-5 py-3 text-ink;
 diff --git a/frontend/src/components/PaletteHealthScore.vue b/frontend/src/components/PaletteHealthScore.vue
 index 9e87d5a..d4e8869 100644
 --- a/frontend/src/components/PaletteHealthScore.vue
@@ -2714,7 +2732,7 @@ index 50f3831..b93f830 100644
  
  .toast-move {
 diff --git a/frontend/src/components/TopNav.vue b/frontend/src/components/TopNav.vue
-index 6c532ce..3fbf267 100644
+index 6c532ce..369e641 100644
 --- a/frontend/src/components/TopNav.vue
 +++ b/frontend/src/components/TopNav.vue
 @@ -16,7 +16,7 @@
@@ -2869,7 +2887,7 @@ index 6c532ce..3fbf267 100644
  
  .icon-btn {
 -  @apply relative flex items-center justify-center p-2 rounded-pill text-ink-muted transition-colors hover:bg-fill-hover hover:text-accent-text;
-+  @apply relative flex items-center justify-center p-2 rounded-pill text-ink-muted transition-colors hover:bg-fill-hover hover:text-link;
++  @apply relative flex items-center justify-center p-2 rounded-control text-ink-muted transition-colors hover:bg-fill-hover hover:text-link;
    @apply focus-visible:outline focus-visible:outline-2 outline-focus;
  }
  /* After .icon-btn, which sets display */
@@ -3510,7 +3528,7 @@ index 0afcfdc..23999cf 100644
    </UiDialog>
  </template>
 diff --git a/frontend/src/components/review-ui/CommentsSidebar.vue b/frontend/src/components/review-ui/CommentsSidebar.vue
-index 5fc246f..d4d7e6d 100644
+index 5fc246f..7e59b5e 100644
 --- a/frontend/src/components/review-ui/CommentsSidebar.vue
 +++ b/frontend/src/components/review-ui/CommentsSidebar.vue
 @@ -13,7 +13,7 @@
@@ -3540,7 +3558,7 @@ index 5fc246f..d4d7e6d 100644
  import ReactionPicker from './ReactionPicker.vue';
  
  const props = defineProps({
-@@ -317,7 +317,7 @@ const toggleResolved = (commentId) => {
+@@ -317,13 +317,13 @@ const toggleResolved = (commentId) => {
    @apply mt-2 break-words text-ink;
  }
  .avatar {
@@ -3549,6 +3567,13 @@ index 5fc246f..d4d7e6d 100644
  }
  .avatar-sm {
    @apply h-6 w-6 bg-fill-strong text-ink;
+ }
+ .reaction {
+-  @apply inline-flex h-7 items-center gap-1 rounded-pill border border-line bg-surface-control px-2.5 text-xs text-ink transition-colors;
++  @apply inline-flex h-7 items-center gap-1 rounded-control border border-line bg-surface-control px-2.5 text-xs text-ink transition-colors;
+   @apply hover:border-line-control-hover focus-visible:outline focus-visible:outline-2 outline-focus;
+   @apply disabled:opacity-50 disabled:cursor-not-allowed;
+ }
 @@ -334,7 +334,7 @@ const toggleResolved = (commentId) => {
    @apply mt-4 border-l-2 border-accent-highlight pl-3;
  }
@@ -3821,7 +3846,7 @@ index 887fa90..7f15d71 100644
  .token-preview-body {
    @apply text-sm mb-2 opacity-80;
 diff --git a/frontend/src/components/ui/PageHero.vue b/frontend/src/components/ui/PageHero.vue
-index 7fdc713..ba71363 100644
+index 7fdc713..700cae2 100644
 --- a/frontend/src/components/ui/PageHero.vue
 +++ b/frontend/src/components/ui/PageHero.vue
 @@ -1,8 +1,8 @@
@@ -3835,7 +3860,17 @@ index 7fdc713..ba71363 100644
          {{ back.label }}
        </router-link>
        <p v-else-if="eyebrow" class="page-hero-eyebrow">{{ eyebrow }}</p>
-@@ -71,22 +71,22 @@ watchEffect(() => setPageTitle(props.title, route?.path));
+@@ -44,7 +44,8 @@ watchEffect(() => setPageTitle(props.title, route?.path));
+ 
+ <style scoped>
+ .page-hero {
+-  @apply relative isolate grid md:grid-cols-content-aside items-center gap-10 border-b border-line;
++  @apply relative isolate grid md:grid-cols-content-aside items-center gap-10 border-b;
++  border-color: var(--app-hero-line);
+ }
+ .page-hero-page {
+   @apply pb-14 md:pb-16;
+@@ -71,22 +72,22 @@ watchEffect(() => setPageTitle(props.title, route?.path));
    @apply pb-10 md:pb-12;
  }
  .page-hero-eyebrow {
@@ -4116,25 +4151,40 @@ index 0fbab80..acc3d87 100644
  }
  </style>
 diff --git a/frontend/src/components/ui/UiCodeBlock.vue b/frontend/src/components/ui/UiCodeBlock.vue
-index ec94fb7..9d4de22 100644
+index ec94fb7..05b6e6f 100644
 --- a/frontend/src/components/ui/UiCodeBlock.vue
 +++ b/frontend/src/components/ui/UiCodeBlock.vue
-@@ -50,13 +50,13 @@ onBeforeUnmount(() => clearTimeout(timer));
+@@ -13,7 +13,7 @@
+ import { computed, onBeforeUnmount, ref } from 'vue';
+ import UiButton from './UiButton.vue';
+ 
+-/** Generated code or markup with a copy button; `label` names it ("CSS", "Vue component") */
++/** Generated code or markup with a copy button, on a dark panel in both themes; `label` names it ("CSS", "Vue component") */
+ const props = defineProps({
+   code: { type: String, required: true },
+   label: { type: String, default: 'Code' },
+@@ -50,15 +50,17 @@ onBeforeUnmount(() => clearTimeout(timer));
  
  <style scoped>
  .ui-codeblock {
 -  @apply rounded-tile border border-line bg-surface-sunken overflow-hidden;
-+  @apply rounded-tile border border-line bg-fill-subtle overflow-hidden;
++  @apply rounded-tile bg-codeblock overflow-hidden;
  }
  .ui-codeblock-head {
-   @apply flex items-center justify-between gap-3 pl-4 pr-2 py-1.5 border-b border-line;
+-  @apply flex items-center justify-between gap-3 pl-4 pr-2 py-1.5 border-b border-line;
++  @apply flex items-center justify-between gap-3 pl-4 pr-2 py-1.5 border-b border-codeblock-line;
++  color-scheme: dark; /* the Copy button and focus ring use their dark colours */
  }
  .ui-codeblock-label {
 -  @apply text-xs font-medium text-ink-muted;
-+  @apply text-xs font-medium text-ink-secondary;
++  @apply text-xs font-medium text-codeblock-muted;
  }
  .ui-codeblock-pre {
-   @apply m-0 p-4 overflow-auto max-h-96 font-code text-xs leading-relaxed text-ink focus-visible:outline focus-visible:outline-2 outline-focus;
+-  @apply m-0 p-4 overflow-auto max-h-96 font-code text-xs leading-relaxed text-ink focus-visible:outline focus-visible:outline-2 outline-focus;
++  @apply m-0 p-4 overflow-auto max-h-96 font-code text-xs leading-relaxed text-codeblock-ink focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 outline-focus;
++  color-scheme: dark;
+ }
+ </style>
 diff --git a/frontend/src/components/ui/UiDialog.vue b/frontend/src/components/ui/UiDialog.vue
 index e7bcbd6..b697abc 100644
 --- a/frontend/src/components/ui/UiDialog.vue
@@ -5075,7 +5125,7 @@ index 4e547da..3ca73fd 100644
        </UiButton>
      </template>
 diff --git a/frontend/src/components/workspaces/ResourceLibrary.vue b/frontend/src/components/workspaces/ResourceLibrary.vue
-index 246d482..5f153fc 100644
+index 246d482..8834383 100644
 --- a/frontend/src/components/workspaces/ResourceLibrary.vue
 +++ b/frontend/src/components/workspaces/ResourceLibrary.vue
 @@ -9,11 +9,11 @@
@@ -5152,6 +5202,15 @@ index 246d482..5f153fc 100644
  }
  .library-open::after {
    @apply absolute inset-0 rounded-card;
+@@ -334,7 +334,7 @@ const confirmDelete = async (item) => {
+   @apply text-sm text-ink-secondary break-words;
+ }
+ .library-json {
+-  @apply overflow-x-auto rounded-control bg-surface-sunken p-3 font-code text-xs text-ink;
++  @apply overflow-x-auto rounded-tile bg-codeblock p-3 font-code text-xs text-codeblock-ink;
+ }
+ .library-markdown {
+   @apply text-sm text-ink-secondary;
 @@ -348,6 +348,6 @@ const confirmDelete = async (item) => {
    @apply list-disc pl-5;
  }
@@ -5658,7 +5717,7 @@ index 38222e8..b0236ac 100644
  import './styles/tokens.css';
  import { checkFeatureFlagGuard } from './router/featureFlagGuards';
 diff --git a/frontend/src/style.css b/frontend/src/style.css
-index 0978a76..08cb081 100644
+index 0978a76..75da8e0 100644
 --- a/frontend/src/style.css
 +++ b/frontend/src/style.css
 @@ -9,9 +9,10 @@ html {
@@ -5675,12 +5734,12 @@ index 0978a76..08cb081 100644
    -webkit-font-smoothing: antialiased;
    -moz-osx-font-smoothing: grayscale;
  }
-@@ -20,20 +21,56 @@ body {
+@@ -20,20 +21,52 @@ body {
    min-height: 100vh;
  }
  
 +/* Page tops keep their approved look (colours in styles/tokens.css): the system
-+   font, 90% size and pill buttons. Don't restyle them with the rest of the app. */
++   font and 90% size. Their buttons are the app's standard ones. Don't restyle the rest. */
 +.hero-look {
 +  zoom: 0.9;
 +  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5702,16 +5761,12 @@ index 0978a76..08cb081 100644
 +.max-w-7xl .page-hero-tool:has(> .spot-art) > :first-child {
 +  max-width: 58.5rem;
 +}
-+.hero-look .ui-button.ui-button {
-+  @apply min-h-11 py-2 px-5 rounded-pill text-hero-note shadow-none;
++/* Hero buttons are the app's standard ones, at full size and in the app's font */
++.page-hero .ui-button {
++  @apply font-ui;
++  zoom: 1.1111;
 +}
-+.hero-look .ui-button.ui-button-secondary:hover {
-+  @apply border-line-control-hover;
-+}
-+.hero-look .ui-button .ui-button-icon.ui-button-icon {
-+  @apply text-hero-lead leading-none;
-+}
-+.hero-look .ui-pill.ui-pill {
++.page-hero .ui-pill.ui-pill {
 +  @apply h-6 text-xs font-medium;
 +}
 +
@@ -5738,7 +5793,7 @@ index 0978a76..08cb081 100644
  .skip-link:not(:focus) {
    clip-path: inset(50%);
 diff --git a/frontend/src/styles/tokens.css b/frontend/src/styles/tokens.css
-index f743f03..26270e8 100644
+index f743f03..6bbd591 100644
 --- a/frontend/src/styles/tokens.css
 +++ b/frontend/src/styles/tokens.css
 @@ -1,12 +1,16 @@
@@ -5763,7 +5818,7 @@ index f743f03..26270e8 100644
   * with the app's .dark class, so pages need no dark: variants.
   */
  @import './trenchcoat/tokens.css';
-@@ -19,41 +23,100 @@
+@@ -19,41 +23,108 @@
    color-scheme: dark;
  }
  
@@ -5847,6 +5902,13 @@ index f743f03..26270e8 100644
 +  --app-border: light-dark(#e2e8f0, var(--tc-zinc-700));
 +  /* A quiet accent outline: a link's underline */
 +  --app-accent-border: light-dark(#8fbdf0, #6f93d1);
++  /* Code blocks: dark in both themes. The text colours suit both backgrounds */
++  --app-code-bg: light-dark(#14233f, #101826);
++  --app-code-line: rgba(157, 188, 240, 0.18);
++  --app-code-text: #dbe6fa;
++  --app-code-muted: #9fb4d8;
++  --app-code-tag: #8fb8ff;
++  --app-code-string: #a9e3c1;
 +  /* Corners */
 +  --app-radius-sm: 4px;
 +  --app-radius-md: 6px;
@@ -5872,6 +5934,7 @@ index f743f03..26270e8 100644
    /* Graph-paper grid behind index page heroes: fine lines every cell, stronger every fifth */
    --app-hero-grid-cell: 1.5rem;
    --app-hero-grid-minor: light-dark(rgba(47, 94, 168, 0.07), rgba(157, 188, 240, 0.06));
++  --app-hero-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
    --app-hero-grid-major: light-dark(rgba(47, 94, 168, 0.14), rgba(157, 188, 240, 0.12));
 -  /* The size everything in rem is measured from: 90% of the browser's default
 -     (14.4px at the usual 16px), so the app reads as it did at 90% browser zoom.
@@ -5884,37 +5947,37 @@ index f743f03..26270e8 100644
    /* Side nav widths: the docs drawer's rail and open panel */
    --app-drawer-closed: 3rem;
    --app-drawer-open: 16rem;
-@@ -70,6 +133,29 @@
+@@ -70,6 +141,29 @@
    --app-field-md: 16rem;
  }
  
 +/*
 + * Page tops keep their approved look, not the style guide's: the illustrations'
-+ * blue, black titles and blue pill buttons. The rest of .hero-look is in style.css.
++ * blue and black titles. The rest of .hero-look is in style.css. In a PageHero
++ * the colours go on its text, not the whole hero, so its buttons are standard.
 + */
-+.hero-look {
++.hero-look:not(.page-hero),
++.page-hero :is(.page-hero-eyebrow, .page-hero-title, .page-hero-lead, .ui-pill) {
 +  --tc-text-strong: light-dark(#000000, #ffffff);
-+  --tc-text-primary: light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9));
 +  --tc-text-secondary: light-dark(rgba(0, 0, 0, 0.68), rgba(255, 255, 255, 0.66));
 +  --tc-accent: light-dark(#2f5ea8, #9dbcf0);
 +  --tc-accent-hover: light-dark(#264d8b, #b8cff5);
 +  --tc-accent-text: light-dark(#2f5ea8, #9dbcf0);
 +  --tc-accent-subtle: light-dark(#f2f6fd, rgba(38, 58, 92, 0.4));
 +  --tc-accent-highlight: light-dark(#dce8fb, #263a5c);
++}
++.page-hero :is(.page-hero-eyebrow, .page-hero-lead, .ui-pill) {
++  --tc-text-primary: light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9));
 +  --tc-focus-ring: var(--tc-accent);
 +  --tc-fill-default: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
 +  --tc-fill-hover: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.04));
 +  --app-border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
-+  --app-action: var(--tc-accent);
-+  --app-action-hover: var(--tc-accent-hover);
-+  --app-action-active: var(--tc-accent-hover);
-+  --app-text-on-action: var(--app-text-on-accent);
 +}
 +
  /*
   * Map colour ramps (Map Maker; read at render by components/maps/useMapPalette.js).
   * Seven steps each, generated in OKLCH and checked with the dataviz skill's
-@@ -78,7 +164,7 @@
+@@ -78,7 +172,7 @@
   *
   * Sequential: low → high. The light theme runs light → dark; the dark theme
   * runs from near the dark surface up to light, so small values recede in
@@ -6039,7 +6102,7 @@ index 1baa22a..9f8676d 100644
    color: v-bind('sampleColors.fg');
  }
 diff --git a/frontend/src/views/AccessibilityReports.vue b/frontend/src/views/AccessibilityReports.vue
-index 8e8a6e6..084670f 100644
+index 8e8a6e6..e27ffb7 100644
 --- a/frontend/src/views/AccessibilityReports.vue
 +++ b/frontend/src/views/AccessibilityReports.vue
 @@ -108,7 +108,7 @@
@@ -6060,6 +6123,20 @@ index 8e8a6e6..084670f 100644
                      <span class="text-sm font-semibold text-ink-strong">{{ fix.rule }}</span>
                    </div>
                    <p class="text-sm mb-2 text-ink">{{ fix.description }}</p>
+@@ -139,11 +139,11 @@
+                       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                         <div>
+                           <p class="text-xs font-medium mb-1 text-danger">Before</p>
+-                          <pre class="code-sample border-danger-border"><code>{{ example.before }}</code></pre>
++                          <pre class="code-sample"><code>{{ example.before }}</code></pre>
+                         </div>
+                         <div>
+                           <p class="text-xs font-medium mb-1 text-success">After</p>
+-                          <pre class="code-sample border-success-border"><code>{{ example.after }}</code></pre>
++                          <pre class="code-sample"><code>{{ example.after }}</code></pre>
+                         </div>
+                       </div>
+                     </div>
 @@ -163,12 +163,12 @@
                      <div class="flex-1">
                        <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -6075,15 +6152,18 @@ index 8e8a6e6..084670f 100644
                        <div class="text-xs text-ink-muted">{{ CRITERION_STATUS[criterion.status] }}</div>
                      </div>
                    </div>
-@@ -181,7 +181,7 @@
+@@ -181,9 +181,9 @@
                          <div class="font-medium mb-1 text-ink-strong">{{ element.message }}</div>
                          <div class="flex flex-wrap items-center gap-3 text-ink-secondary">
                            <span v-if="element.target" class="font-code">{{ element.target }}</span>
 -                          <UiChip v-if="element.impact" :tone="impactTone(element.impact)">{{ element.impact }}</UiChip>
 +                          <UiPill v-if="element.impact" :tone="impactTone(element.impact)">{{ element.impact }}</UiPill>
                          </div>
-                         <div v-if="element.element" class="mt-1 font-code p-1 rounded-control break-all bg-surface-sunken text-ink">{{ element.element }}</div>
+-                        <div v-if="element.element" class="mt-1 font-code p-1 rounded-control break-all bg-surface-sunken text-ink">{{ element.element }}</div>
++                        <div v-if="element.element" class="mt-1 font-code p-2 rounded-control break-all bg-codeblock text-codeblock-ink">{{ element.element }}</div>
                        </li>
+                     </ul>
+                   </div>
 @@ -221,18 +221,18 @@
                  <!-- The open report is marked in words and an icon too, not only by the row's background -->
                  <span class="flex flex-wrap items-center gap-2 font-semibold mb-1 text-ink-strong">
@@ -6190,6 +6270,15 @@ index 8e8a6e6..084670f 100644
    UiStat,
    UiTable,
    UiTabs,
+@@ -1474,7 +1474,7 @@ const exportToPDF = () => {
+   @apply rounded-tile border p-4;
+ }
+ .code-sample {
+-  @apply text-xs p-2 rounded-control overflow-x-auto border bg-surface-raised text-ink font-code;
++  @apply text-xs p-3 rounded-tile overflow-x-auto bg-codeblock text-codeblock-ink font-code;
+ }
+ .list-row {
+   @apply flex flex-wrap items-center justify-between gap-4 p-4 rounded-tile border border-line bg-surface-raised;
 @@ -1486,6 +1486,6 @@ const exportToPDF = () => {
    @apply flex-1 text-left rounded-control focus-visible:outline focus-visible:outline-2 outline-focus;
  }
@@ -6791,7 +6880,7 @@ index 1a8de09..5133cb9 100644
  .foundation-links {
    @apply grid gap-x-8 gap-y-4 sm:grid-cols-2;
 diff --git a/frontend/src/views/AuditLogs.vue b/frontend/src/views/AuditLogs.vue
-index 77cd748..d1ebf53 100644
+index 77cd748..42470f7 100644
 --- a/frontend/src/views/AuditLogs.vue
 +++ b/frontend/src/views/AuditLogs.vue
 @@ -44,7 +44,7 @@
@@ -6846,6 +6935,14 @@ index 77cd748..d1ebf53 100644
    UiStat,
    UiTable,
  } from '../components/ui';
+@@ -385,6 +385,6 @@ onMounted(() => {
+   @apply text-sm font-medium text-ink-secondary;
+ }
+ .detail-pre {
+-  @apply mt-1 p-3 rounded-tile text-sm overflow-x-auto bg-surface-sunken text-ink font-code;
++  @apply mt-1 p-3 rounded-tile text-xs overflow-x-auto bg-codeblock text-codeblock-ink font-code;
+ }
+ </style>
 diff --git a/frontend/src/views/BadgeGenerator.vue b/frontend/src/views/BadgeGenerator.vue
 index 211c40d..fc4df02 100644
 --- a/frontend/src/views/BadgeGenerator.vue
@@ -8413,7 +8510,7 @@ index a377ea6..e97f11d 100644
  .checklist strong {
    @apply font-semibold text-ink-strong;
 diff --git a/frontend/src/views/Governance.vue b/frontend/src/views/Governance.vue
-index a0e79ce..8b19af1 100644
+index a0e79ce..c9f42c8 100644
 --- a/frontend/src/views/Governance.vue
 +++ b/frontend/src/views/Governance.vue
 @@ -14,7 +14,7 @@
@@ -8477,6 +8574,15 @@ index a0e79ce..8b19af1 100644
                    {{ testing ? 'Testing…' : 'Test' }}
                  </UiButton>
                  <p v-if="!canAdmin" class="text-xs text-ink-muted">Testing rules needs admin:governance.</p>
+@@ -263,7 +257,7 @@
+                   <ul class="space-y-1">
+                     <li v-for="check in testResult.checks" :key="check.id" class="check-card text-xs" :class="statusCard(check.status)">
+                       {{ check.message }}<span v-if="check.line"> (line {{ check.line }})</span>
+-                      <code v-if="check.element" class="block mt-1 font-code text-ink-secondary">{{ check.element }}</code>
++                      <code v-if="check.element" class="block mt-1 p-2 rounded-control break-all font-code bg-codeblock text-codeblock-ink">{{ check.element }}</code>
+                     </li>
+                   </ul>
+                 </div>
 @@ -273,12 +267,12 @@
              <UiAnnounce :text="testSummary" />
  
@@ -8517,7 +8623,7 @@ index a0e79ce..8b19af1 100644
    UiStat,
    UiTextarea,
  } from '../components/ui';
-@@ -810,9 +804,6 @@ onMounted(() => {
+@@ -810,14 +804,11 @@ onMounted(() => {
  .rule-select {
    @apply flex-1 text-left rounded-control focus-visible:outline focus-visible:outline-2 outline-focus;
  }
@@ -8527,6 +8633,12 @@ index a0e79ce..8b19af1 100644
  .check-card {
    @apply p-4 rounded-tile border;
  }
+ .check-element {
+-  @apply text-xs mt-2 p-2 rounded-control overflow-x-auto bg-surface-raised text-ink font-code;
++  @apply text-xs mt-2 p-3 rounded-tile overflow-x-auto bg-codeblock text-codeblock-ink font-code;
+ }
+ .test-details {
+   @apply rounded-tile border border-line p-4;
 diff --git a/frontend/src/views/GradientGenerator.vue b/frontend/src/views/GradientGenerator.vue
 index c4af3d2..ad3b37b 100644
 --- a/frontend/src/views/GradientGenerator.vue
@@ -9065,7 +9177,7 @@ index e235a08..dffe3a9 100644
  }
  </style>
 diff --git a/frontend/src/views/PatternNavigation.vue b/frontend/src/views/PatternNavigation.vue
-index 9b2a90a..7c29f6b 100644
+index 9b2a90a..0808064 100644
 --- a/frontend/src/views/PatternNavigation.vue
 +++ b/frontend/src/views/PatternNavigation.vue
 @@ -41,7 +41,7 @@
@@ -9086,6 +9198,15 @@ index 9b2a90a..7c29f6b 100644
  }
  .nav-example-sidebar {
    @apply w-36 sm:w-44 shrink-0 flex flex-col gap-1 p-3 border-r border-line bg-surface-raised;
+@@ -152,7 +152,7 @@ const ACCESSIBILITY = [
+   @apply flex items-center justify-between gap-4 px-4 py-3 border-b border-line bg-surface-raised text-sm;
+ }
+ .nav-example-pill {
+-  @apply rounded-pill bg-accent px-3 py-1 text-xs font-medium text-ink-on-accent;
++  @apply rounded-control bg-action px-3 py-1 text-xs font-medium text-ink-on-action;
+ }
+ .nav-example-content {
+   @apply flex-1 m-4 flex items-center justify-center rounded-tile border-2 border-dashed border-line text-sm text-ink-muted;
 @@ -164,6 +164,6 @@ const ACCESSIBILITY = [
    @apply flex items-start gap-3;
  }
@@ -9095,7 +9216,7 @@ index 9b2a90a..7c29f6b 100644
  }
  </style>
 diff --git a/frontend/src/views/PatternNotifications.vue b/frontend/src/views/PatternNotifications.vue
-index 5ff880d..d33cb10 100644
+index 5ff880d..269fcf4 100644
 --- a/frontend/src/views/PatternNotifications.vue
 +++ b/frontend/src/views/PatternNotifications.vue
 @@ -41,15 +41,15 @@
@@ -9150,6 +9271,15 @@ index 5ff880d..d33cb10 100644
  }
  .note-example {
    @apply rounded-tile border border-line bg-surface-sunken p-4;
+@@ -244,7 +244,7 @@ const ACCESSIBILITY = [
+   @apply flex items-center gap-3 rounded-tile border border-line bg-surface-raised px-4 py-3 text-sm text-ink shadow-raised;
+ }
+ .note-pill {
+-  @apply rounded-pill border border-line-control px-3 py-1 text-xs font-medium text-ink;
++  @apply rounded-control border border-line-control px-3 py-1 text-xs font-medium text-ink;
+ }
+ .note-pill-danger {
+   @apply border-danger-border bg-danger-solid text-ink-on-accent;
 @@ -256,6 +256,6 @@ const ACCESSIBILITY = [
    @apply flex items-start gap-3;
  }
@@ -9441,7 +9571,7 @@ index 778f03a..13cf8cf 100644
  }
  </style>
 diff --git a/frontend/src/views/PxConverter.vue b/frontend/src/views/PxConverter.vue
-index 626e079..c465b58 100644
+index 626e079..f0ac008 100644
 --- a/frontend/src/views/PxConverter.vue
 +++ b/frontend/src/views/PxConverter.vue
 @@ -111,7 +111,7 @@
@@ -9453,6 +9583,19 @@ index 626e079..c465b58 100644
              <UiButton size="sm" variant="ghost" icon="copy" icon-only :label="`Copy ${bp.vw}vw`" @click="copyToClipboard(bp.vw + 'vw')" />
            </div>
          </div>
+@@ -120,9 +120,9 @@
+ 
+     <PageSection title="CSS style properties" divided>
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+-        <div v-for="example in cssExamples" :key="example.label" class="p-4 rounded-tile border border-line-faint bg-surface-sunken">
+-          <p class="text-xs font-semibold mb-2 text-ink-secondary">{{ example.label }}</p>
+-          <code class="text-sm font-code text-ink block whitespace-pre-wrap">{{ example.code }}</code>
++        <div v-for="example in cssExamples" :key="example.label" class="p-4 rounded-tile bg-codeblock">
++          <p class="text-xs font-medium mb-2 text-codeblock-muted">{{ example.label }}</p>
++          <code class="text-xs font-code text-codeblock-ink block whitespace-pre-wrap">{{ example.code }}</code>
+         </div>
+       </div>
+     </PageSection>
 diff --git a/frontend/src/views/QuickStart.vue b/frontend/src/views/QuickStart.vue
 index e90fab0..65180dd 100644
 --- a/frontend/src/views/QuickStart.vue
@@ -10241,7 +10384,7 @@ index f25b3a4..e9de7f2 100644
  import { useNotice } from '../composables/useNotice.js';
  import { AXE_SCAN_OPTIONS, axeCategoryState } from '../utils/axeScan.js';
 diff --git a/frontend/src/views/TokenMigration.vue b/frontend/src/views/TokenMigration.vue
-index 45014c1..764ff1d 100644
+index 45014c1..a0b211d 100644
 --- a/frontend/src/views/TokenMigration.vue
 +++ b/frontend/src/views/TokenMigration.vue
 @@ -36,7 +36,7 @@
@@ -10282,6 +10425,23 @@ index 45014c1..764ff1d 100644
    UiStat,
    UiTable,
    UiTextarea,
+@@ -451,13 +451,14 @@ onMounted(() => {
+ 
+ <style scoped>
+ .diff {
+-  @apply divide-y divide-line-faint font-code text-sm;
++  @apply divide-y divide-codeblock-line bg-codeblock font-code text-sm;
++  color-scheme: dark;
+ }
+ .diff-hunk {
+   @apply flex flex-col;
+ }
+ .diff-line-number {
+-  @apply px-4 pt-2 pb-1 text-xs text-ink-muted font-ui;
++  @apply px-4 pt-2 pb-1 text-xs text-codeblock-muted font-ui;
+ }
+ .diff-removed {
+   @apply whitespace-pre-wrap break-all bg-danger-bg px-4 py-1 text-danger;
 diff --git a/frontend/src/views/TokenPlayground.vue b/frontend/src/views/TokenPlayground.vue
 index 57d68ed..9a19270 100644
 --- a/frontend/src/views/TokenPlayground.vue
@@ -11014,7 +11174,7 @@ index 979b439..10058d9 100644
  .foundation-links {
    @apply grid gap-x-8 gap-y-4 sm:grid-cols-2;
 diff --git a/frontend/tailwind.config.js b/frontend/tailwind.config.js
-index f449c2c..8064296 100644
+index f449c2c..933d427 100644
 --- a/frontend/tailwind.config.js
 +++ b/frontend/tailwind.config.js
 @@ -1,6 +1,6 @@
@@ -11098,15 +11258,22 @@ index f449c2c..8064296 100644
            control: tc('border-control'),
            'control-hover': tc('border-control-hover'),
            selected: tc('border-selected'),
-@@ -57,6 +108,7 @@ export default {
+@@ -57,6 +108,14 @@ export default {
            hover: tc('fill-hover'),
            selected: tc('fill-selected'),
          },
++        // Code blocks: dark in both themes
++        codeblock: {
++          DEFAULT: app('code-bg'),
++          line: app('code-line'),
++          ink: app('code-text'),
++          muted: app('code-muted'),
++        },
 +        // Active, selected and focused only: never a button's fill
          accent: {
            DEFAULT: tc('accent'),
            hover: tc('accent-hover'),
-@@ -67,7 +119,7 @@ export default {
+@@ -67,7 +126,7 @@ export default {
          },
          success: status('success'),
          warning: status('warning'),
@@ -11115,7 +11282,7 @@ index f449c2c..8064296 100644
          info: status('info'),
          chart: {
            1: tc('chart-1'),
-@@ -84,19 +136,22 @@ export default {
+@@ -84,19 +143,22 @@ export default {
          code: tc('font-mono'),
        },
        borderRadius: {
@@ -11148,7 +11315,7 @@ index f449c2c..8064296 100644
        },
        outlineColor: {
          focus: tc('focus-ring'),
-@@ -110,6 +165,12 @@ export default {
+@@ -110,6 +172,12 @@ export default {
        spacing: {
          'drawer-closed': app('drawer-closed'),
          'drawer-open': app('drawer-open'),

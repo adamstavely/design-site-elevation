@@ -6,9 +6,9 @@
         <p class="text-hero-note font-medium tracking-wide text-accent-text">The Agency's design system</p>
         <h1 class="home-hero-title"><span class="block">{{ lines[0] }}</span> <span class="block">{{ lines[1] }}</span></h1>
         <p class="home-hero-lead">Guidelines, components, tokens, patterns and assets for building digital experiences that look, work and feel like one Agency.</p>
-        <div class="flex flex-wrap gap-2 mt-8">
+        <div class="home-hero-actions">
           <UiButton variant="primary" to="/getting-started" trailing-icon="arrow-right">Get started</UiButton>
-          <UiButton to="/components">Browse components</UiButton>
+          <UiButton icon="blocks" to="/components">Browse components</UiButton>
         </div>
       </div>
       <HeroCompass class="home-hero-art" />
@@ -53,6 +53,11 @@ watchEffect(() => setPageTitle(lines.join(' '), route?.path));
 .home-hero-lead {
   @apply text-hero-lead leading-relaxed text-ink-secondary;
   max-width: 25rem;
+}
+/* The app's standard buttons, at their own size and font: the hero around them is drawn at 90% */
+.home-hero-actions {
+  @apply flex flex-wrap gap-2 mt-7 font-ui;
+  zoom: 1.1111;
 }
 .home-hero-art {
   @apply justify-self-center;

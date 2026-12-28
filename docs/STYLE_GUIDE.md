@@ -50,7 +50,8 @@ VITE_USE_MOCKS=true npm run dev --prefix frontend
 These were decided. Don't change them to match the style guide.
 
 - **Heroes.** Every page's hero, and the homepage's, keeps its approved look:
-  colors, type, grid, illustration and pill buttons. In the app that is
+  colors, type, grid and illustration. **Their buttons are the standard ones.**
+  In the app this is
   `.hero-look` (`src/style.css` and `src/styles/tokens.css`). In the guidance
   site the values are set inside `DocHero.vue`.
 - **The page background is white.** The guide's blue-gray is only for panels.
@@ -62,7 +63,8 @@ These were decided. Don't change them to match the style guide.
 | Primary button | Navy, `bg-action`. One per section. |
 | Accent blue | Only for what is selected, current or focused. Never a button. |
 | Links | `text-link` |
-| Buttons | One size: 32px tall, 12px sides, 6px corners, 14px medium text. An icon for the verb; only Cancel and quiet buttons go without. |
+| Buttons | Never pill-shaped, in heroes too. One size: 32px tall, 12px sides, 6px corners, 14px medium text. An icon for the verb; only Cancel and quiet buttons go without. |
+| Code blocks | Dark in both themes, everywhere. Use `UiCodeBlock`; for one it can't draw, `bg-codeblock` with `text-codeblock-ink`. |
 | Type | Inter. 11, 12, 13, 14 (body), 16 (card titles), 20 (sections), 24 and 32px. Nothing heavier than semibold. |
 | Case | Sentence case. No capitals for labels. |
 | Corners | 4 marks, 6 buttons, 8 fields, 9 menus and callouts, 12 cards and dialogs |

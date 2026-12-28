@@ -54,6 +54,8 @@ export function designBlocks(md, options = {}) {
     block: (text) => md.render(String(text ?? ''), env),
     code(text, lang) {
       const ticks = '`'.repeat(Math.max(3, ...[...String(text).matchAll(/`{3,}/g)].map((m) => m[0].length + 1)));
+      // The vue highlighter only reads whole files; a snippet of template needs vue-html
+      if (lang === 'vue' && !/^<(template|script|style)\b/m.test(text)) lang = 'vue-html';
       return md.render(`${ticks}${lang}\n${text}\n${ticks}\n`, env);
     },
     uid: (prefix) => `${prefix}-${++env.designBlocks.ids}`,
