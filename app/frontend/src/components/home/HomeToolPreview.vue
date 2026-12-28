@@ -5,7 +5,7 @@
       <span class="tile">Aa</span>
       <span>
         <b class="figure mb-1.5">6.39:1</b>
-        <span class="flex gap-1.5"><UiChip tone="success" icon="check">AA</UiChip><UiChip>AAA</UiChip></span>
+        <span class="flex gap-1.5"><UiPill tone="success">AA</UiPill><UiPill>AAA</UiPill></span>
       </span>
     </div>
 
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { UiChip } from '../ui';
+import { UiPill } from '../ui';
 
 /** A small sample of what a tool makes, for its card on the homepage */
 defineProps({
@@ -41,10 +41,10 @@ defineProps({
   border-color: var(--home-edge);
 }
 .figure {
-  @apply block text-2xl font-semibold tracking-tight text-ink-strong;
+  @apply block text-xl font-semibold tracking-tight text-ink-strong;
 }
 .tile {
-  @apply grid place-items-center w-24 h-24 rounded-card text-4xl font-semibold;
+  @apply grid place-items-center w-24 h-24 rounded-card text-2xl font-semibold;
   background: var(--home-ramp-6);
   color: var(--home-on-ramp);
 }
@@ -55,7 +55,8 @@ defineProps({
   background: var(--home-track);
 }
 .track-fill {
-  @apply block h-full rounded-pill bg-accent;
+  @apply block h-full rounded-pill;
+  background: var(--home-ink);
   width: 76.4%;
 }
 .ticks {
@@ -113,7 +114,8 @@ defineProps({
 }
 
 .type {
-  @apply flex items-baseline justify-between font-semibold tracking-tight text-accent-text;
+  @apply flex items-baseline justify-between font-semibold tracking-tight;
+  color: var(--home-ink);
 }
 .type span:nth-child(1) {
   font-size: 0.875rem;
@@ -158,7 +160,7 @@ defineProps({
   height: 70%;
 }
 .chart span:nth-child(6) {
-  @apply bg-accent;
+  background: var(--home-ink);
   height: 96%;
 }
 

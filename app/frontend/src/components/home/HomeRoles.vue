@@ -22,7 +22,7 @@
 
     <div :id="panelId" role="tabpanel" :aria-labelledby="tabId(role.id)">
       <div :key="role.id" class="roles-panel">
-        <SpotArt :name="role.art" size="hero" class="mx-auto" />
+        <SpotArt :name="role.art" size="xl" class="mx-auto" />
         <div class="min-w-0">
           <h3 class="roles-heading">{{ role.heading }}</h3>
           <ul>
@@ -79,7 +79,7 @@ const onKey = async (event, index) => {
 .roles {
   @apply grid overflow-hidden border;
   border-color: var(--home-edge);
-  border-radius: var(--tc-radius-3xl);
+  border-radius: var(--app-radius-xl);
 }
 .roles-tabs {
   @apply flex flex-col gap-1.5 p-4 bg-surface border-b;
@@ -94,7 +94,7 @@ const onKey = async (event, index) => {
   background: var(--home-panel);
 }
 .roles-tab-title {
-  @apply block text-lg font-semibold text-ink-strong;
+  @apply block text-md font-semibold text-ink-strong;
 }
 .roles-tab[aria-selected='true'] .roles-tab-title {
   @apply text-accent-text;
@@ -107,14 +107,14 @@ const onKey = async (event, index) => {
   animation: roles-in var(--tc-duration-slow) ease both;
 }
 .roles-heading {
-  @apply mb-2 ml-2 text-xl font-semibold tracking-tight text-ink-strong;
+  @apply mb-2 ml-2 text-lg font-semibold tracking-tight text-ink-strong;
 }
 .roles-link {
   @apply flex items-center gap-2.5 p-2 rounded-tile;
   @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 outline-focus;
 }
 .roles-link-title {
-  @apply block font-medium leading-snug text-ink-strong transition-colors group-hover:text-accent-text;
+  @apply block font-medium leading-snug text-ink-strong transition-colors group-hover:text-link;
 }
 .roles-link-body {
   @apply block text-sm leading-snug text-ink-secondary;

@@ -1,0 +1,97 @@
+# Align the app with the style guide
+
+One patch brings the app's tokens, shared components, pages and docs into line
+with the style guide. **Apply this first**: the new homepage and the Markdown
+blocks are built on it.
+
+## Steps
+
+Run everything from the root of `cautious-lamp`, on a new branch off `main`.
+The patch was made against commit `758416f`.
+
+**1. Get this repo**, next to the app:
+
+```bash
+git clone https://github.com/adamstavely/design-site-elevation ../design-site-elevation
+```
+
+**2. Apply the patch:**
+
+```bash
+git apply --3way ../design-site-elevation/app/style-guide-alignment.patch
+```
+
+**3. Install.** It adds one package, the Inter font (`@fontsource-variable/inter`):
+
+```bash
+npm install
+```
+
+**4. Run the checks:**
+
+```bash
+npm test --prefix frontend
+```
+
+```bash
+npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend
+```
+
+**5. Look at it**, with sample data and no sign-in:
+
+```bash
+VITE_USE_MOCKS=true npm run dev --prefix frontend
+```
+
+**6. Commit**, then add [the homepage](HOMEPAGE.md) and [the Markdown blocks](INTEGRATION.md), in either order.
+
+## What stays the same
+
+These were decided. Don't change them to match the style guide.
+
+- **Heroes.** Every page's hero, and the homepage's, keeps its approved look:
+  colors, type, grid, illustration and pill buttons. In the app that is
+  `.hero-look` (`src/style.css` and `src/styles/tokens.css`). In the guidance
+  site the values are set inside `DocHero.vue`.
+- **The page background is white.** The guide's blue-gray is only for panels.
+
+## The rules
+
+| Topic | Rule |
+| --- | --- |
+| Primary button | Navy, `bg-action`. One per section. |
+| Accent blue | Only for what is selected, current or focused. Never a button. |
+| Links | `text-link` |
+| Buttons | One size: 32px tall, 12px sides, 6px corners, 14px medium text. An icon for the verb; only Cancel and quiet buttons go without. |
+| Type | Inter. 11, 12, 13, 14 (body), 16 (card titles), 20 (sections), 24 and 32px. Nothing heavier than semibold. |
+| Case | Sentence case. No capitals for labels. |
+| Corners | 4 marks, 6 buttons, 8 fields, 9 menus and callouts, 12 cards and dialogs |
+| Layers | Named (`z-modal`, `z-toast`…), never numbers |
+| Status | `UiPill`, text only |
+| Loading | A skeleton after 300ms (`UiLoading`). A spinner only for an action in progress. |
+| Messages | Success is a toast. Errors stay until they are closed or fixed. |
+| Dialogs | A click outside closes them, unless something was typed or a one-time password is showing |
+
+`npm run check:styles` enforces the type sizes, weights, case, layers and raw
+colors. The full list of token and component names is in the app's
+`frontend/RESKIN_GUIDE.md`, which the patch updates.
+
+`UiChip` is now `UiPill`. The patch renames every use; rename it in any branch
+you merge later.
+
+## Where we differ from the guide on purpose
+
+| Ours | Why |
+| --- | --- |
+| Heroes and the white page | Approved designs, above. |
+| Dark mode | The guide has light values only. Ours are worked out from them and checked for contrast. |
+| Darker outlines on fields and on the selected segment | The guide's border is too faint for a control, which needs 3:1. |
+| Darker blue for text on the accent tint | The accent is 4.1:1 there. Text needs 4.5:1. |
+
+## Not done yet
+
+- The guide's page header and navigation, and components the app doesn't have, such as the "More actions" menu.
+- One primary button per section: not checked on every page. Workspace cards still have one each.
+- Checking a field when someone leaves it: not checked on every form.
+- Icons on the preset buttons in the border radius, box shadow and animation tools.
+- The published token package and Button component, which still use indigo and `tertiary`.

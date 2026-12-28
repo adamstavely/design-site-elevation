@@ -4,13 +4,15 @@
  *
  * Colors the app has no token for live here, as light-dark() pairs, so the
  * components themselves use tokens only (scripts/check-styles.mjs).
- * Sizes are in rem, so they follow --app-root-font-size.
+ * The hero (.hero-look), the two washes and the footer compass keep their
+ * approved look and size: they are drawn at 90%. Everything else uses the
+ * style guide's type, corners and shadows.
  */
 :root {
   --home-panel: light-dark(#f2f6fd, #1a2233); /* the light blue behind the hero, the footer and every grid */
   --home-edge: light-dark(#c9daf5, #2c3d5e); /* borders on and around blue panels */
   --home-guide: light-dark(#8fb0e8, #6f93d1); /* dashed guides around the button */
-  --home-shadow-lift: 0 1rem 2rem -1.125rem light-dark(rgba(47, 94, 168, 0.45), rgba(0, 0, 0, 0.8));
+  --home-ink: light-dark(#2f5ea8, #9dbcf0); /* the illustrations' blue, for drawings and samples */
 
   /* The code panel is dark in both themes */
   --home-code-bg: light-dark(#14233f, #101826);
@@ -51,15 +53,29 @@
     rgba(0, 0, 0, 0.691) 15rem, rgba(0, 0, 0, 0.854) 18rem, rgba(0, 0, 0, 0.962) 21rem, #000 24rem;
 }
 
-/* The page column every section lines up to */
+/* The page column every section lines up to. The hero's is written at full size, since .hero-look draws it at 90% */
+.home {
+  --app-hero-grid-cell: 1.35rem;
+}
 .home-wrap {
   box-sizing: border-box;
-  max-width: 72rem;
+  max-width: 64.8rem;
   margin-inline: auto;
+  padding-inline: 1.35rem;
+}
+.home-hero .home-wrap {
+  max-width: 72rem;
   padding-inline: 1.5rem;
+}
+.home-hero,
+.home-wash-up {
+  --app-hero-grid-cell: 1.5rem;
 }
 @media (min-width: 768px) {
   .home-wrap {
+    padding-inline: 2.25rem;
+  }
+  .home-hero .home-wrap {
     padding-inline: 2.5rem;
   }
 }
@@ -109,6 +125,7 @@
   mask-image: linear-gradient(to top, var(--home-fade));
 }
 .home-wash-up {
+  zoom: 0.9; /* the hero's wash is already drawn at 90% */
   top: -10rem; /* starts behind "Popular tools", so there is as much blue here as at the top */
   mask-image: linear-gradient(to bottom, var(--home-fade));
 }
@@ -120,32 +137,33 @@
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--home-edge);
-  border-radius: var(--tc-radius-3xl);
-  background: var(--tc-surface-base);
+  border-radius: var(--app-radius-xl);
+  background: var(--tc-surface-raised);
+  box-shadow: var(--app-shadow-sm);
   transition:
     border-color var(--tc-duration-moderate),
     box-shadow var(--tc-duration-moderate);
 }
 .home-card:hover {
-  border-color: var(--tc-accent);
-  box-shadow: var(--home-shadow-lift);
+  border-color: var(--home-guide);
+  box-shadow: var(--app-shadow-md);
 }
 .home-card:focus-visible {
   outline: 2px solid var(--tc-focus-ring);
   outline-offset: 2px;
 }
 .home-card-title {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--tc-text-strong);
 }
 .home-card:hover .home-card-title {
-  color: var(--tc-accent-text);
+  color: var(--app-link);
 }
 .home-card-body {
   margin-top: 0.25rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   color: var(--tc-text-secondary);
 }
 @media (prefers-reduced-motion: reduce) {

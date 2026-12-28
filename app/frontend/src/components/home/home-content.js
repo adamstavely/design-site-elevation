@@ -64,15 +64,12 @@ export const more = [
 ];
 
 /**
- * What the button drawing says for each choice. The sizes are UiButton's own
- * (min-h-11 px-5, min-h-8 px-3.5); tests/home.test.js fails if they change.
+ * What the button drawing says for each choice, and UiButton's own size
+ * (min-h-8 px-3); tests/home.test.js fails if it changes.
  */
 export const buttonVariants = [
-  { value: 'primary', label: 'Primary', fill: 'accent', text: 'ink-on-accent', fillClass: 'bg-accent', textClass: 'bg-ink-on-accent', note: 'The main action' },
+  { value: 'primary', label: 'Primary', fill: 'action', text: 'ink-on-action', fillClass: 'bg-action', textClass: 'bg-ink-on-action', note: 'The main action' },
   { value: 'secondary', label: 'Secondary', fill: 'surface-control', text: 'ink', fillClass: 'bg-surface-control', textClass: 'bg-ink', note: 'Other actions' },
   { value: 'ghost', label: 'Ghost', fill: 'transparent', text: 'ink-secondary', fillClass: 'bg-transparent', textClass: 'bg-ink-secondary', note: 'Fills on hover' },
 ];
-export const buttonSizes = [
-  { value: 'sm', label: 'Small', height: 32, padding: 14, note: 'For tight spaces' },
-  { value: 'md', label: 'Medium', height: 44, padding: 20, note: 'Easy to tap' },
-];
+export const buttonSize = { height: 32, padding: 12 };

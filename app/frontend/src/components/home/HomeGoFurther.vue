@@ -21,7 +21,7 @@
 
     <div class="home-wrap further-columns">
       <div>
-        <h2 :id="headingId" class="text-2xl md:text-3xl font-semibold tracking-tight text-ink-strong">Go further</h2>
+        <h2 :id="headingId" class="text-lg font-semibold tracking-tight text-ink-strong">Go further</h2>
         <p class="mt-1 text-ink-secondary">Where would you like to go next?</p>
       </div>
       <div>
@@ -58,7 +58,7 @@ const headingId = useId();
 
 <style scoped>
 .further {
-  @apply relative pt-7 md:pt-8;
+  @apply relative pt-6 md:pt-7;
 }
 .further-columns {
   @apply grid gap-10;
@@ -71,18 +71,19 @@ const headingId = useId();
   @apply px-6 pt-5 pb-6;
 }
 .further-made {
-  @apply flex flex-wrap justify-between gap-x-6 gap-y-2 pt-7 text-sm text-ink-secondary;
+  @apply flex flex-wrap justify-between gap-x-6 gap-y-2 pt-7 text-xs text-ink-secondary;
   padding-bottom: 13.5rem; /* below the desktop layout, the compass sits under the links */
 }
 .heart {
   @apply inline-block w-4 h-4 mx-0.5 align-text-bottom;
-  fill: var(--tc-accent);
+  fill: var(--home-ink);
 }
 
 /* Trims the compass to the page, but not the blue, which starts above this section */
 .rose-clip {
   @apply absolute inset-0 overflow-hidden pointer-events-none;
   z-index: -1;
+  zoom: 0.9;
 }
 .rose {
   @apply absolute;

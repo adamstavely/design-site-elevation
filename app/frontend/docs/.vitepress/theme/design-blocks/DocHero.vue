@@ -50,7 +50,22 @@ const hasMeta = computed(() => {
 </script>
 
 <style scoped>
+/* The hero keeps its approved colors. They are set here, so changes to the
+   site's tokens don't change it. */
 .doc-hero {
+  --tc-accent-subtle: light-dark(#f2f6fd, rgba(38, 58, 92, 0.4));
+  --tc-accent-text: light-dark(#2f5ea8, #9dbcf0);
+  --app-accent-border: light-dark(#8fb0e8, #6f93d1);
+  --app-hero-grid-minor: light-dark(rgba(47, 94, 168, 0.07), rgba(157, 188, 240, 0.06));
+  --app-hero-grid-major: light-dark(rgba(47, 94, 168, 0.14), rgba(157, 188, 240, 0.12));
+  --tc-text-strong: light-dark(#000000, #ffffff);
+  --tc-text-secondary: light-dark(rgba(0, 0, 0, 0.68), rgba(255, 255, 255, 0.66));
+  --tc-text-muted: light-dark(rgba(0, 0, 0, 0.56), rgba(255, 255, 255, 0.52));
+  --tc-border-default: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+  --tc-status-success-fg: light-dark(var(--tc-green-600), var(--tc-green-300));
+  --tc-status-success-bg: light-dark(rgba(0, 164, 51, 0.1), rgba(0, 240, 74, 0.12));
+  --tc-status-warning-fg: light-dark(var(--tc-amber-600), var(--tc-amber-300));
+  --tc-status-warning-bg: light-dark(rgba(255, 156, 0, 0.16), rgba(251, 106, 0, 0.15));
   position: relative;
   isolation: isolate;
   overflow: hidden;

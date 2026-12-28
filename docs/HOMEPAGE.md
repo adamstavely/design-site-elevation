@@ -1,5 +1,7 @@
 # Add the new homepage
 
+**Do [the style guide](STYLE_GUIDE.md) first.** This page uses the components it updates.
+
 The new homepage is finished Vue code. **Copy it in, look at it, open a pull
 request.** One existing file is replaced, nothing else in the app is edited,
 and there is nothing to install.
@@ -12,7 +14,7 @@ Also: [dark](screenshots/homepage-dark.png) ·
 
 ## Steps
 
-Run everything from the root of `cautious-lamp`, on a new branch off `main`.
+Run everything from the root of `cautious-lamp`, on a branch that has the style guide patch.
 
 **1. Get this repo**, next to the app:
 
@@ -58,7 +60,7 @@ npm run check:styles --prefix frontend && npm run check:icons --prefix frontend 
 
 - [ ] The compass animation plays once and stops. Skip and Replay work.
 - [ ] Each role shows its own picture, three links and a button. Arrow keys move between roles.
-- [ ] Variant, Size and Loading change the button, its measurements and its code together.
+- [ ] Variant and Loading change the button and its code together.
 - [ ] Dark mode, and a phone-sized window.
 
 ## What changes from today's page
@@ -68,7 +70,7 @@ npm run check:styles --prefix frontend && npm run check:icons --prefix frontend 
 | Hero | The animation replaces the compass illustration. No Search button (search is in the top bar). The light blue and the grid run behind the whole hero, then fade out behind the next section. |
 | Start with the foundations | Removed. The pages are still in the side nav. |
 | Made for how you work | Moves up to second. The three cards become a picker: choose a role, see its illustration, three links and a button. |
-| What you see is what you build | One card around the real button, with controls, measurements, code and tokens. The three steps run along the bottom. The description now says two sizes; today's page says three, but the button has two. Removed: the color note, the extra status labels and the "Read the guide" link. |
+| What you see is what you build | One card around the real button, with controls, measurements, code and tokens. The three steps run along the bottom. The description now says one size, which is what the button has. Removed: the color note, the extra status labels and the "Read the guide" link. |
 | Popular tools | Same six tools. Each card shows a sample of what the tool makes. |
 | Go further | Same four links, as a 2×2 beside a large compass. The hero's blue and grid fade back in, so the page ends the way it starts. |
 
@@ -103,10 +105,12 @@ All in `frontend/src/components/home/`, except the first and last.
 
 ## Good to know
 
-- **It uses your components**: `UiButton`, `UiChip`, `UiSegmented`, `UiSwitch`,
+- **The hero, the blue and grid at each end, and the footer compass keep their
+  approved look.** The sections between them follow the style guide.
+- **It uses your components**: `UiButton`, `UiPill`, `UiSegmented`, `UiSwitch`,
   `UiLink`, `SpotArt` and `PageSection`. If they are restyled, the homepage follows.
 - **The button's measurements are written down, not measured.** They are
-  `UiButton`'s own (44px with 20px sides, 32px with 14px). If someone changes
+  `UiButton`'s own (32px tall with 12px sides). If someone changes
   `UiButton`, a test fails and says which file to update.
 - **Links are tested.** A link to a page that isn't in the router, or an
   illustration that doesn't exist, fails the test.
@@ -124,6 +128,7 @@ All in `frontend/src/components/home/`, except the first and last.
 | You see | Why |
 | --- | --- |
 | A sign-in page | The app started without `VITE_USE_MOCKS=true`. Stop it and run step 3 again. |
+| An error about `UiPill` | The style guide patch isn't in yet. Start with [`STYLE_GUIDE.md`](STYLE_GUIDE.md). |
 | The old homepage | The copy went to another folder. Run step 2 from the root of `cautious-lamp`. |
 | The compass, but no animation | Your computer is set to reduce motion. That's the intended result. |
 | `home.test.js` fails on a link or a size | A route or `UiButton` changed since this was written. The message names it; fix it in `home-content.js`. |
@@ -140,7 +145,7 @@ Replace the homepage with the new design.
 - "Go further" closes the page with the hero's compass and grid
 
 Only `views/Home.vue` is replaced. Everything else is new, in
-`components/home/`. No new dependencies, no changes to shared components or tokens.
+`components/home/`. No new dependencies. Needs the style guide change to go in first.
 
 Design and notes: https://github.com/adamstavely/design-site-elevation/blob/main/docs/HOMEPAGE.md
 ```
@@ -151,5 +156,5 @@ Design and notes: https://github.com/adamstavely/design-site-elevation/blob/main
 - [`artboards/png/Home.png`](../artboards/png/Home.png) and [`Home-dark.png`](../artboards/png/Home-dark.png): the same, as pictures.
 - [`animation/hero-compass.html`](../animation/hero-compass.html): the animation on its own. After changing it in this repo, run `npm run animation` to rebuild this file.
 
-The app's version differs from the design in small ways, because it uses the
-app's own buttons, labels and spacing. **The app's version is the one to match.**
+The app's version differs from the design below the hero, because it uses the
+style guide's buttons, type, corners and spacing. **The app's version is the one to match.**

@@ -52,9 +52,9 @@ import '../components/home/home.css';
 
 /* Half of PageSection's usual space between sections. The first keeps its full space below the hero */
 .home .home-sections > * {
-  @apply pb-7 md:pb-8;
+  @apply pb-6 md:pb-7;
 }
 .home .home-sections > :not(:first-child) {
-  @apply pt-7 md:pt-8;
+  @apply pt-6 md:pt-7;
 }
 </style>

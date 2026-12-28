@@ -8,6 +8,10 @@ write Markdown, and a handful of new blocks do the design work.
 
 The boards are in [`artboards/png`](artboards/png), numbered as on the canvas.
 
+> **The boards were drawn before the work was aligned with the style guide.** Their
+> heroes and layouts are current. For colors, type, buttons and corners below the
+> hero, match [`docs/screenshots`](docs/screenshots) and [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md).
+
 ## The boards
 
 ### 1 · Guideline page, elevated (Colors)
@@ -75,7 +79,7 @@ today's page, and how to add it to the app, is in [`docs/HOMEPAGE.md`](docs/HOME
 - **Markdown first.** Every idea had to be writable in Markdown by someone
   who doesn't know Vue. Where a block needs data (page titles for related
   cards, glossary definitions), it comes from the site, not the writer.
-- **Tokens only.** All styling uses the app's `--tc-*` and `--app-*` tokens,
+- **Tokens only.** Below the hero, all styling uses the app's `--tc-*` and `--app-*` tokens,
   so the blocks follow light and dark and any future reskin with no changes.
   `--app-font-display` is used for the hero title where it exists (the
   reskin branch adds it) and falls back to the sans font.

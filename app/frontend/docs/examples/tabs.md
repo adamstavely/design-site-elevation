@@ -28,7 +28,7 @@ reading-time: auto
 ```preview
 <UiButton variant="primary" icon="plus">New project</UiButton>
 ```
-1. Container: Pill shaped, at least 44px tall
+1. Container: 6px corners, 32px tall
 2. Icon {.ui-button-icon}: Optional, before the label
 3. Label {.ui-button-icon + span}: A verb in sentence case
 :::

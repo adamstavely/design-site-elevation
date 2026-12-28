@@ -4,11 +4,11 @@
       <SpotArt name="foundations/component-button" size="md" />
       <div class="demo-about-text">
         <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span class="text-lg font-semibold text-ink-strong">Button</span>
+          <span class="text-md font-semibold text-ink-strong">Button</span>
           <span class="font-code text-xs font-normal text-ink-muted">@design-system/button</span>
-          <UiChip tone="accent">Stable</UiChip>
+          <UiPill tone="accent">Stable</UiPill>
         </h3>
-        <p class="mt-1 text-sm text-ink-secondary">Triggers an action. Primary, secondary and ghost variants in two sizes, with loading and icon states.</p>
+        <p class="mt-1 text-sm text-ink-secondary">Triggers an action. Primary, secondary and ghost variants in one size, with loading and icon states.</p>
       </div>
       <UiLink to="/components" arrow>Browse components</UiLink>
     </div>
@@ -21,13 +21,13 @@
             <span class="guide guide-x"></span>
             <span class="guide guide-y"></span>
             <div class="specimen-button">
-              <UiButton :variant="variant.value" :size="size.value" :loading="loading">Get started</UiButton>
+              <UiButton :variant="variant.value" :loading="loading" trailing-icon="arrow-right">Get started</UiButton>
             </div>
-            <span class="rule-x"><b>padding 0 {{ size.padding }}px</b></span>
-            <span class="rule-y"><b>{{ size.height }}px<small>{{ size.note }}</small></b></span>
+            <span class="rule-x"><b>padding 0 {{ buttonSize.padding }}px</b></span>
+            <span class="rule-y"><b>{{ buttonSize.height }}px<small>One size</small></b></span>
             <span class="note note-shape">
-              <b>rounded-pill<small>Always a pill</small></b>
-              <svg viewBox="0 0 62 44"><path d="M0 8H16L56 38" /><circle cx="56" cy="38" r="4.5" /></svg>
+              <b>rounded-control<small>6px corners</small></b>
+              <svg viewBox="0 0 40 44"><path d="M0 8H10L34 38" /><circle cx="34" cy="38" r="4.5" /></svg>
             </span>
             <span class="note note-fill">
               <b>{{ variant.fill }}<small>{{ variant.note }}</small></b>
@@ -42,7 +42,6 @@
         </div>
         <div class="demo-controls">
           <UiSegmented v-model="variantName" :options="buttonVariants" aria-label="Variant" />
-          <UiSegmented v-model="sizeName" :options="buttonSizes" aria-label="Size" />
           <UiSwitch v-model="loading" label="Loading" />
         </div>
       </div>
@@ -51,7 +50,7 @@
         <p class="demo-code-head">Code</p>
         <pre class="demo-pre"><code>&lt;<span class="tag">Button</span>
   variant=<span class="string">"{{ variant.value }}"</span>
-  size=<span class="string">"{{ size.value }}"</span>{{ loading ? '\n  loading' : '' }}
+  trailing-icon=<span class="string">"arrow-right"</span>{{ loading ? '\n  loading' : '' }}
 &gt;
   Get started
 &lt;/<span class="tag">Button</span>&gt;</code></pre>
@@ -64,7 +63,7 @@
 
     <ol class="demo-steps">
       <li><span><strong>Install the tokens</strong> so color, type and space come from one place.</span></li>
-      <li><span><strong>Compose the components</strong> rather than restyling them, and pass props like <UiCode>variant</UiCode> and <UiCode>size</UiCode>.</span></li>
+      <li><span><strong>Compose the components</strong> rather than restyling them, and pass props like <UiCode>variant</UiCode> and <UiCode>loading</UiCode>.</span></li>
       <li><span><strong>Check accessibility</strong> with the contrast and APCA tools before you ship.</span></li>
     </ol>
   </div>
@@ -72,23 +71,21 @@
 
 <script setup>
 import { computed, ref } from 'vue';
-import { SpotArt, UiButton, UiChip, UiCode, UiLink, UiSegmented, UiSwitch } from '../ui';
-import { buttonSizes, buttonVariants } from './home-content.js';
+import { SpotArt, UiButton, UiPill, UiCode, UiLink, UiSegmented, UiSwitch } from '../ui';
+import { buttonSize, buttonVariants } from './home-content.js';
 
 /** The real UiButton with controls, its measurements, and the code that makes it */
 const variantName = ref('primary');
-const sizeName = ref('md');
 const loading = ref(false);
 
 const variant = computed(() => buttonVariants.find((v) => v.value === variantName.value));
-const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value));
 </script>
 
 <style scoped>
 .demo {
   @apply overflow-hidden border bg-surface;
   border-color: var(--home-edge);
-  border-radius: var(--tc-radius-3xl);
+  border-radius: var(--app-radius-xl);
 }
 .demo-about {
   @apply flex flex-wrap items-center gap-x-3.5 gap-y-2.5 py-4 pl-4 pr-6 border-b;
@@ -114,7 +111,8 @@ const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value))
 
 /* The drawing. Lengths outside .specimen-button are the drawing's own */
 .specimen {
-  @apply relative mb-3.5 text-accent-text;
+  @apply relative mb-3.5;
+  color: var(--home-ink);
 }
 .specimen-button {
   zoom: 2;
@@ -139,7 +137,7 @@ const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value))
 }
 .rule-x,
 .rule-y {
-  @apply absolute border-0 border-solid border-accent;
+  @apply absolute border-0 border-solid border-current;
 }
 .rule-x {
   inset: -2.125rem 0 auto;
@@ -153,7 +151,7 @@ const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value))
 }
 .rule-x::before,
 .rule-y::before {
-  @apply absolute bg-accent;
+  @apply absolute bg-current;
   content: '';
 }
 .rule-x::before {
@@ -185,11 +183,11 @@ const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value))
 }
 .note-shape {
   @apply text-right;
-  right: calc(100% - 1.25rem);
-  top: -1.625rem;
+  right: calc(100% - 0.5rem);
+  top: -2.25rem;
 }
 .note-shape svg {
-  width: 3.875rem;
+  width: 2.5rem;
   height: 2.75rem;
 }
 .note-fill {
@@ -244,7 +242,7 @@ const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value))
   @apply flex items-center gap-2.5;
 }
 .swatch {
-  @apply w-3.5 h-3.5 rounded;
+  @apply w-3.5 h-3.5 rounded-mark;
   box-shadow: 0 0 0 1px var(--home-code-swatch-ring);
 }
 
@@ -262,7 +260,7 @@ const size = computed(() => buttonSizes.find((s) => s.value === sizeName.value))
   @apply border-t;
 }
 .demo-steps li::before {
-  @apply flex-none grid place-items-center w-7 h-7 rounded-pill bg-accent text-xs font-semibold text-ink-on-accent;
+  @apply flex-none grid place-items-center w-7 h-7 rounded-pill bg-action text-xs font-semibold text-ink-on-action;
   content: counter(step);
 }
 .demo-steps strong {

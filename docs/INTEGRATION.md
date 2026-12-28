@@ -1,5 +1,7 @@
 # Adding the blocks to the VitePress site
 
+**Do [the style guide](STYLE_GUIDE.md) first.** The blocks use the tokens it adds.
+
 Everything here goes into **`frontend/docs/`** in `cautious-lamp`, the
 VitePress site served at `/guidelines/`. Nothing else in the app changes,
 and no new dependencies are needed: VitePress already ships markdown-it.
@@ -45,7 +47,7 @@ each file goes to the same path in the app.
 | `.vitepress/glossary.js` | same | Terms for `[[term]]`. Add terms here. |
 | `.vitepress/theme/design-blocks/install.js` | same | `installDesignBlocks()` and `useDesignBlocks()`, used by the theme. |
 | `.vitepress/theme/design-blocks/enhance.js` | same | Browser behaviour for the blocks. |
-| `.vitepress/theme/design-blocks/blocks.css` | same | Block styles, from the app's tokens only. |
+| `.vitepress/theme/design-blocks/blocks.css` | same | Block styles, from the app's tokens only. Also sets VitePress's link and text colors. |
 | `.vitepress/theme/design-blocks/DocHero.vue` | same | The page hero. |
 | `.vitepress/theme/design-blocks/DocSpot.vue` | same | Inlines a spot illustration from `src/assets/illustrations/spot`. |
 | `examples/*.md`, `examples/img/` | same (optional) | Four example pages using every block. |

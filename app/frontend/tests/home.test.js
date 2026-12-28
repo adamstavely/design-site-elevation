@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { nextTick } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import Home from '../src/views/Home.vue';
-import { buttonSizes, more, roles, tools } from '../src/components/home/home-content.js';
+import { buttonSize, more, roles, tools } from '../src/components/home/home-content.js';
 import { mountView } from './helpers/mountView.js';
 
 const src = join(__dirname, '../src');
@@ -52,23 +52,19 @@ describe('homepage', () => {
 
   it('keeps the button, its code and its measurements in step', async () => {
     byText('[role=radio]', 'Ghost').click();
-    byText('[role=radio]', 'Small').click();
     byText('[role=switch]', 'Loading').click();
     await nextTick();
     const button = document.querySelector('.specimen .ui-button');
     expect(button.classList.contains('ui-button-ghost')).toBe(true);
-    expect(button.classList.contains('ui-button-sm')).toBe(true);
     expect(button.getAttribute('aria-busy')).toBe('true');
-    expect(document.querySelector('.demo-pre').textContent).toBe('<Button\n  variant="ghost"\n  size="sm"\n  loading\n>\n  Get started\n</Button>');
+    expect(document.querySelector('.demo-pre').textContent).toBe('<Button\n  variant="ghost"\n  trailing-icon="arrow-right"\n  loading\n>\n  Get started\n</Button>');
     expect(document.querySelector('.specimen').textContent).toContain('32px');
   });
 
-  it("draws UiButton's real sizes: update home-content.js if this fails", () => {
+  it("draws UiButton's real size: update home-content.js if this fails", () => {
     const css = readFileSync(join(src, 'components/ui/UiButton.vue'), 'utf8');
-    for (const { value, height, padding } of buttonSizes) {
-      const rule = css.match(new RegExp(`\\.ui-button-${value} \\{([^}]*)\\}`))[1];
-      expect(rule).toContain(`min-h-${height / 4} `);
-      expect(rule).toContain(`px-${padding / 4} `);
-    }
+    const rule = css.match(/\.ui-button \{([^}]*)\}/)[1];
+    expect(rule).toContain(`min-h-${buttonSize.height / 4} `);
+    expect(rule).toContain(`px-${buttonSize.padding / 4} `);
   });
 });
