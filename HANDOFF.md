@@ -8,9 +8,9 @@ write Markdown, and a handful of new blocks do the design work.
 
 The boards are in [`artboards/png`](artboards/png), numbered as on the canvas.
 
-> **The boards were drawn before the work was aligned with the style guide.** Their
-> heroes and layouts are current. For colors, type, buttons and corners below the
-> hero, match [`docs/screenshots`](docs/screenshots) and [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md).
+> **The boards follow the style guide** in [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md).
+> [`docs/screenshots`](docs/screenshots) shows the built site. Where a board and the
+> app differ, follow the app.
 
 ## The boards
 

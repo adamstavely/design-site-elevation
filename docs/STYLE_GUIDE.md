@@ -112,4 +112,4 @@ buttons change color.
 ## Left as it is
 
 - **Navigation, page headers and the "More actions" menu.** These differ from the guide, and the decision is to leave them.
-- **The design boards** in `artboards/`. Some still show the older buttons and colors. Where a board and the app differ, follow the app.
+- **The top bar and side navigation on the design boards** in `artboards/`. They are simplified sketches. Where a board and the app differ, follow the app.

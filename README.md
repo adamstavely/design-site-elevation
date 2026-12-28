@@ -28,7 +28,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 
 | Folder | What it is |
 | --- | --- |
-| [`artboards/png/`](artboards/png) | The design boards, as images. They were drawn before the style guide work: use them for layout and heroes, and `docs/screenshots/` for colors, type and buttons. |
+| [`artboards/png/`](artboards/png) | The design boards, as images. Their colors, type and buttons follow the style guide. `docs/screenshots/` shows the built site. |
 | [`artboards/html/Home.html`](artboards/html/Home.html) | The new homepage, live: open it in a browser to see the animation, the role picker, the live button and dark mode. |
 | [`animation/hero-compass.html`](animation/hero-compass.html) | The hero animation on its own, in one file that opens in any browser. |
 | [`artboards/source/`](artboards/source) | The boards' source, from the design canvas. `npm run artboards` re-renders the PNGs. |
