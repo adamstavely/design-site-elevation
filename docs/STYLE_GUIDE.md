@@ -4,6 +4,12 @@ One patch brings the app's tokens, shared components, pages and docs into line
 with the style guide. **Apply this first**: the new homepage and the Markdown
 blocks are built on it.
 
+The two documents it follows are in [`source/`](source/): the
+[style guide](source/style-guide.html) and the
+[design system guidance](source/design-system-guidance.md). They were written
+for another product, so use them for the rules, not for the sample content.
+Read the style guide as code: it needs files that aren't here to display.
+
 ## Steps
 
 Run everything from the root of `cautious-lamp`, on a new branch off `main`.
@@ -72,6 +78,7 @@ These were decided. Don't change them to match the style guide.
 | Status | `UiPill`, text only |
 | Loading | A skeleton after 300ms (`UiLoading`). A spinner only for an action in progress. |
 | Messages | Success is a toast. Errors stay until they are closed or fixed. |
+| Forms | A field is checked when someone leaves it and on submit, never while they type. `UiInput`, `UiSelect` and `UiTextarea` do this for any field inside a `<form>`: set `required`, `type`, `min` or `pattern`, and pass `error` for anything only the page knows. |
 | Dialogs | A click outside closes them, unless something was typed or a one-time password is showing |
 
 `npm run check:styles` enforces the type sizes, weights, case, layers and raw
@@ -90,10 +97,19 @@ you merge later.
 | Darker outlines on fields and on the selected segment | The guide's border is too faint for a control, which needs 3:1. |
 | Darker blue for text on the accent tint | The accent is 4.1:1 there. Text needs 4.5:1. |
 
-## Not done yet
+## The starter Button and colors
 
-- The guide's page header and navigation, and components the app doesn't have, such as the "More actions" menu.
-- One primary button per section: not checked on every page. Workspace cards still have one each.
-- Checking a field when someone leaves it: not checked on every form.
-- Icons on the preset buttons in the border radius, box shadow and animation tools.
-- The published token package and Button component, which still use indigo and `tertiary`.
+The patch also changes what the backend publishes: the Button is navy, its
+quiet variant is called `ghost`, and it has a `danger` variant. The old name
+`tertiary` still works and gives ghost. `color.primary` is now `#1d3557` and
+`color.secondary` is the accent, `#0073e6`.
+
+**This only reaches a new, empty database.** The backend writes these values
+once. Where it has already run, change the Button and the two colors through
+the API or the token pages, and tell the teams that use them first: their
+buttons change color.
+
+## Left as it is
+
+- **Navigation, page headers and the "More actions" menu.** These differ from the guide, and the decision is to leave them.
+- **The design boards** in `artboards/`. Some still show the older buttons and colors. Where a board and the app differ, follow the app.

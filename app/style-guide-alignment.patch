@@ -1,5 +1,382 @@
+diff --git a/backend/src/ai-assistant/ai-assistant.service.spec.ts b/backend/src/ai-assistant/ai-assistant.service.spec.ts
+index 3ad8c01..3a59c7f 100644
+--- a/backend/src/ai-assistant/ai-assistant.service.spec.ts
++++ b/backend/src/ai-assistant/ai-assistant.service.spec.ts
+@@ -104,7 +104,7 @@ describe('AiAssistantService', () => {
+       ]);
+       const context = request.system.map((block: { text: string }) => block.text).join('\n');
+       expect(context).toContain('Button [id: button, production]');
+-      expect(context).toContain('color.primary = #4f46e5');
++      expect(context).toContain('color.primary = #1d3557');
+       expect(context).toContain('Accessible Modal'); // a pattern
+       expect(context).toContain('Hardcoded Colors'); // a compliance rule
+       expect(context).toContain('docs/colors.md'); // a guideline doc
+diff --git a/backend/src/component-scaffolding/component-scaffolding.service.ts b/backend/src/component-scaffolding/component-scaffolding.service.ts
+index 3c0a380..2029373 100644
+--- a/backend/src/component-scaffolding/component-scaffolding.service.ts
++++ b/backend/src/component-scaffolding/component-scaffolding.service.ts
+@@ -125,16 +125,16 @@ export class ComponentScaffoldingService {
+         description: 'Interactive button component with variants and states',
+         category: 'form',
+         defaultProps: [
+-          { name: 'variant', type: 'enum', defaultValue: 'primary', options: ['primary', 'secondary', 'tertiary'], required: false, description: 'Button style variant' },
++          { name: 'variant', type: 'enum', defaultValue: 'primary', options: ['primary', 'secondary', 'ghost', 'danger'], required: false, description: 'Button style variant' },
+           { name: 'size', type: 'enum', defaultValue: 'md', options: ['sm', 'md', 'lg'], required: false, description: 'Button size' },
+           { name: 'disabled', type: 'boolean', defaultValue: false, required: false, description: 'Whether the button is disabled' },
+           { name: 'loading', type: 'boolean', defaultValue: false, required: false, description: 'Whether the button is in loading state' },
+         ],
+         defaultStyles: {
+-          colors: { background: '#4f46e5', text: '#ffffff' },
+-          typography: { fontFamily: 'Inter, sans-serif', fontSize: '1rem', fontWeight: '500' },
+-          spacing: { padding: '0.5rem 1rem' },
+-          border: { radius: '0.5rem' },
++          colors: { background: '#1d3557', text: '#ffffff' },
++          typography: { fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', fontWeight: '500' },
++          spacing: { padding: '0.375rem 0.75rem' },
++          border: { radius: '0.375rem' },
+         },
+         defaultSlots: ['default'],
+       },
+diff --git a/backend/src/design-system/design-system-seed.ts b/backend/src/design-system/design-system-seed.ts
+index fe32ab3..96f8e82 100644
+--- a/backend/src/design-system/design-system-seed.ts
++++ b/backend/src/design-system/design-system-seed.ts
+@@ -6,10 +6,10 @@ import type { Component, Token } from './design-system.service';
+  * documents are the source of truth and these arrays are not read again.
+  */
+ export const SEED_TOKENS: readonly Token[] = [
+-  { name: 'color.primary', value: '#4f46e5', type: 'color', category: 'colors', description: 'Primary brand color', tags: ['brand', 'primary'] },
++  { name: 'color.primary', value: '#1d3557', type: 'color', category: 'colors', description: 'Primary brand color, used for actions', tags: ['brand', 'primary'] },
+   { name: 'color.primary.500', value: '{color.primary}', type: 'color', category: 'colors', description: 'Primary color at 500 scale', tags: ['brand', 'primary', 'scale'] },
+   { name: 'color.button.primary', value: '{color.primary.500}', type: 'color', category: 'colors', description: 'Primary button color', tags: ['button', 'primary'] },
+-  { name: 'color.secondary', value: '#6366f1', type: 'color', category: 'colors', description: 'Secondary brand color', tags: ['brand', 'secondary'] },
++  { name: 'color.secondary', value: '#0073e6', type: 'color', category: 'colors', description: 'Accent color, used for selection and focus', tags: ['brand', 'secondary'] },
+   { name: 'color.success', value: '#10b981', type: 'color', category: 'colors', description: 'Success state color', tags: ['semantic', 'success'] },
+   { name: 'color.error', value: '#ef4444', type: 'color', category: 'colors', description: 'Error state color', tags: ['semantic', 'error'] },
+   { name: 'color.warning', value: '#f59e0b', type: 'color', category: 'colors', description: 'Warning state color', tags: ['semantic', 'warning'] },
+@@ -53,8 +53,8 @@ export const SEED_COMPONENTS: readonly Component[] = [
+       description: 'Primary action component with multiple variants and sizes',
+       status: 'production',
+       props: [
+-        { name: 'variant', type: 'string', default: 'primary', options: ['primary', 'secondary', 'tertiary'], description: 'Button style variant', required: false },
+-        { name: 'size', type: 'string', default: 'md', options: ['sm', 'md', 'lg'], description: 'Button size', required: false },
++        { name: 'variant', type: 'string', default: 'primary', options: ['primary', 'secondary', 'ghost', 'danger'], description: 'Button style variant. The old name tertiary still works and gives ghost', required: false },
++        { name: 'size', type: 'string', default: 'md', options: ['sm', 'md', 'lg'], description: 'Accepted for older code; the button has one size, 32px', required: false },
+         { name: 'disabled', type: 'boolean', default: false, description: 'Whether the button is disabled', required: false },
+         { name: 'loading', type: 'boolean', default: false, description: 'Whether the button is in loading state', required: false },
+       ],
+@@ -62,10 +62,11 @@ export const SEED_COMPONENTS: readonly Component[] = [
+         vue: `<template>
+   <button
+     :class="[
+-      'px-4 py-2 rounded-lg font-medium transition-colors',
+-      variant === 'primary' ? 'bg-indigo-600 text-white hover:bg-indigo-700' : '',
+-      variant === 'secondary' ? 'bg-gray-200 text-gray-900 hover:bg-gray-300' : '',
+-      variant === 'tertiary' ? 'text-indigo-600 hover:bg-indigo-50' : '',
++      'inline-flex h-8 items-center gap-1.5 px-3 rounded-md text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073e6]',
++      variant === 'primary' ? 'bg-[#1d3557] text-white hover:bg-[#162840]' : '',
++      variant === 'secondary' ? 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50' : '',
++      variant === 'ghost' || variant === 'tertiary' ? 'text-gray-700 hover:bg-gray-100' : '',
++      variant === 'danger' ? 'bg-red-700 text-white hover:bg-red-800' : '',
+       disabled || loading ? 'opacity-50 cursor-not-allowed' : ''
+     ]"
+     :disabled="disabled || loading"
+@@ -86,11 +87,13 @@ defineProps({
+         react: `import React from 'react';
+ 
+ export const Button = ({ variant = 'primary', size = 'md', disabled = false, loading = false, children }) => {
+-  const baseClasses = 'px-4 py-2 rounded-lg font-medium transition-colors';
++  const baseClasses = 'inline-flex h-8 items-center gap-1.5 px-3 rounded-md text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073e6]';
+   const variantClasses = {
+-    primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
+-    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',
+-    tertiary: 'text-indigo-600 hover:bg-indigo-50'
++    primary: 'bg-[#1d3557] text-white hover:bg-[#162840]',
++    secondary: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50',
++    ghost: 'text-gray-700 hover:bg-gray-100',
++    tertiary: 'text-gray-700 hover:bg-gray-100', // the old name for ghost
++    danger: 'bg-red-700 text-white hover:bg-red-800'
+   };
+   
+   return (
+@@ -183,7 +186,7 @@ export const Card = ({ padding = 'md', shadow = 'md', border = true, children })
+       :placeholder="placeholder"
+       :disabled="disabled"
+       :class="[
+-        'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500',
++        'w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#0073e6] focus:border-[#0073e6]',
+         error ? 'border-red-500' : 'border-gray-300',
+         disabled ? 'opacity-50 cursor-not-allowed' : ''
+       ]"
+@@ -210,7 +213,7 @@ export const Input = ({ type = 'text', placeholder = '', disabled = false, error
+         type={type}
+         placeholder={placeholder}
+         disabled={disabled}
+-        className={\`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 \${error ? 'border-red-500' : 'border-gray-300'} \${disabled ? 'opacity-50 cursor-not-allowed' : ''}\`}
++        className={\`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#0073e6] focus:border-[#0073e6] \${error ? 'border-red-500' : 'border-gray-300'} \${disabled ? 'opacity-50 cursor-not-allowed' : ''}\`}
+       />
+     </div>
+   );
+@@ -240,7 +243,7 @@ export const Input = ({ type = 'text', placeholder = '', disabled = false, error
+     <label v-if="label" class="block text-sm font-medium mb-1">{{ label }}</label>
+     <select
+       :disabled="disabled"
+-      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
++      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0073e6] focus:border-[#0073e6]"
+     >
+       <option value="">{{ placeholder }}</option>
+       <option v-for="option in options" :key="option.value" :value="option.value">
+@@ -266,7 +269,7 @@ export const Select = ({ options = [], placeholder = 'Select an option', disable
+       {label && <label className="block text-sm font-medium mb-1">{label}</label>}
+       <select
+         disabled={disabled}
+-        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
++        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0073e6] focus:border-[#0073e6]"
+       >
+         <option value="">{placeholder}</option>
+         {options.map(option => (
+@@ -378,7 +381,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+           height="200"
+           role="img"
+           :class="[
+-            'w-full h-48 rounded-lg cursor-crosshair border focus:outline-none focus:ring-2 focus:ring-indigo-500',
++            'w-full h-48 rounded-lg cursor-crosshair border focus:outline-none focus:ring-2 focus:ring-[#0073e6]',
+             isDarkMode ? 'border-gray-600' : 'border-gray-300'
+           ]"
+           @mousedown="startGradientDrag"
+@@ -402,7 +405,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             height="32"
+             role="slider"
+             :class="[
+-              'w-full h-8 rounded cursor-pointer border focus:outline-none focus:ring-2 focus:ring-indigo-500',
++              'w-full h-8 rounded cursor-pointer border focus:outline-none focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600' : 'border-gray-300'
+             ]"
+             @click="handleHueClick"
+@@ -424,7 +427,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             min="0"
+             max="255"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -439,7 +442,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             min="0"
+             max="255"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -454,7 +457,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             min="0"
+             max="255"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -471,7 +474,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+           type="text"
+           pattern="^#[0-9A-Fa-f]{6}$"
+           :class="[
+-            'w-full px-2 py-1 text-sm border rounded font-mono focus:ring-2 focus:ring-indigo-500',
++            'w-full px-2 py-1 text-sm border rounded font-mono focus:ring-2 focus:ring-[#0073e6]',
+             isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+           ]"
+           placeholder="#000000"
+@@ -491,7 +494,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             max="100"
+             step="0.1"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -507,7 +510,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             max="100"
+             step="0.1"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -523,7 +526,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             max="100"
+             step="0.1"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -539,7 +542,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+             max="100"
+             step="0.1"
+             :class="[
+-              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-indigo-500',
++              'w-full px-2 py-1 text-sm border rounded focus:ring-2 focus:ring-[#0073e6]',
+               isDarkMode ? 'border-gray-600 bg-slate-700 text-white' : 'border-gray-300 bg-white text-gray-900'
+             ]"
+           />
+@@ -565,7 +568,7 @@ export const Modal = ({ open = false, title = '', closeOnBackdrop = true, onClos
+       <div class="flex gap-2">
+         <button
+           @click="applyColor"
+-          class="flex-1 px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
++          class="flex-1 px-4 py-2 text-sm bg-[#1d3557] text-white rounded-lg hover:bg-[#162840] transition-colors"
+         >
+           Apply
+         </button>
+@@ -666,7 +669,7 @@ export const ColorPicker = ({ show = false, initialColor = '#000000', position =
+         <div className="flex gap-2">
+           <button
+             onClick={handleApply}
+-            className="flex-1 px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
++            className="flex-1 px-4 py-2 text-sm bg-[#1d3557] text-white rounded-lg hover:bg-[#162840] transition-colors"
+           >
+             Apply
+           </button>
+@@ -683,7 +686,7 @@ export const ColorPicker = ({ show = false, initialColor = '#000000', position =
+ };`,
+       },
+       dependencies: [],
+-      examples: ['<ColorPicker :show="true" :initial-color="#4f46e5" @apply="handleColorApply" />'],
++      examples: ['<ColorPicker :show="true" :initial-color="#1d3557" @apply="handleColorApply" />'],
+       accessibility: {
+         wcag: 'AA',
+         notes: 'Fully WCAG 2.1 AA compliant with keyboard navigation, ARIA labels, and focus management',
+@@ -716,10 +719,10 @@ export const ColorPicker = ({ show = false, initialColor = '#000000', position =
+           'px-4 py-2 rounded-lg font-medium transition-colors',
+           activeItem === item.id
+             ? variant === 'underline' 
+-              ? 'border-b-2 border-indigo-600 text-indigo-600'
++              ? 'border-b-2 border-[#0073e6] text-[#005dc0]'
+               : variant === 'pills'
+-              ? 'bg-indigo-600 text-white'
+-              : 'bg-indigo-50 text-indigo-700'
++              ? 'bg-[#1d3557] text-white'
++              : 'bg-[#ebf4ff] text-[#005dc0]'
+             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+         ]"
+         @click="$emit('item-click', item.id)"
+@@ -757,7 +760,7 @@ export const ColorPicker = ({ show = false, initialColor = '#000000', position =
+           :key="page"
+           :class="[
+             'px-4 py-2 rounded-lg border',
+-            page === currentPage ? 'bg-indigo-600 text-white' : 'hover:bg-gray-50'
++            page === currentPage ? 'bg-[#1d3557] text-white' : 'hover:bg-gray-50'
+           ]"
+           @click="$emit('page-change', page)"
+         >
+@@ -812,10 +815,10 @@ export const Navigation = ({
+             className={\`px-4 py-2 rounded-lg font-medium transition-colors \${
+               activeItem === item.id
+                 ? variant === 'underline'
+-                  ? 'border-b-2 border-indigo-600 text-indigo-600'
++                  ? 'border-b-2 border-[#0073e6] text-[#005dc0]'
+                   : variant === 'pills'
+-                  ? 'bg-indigo-600 text-white'
+-                  : 'bg-indigo-50 text-indigo-700'
++                  ? 'bg-[#1d3557] text-white'
++                  : 'bg-[#ebf4ff] text-[#005dc0]'
+                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+             }\`}
+             onClick={() => onItemClick?.(item.id)}
+@@ -870,7 +873,7 @@ export const Navigation = ({
+           <button
+             key={page}
+             className={\`px-4 py-2 rounded-lg border \${
+-              page === currentPage ? 'bg-indigo-600 text-white' : 'hover:bg-gray-50'
++              page === currentPage ? 'bg-[#1d3557] text-white' : 'hover:bg-gray-50'
+             }\`}
+             onClick={() => onPageChange?.(page)}
+           >
+diff --git a/backend/src/design-system/design-system.persistence.spec.ts b/backend/src/design-system/design-system.persistence.spec.ts
+index 291d701..7c9eead 100644
+--- a/backend/src/design-system/design-system.persistence.spec.ts
++++ b/backend/src/design-system/design-system.persistence.spec.ts
+@@ -159,12 +159,12 @@ describe('DesignSystemService storage', () => {
+ 
+     it('catches up from a synchronous read on the next request', async () => {
+       const other = await restart();
+-      await first.saveComponentVariant('button', { name: 'ghost', properties: {} });
++      await first.saveComponentVariant('button', { name: 'outline', properties: {} });
+       now += CONTENT_CHECK_INTERVAL_MS;
+       // This read answers from the copy and starts the check
+-      expect(other.getComponentVariants('button').map((v) => v.name)).not.toContain('ghost');
++      expect(other.getComponentVariants('button').map((v) => v.name)).not.toContain('outline');
+       await other.ready();
+-      expect(other.getComponentVariants('button').map((v) => v.name)).toContain('ghost');
++      expect(other.getComponentVariants('button').map((v) => v.name)).toContain('outline');
+     });
+ 
+     it("doesn't reload for its own writes, and keeps its copy when the check fails", async () => {
+diff --git a/backend/src/design-tools/design-tool-reader.spec.ts b/backend/src/design-tools/design-tool-reader.spec.ts
+index dfc0ac6..3486ca6 100644
+--- a/backend/src/design-tools/design-tool-reader.spec.ts
++++ b/backend/src/design-tools/design-tool-reader.spec.ts
+@@ -13,7 +13,7 @@ describe('Reading Figma files', () => {
+     expect(snapshot).toMatchObject({ tool: 'figma', fileId: FIGMA_KEY, name: 'Acme design system', version: '42', variables: { status: 'read' } });
+ 
+     const tokens = byName(snapshot.tokens);
+-    expect(tokens['color.primary']).toMatchObject({ value: '#4f46e5', type: 'color', category: 'colors', source: 'variable', designName: 'Color/Primary' });
++    expect(tokens['color.primary']).toMatchObject({ value: '#1d3557', type: 'color', category: 'colors', source: 'variable', designName: 'Color/Primary' });
+     // An alias becomes a reference to the token its target maps to
+     expect(tokens['color.link']).toMatchObject({ value: '{color.primary}' });
+     expect(tokens['spacing.md']).toMatchObject({ value: '16px', type: 'dimension', category: 'spacing' });
+@@ -86,7 +86,7 @@ describe('Reading Penpot files', () => {
+     expect(snapshot).toMatchObject({ tool: 'penpot', name: 'Acme Penpot', version: '17', variables: { status: 'not-applicable' } });
+ 
+     const tokens = byName(snapshot.tokens);
+-    expect(tokens['color.primary']).toMatchObject({ value: '#4f46e5', source: 'library-color' });
++    expect(tokens['color.primary']).toMatchObject({ value: '#1d3557', source: 'library-color' });
+     expect(tokens['color.overlay']).toMatchObject({ value: '#00000080' });
+     expect(tokens['typography.fontSize.body']).toMatchObject({ value: '16px' });
+     expect(tokens['typography.fontWeight.body']).toMatchObject({ value: '400' });
+diff --git a/backend/src/design-tools/testing/fake-design-tools.ts b/backend/src/design-tools/testing/fake-design-tools.ts
+index 1433ef0..8aa9ac0 100644
+--- a/backend/src/design-tools/testing/fake-design-tools.ts
++++ b/backend/src/design-tools/testing/fake-design-tools.ts
+@@ -56,7 +56,7 @@ export function figmaFixture() {
+           'VC:1': { id: 'VC:1', name: 'Primitives', defaultModeId: 'm1', modes: [{ modeId: 'm1', name: 'Light' }, { modeId: 'm2', name: 'Dark' }] },
+         },
+         variables: {
+-          'V:1': { id: 'V:1', name: 'Color/Primary', resolvedType: 'COLOR', variableCollectionId: 'VC:1', scopes: ['ALL_SCOPES'], valuesByMode: { m1: { r: 0.3098, g: 0.2745, b: 0.898, a: 1 }, m2: { r: 1, g: 1, b: 1, a: 1 } } },
++          'V:1': { id: 'V:1', name: 'Color/Primary', resolvedType: 'COLOR', variableCollectionId: 'VC:1', scopes: ['ALL_SCOPES'], valuesByMode: { m1: { r: 0.1137, g: 0.2078, b: 0.3412, a: 1 }, m2: { r: 1, g: 1, b: 1, a: 1 } } },
+           'V:2': { id: 'V:2', name: 'Color/Link', resolvedType: 'COLOR', variableCollectionId: 'VC:1', scopes: ['ALL_SCOPES'], valuesByMode: { m1: { type: 'VARIABLE_ALIAS', id: 'V:1' } } },
+           'V:3': { id: 'V:3', name: 'Spacing/md', resolvedType: 'FLOAT', variableCollectionId: 'VC:1', scopes: ['GAP'], valuesByMode: { m1: 16 } },
+           'V:4': { id: 'V:4', name: 'Radius/sm', resolvedType: 'FLOAT', variableCollectionId: 'VC:1', scopes: ['CORNER_RADIUS'], valuesByMode: { m1: 6 } },
+@@ -99,7 +99,7 @@ export function penpotFixture(base = 'https://design.penpot.app') {
+     modifiedAt: '2026-11-02T09:00:00Z',
+     data: {
+       colors: {
+-        c1: { id: 'c1', name: 'Primary', path: 'Colors', color: '#4F46E5', opacity: 1 },
++        c1: { id: 'c1', name: 'Primary', path: 'Colors', color: '#1D3557', opacity: 1 },
+         c2: { id: 'c2', name: 'Overlay', path: 'Colors', color: '#000000', opacity: 0.5 },
+         c3: { id: 'c3', name: 'Sunset', path: 'Gradients', gradient: { type: 'linear' } },
+       } as Record<string, any>,
+diff --git a/docs/GETTING_STARTED_COMPONENTS.md b/docs/GETTING_STARTED_COMPONENTS.md
+index a1b6619..c9dc200 100644
+--- a/docs/GETTING_STARTED_COMPONENTS.md
++++ b/docs/GETTING_STARTED_COMPONENTS.md
+@@ -74,7 +74,7 @@ Define configurable properties:
+ 
+ Create visual variants:
+ 
+-- Primary, Secondary, Tertiary
++- Primary, Secondary, Ghost, Danger
+ - Small, Medium, Large
+ - Default, Hover, Active, Disabled
+ 
 diff --git a/frontend/RESKIN_GUIDE.md b/frontend/RESKIN_GUIDE.md
-index aed25d9..7358e6e 100644
+index aed25d9..f07c8cb 100644
 --- a/frontend/RESKIN_GUIDE.md
 +++ b/frontend/RESKIN_GUIDE.md
 @@ -1,6 +1,6 @@
@@ -45,7 +422,7 @@ index aed25d9..7358e6e 100644
  
  In `<style scoped>`, use `@apply` with the same names, or `var(--tc-…)` / `var(--app-…)`. Never use a hex or `rgb()` value.
  
-@@ -44,21 +47,22 @@ In `<style scoped>`, use `@apply` with the same names, or `var(--tc-…)` / `var
+@@ -44,21 +47,23 @@ In `<style scoped>`, use `@apply` with the same names, or `var(--tc-…)` / `var
  | `SpotArt` | An illustration: `name="folder/name"`, `size="xs \| sm \| md \| lg \| xl \| hero"` |
  | `UiCard`, `UiLinkRow` | Link cards with a spot (grids), and compact link rows (shortlists) |
  | `UiPanel` | A bordered container with `title`, `description`, `#actions`, `#footer`; `flush` for tables |
@@ -54,6 +431,7 @@ index aed25d9..7358e6e 100644
  | `UiLink` | Text links; `arrow`, `external` |
  | `UiInput`, `UiTextarea`, `UiSelect`, `UiCheckbox`, `UiSwitch`, `UiSegmented`, `UiRange` | Form controls with label, hint and error built in (`v-model`) |
  | | Options: `hide-label` keeps the label for assistive technology only; `size="sm"` for dense rows (UiInput, UiSelect); UiInput has a `#trailing` slot and `focus()`; UiSelect takes option groups `{ group, options }`; UiSegmented options take `disabled` and `srLabel`; UiTextarea has `#label-aside` |
++| | Inside a `<form>`, UiInput, UiTextarea and UiSelect check their own rules (`required`, `type`, `min`, `pattern` …) when someone leaves the field and on submit, never while typing (`useFieldCheck.js`). Pass `error` for what only the page knows |
  | `UiField` | The label, hint and error frame, for a control the kit doesn't have (slot props `id`, `describedBy`, `invalid`) |
 -| `UiTabs` | Tabs with arrow-key support; panels in slots named after each tab's value |
 +| `UiTabs` | Tabs with arrow-key support, drawn as a segmented control; panels in slots named after each tab's value |
@@ -190,7 +568,7 @@ index 30ce2fa..a4e4a85 100644
  [View Button Guidelines →](./components/buttons.md)
  
 diff --git a/frontend/docs/components/buttons.md b/frontend/docs/components/buttons.md
-index e1f58b4..cef5145 100644
+index e1f58b4..caff601 100644
 --- a/frontend/docs/components/buttons.md
 +++ b/frontend/docs/components/buttons.md
 @@ -1,41 +1,53 @@
@@ -211,7 +589,7 @@ index e1f58b4..cef5145 100644
 +| Danger | Red | The step that deletes or removes for good |
  
 -Use for the main action on a page or in a section.
-+Ghost is called `tertiary` in the published Button component.
++The published Button component uses the same names. Its old name for ghost, `tertiary`, still works.
  
 -### Secondary
 +## Size
@@ -823,7 +1201,7 @@ index 30ce2fa..a4e4a85 100644
  [View Button Guidelines →](./components/buttons.md)
  
 diff --git a/frontend/public/docs/components/buttons.md b/frontend/public/docs/components/buttons.md
-index e1f58b4..cef5145 100644
+index e1f58b4..caff601 100644
 --- a/frontend/public/docs/components/buttons.md
 +++ b/frontend/public/docs/components/buttons.md
 @@ -1,41 +1,53 @@
@@ -844,7 +1222,7 @@ index e1f58b4..cef5145 100644
 +| Danger | Red | The step that deletes or removes for good |
  
 -Use for the main action on a page or in a section.
-+Ghost is called `tertiary` in the published Button component.
++The published Button component uses the same names. Its old name for ghost, `tertiary`, still works.
  
 -### Secondary
 +## Size
@@ -1333,7 +1711,7 @@ index f2a9121..4bd0553 100644
        if (section === 'style' && rule.name === 'inline style') continue;
        if (rule.re.test(line)) {
 diff --git a/frontend/src/components/AdvancedPaletteTools.vue b/frontend/src/components/AdvancedPaletteTools.vue
-index e7f84ac..6d1c4e6 100644
+index e7f84ac..71125ea 100644
 --- a/frontend/src/components/AdvancedPaletteTools.vue
 +++ b/frontend/src/components/AdvancedPaletteTools.vue
 @@ -34,7 +34,7 @@
@@ -1345,6 +1723,15 @@ index e7f84ac..6d1c4e6 100644
              <span class="font-semibold text-ink-strong">{{ semantic.label }}</span>
            </p>
  
+@@ -55,7 +55,7 @@
+                 <p class="text-xs font-code text-ink-strong">{{ semanticSuggestions[semantic.type].hex }}</p>
+                 <p class="text-xs text-ink-secondary">{{ semanticSuggestions[semantic.type].name }}</p>
+               </div>
+-              <UiButton variant="primary" size="sm" label="Add" @click="addSemanticSuggestion(semantic.type)" />
++              <UiButton size="sm" icon="plus" label="Add" @click="addSemanticSuggestion(semantic.type)" />
+             </div>
+             <UiButton variant="ghost" size="sm" icon="refresh-cw" label="Generate another" @click="generateSemanticSuggestion(semantic.type)" />
+           </div>
 diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
 index ab2029a..4c93e66 100644
 --- a/frontend/src/components/Breadcrumbs.vue
@@ -1390,7 +1777,7 @@ index d26d8ea..ed1b467 100644
  /**
   * Warns that a component's versions include breaking changes, lists them,
 diff --git a/frontend/src/components/ComponentPreview.vue b/frontend/src/components/ComponentPreview.vue
-index fa74b60..0cfd40d 100644
+index fa74b60..66f74e1 100644
 --- a/frontend/src/components/ComponentPreview.vue
 +++ b/frontend/src/components/ComponentPreview.vue
 @@ -16,7 +16,7 @@
@@ -1420,7 +1807,13 @@ index fa74b60..0cfd40d 100644
        >
          <option value="">Select an option...</option>
          <option v-for="option in optionList" :key="option" :value="option">{{ option }}</option>
-@@ -157,7 +157,7 @@ const buttonVariantClass = computed(
+@@ -153,11 +153,12 @@ const buttonVariantClass = computed(
+     ({
+       primary: 'preview-button-primary',
+       secondary: 'preview-button-secondary',
+-      tertiary: 'preview-button-tertiary',
++      ghost: 'preview-button-ghost',
++      tertiary: 'preview-button-ghost', // the old name for ghost
        danger: 'preview-button-danger',
      })[componentProps.value.variant] || 'preview-button-primary',
  );
@@ -1429,7 +1822,7 @@ index fa74b60..0cfd40d 100644
  
  const cardVariantClass = computed(
    () => ({ elevated: 'shadow-raised border border-line-faint', outlined: 'border-2 border-line' })[componentProps.value.variant] || 'border border-line',
-@@ -175,21 +175,21 @@ const alertIcon = computed(() => ({ success: 'circle-check', warning: 'triangle-
+@@ -175,21 +176,21 @@ const alertIcon = computed(() => ({ success: 'circle-check', warning: 'triangle-
    @apply text-ink;
  }
  .preview-button {
@@ -1446,8 +1839,9 @@ index fa74b60..0cfd40d 100644
 -  @apply border-2 border-accent bg-surface-raised text-accent-text enabled:hover:bg-accent-subtle;
 +  @apply border-line bg-surface-control text-ink enabled:hover:border-line-strong enabled:hover:bg-fill-hover;
  }
- .preview-button-tertiary {
+-.preview-button-tertiary {
 -  @apply border-transparent bg-transparent text-accent-text enabled:hover:bg-accent-subtle;
++.preview-button-ghost {
 +  @apply border-transparent bg-transparent text-ink-secondary enabled:hover:bg-fill-hover;
  }
  .preview-button-danger {
@@ -1456,7 +1850,7 @@ index fa74b60..0cfd40d 100644
  }
  .preview-card {
    @apply rounded-card p-6 bg-surface-raised;
-@@ -198,7 +198,7 @@ const alertIcon = computed(() => ({ success: 'circle-check', warning: 'triangle-
+@@ -198,7 +199,7 @@ const alertIcon = computed(() => ({ success: 'circle-check', warning: 'triangle-
    @apply block mb-2 text-sm font-medium text-ink;
  }
  .preview-control {
@@ -2398,7 +2792,7 @@ index 306c027..618aae6 100644
    top: v-bind(pickerTop);
    width: v-bind(pickerWidth);
 diff --git a/frontend/src/components/Step2Harmony.vue b/frontend/src/components/Step2Harmony.vue
-index a8dec20..ed7fd6c 100644
+index a8dec20..13eebfc 100644
 --- a/frontend/src/components/Step2Harmony.vue
 +++ b/frontend/src/components/Step2Harmony.vue
 @@ -9,7 +9,7 @@
@@ -2428,12 +2822,14 @@ index a8dec20..ed7fd6c 100644
                  </template>
                </UiCallout>
  
-@@ -74,7 +74,7 @@
+@@ -73,8 +73,8 @@
+                   </p>
  
                    <div class="flex gap-2">
-                     <UiButton size="sm" icon="x" class="flex-1 justify-center" @click="dismissIssue(index)">Dismiss</UiButton>
+-                    <UiButton size="sm" icon="x" class="flex-1 justify-center" @click="dismissIssue(index)">Dismiss</UiButton>
 -                    <UiButton variant="primary" size="sm" class="flex-1 justify-center" @click="applyFix(item.color, item.fixes[0])">Apply</UiButton>
-+                    <UiButton icon="check" variant="primary" size="sm" class="flex-1 justify-center" @click="applyFix(item.color, item.fixes[0])">Apply</UiButton>
++                    <UiButton size="sm" variant="ghost" icon="x" class="flex-1 justify-center" @click="dismissIssue(index)">Dismiss</UiButton>
++                    <UiButton icon="check" size="sm" class="flex-1 justify-center" @click="applyFix(item.color, item.fixes[0])">Apply</UiButton>
                    </div>
                  </li>
                </ul>
@@ -2456,7 +2852,7 @@ index a8dec20..ed7fd6c 100644
            </h4>
            <div class="space-y-4 mb-4">
 diff --git a/frontend/src/components/Step3Contrast.vue b/frontend/src/components/Step3Contrast.vue
-index 4b2c461..a190acb 100644
+index 4b2c461..a6f5667 100644
 --- a/frontend/src/components/Step3Contrast.vue
 +++ b/frontend/src/components/Step3Contrast.vue
 @@ -9,7 +9,7 @@
@@ -2519,6 +2915,15 @@ index 4b2c461..a190acb 100644
              <span class="block text-sm">{{ card.label }}</span>
            </button>
          </div>
+@@ -114,7 +114,7 @@
+           heading-tag="h3"
+         >
+           <template #actions>
+-            <UiButton variant="primary" size="sm" icon="refresh-cw" :loading="loadingStrategic" @click="loadStrategicSuggestions">Refresh suggestions</UiButton>
++            <UiButton size="sm" icon="refresh-cw" :loading="loadingStrategic" @click="loadStrategicSuggestions">Refresh suggestions</UiButton>
+           </template>
+ 
+           <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 @@ -137,7 +137,7 @@
                  <div class="flex-1 min-w-0">
                    <div class="font-code text-sm font-semibold text-ink-strong mb-1">{{ suggestion.hex }}</div>
@@ -2528,15 +2933,19 @@ index 4b2c461..a190acb 100644
                      Fixes {{ suggestion.pairsFixed }} pair{{ suggestion.pairsFixed !== 1 ? 's' : '' }}
                    </div>
                    <div v-if="suggestion.replaceColor" class="text-xs text-info font-medium mt-1">Keeps palette size the same</div>
-@@ -157,7 +157,7 @@
+@@ -157,10 +157,10 @@
                  </ul>
                </div>
  
 -              <UiButton v-if="suggestion.replaceColor" variant="primary" size="sm" class="w-full justify-center" @click="applyReplacement(suggestion.replaceColor, suggestion.hex)">
-+              <UiButton icon="replace" v-if="suggestion.replaceColor" variant="primary" size="sm" class="w-full justify-center" @click="applyReplacement(suggestion.replaceColor, suggestion.hex)">
++              <UiButton icon="replace" v-if="suggestion.replaceColor" size="sm" class="w-full justify-center" @click="applyReplacement(suggestion.replaceColor, suggestion.hex)">
                  Replace color
                </UiButton>
-               <UiButton v-else variant="primary" size="sm" icon="plus" class="w-full justify-center" @click="applyStrategicColor(suggestion.hex)">
+-              <UiButton v-else variant="primary" size="sm" icon="plus" class="w-full justify-center" @click="applyStrategicColor(suggestion.hex)">
++              <UiButton v-else size="sm" icon="plus" class="w-full justify-center" @click="applyStrategicColor(suggestion.hex)">
+                 Add to palette
+               </UiButton>
+             </li>
 @@ -203,9 +203,9 @@
                      <div class="flex items-center justify-between gap-2">
                        <span class="text-sm font-medium">Sample Text</span>
@@ -2561,16 +2970,16 @@ index 4b2c461..a190acb 100644
                    </div>
                    <div v-if="result.passesAALarge || result.passesAAALarge" class="text-xs text-ink-muted mt-1">
                      <span v-if="result.passesAALarge">Large text OK</span>
-@@ -231,7 +231,7 @@
+@@ -231,15 +231,14 @@
                </td>
                <td class="whitespace-nowrap">
                  <div v-if="!result.passesAA" class="flex flex-col gap-2">
 -                  <UiButton
 +                  <UiButton icon="sparkles"
                      v-if="!suggestionsLoading[suggestionKey(result)]"
-                     variant="primary"
+-                    variant="primary"
                      size="sm"
-@@ -239,7 +239,7 @@
+                     @click="getContrastSuggestion(result)"
                    >
                      Get fix
                    </UiButton>
@@ -2579,16 +2988,17 @@ index 4b2c461..a190acb 100644
                    <div v-if="contrastSuggestions[suggestionKey(result)]" class="mt-2 p-3 rounded-control border border-line-faint bg-surface-sunken min-w-48 whitespace-normal">
                      <p class="text-xs text-ink mb-3 font-medium">{{ contrastSuggestions[suggestionKey(result)].description }}</p>
                      <div
-@@ -252,7 +252,7 @@
+@@ -252,8 +251,7 @@
                            <div class="text-xs font-code text-ink break-all">{{ contrastSuggestions[suggestionKey(result)][`${fix}Fix`] }}</div>
                            <div class="text-xs text-ink-muted">Add to palette</div>
                          </div>
 -                        <UiButton
+-                          variant="primary"
 +                        <UiButton icon="plus"
-                           variant="primary"
                            size="sm"
                            :aria-label="`Add ${contrastSuggestions[suggestionKey(result)][`${fix}Fix`]} to palette`"
-@@ -290,7 +290,7 @@
+                           @click.stop="applyContrastFix(result[fix], contrastSuggestions[suggestionKey(result)][`${fix}Fix`])"
+@@ -290,7 +288,7 @@
  import { ref, computed, watch, onMounted } from 'vue';
  import apiClient from '../services/api.js';
  import InlineNotice from './InlineNotice.vue';
@@ -2951,7 +3361,7 @@ index 5af1d0f..d15f987 100644
  
  /**
 diff --git a/frontend/src/components/admin/CreateUserDialog.vue b/frontend/src/components/admin/CreateUserDialog.vue
-index 19bc68c..eab3e18 100644
+index 19bc68c..4fa2d52 100644
 --- a/frontend/src/components/admin/CreateUserDialog.vue
 +++ b/frontend/src/components/admin/CreateUserDialog.vue
 @@ -4,6 +4,7 @@
@@ -2962,7 +3372,21 @@ index 19bc68c..eab3e18 100644
      :max-width="620"
      @update:model-value="close"
    >
-@@ -57,10 +58,10 @@
+@@ -41,7 +42,12 @@
+         :error="errors.name"
+       />
+ 
+-      <TemporaryPasswordField v-model="password" :error="errors.password" />
++      <TemporaryPasswordField
++        v-model="password"
++        :error="errors.password"
++        @update:model-value="errors.password = ''"
++        @leave="errors.password = passwordProblem(password) ?? ''"
++      />
+ 
+       <fieldset v-if="canAssignRoles" class="flex flex-col gap-2">
+         <legend class="mb-2 text-sm font-medium text-ink">Initial roles</legend>
+@@ -57,10 +63,10 @@
      </form>
  
      <template #actions>
@@ -3037,7 +3461,7 @@ index 37213c8..482c095 100644
  const LABELS = [
    { key: 'elasticsearch', label: 'Elasticsearch', feature: 'Storage for everything' },
 diff --git a/frontend/src/components/admin/ResetPasswordDialog.vue b/frontend/src/components/admin/ResetPasswordDialog.vue
-index 459868a..1b9fbdf 100644
+index 459868a..73a36b9 100644
 --- a/frontend/src/components/admin/ResetPasswordDialog.vue
 +++ b/frontend/src/components/admin/ResetPasswordDialog.vue
 @@ -4,6 +4,7 @@
@@ -3048,7 +3472,17 @@ index 459868a..1b9fbdf 100644
      :max-width="560"
      @update:model-value="close"
    >
-@@ -24,10 +25,10 @@
+@@ -20,14 +21,19 @@
+         password at their next sign-in.
+       </p>
+       <InlineNotice :notice="generalError ? { type: 'error', message: generalError } : null" @dismiss="generalError = ''" />
+-      <TemporaryPasswordField v-model="password" :error="passwordError" />
++      <TemporaryPasswordField
++        v-model="password"
++        :error="passwordError"
++        @update:model-value="passwordError = ''"
++        @leave="passwordError = passwordProblem(password) ?? ''"
++      />
      </form>
  
      <template #actions>
@@ -3081,10 +3515,27 @@ index 203d4d0..6d22189 100644
  /** A user's status ('active' | 'disabled') as a chip with text and an icon, not colour alone. */
  defineProps({
 diff --git a/frontend/src/components/admin/TemporaryPasswordField.vue b/frontend/src/components/admin/TemporaryPasswordField.vue
-index 99c1db8..ee2fb5c 100644
+index 99c1db8..15189c5 100644
 --- a/frontend/src/components/admin/TemporaryPasswordField.vue
 +++ b/frontend/src/components/admin/TemporaryPasswordField.vue
-@@ -74,7 +74,7 @@ const copy = async () => {
+@@ -13,6 +13,7 @@
+           :aria-describedby="describedBy"
+           class="temp-password-input"
+           @input="emit('update:modelValue', $event.target.value)"
++          @change="emit('leave')"
+         />
+         <UiButton
+           class="temp-password-toggle"
+@@ -47,7 +48,7 @@ const props = defineProps({
+   readonly: { type: Boolean, default: false },
+ });
+ 
+-const emit = defineEmits(['update:modelValue']);
++const emit = defineEmits(['update:modelValue', 'leave']);
+ 
+ const visible = ref(false);
+ const copyStatus = ref('');
+@@ -74,7 +75,7 @@ const copy = async () => {
  
  <style scoped>
  .temp-password-input {
@@ -3094,7 +3545,7 @@ index 99c1db8..ee2fb5c 100644
  }
  .temp-password-input[aria-invalid='true'] {
 diff --git a/frontend/src/components/admin/UserDetailDialog.vue b/frontend/src/components/admin/UserDetailDialog.vue
-index 5e3a9a9..572a543 100644
+index 5e3a9a9..10f6220 100644
 --- a/frontend/src/components/admin/UserDetailDialog.vue
 +++ b/frontend/src/components/admin/UserDetailDialog.vue
 @@ -18,7 +18,7 @@
@@ -3106,7 +3557,14 @@ index 5e3a9a9..572a543 100644
              </dd>
            </div>
            <div>
-@@ -47,7 +47,7 @@
+@@ -41,13 +41,14 @@
+               :id="`${uid}-name`"
+               v-model="nameDraft"
+               label="Name"
++              required
+               maxlength="200"
+               autocomplete="off"
+               :disabled="!canManageUsers"
                :error="nameError"
              />
            </div>
@@ -3115,7 +3573,7 @@ index 5e3a9a9..572a543 100644
              v-if="canManageUsers"
              type="submit"
              variant="primary"
-@@ -60,7 +60,7 @@
+@@ -60,7 +61,7 @@
  
          <div v-if="canManageUsers" class="mt-4 flex flex-wrap gap-3">
            <UiButton
@@ -3124,7 +3582,7 @@ index 5e3a9a9..572a543 100644
              :icon="current.status === 'active' ? 'ban' : 'circle-check'"
              :disabled="isSelf && current.status === 'active'"
              :aria-describedby="isSelf ? `${uid}-self-hint` : undefined"
-@@ -114,7 +114,7 @@
+@@ -114,7 +115,7 @@
                :disabled="!assignableRoles.length"
              />
            </div>
@@ -3133,7 +3591,7 @@ index 5e3a9a9..572a543 100644
              {{ assigning ? 'Adding…' : 'Add role' }}
            </UiButton>
          </form>
-@@ -131,7 +131,7 @@
+@@ -131,7 +132,7 @@
          <UiCallout v-else-if="workspaces.state === 'error'" tone="danger">
            {{ workspaces.error }}
            <template #actions>
@@ -3142,7 +3600,7 @@ index 5e3a9a9..572a543 100644
            </template>
          </UiCallout>
          <p v-else-if="!workspaces.items.length" class="text-ink-muted">Not a member of any workspace.</p>
-@@ -145,7 +145,7 @@
+@@ -145,7 +146,7 @@
                <AppIcon name="folder" class="text-base" />
                <span class="truncate">{{ ws.name }}</span>
              </router-link>
@@ -3151,7 +3609,7 @@ index 5e3a9a9..572a543 100644
            </li>
          </ul>
          <p class="mt-2 text-xs text-ink-muted">Memberships are managed on each workspace's page.</p>
-@@ -153,7 +153,7 @@
+@@ -153,7 +154,7 @@
      </div>
  
      <template #actions>
@@ -3160,7 +3618,7 @@ index 5e3a9a9..572a543 100644
      </template>
    </AdminDialog>
  
-@@ -182,7 +182,7 @@ import StatusBadge from './StatusBadge.vue';
+@@ -182,7 +183,7 @@ import StatusBadge from './StatusBadge.vue';
  import InlineNotice from '../InlineNotice.vue';
  import UiButton from '../ui/UiButton.vue';
  import UiCallout from '../ui/UiCallout.vue';
@@ -3169,7 +3627,7 @@ index 5e3a9a9..572a543 100644
  import UiInput from '../ui/UiInput.vue';
  import UiSelect from '../ui/UiSelect.vue';
  import { useNotice } from '../../composables/useNotice.js';
-@@ -392,7 +392,7 @@ const onPasswordReset = () => {
+@@ -392,7 +393,7 @@ const onPasswordReset = () => {
    @apply flex items-center justify-between gap-3 rounded-tile border border-solid border-line p-3;
  }
  .detail-link {
@@ -3252,7 +3710,7 @@ index cbe8003..897092c 100644
  
  /** Recent deliveries to email, Slack, Teams and webhooks, as recorded by the server */
 diff --git a/frontend/src/components/feedback/ComponentRequests.vue b/frontend/src/components/feedback/ComponentRequests.vue
-index 8c9f6a6..ab7f0a5 100644
+index 8c9f6a6..18c8e58 100644
 --- a/frontend/src/components/feedback/ComponentRequests.vue
 +++ b/frontend/src/components/feedback/ComponentRequests.vue
 @@ -7,7 +7,7 @@
@@ -3329,13 +3787,13 @@ index 8c9f6a6..ab7f0a5 100644
                </span>
                <span v-if="step.done" class="text-xs text-success">Approved</span>
 -              <UiButton v-else-if="step.canAct" variant="primary" size="sm" @click="approve(step.stage)">{{ step.action }}</UiButton>
-+              <UiButton v-else-if="step.canAct" variant="primary" icon="check" size="sm" @click="approve(step.stage)">{{ step.action }}</UiButton>
++              <UiButton v-else-if="step.canAct" icon="check" size="sm" @click="approve(step.stage)">{{ step.action }}</UiButton>
              </li>
            </ul>
  
            <div class="flex flex-wrap gap-2">
 -            <UiButton v-for="action in statusActions" :key="action.status" variant="primary" size="sm" @click="transition(action.status)">
-+            <UiButton v-for="action in statusActions" :key="action.status" variant="primary" icon="check" size="sm" @click="transition(action.status)">
++            <UiButton v-for="action in statusActions" :key="action.status" icon="check" size="sm" @click="transition(action.status)">
                {{ action.label }}
              </UiButton>
 -            <UiButton v-if="canReject" variant="danger" size="sm" @click="rejectOpen = true">Reject</UiButton>
@@ -3343,6 +3801,15 @@ index 8c9f6a6..ab7f0a5 100644
            </div>
  
            <div class="grid gap-4 sm:grid-cols-2">
+@@ -177,7 +177,7 @@
+               :options="componentOptions"
+             />
+             <div class="flex flex-wrap gap-2">
+-              <UiButton v-if="canPromote" size="sm" variant="primary" icon="rocket" :disabled="!componentChoice" @click="linkComponent('promote')">
++              <UiButton v-if="canPromote" size="sm" icon="rocket" :disabled="!componentChoice" @click="linkComponent('promote')">
+                 Promote to system
+               </UiButton>
+               <UiButton size="sm" icon="link" :disabled="!componentChoice" @click="linkComponent('link-component')">Link component</UiButton>
 @@ -212,7 +212,7 @@
        <UiTextarea v-model="rejectReason" label="Reason for rejection" required :rows="4" placeholder="Why is this request being rejected?" />
        <template #footer>
@@ -3528,7 +3995,7 @@ index 0afcfdc..23999cf 100644
    </UiDialog>
  </template>
 diff --git a/frontend/src/components/review-ui/CommentsSidebar.vue b/frontend/src/components/review-ui/CommentsSidebar.vue
-index 5fc246f..7e59b5e 100644
+index 5fc246f..90cd0c8 100644
 --- a/frontend/src/components/review-ui/CommentsSidebar.vue
 +++ b/frontend/src/components/review-ui/CommentsSidebar.vue
 @@ -13,7 +13,7 @@
@@ -3545,7 +4012,7 @@ index 5fc246f..7e59b5e 100644
                <div class="flex justify-end gap-2">
                  <UiButton size="sm" variant="ghost" @click="cancelReply">Cancel</UiButton>
 -                <UiButton size="sm" variant="primary" type="submit" :disabled="!replyText.trim()">Reply</UiButton>
-+                <UiButton icon="reply" size="sm" variant="primary" type="submit" :disabled="!replyText.trim()">Reply</UiButton>
++                <UiButton icon="reply" size="sm" type="submit" :disabled="!replyText.trim()">Reply</UiButton>
                </div>
              </form>
  
@@ -4401,10 +4868,47 @@ index 775f9d4..8d4c100 100644
  .ui-drop-file-name {
    @apply truncate text-sm font-medium text-ink-strong;
 diff --git a/frontend/src/components/ui/UiInput.vue b/frontend/src/components/ui/UiInput.vue
-index 1c63c85..5724206 100644
+index 1c63c85..5d85493 100644
 --- a/frontend/src/components/ui/UiInput.vue
 +++ b/frontend/src/components/ui/UiInput.vue
-@@ -67,17 +67,17 @@ const onInput = (event) => {
+@@ -1,5 +1,5 @@
+ <template>
+-  <UiField :label="label" :hint="hint" :error="error" :required="required" :id="id" :hide-label="hideLabel" :width="width" v-slot="{ id: controlId, describedBy, invalid }">
++  <UiField :label="label" :hint="hint" :error="shownError" :required="required" :id="id" :hide-label="hideLabel" :width="width" v-slot="{ id: controlId, describedBy, invalid }">
+     <div class="ui-input-wrap">
+       <AppIcon :name="icon" v-if="icon" class="ui-input-icon" />
+       <input
+@@ -14,6 +14,8 @@
+         class="ui-control ui-input"
+         :class="[`ui-input-${size}`, { 'ui-input-color': type === 'color', 'ui-input-has-icon': icon, 'ui-input-has-trailing': $slots.trailing, 'font-code': mono }]"
+         @input="onInput"
++        @blur="onBlur"
++        @invalid="onInvalid"
+       />
+       <span v-if="suffix" class="ui-input-suffix">{{ suffix }}</span>
+       <!-- A control inside the field's end, e.g. a show-password UiButton (size="sm", icon-only) -->
+@@ -25,6 +27,7 @@
+ <script setup>
+ import { ref } from 'vue';
+ import UiField from './UiField.vue';
++import { useFieldCheck } from './useFieldCheck.js';
+ 
+ /** A text, number, email, url, search, password, date or colour input with its label. Other attributes (min, max, step, placeholder…) pass through. */
+ defineOptions({ inheritAttrs: false });
+@@ -55,10 +58,12 @@ const input = ref(null);
+ defineExpose({ focus: () => input.value?.focus(), select: () => input.value?.select() });
+ 
+ const emit = defineEmits(['update:modelValue']);
++const { error: shownError, onBlur, onEdit, onInvalid } = useFieldCheck(props);
+ 
+ const onInput = (event) => {
+   const { value, valueAsNumber } = event.target;
+   emit('update:modelValue', props.type === 'number' && value !== '' && !Number.isNaN(valueAsNumber) ? valueAsNumber : value);
++  onEdit(event);
+ };
+ </script>
+ 
+@@ -67,17 +72,17 @@ const onInput = (event) => {
    @apply relative flex items-center;
  }
  .ui-input {
@@ -4425,7 +4929,7 @@ index 1c63c85..5724206 100644
  }
  .ui-input.ui-input-has-trailing {
    @apply pr-12;
-@@ -85,7 +85,7 @@ const onInput = (event) => {
+@@ -85,7 +90,7 @@ const onInput = (event) => {
  /* A colour input is all swatch: a text field's side padding left a sliver of
     colour in narrow columns. At least a square the height of the field. */
  .ui-input.ui-input-color {
@@ -4434,7 +4938,7 @@ index 1c63c85..5724206 100644
  }
  .ui-input.ui-input-sm.ui-input-color {
    @apply min-w-8 p-0.5;
-@@ -103,13 +103,13 @@ const onInput = (event) => {
+@@ -103,13 +108,13 @@ const onInput = (event) => {
    @apply absolute right-1.5 flex items-center;
  }
  .ui-input-icon {
@@ -4698,10 +5202,50 @@ index 56bbe6e..1dc82a0 100644
  }
  </style>
 diff --git a/frontend/src/components/ui/UiSelect.vue b/frontend/src/components/ui/UiSelect.vue
-index 22f2141..9771458 100644
+index 22f2141..339dd60 100644
 --- a/frontend/src/components/ui/UiSelect.vue
 +++ b/frontend/src/components/ui/UiSelect.vue
-@@ -75,17 +75,17 @@ const onChange = (event) => {
+@@ -1,5 +1,5 @@
+ <template>
+-  <UiField :label="label" :hint="hint" :error="error" :required="required" :id="id" :hide-label="hideLabel" :width="width" v-slot="{ id: controlId, describedBy, invalid }">
++  <UiField :label="label" :hint="hint" :error="shownError" :required="required" :id="id" :hide-label="hideLabel" :width="width" v-slot="{ id: controlId, describedBy, invalid }">
+     <div class="ui-select-wrap">
+       <select
+         :id="controlId"
+@@ -11,6 +11,8 @@
+         class="ui-select"
+         :class="`ui-select-${size}`"
+         @change="onChange"
++        @blur="onBlur"
++        @invalid="onInvalid"
+       >
+         <option v-if="placeholder" value="" disabled>{{ placeholder }}</option>
+         <template v-for="entry in entries" :key="entry.key">
+@@ -28,6 +30,7 @@
+ <script setup>
+ import { computed } from 'vue';
+ import UiField from './UiField.vue';
++import { useFieldCheck } from './useFieldCheck.js';
+ 
+ /**
+  * A native select with its label. `options` are strings, { value, label, disabled },
+@@ -51,6 +54,7 @@ const props = defineProps({
+ });
+ 
+ const emit = defineEmits(['update:modelValue']);
++const { error: shownError, onBlur, onEdit, onInvalid } = useFieldCheck(props);
+ 
+ const toOption = (o) => (typeof o === 'object' ? o : { value: o, label: String(o) });
+ const entries = computed(() =>
+@@ -67,6 +71,7 @@ const onChange = (event) => {
+   // Hand back the option's own value (number, boolean), not the DOM's string
+   const option = flat.value[event.target.selectedIndex - (props.placeholder ? 1 : 0)];
+   emit('update:modelValue', option ? option.value : event.target.value);
++  onEdit(event);
+ };
+ </script>
+ 
+@@ -75,17 +80,17 @@ const onChange = (event) => {
    @apply relative;
  }
  .ui-select {
@@ -4860,10 +5404,54 @@ index be44c02..cafe825 100644
  }
  </style>
 diff --git a/frontend/src/components/ui/UiTextarea.vue b/frontend/src/components/ui/UiTextarea.vue
-index a5d7266..11e7b13 100644
+index a5d7266..194ada5 100644
 --- a/frontend/src/components/ui/UiTextarea.vue
 +++ b/frontend/src/components/ui/UiTextarea.vue
-@@ -41,7 +41,7 @@ defineEmits(['update:modelValue']);
+@@ -1,5 +1,5 @@
+ <template>
+-  <UiField :label="label" :hint="hint" :error="error" :required="required" :id="id" :hide-label="hideLabel">
++  <UiField :label="label" :hint="hint" :error="shownError" :required="required" :id="id" :hide-label="hideLabel">
+     <template v-if="$slots['label-aside']" #label-aside><slot name="label-aside" /></template>
+     <template #default="{ id: controlId, describedBy, invalid }">
+     <textarea
+@@ -12,7 +12,9 @@
+       :aria-invalid="invalid || undefined"
+       class="ui-textarea"
+       :class="{ 'font-code': mono }"
+-      @input="$emit('update:modelValue', $event.target.value)"
++      @input="onInput"
++      @blur="onBlur"
++      @invalid="onInvalid"
+     ></textarea>
+     </template>
+   </UiField>
+@@ -20,11 +22,12 @@
+ 
+ <script setup>
+ import UiField from './UiField.vue';
++import { useFieldCheck } from './useFieldCheck.js';
+ 
+ /** A multi-line text field with its label; `mono` for code and markup; `#label-aside` puts a control (a Copy button) beside the label */
+ defineOptions({ inheritAttrs: false });
+ 
+-defineProps({
++const props = defineProps({
+   modelValue: { type: String, default: '' },
+   label: { type: String, default: '' },
+   hint: { type: String, default: '' },
+@@ -36,12 +39,18 @@ defineProps({
+   hideLabel: { type: Boolean, default: false },
+ });
+ 
+-defineEmits(['update:modelValue']);
++const emit = defineEmits(['update:modelValue']);
++const { error: shownError, onBlur, onEdit, onInvalid } = useFieldCheck(props);
++
++const onInput = (event) => {
++  emit('update:modelValue', event.target.value);
++  onEdit(event);
++};
+ </script>
  
  <style scoped>
  .ui-textarea {
@@ -4947,6 +5535,122 @@ index 2b073e4..6c96829 100644
  export { default as UiRadioChoices } from './UiRadioChoices.vue';
  export { default as UiRange } from './UiRange.vue';
  export { default as UiSegmented } from './UiSegmented.vue';
+diff --git a/frontend/src/components/ui/useFieldCheck.js b/frontend/src/components/ui/useFieldCheck.js
+new file mode 100644
+index 0000000..2a93b23
+--- /dev/null
++++ b/frontend/src/components/ui/useFieldCheck.js
+@@ -0,0 +1,110 @@
++import { computed, onBeforeUnmount, ref, watch } from 'vue';
++
++/**
++ * Checks a form field when you leave it and when the form is submitted, never
++ * while you type, and clears the message as soon as the value is right.
++ * UiInput, UiSelect and UiTextarea use it, so every form in the app follows the
++ * same rule. It reads the field's own rules (required, type, min, max, pattern …).
++ * A field outside a <form> isn't checked. The page's `error` is shown first; in
++ * a `novalidate` form, where the page checks on submit, it goes once the value
++ * is edited and comes back if the next submit still finds it.
++ */
++const startsLower = (text) => (/^[A-Z][a-z]/.test(text) ? text[0].toLowerCase() + text.slice(1) : text);
++
++/** "Workspace name" → "Enter the workspace name."; a long or question-like label gets the general message */
++const missingMessage = (el, label) => {
++  const choose = el.tagName === 'SELECT';
++  const name = label.replace(/\s*\(.*\)\s*$/, '').trim();
++  if (!name || name.length > 40 || /[?|]/.test(name)) return choose ? 'Choose an option.' : 'Enter a value.';
++  return `${choose ? 'Choose' : 'Enter'} the ${startsLower(name)}.`;
++};
++
++/** What's wrong with a field and how to put it right, or '' */
++export function fieldProblem(el, label = '', hint = '') {
++  const v = el?.validity;
++  if (!v || v.valid || !el.willValidate) return '';
++  if (v.badInput) return el.type === 'number' ? 'Enter a number.' : 'Enter a full date or time.';
++  if (v.valueMissing) return missingMessage(el, label);
++  if (v.typeMismatch) return el.type === 'email' ? 'Enter an email address like name@example.com.' : 'Enter a full address, starting with https://.';
++  if (v.rangeUnderflow) return `Enter ${el.min} or ${el.type === 'number' ? 'more' : 'later'}.`;
++  if (v.rangeOverflow) return `Enter ${el.max} or ${el.type === 'number' ? 'less' : 'earlier'}.`;
++  if (v.stepMismatch) return !el.step || el.step === '1' ? 'Enter a whole number.' : `Use steps of ${el.step}.`;
++  if (v.tooShort) return `Use at least ${el.minLength} characters.`;
++  if (v.patternMismatch) return el.title || hint || 'Check the format of this value.';
++  return el.validationMessage;
++}
++
++export function useFieldCheck(props) {
++  const own = ref('');
++  const edited = ref(false);
++  let form = null;
++  let stopWaiting = null;
++
++  const error = computed(() => (edited.value ? '' : props.error) || own.value);
++  watch(() => props.error, () => (edited.value = false));
++
++  // A new submit asks the page again, so whatever it says now counts
++  const onSubmit = () => (edited.value = false);
++  const follow = (el) => {
++    if (form || !el.form) return;
++    form = el.form;
++    form.addEventListener('submit', onSubmit, true);
++    form.addEventListener('reset', clear);
++  };
++  function clear() {
++    own.value = '';
++  }
++
++  const check = (el) => {
++    const dialog = el.closest('dialog');
++    if (!el.isConnected || (dialog && !dialog.open)) return clear();
++    own.value = fieldProblem(el, props.label, props.hint);
++  };
++
++  const onBlur = (event) => {
++    const el = event.target;
++    if (!el.form) return;
++    follow(el);
++    stopWaiting?.();
++    // Going to a button: a new message would move the button before the click
++    // lands on it, so wait until the press is over. Cancel then shows nothing.
++    if (!event.relatedTarget?.closest?.('button, a')) return check(el);
++    const later = () => {
++      stopWaiting();
++      setTimeout(() => check(el));
++    };
++    const events = ['pointerup', 'pointercancel', 'keyup'];
++    stopWaiting = () => {
++      events.forEach((name) => document.removeEventListener(name, later, true));
++      stopWaiting = null;
++    };
++    events.forEach((name) => document.addEventListener(name, later, true));
++  };
++
++  /** Call when the value changes: clears a message that no longer applies, never adds one */
++  const onEdit = (event) => {
++    const el = event.target;
++    if (!el.form) return;
++    follow(el);
++    if (props.error && el.form.noValidate) edited.value = true;
++    if (own.value) own.value = fieldProblem(el, props.label, props.hint);
++  };
++
++  /** The browser found this field invalid on submit: say so under the field instead of in its own bubble */
++  const onInvalid = (event) => {
++    const el = event.target;
++    event.preventDefault();
++    follow(el);
++    own.value = fieldProblem(el, props.label, props.hint);
++    const first = Array.from(el.form?.elements ?? []).find((field) => field.willValidate && !field.validity.valid);
++    if (first === el) el.focus();
++  };
++
++  onBeforeUnmount(() => {
++    stopWaiting?.();
++    form?.removeEventListener('submit', onSubmit, true);
++    form?.removeEventListener('reset', clear);
++  });
++
++  return { error, onBlur, onEdit, onInvalid };
++}
 diff --git a/frontend/src/components/visual-regression/VrBaselines.vue b/frontend/src/components/visual-regression/VrBaselines.vue
 index 1c9d80c..333e109 100644
 --- a/frontend/src/components/visual-regression/VrBaselines.vue
@@ -5009,7 +5713,7 @@ index d00197c..3425c3e 100644
  import apiClient from '../../services/api.js';
  import { vrErrorMessage } from './vrApi.js';
 diff --git a/frontend/src/components/visual-regression/VrNotificationSettings.vue b/frontend/src/components/visual-regression/VrNotificationSettings.vue
-index aa170da..9fb2bf2 100644
+index aa170da..e073bd7 100644
 --- a/frontend/src/components/visual-regression/VrNotificationSettings.vue
 +++ b/frontend/src/components/visual-regression/VrNotificationSettings.vue
 @@ -5,7 +5,7 @@
@@ -5035,7 +5739,7 @@ index aa170da..9fb2bf2 100644
                width="grow"
              />
 -            <UiButton type="submit" size="sm" variant="primary" :loading="busy === channel.value" :disabled="!drafts[channel.value].trim()">
-+            <UiButton icon="save" type="submit" size="sm" variant="primary" :loading="busy === channel.value" :disabled="!drafts[channel.value].trim()">
++            <UiButton icon="save" type="submit" size="sm" :loading="busy === channel.value" :disabled="!drafts[channel.value].trim()">
                Save
              </UiButton>
              <UiButton
@@ -5233,7 +5937,7 @@ index a63d062..643553f 100644
    </WorkspaceModal>
  </template>
 diff --git a/frontend/src/components/workspaces/WorkspaceMembersPanel.vue b/frontend/src/components/workspaces/WorkspaceMembersPanel.vue
-index 0b1bd4d..468c68d 100644
+index 0b1bd4d..de6cb90 100644
 --- a/frontend/src/components/workspaces/WorkspaceMembersPanel.vue
 +++ b/frontend/src/components/workspaces/WorkspaceMembersPanel.vue
 @@ -20,7 +20,7 @@
@@ -5245,7 +5949,15 @@ index 0b1bd4d..468c68d 100644
                <span>Added {{ formatDate(member.addedAt) }}<template v-if="member.addedBy?.name"> by {{ member.addedBy.name }}</template></span>
              </p>
            </div>
-@@ -59,7 +59,7 @@
+@@ -39,7 +39,6 @@
+             </div>
+             <UiButton
+               v-if="roleChanged(member)"
+-              variant="primary"
+               size="sm"
+               icon="save"
+               :loading="savingRole === member.userId"
+@@ -59,7 +58,7 @@
            />
            <UiButton
              v-if="canRemove(member)"
@@ -5254,7 +5966,7 @@ index 0b1bd4d..468c68d 100644
              size="sm"
              :icon="member.userId === currentUserId ? 'log-out' : 'trash-2'"
              icon-only
-@@ -86,7 +86,7 @@
+@@ -86,7 +85,7 @@
        </form>
        <template #footer>
          <UiButton :disabled="add.saving" @click="add.open = false">Cancel</UiButton>
@@ -5263,7 +5975,7 @@ index 0b1bd4d..468c68d 100644
            {{ add.saving ? 'Adding…' : 'Add member' }}
          </UiButton>
        </template>
-@@ -99,7 +99,7 @@
+@@ -99,7 +98,7 @@
  <script setup>
  import { computed, reactive, ref, useId } from 'vue';
  import InlineNotice from '../InlineNotice.vue';
@@ -5400,7 +6112,7 @@ index 5a57322..4b75517 100644
    };
  
 diff --git a/frontend/src/data/componentButtonExamples.js b/frontend/src/data/componentButtonExamples.js
-index 6c218c9..43df97f 100644
+index 6c218c9..1f25cdc 100644
 --- a/frontend/src/data/componentButtonExamples.js
 +++ b/frontend/src/data/componentButtonExamples.js
 @@ -1,13 +1,13 @@
@@ -5580,9 +6292,12 @@ index 6c218c9..43df97f 100644
    :disabled="!isFormValid"
  >
    Save
-@@ -181,17 +178,17 @@ export const bestPractices = [
+@@ -179,19 +176,19 @@ export const bestPractices = [
+   {
+     title: 'Use appropriate variants',
      description:
-       "Choose the right variant based on the action's importance. Use primary for main actions, secondary for secondary actions, and tertiary for less important actions.",
+-      "Choose the right variant based on the action's importance. Use primary for main actions, secondary for secondary actions, and tertiary for less important actions.",
++      "Choose the right variant based on the action's importance. Use primary for main actions, secondary for secondary actions, and ghost for less important actions.",
      code: `<!-- Good: Primary for main action -->
 -<button class="px-6 py-3 bg-indigo-600 text-white rounded-lg">
 +<button class="h-8 px-3 text-base bg-action text-ink-on-action rounded-control">
@@ -5595,8 +6310,9 @@ index 6c218c9..43df97f 100644
    Cancel
  </button>
  
- <!-- Good: Tertiary for less important actions -->
+-<!-- Good: Tertiary for less important actions -->
 -<button class="px-6 py-3 text-indigo-600 rounded-lg hover:bg-indigo-50">
++<!-- Good: Ghost for less important actions -->
 +<button class="h-8 px-3 text-base text-ink-secondary rounded-control hover:bg-fill-hover">
    Learn More
  </button>`,
@@ -5716,6 +6432,19 @@ index 38222e8..b0236ac 100644
  import './style.css';
  import './styles/tokens.css';
  import { checkFeatureFlagGuard } from './router/featureFlagGuards';
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 36ee79f..41c796a 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -23,7 +23,7 @@ export const PAGES = {
+   '/getting-started/adopt': { title: 'Adopt', description: 'Learn how to successfully adopt the design system in your organization', category: 'Getting started', icon: 'trending-up', tags: ['adopt', 'adoption', 'implementation', 'onboarding', 'rollout'] },
+   '/getting-started/improving-ux-through-acquisition': { title: 'Improving UX through acquisition', description: 'Learn how design system adoption and user acquisition strategies work together to create exceptional user experiences', category: 'Getting started', icon: 'lightbulb', tags: ['ux', 'acquisition', 'user-experience', 'strategy', 'growth', 'adoption'] },
+   '/research': { title: 'HCD', description: 'Explore journey maps, user personas, HCD reports, and other human-centered design research artifacts', category: 'HCD', icon: 'notebook-tabs', tags: ['research', 'personas', 'journey-maps', 'hcd', 'user-studies'] },
+-  '/components/buttons': { title: 'Button', description: 'Primary, secondary, and tertiary button variants with different sizes and states', category: 'Components', icon: 'rectangle-horizontal', tags: ['interactive', 'form', 'action'] },
++  '/components/buttons': { title: 'Button', description: 'Primary, secondary, ghost and danger buttons, and their states', category: 'Components', icon: 'rectangle-horizontal', tags: ['interactive', 'form', 'action'] },
+   '/components/loupe': { title: 'Loupe', description: 'Inspect design system components on any page with keyboard shortcut', category: 'Components', icon: 'zoom-in', tags: ['loupe', 'inspector', 'components', 'keyboard-shortcut'] },
+   '/components/color-picker': { title: 'Color picker', description: 'Accessible color picker component with support for multiple color formats and WCAG compliance', category: 'Components', icon: 'pipette', tags: ['color', 'picker', 'accessibility', 'wcag', 'component'] },
+   '/components/status': { title: 'Component status', description: 'Track component development status and availability', category: 'Components', icon: 'circle-check', tags: ['status', 'tracking'] },
 diff --git a/frontend/src/style.css b/frontend/src/style.css
 index 0978a76..75da8e0 100644
 --- a/frontend/src/style.css
@@ -6330,7 +7059,7 @@ index e981289..5c5731c 100644
    UiEmptyState,
    UiInput,
 diff --git a/frontend/src/views/AdminDashboard.vue b/frontend/src/views/AdminDashboard.vue
-index 3106f88..6a621c0 100644
+index 3106f88..86f117a 100644
 --- a/frontend/src/views/AdminDashboard.vue
 +++ b/frontend/src/views/AdminDashboard.vue
 @@ -30,7 +30,7 @@
@@ -6385,7 +7114,7 @@ index 3106f88..6a621c0 100644
                      <p class="text-sm text-ink-secondary">{{ team.description || 'No description' }}</p>
                    </div>
                    <div class="flex shrink-0">
-@@ -158,10 +158,10 @@
+@@ -158,15 +158,15 @@
                  <div v-if="team.members && team.members.length > 0" class="mt-4">
                    <p class="mb-2 text-xs font-medium text-ink-muted">Members:</p>
                    <div class="flex flex-wrap gap-2">
@@ -6399,6 +7128,12 @@ index 3106f88..6a621c0 100644
                    </div>
                  </div>
  
+                 <template #footer>
+-                  <UiButton variant="primary" size="sm" icon="users" class="w-full" @click.stop="manageTeamMembers(team)">Manage members</UiButton>
++                  <UiButton size="sm" icon="users" class="w-full" @click.stop="manageTeamMembers(team)">Manage members</UiButton>
+                 </template>
+               </UiCard>
+             </div>
 @@ -179,6 +179,7 @@
      <DatePickerModal
        v-model="showOverrideDialog"
@@ -7008,9 +7743,18 @@ index 2a600e4..aa51214 100644
  .practice-list {
    @apply flex flex-col gap-1.5 pl-5 list-disc;
 diff --git a/frontend/src/views/BorderRadiusGenerator.vue b/frontend/src/views/BorderRadiusGenerator.vue
-index 1a6733a..1ef44ba 100644
+index 1a6733a..3f0dade 100644
 --- a/frontend/src/views/BorderRadiusGenerator.vue
 +++ b/frontend/src/views/BorderRadiusGenerator.vue
+@@ -18,7 +18,7 @@
+             <UiInput :model-value="unifiedValue" type="number" min="0" step="1" label="All corners" hint="Sets all four corners." @update:model-value="setAllCorners" />
+             <UiSelect v-model="unit" :options="units" label="Unit" />
+             <div class="flex flex-wrap gap-2" role="group" aria-label="Presets">
+-              <UiButton v-for="preset in presets" :key="preset.name" size="sm" :label="preset.name" @click="loadPreset(preset.value)" />
++              <UiButton v-for="preset in presets" :key="preset.name" size="sm" icon="square-round-corner" :label="preset.name" @click="loadPreset(preset.value)" />
+             </div>
+           </div>
+         </UiPanel>
 @@ -56,7 +56,7 @@
            </div>
            <div>
@@ -7029,6 +7773,19 @@ index 1a6733a..1ef44ba 100644
  }
  .radius-preview {
    border-radius: v-bind(previewRadius);
+diff --git a/frontend/src/views/BoxShadowGenerator.vue b/frontend/src/views/BoxShadowGenerator.vue
+index 8d052ff..03aaf3e 100644
+--- a/frontend/src/views/BoxShadowGenerator.vue
++++ b/frontend/src/views/BoxShadowGenerator.vue
+@@ -23,7 +23,7 @@
+ 
+     <PageSection title="Shadows" description="Start from a preset or add layers; the first shadow is drawn on top." divided>
+       <template #actions>
+-        <UiButton v-for="preset in presetButtons" :key="preset.size" size="sm" :label="preset.label" @click="loadPreset(preset.size)" />
++        <UiButton v-for="preset in presetButtons" :key="preset.size" size="sm" icon="layers" :label="preset.label" @click="loadPreset(preset.size)" />
+         <UiButton ref="addShadowButton" size="sm" variant="primary" icon="plus" label="Add shadow" @click="addShadow" />
+       </template>
+       <div ref="shadowList" class="space-y-4">
 diff --git a/frontend/src/views/BuildingTrust.vue b/frontend/src/views/BuildingTrust.vue
 index 455a563..0016722 100644
 --- a/frontend/src/views/BuildingTrust.vue
@@ -7042,8 +7799,21 @@ index 455a563..0016722 100644
  }
  .foundation-links {
    @apply grid gap-x-8 gap-y-4 sm:grid-cols-2;
+diff --git a/frontend/src/views/CSSAnimationGenerator.vue b/frontend/src/views/CSSAnimationGenerator.vue
+index 27fb133..a725c8c 100644
+--- a/frontend/src/views/CSSAnimationGenerator.vue
++++ b/frontend/src/views/CSSAnimationGenerator.vue
+@@ -29,7 +29,7 @@
+         <UiPanel title="Keyframes">
+           <template #actions>
+             <div class="flex flex-wrap gap-2" role="group" aria-label="Presets">
+-              <UiButton v-for="preset in presets" :key="preset.name" size="sm" :label="preset.name" @click="loadPreset(preset)" />
++              <UiButton v-for="preset in presets" :key="preset.name" size="sm" icon="play" :label="preset.name" @click="loadPreset(preset)" />
+             </div>
+           </template>
+           <div ref="keyframeList" class="space-y-4">
 diff --git a/frontend/src/views/ChangeNotifications.vue b/frontend/src/views/ChangeNotifications.vue
-index 8356fe3..aa5d526 100644
+index 8356fe3..fa0426d 100644
 --- a/frontend/src/views/ChangeNotifications.vue
 +++ b/frontend/src/views/ChangeNotifications.vue
 @@ -23,7 +23,7 @@
@@ -7121,7 +7891,7 @@ index 8356fe3..aa5d526 100644
                      class="w-64"
                    />
 -                  <UiButton type="submit" size="sm" variant="primary" :loading="savingTarget === channel.value" :disabled="!urlDrafts[channel.value].trim()">
-+                  <UiButton icon="save" type="submit" size="sm" variant="primary" :loading="savingTarget === channel.value" :disabled="!urlDrafts[channel.value].trim()">
++                  <UiButton icon="save" type="submit" size="sm" :loading="savingTarget === channel.value" :disabled="!urlDrafts[channel.value].trim()">
                      Save URL
                    </UiButton>
                    <UiButton
@@ -7344,7 +8114,7 @@ index d4440df..9ad660e 100644
  // Neutral color families only (for backgrounds)
  const neutralFamilies = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'sand'];
 diff --git a/frontend/src/views/ComponentButton.vue b/frontend/src/views/ComponentButton.vue
-index 05f86f3..d0e0fff 100644
+index 05f86f3..2eb65e7 100644
 --- a/frontend/src/views/ComponentButton.vue
 +++ b/frontend/src/views/ComponentButton.vue
 @@ -8,7 +8,7 @@
@@ -7451,6 +8221,24 @@ index 05f86f3..d0e0fff 100644
    UiStat,
    UiTable,
    UiTextarea,
+@@ -456,7 +448,7 @@ const route = useRoute();
+ const variantOptions = [
+   { value: 'primary', label: 'Primary' },
+   { value: 'secondary', label: 'Secondary' },
+-  { value: 'tertiary', label: 'Tertiary' },
++  { value: 'ghost', label: 'Ghost' },
+   { value: 'danger', label: 'Danger' },
+ ];
+ const sizeOptions = [
+@@ -480,7 +472,7 @@ const paddingOptions = [
+ ];
+ 
+ const apiProps = [
+-  { name: 'variant', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'The visual style variant of the button.' },
++  { name: 'variant', type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'primary'", description: 'The visual style variant of the button. The old name tertiary still works and gives ghost.' },
+   { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'The size of the button.' },
+   { name: 'disabled', type: 'boolean', default: 'false', description: 'Whether the button is disabled.' },
+   { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a loading spinner when true.' },
 @@ -785,6 +777,7 @@ const codeFormats = [
    { value: 'react-native', label: 'React Native', export: exportAsReactNative },
    { value: 'html', label: 'HTML', export: exportAsHTML },
@@ -7459,6 +8247,15 @@ index 05f86f3..d0e0fff 100644
  const codeFormatLabel = computed(() => codeFormats.find((f) => f.value === codeFormat.value)?.label ?? 'Code');
  
  // Full-screen preview (Fullscreen API); Esc or the button leaves it
+@@ -1251,7 +1244,7 @@ const loadVariants = async () => {
+       `${API_BASE_URL}/components/button/variants`
+     );
+     customVariants.value = response.data.variants.filter(v => 
+-      !['primary', 'secondary', 'tertiary'].includes(v.name)
++      !['primary', 'secondary', 'ghost', 'danger', 'tertiary'].includes(v.name)
+     );
+   } catch (error) {
+     console.error('Error loading variants:', error);
 @@ -1367,19 +1360,13 @@ onMounted(() => {
    @apply rounded-control font-medium transition-colors focus-visible:outline focus-visible:outline-2 outline-focus;
  }
@@ -7578,7 +8375,7 @@ index 57cfedf..1664d26 100644
  .migration-step-breaking .migration-step-number {
    @apply bg-danger-solid;
 diff --git a/frontend/src/views/ComponentComposition.vue b/frontend/src/views/ComponentComposition.vue
-index 5389424..e374a63 100644
+index 5389424..b5360f4 100644
 --- a/frontend/src/views/ComponentComposition.vue
 +++ b/frontend/src/views/ComponentComposition.vue
 @@ -99,7 +99,7 @@
@@ -7626,22 +8423,24 @@ index 5389424..e374a63 100644
  } from '../components/ui';
  import InlineNotice from '../components/InlineNotice.vue';
  import ConfirmDialog from '../components/workspaces/ConfirmDialog.vue';
-@@ -287,11 +287,11 @@ import { useResourceLibrary } from '../composables/useResourceLibrary.js';
+@@ -287,11 +287,12 @@ import { useResourceLibrary } from '../composables/useResourceLibrary.js';
  
  const GRID_COLUMNS = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4', 5: 'grid-cols-5', 6: 'grid-cols-6' };
  const BUTTON_VARIANTS = {
 -  primary: 'bg-accent text-ink-on-accent hover:bg-accent-hover',
 -  secondary: 'border border-accent text-accent-text hover:bg-accent-subtle',
+-  tertiary: 'bg-fill text-ink hover:bg-fill-hover',
 +  primary: 'bg-action text-ink-on-action hover:bg-action-hover',
 +  secondary: 'border border-line bg-surface-control text-ink hover:border-line-strong hover:bg-fill-hover',
-   tertiary: 'bg-fill text-ink hover:bg-fill-hover',
++  ghost: 'text-ink-secondary hover:bg-fill-hover',
++  tertiary: 'text-ink-secondary hover:bg-fill-hover', // the old name for ghost, in saved compositions
  };
 -const BUTTON_SIZES = { small: 'px-2 py-1 text-xs', medium: 'px-4 py-2 text-sm', large: 'px-6 py-3 text-lg' };
 +const BUTTON_SIZES = { small: 'px-2 py-1 text-xs', medium: 'px-4 py-2 text-sm', large: 'px-6 py-3 text-md' };
  
  const children = (item) => (item.children ?? []).map((child, i) => h(PreviewNode, { item: child, key: child.id ?? i }));
  const caption = (text) => h('p', { class: 'mb-2 text-xs font-medium text-ink-secondary' }, text);
-@@ -309,7 +309,7 @@ const PreviewNode = {
+@@ -309,7 +310,7 @@ const PreviewNode = {
              'button',
              {
                type: 'button',
@@ -7737,7 +8536,7 @@ index 8e16b81..26c4022 100644
  }
  </style>
 diff --git a/frontend/src/views/ComponentScaffoldingWizard.vue b/frontend/src/views/ComponentScaffoldingWizard.vue
-index 1bab681..45e1ec6 100644
+index 1bab681..9289bdd 100644
 --- a/frontend/src/views/ComponentScaffoldingWizard.vue
 +++ b/frontend/src/views/ComponentScaffoldingWizard.vue
 @@ -17,7 +17,7 @@
@@ -7762,6 +8561,26 @@ index 1bab681..45e1ec6 100644
                  <p class="text-sm text-ink-secondary">
                    This wizard generates production-ready Stencil.js web components. Follow these 4 simple steps to create your component:
                  </p>
+@@ -142,8 +142,8 @@
+                 :model-value="prop.optionsString"
+                 label="Options (comma-separated)"
+                 required
+-                placeholder="primary, secondary, tertiary"
+-                hint="Separate values with commas. These become TypeScript union types (e.g., 'primary' | 'secondary' | 'tertiary')"
++                placeholder="primary, secondary, ghost"
++                hint="Separate values with commas. These become TypeScript union types (e.g., 'primary' | 'secondary' | 'ghost')"
+                 @update:model-value="(value) => { prop.optionsString = value; updatePropOptions(index, value); }"
+               />
+ 
+@@ -173,7 +173,7 @@
+                 <ul class="text-xs flex flex-col gap-1 ml-4 list-disc text-ink-secondary">
+                   <li>Name: <UiCode>variant</UiCode></li>
+                   <li>Type: <UiCode>enum</UiCode></li>
+-                  <li>Options: <UiCode>primary, secondary, tertiary</UiCode></li>
++                  <li>Options: <UiCode>primary, secondary, ghost</UiCode></li>
+                   <li>Default: <UiCode>primary</UiCode></li>
+                 </ul>
+               </div>
 @@ -196,7 +196,7 @@
            <!-- Events -->
            <section class="flex flex-col gap-4" aria-labelledby="wizard-events-heading">
@@ -7855,7 +8674,7 @@ index 40292c9..6ce5627 100644
  }
  </style>
 diff --git a/frontend/src/views/ComponentTesting.vue b/frontend/src/views/ComponentTesting.vue
-index f444471..179d283 100644
+index f444471..e66400a 100644
 --- a/frontend/src/views/ComponentTesting.vue
 +++ b/frontend/src/views/ComponentTesting.vue
 @@ -19,7 +19,7 @@
@@ -7894,7 +8713,24 @@ index f444471..179d283 100644
                    </div>
                  </li>
                </ul>
-@@ -190,14 +190,14 @@
+@@ -106,7 +106,7 @@
+           <UiPanel v-if="generatedTests" title="Generated tests">
+             <template #actions>
+               <UiSelect v-model="testFramework" label="Framework" :options="frameworkOptions" />
+-              <UiButton variant="primary" size="sm" icon="download" label="Download" @click="downloadTests" />
++              <UiButton size="sm" icon="download" label="Download" @click="downloadTests" />
+             </template>
+             <UiCodeBlock
+               :code="generatedTests"
+@@ -161,7 +161,6 @@
+           <UiPanel title="Accessibility tests">
+             <template #actions>
+               <UiButton
+-                variant="primary"
+                 size="sm"
+                 :loading="a11yRunning"
+                 :label="a11yRunning ? 'Checking...' : 'Run a11y tests'"
+@@ -190,14 +189,14 @@
  
                <div v-if="a11yTestResults" class="flex flex-col gap-3" role="status">
                  <div class="flex flex-wrap items-center gap-2">
@@ -7913,7 +8749,7 @@ index f444471..179d283 100644
                      Rule <UiCode>{{ violation.id }}</UiCode> ·
                      <UiLink :href="violation.helpUrl" external>How to fix</UiLink>
                    </p>
-@@ -265,7 +265,7 @@
+@@ -265,7 +264,7 @@
              </template>
  
              <div v-if="loadingCoverage" class="flex justify-center py-6">
@@ -7922,7 +8758,7 @@ index f444471..179d283 100644
              </div>
  
              <UiCallout v-else-if="coverageError" tone="danger" role="alert">{{ coverageError }}</UiCallout>
-@@ -325,13 +325,13 @@ import {
+@@ -325,13 +324,13 @@ import {
    UiButton,
    UiCallout,
    UiCheckbox,
@@ -7937,6 +8773,19 @@ index f444471..179d283 100644
 +  UiLoading,
    UiStat,
  } from '../components/ui';
+ 
+diff --git a/frontend/src/views/Components.vue b/frontend/src/views/Components.vue
+index a3b01b3..ec543e9 100644
+--- a/frontend/src/views/Components.vue
++++ b/frontend/src/views/Components.vue
+@@ -37,7 +37,7 @@
+ import { PageHero, PageSection, PageShell, UiCard } from '../components/ui';
+ 
+ const components = [
+-  { title: 'Button', to: '/components/buttons', art: 'foundations/component-button', body: 'Primary, secondary and tertiary variants, sizes and states.' },
++  { title: 'Button', to: '/components/buttons', art: 'foundations/component-button', body: 'Primary, secondary, ghost and danger buttons, and their states.' },
+   { title: 'Color picker', to: '/components/color-picker', art: 'foundations/component-color-picker', body: 'A colour picker with a gradient selector and several colour formats.' },
+ ];
  
 diff --git a/frontend/src/views/ContentManagement.vue b/frontend/src/views/ContentManagement.vue
 index 2b1e98b..beae9ab 100644
@@ -8016,10 +8865,45 @@ index 2b1e98b..beae9ab 100644
    UiTabs,
    UiTextarea,
 diff --git a/frontend/src/views/Contribute.vue b/frontend/src/views/Contribute.vue
-index 90a52cb..9e96d4c 100644
+index 90a52cb..bb30d5b 100644
 --- a/frontend/src/views/Contribute.vue
 +++ b/frontend/src/views/Contribute.vue
-@@ -342,16 +342,16 @@ const resources = [
+@@ -80,7 +80,7 @@
+             <p class="files-hint">Paths are relative to the repository root, for example src/components/Chip.vue.</p>
+             <div v-for="(file, index) in form.files" :key="file.key" class="file">
+               <div class="file-head">
+-                <UiInput v-model="file.path" :label="`File ${index + 1} path`" mono :error="errors.files[index]" />
++                <UiInput v-model="file.path" :label="`File ${index + 1} path`" mono :error="errors.files[index]" @update:model-value="errors.files[index] = ''" @change="errors.files[index] = fileProblems()[index]" />
+                 <UiButton
+                   variant="ghost"
+                   icon="trash-2"
+@@ -184,10 +184,10 @@ onMounted(async () => {
+   }
+ });
+ 
+-function validate() {
+-  errors.templateId = form.templateId ? '' : 'Choose a template';
++/** What's wrong with each file's path, or '' */
++function fileProblems() {
+   const seen = new Set();
+-  errors.files = form.files.map((file) => {
++  return form.files.map((file) => {
+     const path = file.path.trim();
+     const blank = !path && !file.content;
+     if (blank && form.files.length === 1) return '';
+@@ -196,6 +196,11 @@ function validate() {
+     seen.add(path);
+     return '';
+   });
++}
++
++function validate() {
++  errors.templateId = form.templateId ? '' : 'Choose a template';
++  errors.files = fileProblems();
+   return !errors.templateId && errors.files.every((message) => !message);
+ }
+ 
+@@ -342,16 +347,16 @@ const resources = [
  
  <style scoped>
  .way-icon {
@@ -8039,7 +8923,7 @@ index 90a52cb..9e96d4c 100644
  .steps {
    @apply flex flex-col gap-4 leading-relaxed text-ink-secondary;
    counter-reset: step;
-@@ -361,11 +361,11 @@ const resources = [
+@@ -361,11 +366,11 @@ const resources = [
    counter-increment: step;
  }
  .step::before {
@@ -8189,7 +9073,7 @@ index 3559e4f..e25c83d 100644
  .principle-label {
    @apply mb-2 text-sm font-medium text-ink-muted;
 diff --git a/frontend/src/views/DesignSync.vue b/frontend/src/views/DesignSync.vue
-index 0c37a7a..26bcf5c 100644
+index 0c37a7a..331ca1b 100644
 --- a/frontend/src/views/DesignSync.vue
 +++ b/frontend/src/views/DesignSync.vue
 @@ -28,7 +28,7 @@
@@ -8220,7 +9104,7 @@ index 0c37a7a..26bcf5c 100644
        >
          <template #actions>
 -          <UiButton variant="primary" @click="openCreate">Create first connection</UiButton>
-+          <UiButton icon="plus" variant="primary" @click="openCreate">Create first connection</UiButton>
++          <UiButton icon="plus" @click="openCreate">Create first connection</UiButton>
          </template>
        </UiEmptyState>
      </PageSection>
@@ -8320,7 +9204,7 @@ index 6889070..38581bc 100644
  .practices-label {
    @apply mb-2 font-medium text-ink-muted;
 diff --git a/frontend/src/views/DocumentationGenerator.vue b/frontend/src/views/DocumentationGenerator.vue
-index 52c66d9..a2ac8e3 100644
+index 52c66d9..b47f1a7 100644
 --- a/frontend/src/views/DocumentationGenerator.vue
 +++ b/frontend/src/views/DocumentationGenerator.vue
 @@ -13,7 +13,7 @@
@@ -8341,6 +9225,15 @@ index 52c66d9..a2ac8e3 100644
              Generate documentation
            </UiButton>
          </div>
+@@ -71,7 +71,7 @@
+               <template #actions>
+                 <div class="flex items-end gap-2">
+                   <UiSelect v-model="outputFormat" label="Format" :options="formatOptions" />
+-                  <UiButton variant="primary" size="sm" icon="download" @click="downloadDocs">Download</UiButton>
++                  <UiButton size="sm" icon="download" @click="downloadDocs">Download</UiButton>
+                 </div>
+               </template>
+               <div class="docs-output">
 @@ -114,7 +114,7 @@ import {
    UiFileDropZone,
    UiPanel,
@@ -8640,7 +9533,7 @@ index a0e79ce..c9f42c8 100644
  .test-details {
    @apply rounded-tile border border-line p-4;
 diff --git a/frontend/src/views/GradientGenerator.vue b/frontend/src/views/GradientGenerator.vue
-index c4af3d2..ad3b37b 100644
+index c4af3d2..19caafc 100644
 --- a/frontend/src/views/GradientGenerator.vue
 +++ b/frontend/src/views/GradientGenerator.vue
 @@ -14,7 +14,7 @@
@@ -8665,12 +9558,21 @@ index c4af3d2..ad3b37b 100644
                  </div>
                  <div class="backdrop flex-1" :class="`backdrop-${accessibilityBackdrop}`">
                    <div class="gradient-fill text-sample">Sample</div>
+@@ -61,7 +61,7 @@
+               <UiButton size="sm" :loading="loadingPalettes" icon="palette" @click="fetchPalettes">
+                 {{ loadingPalettes ? 'Loading…' : 'Load from Palette Builder' }}
+               </UiButton>
+-              <UiButton ref="addStopButton" size="sm" variant="primary" icon="plus" @click="addColorStop">Add stop</UiButton>
++              <UiButton ref="addStopButton" size="sm" icon="plus" @click="addColorStop">Add stop</UiButton>
+             </template>
+ 
+             <InlineNotice :notice="paletteNotice" @dismiss="clearPaletteNotice" />
 @@ -74,7 +74,7 @@
                  placeholder="Select a palette…"
                  :options="availablePalettes.map((palette) => ({ value: palette.id, label: palette.name }))"
                />
 -              <UiButton variant="primary" :disabled="!selectedPaletteId" @click="importPaletteColors">Import colors</UiButton>
-+              <UiButton icon="download" variant="primary" :disabled="!selectedPaletteId" @click="importPaletteColors">Import colors</UiButton>
++              <UiButton icon="download" :disabled="!selectedPaletteId" @click="importPaletteColors">Import colors</UiButton>
              </div>
  
              <ol ref="stopList" class="flex flex-col gap-3">
@@ -8826,77 +9728,6 @@ index 9101530..9cb0ff2 100644
                    {{ isSubmitting ? 'Submitting...' : 'Submit evaluation' }}
                  </UiButton>
                </div>
-diff --git a/frontend/src/views/Home.vue b/frontend/src/views/Home.vue
-index 6b596c7..89a3394 100644
---- a/frontend/src/views/Home.vue
-+++ b/frontend/src/views/Home.vue
-@@ -48,10 +48,10 @@
-               <UiButton variant="ghost" icon="download">Ghost</UiButton>
-             </div>
-             <div class="flex flex-wrap items-center gap-2">
--              <UiChip tone="accent">Stable</UiChip>
--              <UiChip tone="warning">Beta</UiChip>
--              <UiChip>Deprecated</UiChip>
--              <UiChip icon="person-standing">WCAG 2.1 AA</UiChip>
-+              <UiPill tone="accent">Stable</UiPill>
-+              <UiPill tone="warning">Beta</UiPill>
-+              <UiPill>Deprecated</UiPill>
-+              <UiPill>WCAG 2.1 AA</UiPill>
-             </div>
-             <router-link to="/components/buttons" class="specimen group">
-               <div class="flex items-start gap-3">
-@@ -60,7 +60,7 @@
-                   <h3 class="specimen-title">Button</h3>
-                   <p class="font-code text-xs text-ink-muted">@design-system/button</p>
-                 </div>
--                <UiChip tone="accent">Stable</UiChip>
-+                <UiPill tone="accent">Stable</UiPill>
-               </div>
-               <p class="text-sm leading-relaxed text-ink-secondary">Triggers an action. Primary, secondary and ghost variants in three sizes, with loading and icon states.</p>
-               <div class="flex flex-wrap gap-1.5">
-@@ -111,7 +111,7 @@
- </template>
- 
- <script setup>
--import { PageHero, PageSection, SpotArt, UiButton, UiCallout, UiCard, UiChip, UiCode, UiLink, UiLinkRow, UiPanel } from '../components/ui';
-+import { PageHero, PageSection, SpotArt, UiButton, UiCallout, UiCard, UiPill, UiCode, UiLink, UiLinkRow, UiPanel } from '../components/ui';
- 
- // /search only redirects home; the search box is in the top bar (behind a button on phones)
- const openSearch = () => {
-@@ -163,13 +163,13 @@ const more = [
-   @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 outline-focus;
- }
- .role-title {
--  @apply mb-1.5 text-lg font-semibold text-ink-strong;
-+  @apply mb-1.5 text-md font-semibold text-ink-strong;
- }
- .role-body {
-   @apply mb-4 text-sm leading-relaxed text-ink-secondary;
- }
- .role-cta {
--  @apply inline-flex items-center gap-1 text-sm font-medium text-accent-text group-hover:underline underline-offset-4;
-+  @apply inline-flex items-center gap-1 text-sm font-medium text-link group-hover:underline underline-offset-4;
- }
- .role-arrow {
-   @apply text-base transition-transform group-hover:translate-x-1;
-@@ -181,7 +181,7 @@ const more = [
-   @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 outline-focus;
- }
- .specimen-title {
--  @apply font-semibold text-ink-strong transition-colors group-hover:text-accent-text;
-+  @apply font-semibold text-ink-strong transition-colors group-hover:text-link;
- }
- 
- /* Numbered steps */
-@@ -194,7 +194,7 @@ const more = [
-   counter-increment: step;
- }
- .steps li::before {
--  @apply flex-none grid place-items-center w-7 h-7 rounded-pill bg-accent text-xs font-semibold text-ink-on-accent;
-+  @apply flex-none grid place-items-center w-7 h-7 rounded-pill bg-action text-xs font-semibold text-ink-on-action;
-   content: counter(step);
- }
- .steps strong {
 diff --git a/frontend/src/views/IconLibrary.vue b/frontend/src/views/IconLibrary.vue
 index f37ea62..c322934 100644
 --- a/frontend/src/views/IconLibrary.vue
@@ -10300,9 +11131,27 @@ index 7601128..261163f 100644
    UiPanel,
    UiSelect,
 diff --git a/frontend/src/views/TableGenerator.vue b/frontend/src/views/TableGenerator.vue
-index e35669e..3ef0540 100644
+index e35669e..cf12eae 100644
 --- a/frontend/src/views/TableGenerator.vue
 +++ b/frontend/src/views/TableGenerator.vue
+@@ -57,7 +57,7 @@
+             <div class="mt-6 pt-6 border-t border-line">
+               <div class="flex items-center justify-between mb-3">
+                 <h3 class="text-sm font-semibold text-ink-strong">Columns ({{ columns.length }})</h3>
+-                <UiButton ref="addColumnButton" variant="primary" size="sm" icon="plus" @click="addColumn">Add column</UiButton>
++                <UiButton ref="addColumnButton" size="sm" icon="plus" @click="addColumn">Add column</UiButton>
+               </div>
+ 
+               <InlineNotice :notice="columnNotice" class="mb-3" @dismiss="clearColumnNotice" />
+@@ -82,7 +82,7 @@
+             <div class="mt-6 pt-6 border-t border-line">
+               <div class="flex items-center justify-between mb-3">
+                 <h3 class="text-sm font-semibold text-ink-strong">Rows ({{ rows.length }})</h3>
+-                <UiButton ref="addRowButton" variant="primary" size="sm" icon="plus" @click="addRow">Add row</UiButton>
++                <UiButton ref="addRowButton" size="sm" icon="plus" @click="addRow">Add row</UiButton>
+               </div>
+ 
+               <div ref="rowList" class="flex flex-col gap-2 max-h-64 overflow-y-auto">
 @@ -197,7 +197,7 @@
  
            <UiPanel title="Accessibility score">
@@ -10384,7 +11233,7 @@ index f25b3a4..e9de7f2 100644
  import { useNotice } from '../composables/useNotice.js';
  import { AXE_SCAN_OPTIONS, axeCategoryState } from '../utils/axeScan.js';
 diff --git a/frontend/src/views/TokenMigration.vue b/frontend/src/views/TokenMigration.vue
-index 45014c1..a0b211d 100644
+index 45014c1..90a06de 100644
 --- a/frontend/src/views/TokenMigration.vue
 +++ b/frontend/src/views/TokenMigration.vue
 @@ -36,7 +36,7 @@
@@ -10396,6 +11245,15 @@ index 45014c1..a0b211d 100644
              <UiCallout v-else-if="designSystem.error" tone="danger" title="Couldn't load the design system's tokens">
                {{ designSystem.error }}
                <template #actions>
+@@ -138,7 +138,7 @@
+ 
+     <PageSection title="3. Migrate" description="Rewrite the references, then review every changed line before downloading." divided>
+       <template #actions>
+-        <UiButton variant="primary" icon="play" :disabled="!canMigrate" @click="runMigration">Rewrite references</UiButton>
++        <UiButton :variant="result ? 'secondary' : 'primary'" icon="play" :disabled="!canMigrate" @click="runMigration">Rewrite references</UiButton>
+       </template>
+ 
+       <p v-if="!canMigrate && !result" class="text-sm text-ink-secondary">{{ migrateBlocker }}</p>
 @@ -191,9 +191,9 @@
          <div class="flex flex-col gap-4">
            <UiPanel v-for="file in result.files" :key="file.name" :title="file.name" heading-tag="h3" flush>
@@ -10559,9 +11417,18 @@ index 31e00fe..beab4bc 100644
  .token-pill {
    @apply px-2 py-0.5 rounded-control text-xs font-code bg-fill-subtle text-ink hover:bg-fill-hover focus-visible:outline focus-visible:outline-2 outline-focus;
 diff --git a/frontend/src/views/TokenStudio.vue b/frontend/src/views/TokenStudio.vue
-index 791b55b..1ff9044 100644
+index 791b55b..3cf1be3 100644
 --- a/frontend/src/views/TokenStudio.vue
 +++ b/frontend/src/views/TokenStudio.vue
+@@ -70,7 +70,7 @@
+             :bordered="false"
+           >
+             <template #actions>
+-              <UiButton variant="primary" icon="plus" @click="openNewToken">Add token</UiButton>
++              <UiButton icon="plus" @click="openNewToken">Add token</UiButton>
+             </template>
+           </UiEmptyState>
+         </UiPanel>
 @@ -104,7 +104,7 @@
        </form>
        <template #footer>
@@ -10581,7 +11448,7 @@ index 791b55b..1ff9044 100644
      </UiDialog>
  
 diff --git a/frontend/src/views/TokenSync.vue b/frontend/src/views/TokenSync.vue
-index 7ae9e79..5e5382d 100644
+index 7ae9e79..03e1934 100644
 --- a/frontend/src/views/TokenSync.vue
 +++ b/frontend/src/views/TokenSync.vue
 @@ -32,8 +32,8 @@
@@ -10615,7 +11482,7 @@ index 7ae9e79..5e5382d 100644
        >
          <template #actions>
 -          <UiButton variant="primary" @click="openCreate">Create first connection</UiButton>
-+          <UiButton icon="plus" variant="primary" @click="openCreate">Create first connection</UiButton>
++          <UiButton icon="plus" @click="openCreate">Create first connection</UiButton>
          </template>
        </UiEmptyState>
      </PageSection>
@@ -11061,7 +11928,7 @@ index c601c8e..e18ec70 100644
  import ShareDialog from '../components/workspaces/ShareDialog.vue';
  import WorkspaceMembersPanel from '../components/workspaces/WorkspaceMembersPanel.vue';
 diff --git a/frontend/src/views/WorkspaceManagement.vue b/frontend/src/views/WorkspaceManagement.vue
-index 58acf09..3bc97af 100644
+index 58acf09..8bab6ea 100644
 --- a/frontend/src/views/WorkspaceManagement.vue
 +++ b/frontend/src/views/WorkspaceManagement.vue
 @@ -18,11 +18,11 @@
@@ -11102,16 +11969,19 @@ index 58acf09..3bc97af 100644
                </p>
              </div>
              <div class="flex items-center gap-1 shrink-0">
-@@ -66,11 +66,11 @@
+@@ -65,12 +65,12 @@
+ 
            <dl class="grid grid-cols-2 gap-3">
              <div class="rounded-tile bg-fill-subtle p-3">
-               <dt class="text-xs text-ink-muted">Components</dt>
+-              <dt class="text-xs text-ink-muted">Components</dt>
 -              <dd class="text-lg font-semibold text-ink-strong">{{ workspace.summary?.componentCount ?? 0 }}</dd>
++              <dt class="text-xs text-ink-secondary">Components</dt>
 +              <dd class="text-md font-semibold text-ink-strong">{{ workspace.summary?.componentCount ?? 0 }}</dd>
              </div>
              <div class="rounded-tile bg-fill-subtle p-3">
-               <dt class="text-xs text-ink-muted">Applications</dt>
+-              <dt class="text-xs text-ink-muted">Applications</dt>
 -              <dd class="text-lg font-semibold text-ink-strong">{{ workspace.summary?.applicationCount ?? 0 }}</dd>
++              <dt class="text-xs text-ink-secondary">Applications</dt>
 +              <dd class="text-md font-semibold text-ink-strong">{{ workspace.summary?.applicationCount ?? 0 }}</dd>
              </div>
            </dl>
@@ -11121,7 +11991,7 @@ index 58acf09..3bc97af 100644
  
            <div class="flex items-center gap-2 pt-4 mt-auto border-t border-line">
 -            <UiButton variant="primary" size="sm" class="flex-1" @click="viewWorkspace(workspace.id)">View details</UiButton>
-+            <UiButton variant="primary" size="sm" class="flex-1" @click="viewWorkspace(workspace.id)" trailing-icon="arrow-right">View details</UiButton>
++            <UiButton size="sm" class="flex-1" @click="viewWorkspace(workspace.id)" trailing-icon="arrow-right">View details</UiButton>
              <UiButton size="sm" icon="users" icon-only :label="`Members of ${workspace.name}`" @click="openPanel(workspace, 'members')" />
              <UiButton
                v-if="atLeast(workspace.effectiveRole, 'owner')"
@@ -11341,6 +12211,118 @@ index a1626ef..3ebb8a6 100644
      expect(css).toMatch(/::-webkit-color-swatch-wrapper \{\s*@apply p-0/);
      expect(css).toMatch(/::-moz-color-swatch/);
    });
+diff --git a/frontend/tests/fieldCheck.test.js b/frontend/tests/fieldCheck.test.js
+new file mode 100644
+index 0000000..0b538e8
+--- /dev/null
++++ b/frontend/tests/fieldCheck.test.js
+@@ -0,0 +1,106 @@
++// Form fields are checked when you leave them and on submit, never while you
++// type, and the message goes as soon as the value is right.
++import { createApp, h, nextTick, ref } from 'vue';
++import { afterEach, describe, expect, it } from 'vitest';
++import UiInput from '../src/components/ui/UiInput.vue';
++import UiSelect from '../src/components/ui/UiSelect.vue';
++
++let app;
++let el;
++afterEach(() => {
++  app?.unmount();
++  el?.remove();
++});
++const mount = (render) => {
++  el = document.createElement('div');
++  document.body.appendChild(el);
++  app = createApp({ render });
++  app.component('AppIcon', { render: () => null });
++  app.mount(el);
++};
++const settle = async () => {
++  await new Promise((done) => setTimeout(done, 5));
++  await nextTick();
++};
++const leave = async (field, to = null) => {
++  field.dispatchEvent(new FocusEvent('blur', { relatedTarget: to }));
++  await nextTick();
++};
++const type = async (field, value) => {
++  field.value = value;
++  field.dispatchEvent(new Event('input'));
++  await nextTick();
++};
++const message = () => el.querySelector('[role="alert"]')?.textContent ?? '';
++
++const form = (props = {}, attrs = {}) => {
++  const value = ref('');
++  mount(() =>
++    h('form', attrs, [
++      h(UiInput, { label: 'Workspace name', required: true, modelValue: value.value, 'onUpdate:modelValue': (v) => (value.value = v), ...props }),
++      h('button', { type: 'button' }, 'Cancel'),
++    ]),
++  );
++  return el.querySelector('input');
++};
++
++describe('Fields in a form', () => {
++  it('say what is missing on leaving, and clear it when corrected', async () => {
++    const input = form();
++    expect(message()).toBe('');
++    await leave(input);
++    expect(message()).toBe('Enter the workspace name.');
++    expect(input.getAttribute('aria-invalid')).toBe('true');
++    await type(input, 'Design');
++    expect(message()).toBe('');
++  });
++
++  it('say nothing while a value is being typed', async () => {
++    const input = form({ type: 'email', label: 'Email' });
++    await type(input, 'ann');
++    expect(message()).toBe('');
++    await leave(input);
++    expect(message()).toBe('Enter an email address like name@example.com.');
++  });
++
++  it('wait for the press to end when focus goes to a button, so it cannot move under the pointer', async () => {
++    const input = form();
++    await leave(input, el.querySelector('button'));
++    expect(message()).toBe('');
++    document.dispatchEvent(new Event('pointerup'));
++    await settle();
++    expect(message()).toBe('Enter the workspace name.');
++  });
++
++  it('show the message under the field on submit, in place of the browser bubble, with focus on it', async () => {
++    const input = form();
++    expect(el.querySelector('form').checkValidity()).toBe(false);
++    await nextTick();
++    expect(message()).toBe('Enter the workspace name.');
++    expect(document.activeElement).toBe(input);
++  });
++
++  it("drop the page's message once edited, and show it again on the next submit", async () => {
++    const input = form({ error: 'This name is taken.' }, { novalidate: true, onSubmit: (event) => event.preventDefault() });
++    expect(message()).toBe('This name is taken.');
++    await type(input, 'Design');
++    expect(message()).toBe('');
++    el.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
++    await nextTick();
++    expect(message()).toBe('This name is taken.');
++  });
++
++  it('check a choice too', async () => {
++    mount(() => h('form', [h(UiSelect, { label: 'Role', required: true, placeholder: 'Choose', options: ['Viewer'], modelValue: '' })]));
++    await leave(el.querySelector('select'));
++    expect(message()).toBe('Choose the role.');
++  });
++});
++
++describe('A field outside a form', () => {
++  it('is left to its page', async () => {
++    mount(() => h(UiInput, { label: 'Filter', required: true, modelValue: '' }));
++    await leave(el.querySelector('input'));
++    expect(message()).toBe('');
++  });
++});
 diff --git a/frontend/tests/phoneShell.test.js b/frontend/tests/phoneShell.test.js
 index 2716b3e..dd1bd64 100644
 --- a/frontend/tests/phoneShell.test.js

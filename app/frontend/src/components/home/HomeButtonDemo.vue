@@ -109,13 +109,13 @@ const variant = computed(() => buttonVariants.find((v) => v.value === variantNam
   @apply gap-x-4 px-4;
 }
 .demo-tokens {
-  @apply gap-x-6 px-6 font-code text-xs text-ink-secondary;
+  @apply gap-x-3 xl:gap-x-6 px-6 lg:px-4 xl:px-6 font-code text-xs text-ink-secondary;
 }
 .demo-tokens li {
-  @apply flex items-center gap-2;
+  @apply flex items-center gap-1.5;
 }
 .swatch {
-  @apply w-5 h-5 rounded-mark border border-line-control;
+  @apply w-4 h-4 xl:w-5 xl:h-5 rounded-mark border border-line-control;
 }
 
 /* The drawing. Lengths outside .specimen-button are the drawing's own */
@@ -267,7 +267,7 @@ const variant = computed(() => buttonVariants.find((v) => v.value === variantNam
 
 @media (min-width: 1024px) {
   .demo-body {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(36rem, 1.5fr) minmax(0, 1fr); /* 36rem fits the drawing's labels */
     grid-template-areas: 'stage code' 'controls tokens'; /* one row, so the strip is one height */
   }
   .demo-stage {
@@ -301,7 +301,13 @@ const variant = computed(() => buttonVariants.find((v) => v.value === variantNam
     @apply hidden;
   }
   .specimen {
-    @apply mr-16;
+    @apply mr-14;
+  }
+  .rule-y {
+    right: -1.5rem;
+  }
+  .rule-y b {
+    @apply left-3.5;
   }
 }
 </style>
