@@ -97,7 +97,7 @@ and orange) run to very pale shades, so they still show a contrast issue.
 ## New layout for the generators
 
 [`generator-layout/`](generator-layout/README.md) has the design boards and a step-by-step guide for moving the
-chart builder, map maker, timeline generator, table generator and gradient generator to a full-window layout.
+chart builder, map maker, timeline generator and table generator to a full-window layout.
 It's a separate piece of work, not part of the steps above.
 
 ## Tables for the dashboard patterns page
@@ -117,7 +117,7 @@ guidance pages and the style guide are in.
 | `frontend/scripts/build-dashboard-illustrations.mjs` | Draws every figure. Change a picture here, then run `node scripts/build-dashboard-illustrations.mjs` in `frontend/`. |
 | `wiring.patch` | The edits below |
 | `chart-colors.patch` | [The chart colors fix](#fix-the-default-chart-colors) |
-| [`generator-layout/`](generator-layout) | [The new layout](#new-layout-for-the-generators) for four data tools and the gradient generator |
+| [`generator-layout/`](generator-layout) | [The new layout](#new-layout-for-the-generators) for four data tools |
 | [`dashboard-patterns/`](dashboard-patterns) | [Tables](#tables-for-the-dashboard-patterns-page) for the eight sections of the dashboard patterns page |
 
 If the patch doesn't apply, make its edits by hand:

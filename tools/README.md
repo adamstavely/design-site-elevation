@@ -15,6 +15,11 @@ See them in [`screenshots/`](screenshots).
 
 A new layout for the first four comes later, once these are in: see [its guide](../data-viz/generator-layout/README.md).
 
+**Also in this folder,** each with its own guide. The steps below don't apply to them:
+
+- [Toolcraft](toolcraft/README.md): 27 creative tools for the Tools page.
+- [Gradient generator](gradient-generator/README.md): the same new layout, as design boards and a guide.
+
 ## Which route?
 
 The default chart colors have a newer fix, which isn't in `main` or in these folders: [apply it too](../data-viz/README.md#fix-the-default-chart-colors).

@@ -1,7 +1,7 @@
-# New layout for the generators
+# New layout for the data tools
 
-How to take the chart builder, map maker, timeline generator, table generator and
-gradient generator from today's page to the new full-window layout.
+How to take the chart builder, map maker, timeline generator and table generator
+from today's page to the new full-window layout.
 
 This is a guide with design boards, not finished code. The tools already work,
 so this moves their existing controls into a new layout. Keep the data, chart,
@@ -33,7 +33,6 @@ map and export code as it is.
 | 3 | Timeline generator | [timeline-generator.md](timeline-generator.md) |
 | 4 | Map maker. Gains a title and a summary. | [map-maker.md](map-maker.md) |
 | 5 | Chart builder. The most settings and checks. | [chart-builder.md](chart-builder.md) |
-| Any time after 1 | Gradient generator. No required text, and one check. | [gradient-generator.md](gradient-generator.md) |
 
 ## The boards
 
@@ -45,11 +44,11 @@ files in [`boards/html/`](boards/html) in a browser. Only the sections work ther
 | [<img src="boards/png/chart-builder.png" width="440" alt="Chart builder board">](boards/png/chart-builder.png)<br>Chart builder | [<img src="boards/png/map-maker.png" width="440" alt="Map maker board">](boards/png/map-maker.png)<br>Map maker |
 | [<img src="boards/png/timeline-generator.png" width="440" alt="Timeline generator board">](boards/png/timeline-generator.png)<br>Timeline generator | [<img src="boards/png/table-generator.png" width="440" alt="Table generator board">](boards/png/table-generator.png)<br>Table generator |
 | [<img src="boards/png/chart-builder-done.png" width="440" alt="Chart builder board with every section done">](boards/png/chart-builder-done.png)<br>Everything done | [<img src="boards/png/export-review-to-do.png" width="440" alt="Export review board with three things left">](boards/png/export-review-to-do.png)<br>Export review, 3 things left |
-| [<img src="boards/png/export-review-ready.png" width="440" alt="Export review board with one issue skipped">](boards/png/export-review-ready.png)<br>Export review, ready | [<img src="boards/png/gradient-generator.png" width="440" alt="Gradient generator board">](boards/png/gradient-generator.png)<br>Gradient generator. Its two review boards are in [its guide](gradient-generator.md#the-review). |
+| [<img src="boards/png/export-review-ready.png" width="440" alt="Export review board with one issue skipped">](boards/png/export-review-ready.png)<br>Export review, ready | |
 
 ## Shared parts
 
-Five parts, used by all five tools. The gradient generator skips a few pieces: [see which](gradient-generator.md#whats-different-from-the-data-tools). The names are suggestions.
+Five parts, used by all four tools. The names are suggestions.
 
 ### 1. Let a page fill the window
 
@@ -91,7 +90,7 @@ and the session warning, and it takes the page out of site search.
 
 ### 2. `ToolLayout`: the frame
 
-Replaces `PageShell`, `PageHero` and `PageSection` on these five pages.
+Replaces `PageShell`, `PageHero` and `PageSection` on these four pages.
 
 | Part | What it is |
 | --- | --- |

@@ -1,6 +1,9 @@
 # Gradient generator: the new layout
 
-Do the [shared parts](README.md#shared-parts) first. The page is `frontend/src/views/GradientGenerator.vue`.
+This is a guide with design boards, not finished code. It uses the same full-window layout as the
+[data tools](../../data-viz/generator-layout/README.md).
+
+Do that layout's [shared parts](../../data-viz/generator-layout/README.md#shared-parts) first. The page is `frontend/src/views/GradientGenerator.vue`.
 
 **New layout** ([open it in a browser](boards/html/gradient-generator.html))
 
@@ -88,7 +91,7 @@ it doesn't hold up export.
 5. Turn `contrastRatio` into the check above.
 6. Move the code and the file exports from the `UiDialog` into the review, then remove that dialog.
 7. Add `meta: { fullWindow: true }` to the `/tools/gradient-generator` route.
-8. Go through [the checklist](README.md#check-each-tool) with a linear, a radial and a conic gradient, then with two layers and with animation on.
+8. Go through [the checklist](../../data-viz/generator-layout/README.md#check-each-tool) with a linear, a radial and a conic gradient, then with two layers and with animation on.
 
 This tool's tests:
 

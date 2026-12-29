@@ -52,13 +52,13 @@ Work on a new branch, from the root of `cautious-lamp`, with this repo cloned ne
 **1. Copy the files:**
 
 ```bash
-cp -R ../design-site-elevation/toolcraft/toolcraft-tools ../design-site-elevation/toolcraft/frontend .
+cp -R ../design-site-elevation/tools/toolcraft/toolcraft-tools ../design-site-elevation/tools/toolcraft/frontend .
 ```
 
 **2. Apply the patch:**
 
 ```bash
-git apply ../design-site-elevation/toolcraft/wiring.patch
+git apply ../design-site-elevation/tools/toolcraft/wiring.patch
 ```
 
 It makes small edits to six files:
@@ -88,7 +88,7 @@ npm run check:styles --prefix frontend && npm run check:sfc --prefix frontend &&
 
 The app needs no new packages.
 
-You can do this before or after the [style guide](../docs/STYLE_GUIDE.md). They don't change the same files.
+You can do this before or after the [style guide](../../docs/STYLE_GUIDE.md). They don't change the same files.
 
 ## Build the tools
 
