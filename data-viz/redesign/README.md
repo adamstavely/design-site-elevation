@@ -12,6 +12,9 @@ The guidance pages are long and mostly text. These two are rewritten with the
 
 Collapsed text isn't counted.
 
+**The "in detail" sections on Dashboard patterns are replaced** by [one table for each section](../dashboard-patterns/README.md),
+which is ready to build. The rest of this proposal isn't approved.
+
 ## What changed
 
 - **Dashboard patterns:** starts with "What are you deciding?", which links to the right group. The cheatsheet

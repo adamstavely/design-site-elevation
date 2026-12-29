@@ -100,6 +100,12 @@ and orange) run to very pale shades, so they still show a contrast issue.
 chart builder, map maker, timeline generator and table generator to a full-window layout.
 It's a separate piece of work, not part of the steps above.
 
+## Tables for the dashboard patterns page
+
+[`dashboard-patterns/`](dashboard-patterns/README.md) has a screenshot of each section and a step-by-step guide
+for replacing the page's long paragraphs with short tables. It's a separate piece of work: do it once the
+guidance pages and the style guide are in.
+
 ## What's in here
 
 | Path | What it is |
@@ -112,6 +118,7 @@ It's a separate piece of work, not part of the steps above.
 | `wiring.patch` | The edits below |
 | `chart-colors.patch` | [The chart colors fix](#fix-the-default-chart-colors) |
 | [`generator-layout/`](generator-layout) | [The new layout](#new-layout-for-the-generators) for four data tools |
+| [`dashboard-patterns/`](dashboard-patterns) | [Tables](#tables-for-the-dashboard-patterns-page) for the eight sections of the dashboard patterns page |
 | [`redesign/`](redesign) | A proposal, not part of the steps above |
 
 If the patch doesn't apply, make its edits by hand:
