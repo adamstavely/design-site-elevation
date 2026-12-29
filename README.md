@@ -3,18 +3,32 @@
 Design handoff for making the design system's guidance site
 (`cautious-lamp/frontend/docs`, served by **VitePress** at `/guidelines/`)
 richer to read, without leaving Markdown. It also holds the app's new
-homepage, as finished Vue code.
+homepage, its data viz section, its data tools and the Toolcraft section of its
+Tools page, as finished code, and a guide to a new layout for four of those tools.
 
 ## Developers: start here
 
-There are three pieces of work. **Do the style guide first**: the other two are
-built on it, and can then go in either order.
+There are seven pieces of work, each in its own folder or guide.
+
+**First, check your version.** The style guide, the homepage and the Markdown
+blocks are built for `cautious-lamp` `main` at commit `758416f`:
+
+```bash
+git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || echo "Older than 758416f"
+```
+
+- **Up to date:** jobs 4 and 5, and the page code for job 6, are already in your copy. Apply [the chart colors fix](data-viz/README.md#fix-the-default-chart-colors), a two-color patch. Do jobs 1 to 3, with **the style guide first**, then build the tools in job 6. Job 7 can follow any time after job 1.
+- **Older:** update to `main` if you can. That gives you the same head start. If you can't yet, start with jobs 4 to 6, then update before job 1.
 
 | Job | Guide | What it touches |
 | --- | --- | --- |
 | **1. The style guide** | [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md) | Apply one patch, install one font. |
 | **2. The new homepage** | [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md) | Copy one folder and a test, replace `Home.vue`. |
 | **3. The Markdown blocks** for the guidance site | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) | Copy one folder, apply one small patch. |
+| **4. The data viz section** | [`data-viz/README.md`](data-viz/README.md) | Copy one folder, apply one small patch. Already in `main` since `758416f`, except [the chart colors fix](data-viz/README.md#fix-the-default-chart-colors). |
+| **5. The data tools**: chart, map, timeline, table and color scale | [`tools/README.md`](tools/README.md) | One folder per tool. Copy it; the chart builder also has one small patch. Already in `main`. |
+| **6. Toolcraft on the Tools page** | [`toolcraft/README.md`](toolcraft/README.md) | Copy two folders, apply one small patch (already in `main`). Then build the tools and host them. |
+| **7. A new layout for the data tools**: chart, map, timeline and table | [`data-viz/generator-layout/README.md`](data-viz/generator-layout/README.md) | Design boards and a step-by-step guide, not finished code. One shared pull request, then one for each tool. |
 
 ## The Markdown blocks
 
@@ -42,6 +56,9 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`app/frontend/src/`](app/frontend/src) and [`tests/`](app/frontend/tests) | The new homepage's code and tests, laid out exactly where they go in the app repo. |
 | [`app/style-guide-alignment.patch`](app/style-guide-alignment.patch) | The app's tokens, components, pages and docs, aligned with the style guide. |
 | [`app/vitepress-wiring.patch`](app/vitepress-wiring.patch) | The edits to `config.js`, `theme/index.js` and `Layout.vue`. |
+| [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools. |
+| [`tools/`](tools) | Five data tools, one folder each, with steps for each. |
+| [`toolcraft/`](toolcraft) | The Toolcraft section of the Tools page: its layout, code, build and hosting. |
 | [`test/`](test) | Tests for the Markdown plugin. |
 
 ## Quick start (Markdown blocks)
@@ -58,8 +75,15 @@ Then follow [`docs/INTEGRATION.md`](docs/INTEGRATION.md) to add it to the site.
 
 ## Verified
 
-All three pieces were applied, in order, to a clean copy of `cautious-lamp`
+The first three pieces were applied, in order, to a clean copy of `cautious-lamp`
 `main` (758416f).
+
+The data viz section was applied to the commit before it was merged (5caa187):
+the result is identical to `main`, before or after the style guide.
+
+Each data tool was added on its own to the oldest version it supports, and all five
+together: tests, checks and build pass (see [`tools/README.md`](tools/README.md#verified)).
+The Toolcraft section was added to two older versions with the same result.
 
 The guidance site was built with its own VitePress (1.6.4): the build passes, every example page
 renders in light and dark (see `docs/screenshots/`), and the patch applies
