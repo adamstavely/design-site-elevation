@@ -1,0 +1,16 @@
+--- a/frontend/src/App.vue
++++ b/frontend/src/App.vue
+@@ -30,4 +30,7 @@
+       <LoupeTool v-if="loupeToolEnabled" />
+       
++      <!-- Confirmations asked with confirmDialog() -->
++      <ConfirmHost />
++
+       <!-- Toast Notifications -->
+       <Toast />
+@@ -39,4 +42,5 @@
+ import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue';
+ import { useRoute, useRouter } from 'vue-router';
++import ConfirmHost from './components/ConfirmHost.vue';
+ import PhoneNav from './components/PhoneNav.vue';
+ import Sidebar from './components/Sidebar.vue';
