@@ -19,8 +19,8 @@ wording, pictures and styles to paste in. The page itself hasn't been changed.
 Only the body of each `###` section changes. The page's header, introduction, cheatsheets and
 references stay as they are.
 
-The screenshots also show "On this page" and "Related" on the right. Those belong to
-[the page redesign proposal](../redesign/README.md), not to this job.
+The screenshots also show "On this page" and "Related" on the right. They aren't part of this job:
+leave the page's own navigation as it is.
 
 ## Before you start
 

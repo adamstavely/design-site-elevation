@@ -119,7 +119,6 @@ guidance pages and the style guide are in.
 | `chart-colors.patch` | [The chart colors fix](#fix-the-default-chart-colors) |
 | [`generator-layout/`](generator-layout) | [The new layout](#new-layout-for-the-generators) for four data tools |
 | [`dashboard-patterns/`](dashboard-patterns) | [Tables](#tables-for-the-dashboard-patterns-page) for the eight sections of the dashboard patterns page |
-| [`redesign/`](redesign) | A proposal, not part of the steps above |
 
 If the patch doesn't apply, make its edits by hand:
 
