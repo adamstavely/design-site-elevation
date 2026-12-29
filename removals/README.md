@@ -1,0 +1,144 @@
+# Pages to remove
+
+Eleven pages to take out of the design system site, and how to do it without leaving broken links.
+
+**Do this after the style guide (job 1) and the new homepage (job 2).** The style guide patch edits several of these
+pages, so it won't apply once they're deleted.
+
+## The list
+
+| Section | Page | Address | File in `frontend/src/views/` |
+| --- | --- | --- | --- |
+| Components | Testing framework | `/components/testing` | `ComponentTesting.vue` |
+| Components | Documentation generator | `/components/documentation` | `DocumentationGenerator.vue` |
+| Components | Component scaffolding wizard | `/components/scaffold` | `ComponentScaffoldingWizard.vue` |
+| Components | Component composition | `/components/composition` | `ComponentComposition.vue` |
+| Components | Button | `/components/buttons` | `ComponentButton.vue` |
+| Components | Badge generator | `/components/badge-generator` | `BadgeGenerator.vue` |
+| Components | Progress generator | `/components/progress-generator` | `ProgressGenerator.vue` |
+| Components | Loading spinner generator | `/components/loading-generator` | `LoadingSpinnerGenerator.vue` |
+| HCD | HCD council | `/hcd/council` | `HcdCouncil.vue` |
+| HCD | User persona generator | `/research/user-personas` | `UserPersonaGenerator.vue` |
+| Tokens | Design extractor | `/tokens/extract` | `DesignExtractor.vue` |
+
+## What the menus look like
+
+![The Components, HCD and Tokens side menus, before and after](menus-before-after.png)
+
+## Keep these
+
+- **All the illustrations.** Toolcraft tools and other pages use most of them.
+- **The Button guidelines** in `frontend/docs/components/buttons.md` and `frontend/public/docs/components/buttons.md`.
+  Only the app's Button page goes.
+- **The `UiButton` component**, and `UiDesignedButton`, which Token studio uses.
+- **Saved user personas, compositions and style dictionaries** (`user-personas`, `compositions` and `style-dictionaries`
+  in the workspace code). That's people's data, and it stays in their workspaces.
+- **The "Component Composition" pattern** and the "Composition" pattern category. They're guidance, not this page.
+- **Chromium and `playwright`** on the server. Accessibility scans use them.
+- **The `ds scaffold` command** in `cli/`. It has its own templates and doesn't use the wizard.
+
+## Steps
+
+### 1. Pages
+
+1. Delete the eleven files in the table.
+2. In `frontend/src/main.js`, delete their eleven routes. No redirects: the old addresses show the "not found" page.
+3. Delete the files only these pages used:
+   - `frontend/src/components/ComponentPreview.vue`
+   - `frontend/src/data/componentButtonExamples.js`
+   - `frontend/src/utils/componentDocs.js` and `frontend/tests/componentDocs.test.js`
+   - `frontend/tests/componentComposition.test.js`
+   - `frontend/public/docs/hcd/council.md`
+4. Remove the deleted `.vue` files from `frontend/scripts/reskinned.json`.
+
+### 2. Menus, cards and search
+
+All paths are in `frontend/src/`.
+
+| File | Change |
+| --- | --- |
+| `components/DocumentationDrawer.vue` | Remove the eleven menu links. |
+| `router/searchIndex.js` | Remove the eleven search entries. |
+| `components/Breadcrumbs.vue` | Remove the `/components/buttons` line. |
+| `views/Components.vue` | Remove the "Generators" section and its `generators` list, and the Button, scaffolding, composition, testing and documentation cards. End the intro "…with the tools to build and ship them." Change the "Build and ship" description to "Get components ready for release." |
+| `views/HcdHub.vue` | Remove the HCD council and User persona generator cards. |
+| `views/ForResearchers.vue`, `views/ResearchRepo.vue` | Remove the User persona generator card. |
+| `views/ForDevelopers.vue` | Remove the scaffolding, testing, documentation and Design extractor cards. Change the Components description to "Find a component and inspect it on any page." |
+| `views/Tokens.vue` | Remove the Design extractor card. |
+| `views/StyleLibrary.vue` | Remove the Design extractor button, and its mentions in the intro and the empty message. |
+| `components/home/home-content.js` | Remove the "Component testing" link. |
+| `data/patternSnippets.js` | Remove the Buttons link. |
+| `composables/useComponentPatternStatus.js`, `views/HandoffTools.vue`, `views/PerformanceAnalysis.vue` | Remove the `button` entry from the list of component pages. |
+| `router/featureFlagGuards.js`, `views/FeatureFlags.vue` | Remove testing, documentation, composition and user personas. In `FeatureFlags.vue`, also change the "Example" text, which uses testing. Use `/components/status` and `component-status` instead. |
+| `services/api.js` | Remove `designExtractionAPI`. |
+| `services/componentMetadataService.js` | Change the button's `docs` link to `/components`. Loupe uses it. |
+| `views/ComponentColorPicker.vue` | Remove the `/components/buttons` line from `routeToIdMap`. |
+| `components/admin/IntegrationsPanel.vue` | Remove "design extraction" from the Chromium line. |
+
+In `frontend/public/docs/`:
+
+- `hcd/process.md`: remove the sentence about the HCD council.
+- `hcd/research.md`: remove the User persona generator link.
+- `data-viz/dashboard-design.md`: keep the word "persona", but remove its link.
+
+### 3. Server
+
+All paths are in `backend/src/`.
+
+1. Delete the `design-extraction/` and `component-scaffolding/` folders, and remove both modules from `app.module.ts`.
+   Nothing else in the repo calls them. **If anyone outside it uses `/api/v1/component-scaffolding`, tell them first.**
+2. Run `npm uninstall dembrandt -w backend` from the top folder. Nothing imports it.
+3. In `workspaces/workspaces.controller.ts`, remove `createStyleDictionary`. Only the Design extractor used it.
+4. In `feature-flags/feature-flags.service.ts`, remove `component-testing`, `component-documentation`,
+   `component-composition` and `user-persona-generator`.
+5. In `integrations/integrations.service.ts`, remove "and design extraction" from the Chromium message.
+6. In `design-system/design-system.service.ts`, make `docsLink` point to `/components` for every component. It sends Button to
+   its own page today.
+
+In `vscode-design-system-extension/src/docsUrl.ts`, remove the `button` and `buttons` lines, so Button opens `/components`.
+
+### 4. Tests
+
+| File | Change |
+| --- | --- |
+| `frontend/tests/guidanceDocPage.test.js` | Remove `'hcd/council'` from the list. |
+| `frontend/tests/userInputHtml.test.js` | Remove the `UserPersonaGenerator` import and test. Keep the chat tests. |
+| `frontend/tests/componentPatternStatus.test.js` | Expect **no** link to `/components/buttons`. |
+| `frontend/tests/appLinks.test.js` | Change `/components/composition` to `/components/status`. |
+| `frontend/tests/topNavPhone.test.js` | The same change, and search for `'component status'` instead of `'composition'`. |
+| `backend/src/common/validation/global-validation.spec.ts` | Remove the scaffolding and extraction checks and imports, and the `createStyleDictionary` line. |
+| `backend/src/design-system/component-metadata.spec.ts` | Expect Button's `docs` link to be `/components`, like the others. |
+| `vscode-design-system-extension/test/docsUrl.test.ts` | The same: Button opens `/components`. |
+| `backend/src/workspaces/workspaces.http.spec.ts` | Remove the "older Design Extractor path" test. |
+
+### 5. Docs
+
+Update the mentions in `COMPONENT_TEMPLATE_GUIDE.md` (it uses the Button page as its template, so point it at
+`ComponentColorPicker.vue`), and in these files in `docs/`: `APP_INTERACTIVE_TOOLS_STRATEGY.md`, `AUTH.md`,
+`CODE_QUALITY_IMPROVEMENTS.md`, `COMPONENT_REQUEST_WORKFLOW_ANALYSIS.md`, `COMPONENT_SCAFFOLDING_*.md`,
+`FEATURE_IDEAS.md`, `GETTING_STARTED_COMPONENTS.md`, `INTEGRATIONS.md`, `PERFORMANCE_SECTION_SETUP.md` and
+`WORKSPACES.md`. Also change the Button page link in the README files of `loupe-tool-standalone/` and
+`vscode-design-system-extension/`, and in the extension's `package.json`.
+
+## Good to know
+
+- **Color picker becomes the only page under "Browse components"**, and Library export the only one under "Build and ship".
+- **People's saved compositions stay in their workspaces**, but the visual builder is gone. They can only edit them there as JSON.
+- **Old bookmarks and links to these pages stop working**, on purpose. Loupe, the VS Code extension and the server link to
+  the Button page today, so the steps above point them at `/components`.
+- **What to use instead of the generators:** Trenchcoat's `tc-progress-bar`, `tc-status-tracker`, `tc-gauge`,
+  `tc-badge-pop` and `tc-skeleton`. It has no plain status badge or general spinner yet, so use the app's `UiPill` and
+  `UiSpinner` for those.
+
+## Check it
+
+- [ ] `npm test`, `npm run check:styles`, `npm run check:icons`, `npm run check:sfc` and `npm run build` pass in `frontend/`
+- [ ] `npm test` passes in `backend/`
+- [ ] The three side menus match the picture above
+- [ ] `npm test` passes in `vscode-design-system-extension/`
+- [ ] Each old address shows the "not found" page
+- [ ] Searching for "badge generator" or "persona" doesn't offer a removed page
+
+We tried steps 1 to 4 on a copy of `main` at `758416f` with jobs 1 and 2 applied. The frontend and backend tests, the checks
+and the build passed, and all eleven old addresses show the "not found" page. For the VS Code extension, we ran only the
+test for its links. We didn't run the `npm uninstall` command; we only removed the line from `package.json`.
