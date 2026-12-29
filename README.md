@@ -28,7 +28,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **4. The data viz section** | [`data-viz/README.md`](data-viz/README.md) | Copy one folder, apply one small patch. Already in `main` since `758416f`, except [the chart colors fix](data-viz/README.md#fix-the-default-chart-colors). |
 | **5. The data tools**: chart, map, timeline, table and color scale | [`tools/README.md`](tools/README.md) | One folder per tool. Copy it; the chart builder also has one small patch. Already in `main`. |
 | **6. Toolcraft on the Tools page** | [`toolcraft/README.md`](toolcraft/README.md) | Copy two folders, apply one small patch (already in `main`). Then build the tools and host them. |
-| **7. A new layout for the data tools**: chart, map, timeline and table | [`data-viz/generator-layout/README.md`](data-viz/generator-layout/README.md) | Design boards and a step-by-step guide, not finished code. One shared pull request, then one for each tool. |
+| **7. A new layout for the generators**: chart, map, timeline, table and gradient | [`data-viz/generator-layout/README.md`](data-viz/generator-layout/README.md) | Design boards and a step-by-step guide, not finished code. One shared pull request, then one for each tool. |
 | **8. Tables for the dashboard patterns page** | [`data-viz/dashboard-patterns/README.md`](data-viz/dashboard-patterns/README.md) | A screenshot of each section, with the finished tables and styles to paste in. One pull request. |
 
 ## The Markdown blocks
@@ -57,7 +57,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`app/frontend/src/`](app/frontend/src) and [`tests/`](app/frontend/tests) | The new homepage's code and tests, laid out exactly where they go in the app repo. |
 | [`app/style-guide-alignment.patch`](app/style-guide-alignment.patch) | The app's tokens, components, pages and docs, aligned with the style guide. |
 | [`app/vitepress-wiring.patch`](app/vitepress-wiring.patch) | The edits to `config.js`, `theme/index.js` and `Layout.vue`. |
-| [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools, and [tables](data-viz/dashboard-patterns) for the dashboard patterns page. |
+| [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools and the gradient generator, and [tables](data-viz/dashboard-patterns) for the dashboard patterns page. |
 | [`tools/`](tools) | Five data tools, one folder each, with steps for each. |
 | [`toolcraft/`](toolcraft) | The Toolcraft section of the Tools page: its layout, code, build and hosting. |
 | [`test/`](test) | Tests for the Markdown plugin. |
