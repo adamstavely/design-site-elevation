@@ -1,0 +1,33 @@
+diff --git a/frontend/src/views/ChartBuilder.vue b/frontend/src/views/ChartBuilder.vue
+index a799d92..1c3003c 100644
+--- a/frontend/src/views/ChartBuilder.vue
++++ b/frontend/src/views/ChartBuilder.vue
+@@ -1666,7 +1666,7 @@ const chartTypes = [
+ ];
+ 
+ const colorSchemes = {
+-  default: ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#3b82f6'],
++  default: ['#6366f1', '#8b5cf6', '#ec4899', '#d97706', '#059669', '#3b82f6'],
+   indigo: ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff', '#eef2ff'],
+   blue: ['#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe', '#dbeafe', '#eff6ff'],
+   green: ['#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5', '#ecfdf5'],
+diff --git a/frontend/tests/chartBuilderFunctional.test.js b/frontend/tests/chartBuilderFunctional.test.js
+index 1198bc8..c4282eb 100644
+--- a/frontend/tests/chartBuilderFunctional.test.js
++++ b/frontend/tests/chartBuilderFunctional.test.js
+@@ -337,6 +337,15 @@ describe('minor fixes (10)', () => {
+     expect(chartContrastIssues([], '#ffffff', { Axis: '#8a8a8a' })[0]).toMatchObject({ required: 4.5, type: 'text' });
+   });
+ 
++  it('starts new charts with colours that pass 3:1 on the light and dark surfaces', async () => {
++    const state = await mount();
++    expect(state.chartConfig.colorScheme).toBe('default');
++    // --tc-surface-raised in light, and its two dark values
++    for (const surface of ['#ffffff', '#1c1c1e', '#19191b']) {
++      expect(chartContrastIssues(state.colorSchemes.default, surface)).toEqual([]);
++    }
++  });
++
+   it('applies per-point custom colours to single-series bar, line, area, radar and horizontal bar', async () => {
+     const state = await mount();
+     for (const type of ['bar', 'horizontalBar', 'line', 'area', 'radar']) {

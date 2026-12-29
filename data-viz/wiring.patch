@@ -1,0 +1,110 @@
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 0d310da..ab2029a 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -101,6 +101,8 @@ const crumbs = computed(() => {
+     '/hcd': 'HCD',
+     '/hcd/session-replay': 'Session Replay',
+     '/tools': 'Tools',
++    '/data-viz/dashboard-design': 'Dashboard Design Process',
++    '/data-viz/dashboard-tradeoffs': 'Dashboard Design Tradeoffs',
+     '/tools/gradient-generator': 'Gradient Generator',
+     '/guidelines': 'Guidelines',
+     '/palette-builder': 'Palette Builder',
+diff --git a/frontend/src/components/MarkdownViewer.vue b/frontend/src/components/MarkdownViewer.vue
+index 03f9a92..608c497 100644
+--- a/frontend/src/components/MarkdownViewer.vue
++++ b/frontend/src/components/MarkdownViewer.vue
+@@ -179,9 +179,14 @@ const foundationHeroCards = {
+     spot: 'foundations/dashboard-types'
+   },
+   '/data-viz/dashboard-design': {
+-    title: 'Dashboard Design',
+-    description: 'Design dashboards around the decisions people need to make: choose the right dashboard type, prioritize what matters, and keep data easy to scan.',
+-    spot: 'foundations/dashboard-types',
++    title: 'Dashboard Design Process',
++    description: 'Guidelines for dashboard design, and a seven-stage process from clarifying the context to choosing interactions, linked to the dashboard patterns for each stage.',
++    spot: 'foundations/dashboard-process',
++  },
++  '/data-viz/dashboard-tradeoffs': {
++    title: 'Dashboard Design Tradeoffs',
++    description: 'Balance screenspace, number of pages, abstraction and interaction: minimizing one means increasing one or more of the others.',
++    spot: 'foundations/dashboard-tradeoffs',
+   },
+   '/data-viz/dashboard-patterns': {
+     title: 'Dashboard Patterns',
+@@ -541,6 +546,7 @@ const getFilePath = (docPath) => {
+     '/data-viz/types-of-dashboards': '/docs/data-viz/types-of-dashboards.md',
+     '/data-viz/dashboard-patterns': '/docs/data-viz/dashboard-patterns.md',
+     '/data-viz/dashboard-design': '/docs/data-viz/dashboard-design.md',
++    '/data-viz/dashboard-tradeoffs': '/docs/data-viz/dashboard-tradeoffs.md',
+     '/': '/docs/index.md'
+   };
+   
+@@ -917,7 +923,38 @@ onBeforeUnmount(() => {
+ .md-prose :deep(svg) {
+   @apply block w-full h-full overflow-visible;
+ }
++/* A <style> inside defs still applies, so only its box is hidden */
+ .md-prose :deep(svg defs) {
+   @apply absolute w-0 h-0 overflow-hidden;
+ }
++
++/* Dashboard guidance figures (public/svgs/data-viz): a figure, sized by its class */
++.md-prose :deep(.dv-figure) {
++  @apply my-8;
++}
++.md-prose :deep(svg.dv-art) {
++  @apply mx-auto h-auto max-w-full;
++}
++.md-prose :deep(svg.dv-art-md) {
++  @apply max-w-xl;
++}
++.md-prose :deep(svg.dv-art-sm) {
++  @apply max-w-md;
++}
++.md-prose :deep(.dv-figure figcaption) {
++  @apply mt-3 text-center text-sm text-ink-muted;
++}
++/* A pattern: its icon beside its definition */
++.md-prose :deep(.dv-pattern) {
++  @apply my-5 flex items-start gap-4;
++}
++.md-prose :deep(svg.dv-pattern-icon) {
++  @apply mt-0.5 h-12 w-12 shrink-0;
++}
++.md-prose :deep(.dv-pattern p) {
++  @apply my-0;
++}
++.md-prose :deep(.dv-pattern ul) {
++  @apply mt-3 mb-0;
++}
+ </style>
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 4733cdc..36ee79f 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -93,6 +93,10 @@ export const PAGES = {
+   '/ai/components': { title: 'AI components', description: 'AI-generated component suggestions and recommendations', category: 'AI', icon: 'blocks', tags: ['ai', 'components', 'suggestions', 'recommendations'] },
+   '/review/management': { title: 'Review management', description: 'Manage review workflows, teams, and review links', category: 'Review', icon: 'folder-kanban', tags: ['review', 'management', 'workflow', 'teams', 'kanban'] },
+   '/feedback': { title: 'Roadmap & feedback', description: 'View roadmap, submit feedback, and see what\'s new', category: 'Tools', icon: 'badge-alert', tags: ['roadmap', 'feedback', 'requests', 'whats-new'] },
++  '/data-viz/types-of-dashboards': { title: 'Types of dashboards', description: 'Curated and data-collection dashboards: static, magazine, infographic, mini, analytic and repository', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'data-visualization', 'types', 'analytic', 'infographic'] },
++  '/data-viz/dashboard-patterns': { title: 'Dashboard patterns', description: 'Patterns for data, meta information, visual representations, interaction, screenspace, structure, layout and color, with cheatsheets', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'patterns', 'cheatsheet', 'layout', 'kpi'] },
++  '/data-viz/dashboard-design': { title: 'Dashboard design process', description: 'Dashboard guidelines and a seven-stage design process from context to interaction', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'process', 'guidelines', 'design'] },
++  '/data-viz/dashboard-tradeoffs': { title: 'Dashboard design tradeoffs', description: 'Balance screenspace, pages, abstraction and interaction in a dashboard', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'tradeoffs', 'screenspace', 'abstraction', 'interaction'] },
+   '/tools/chart-builder': { title: 'Chart builder', description: 'Create interactive charts and data visualizations with customizable options', category: 'Tools', icon: 'chart-column', tags: ['chart', 'data-visualization', 'graph', 'chartjs', 'tool'] },
+   '/tools/timeline-generator': { title: 'Timeline generator', description: 'Create interactive timelines with events, dates, and custom styling', category: 'Tools', icon: 'chart-gantt', tags: ['timeline', 'events', 'history', 'visualization', 'tool'] },
+   '/tools/table-generator': { title: 'Table generator', description: 'Generate data tables with sorting, filtering, and pagination', category: 'Tools', icon: 'table-2', tags: ['table', 'datatable', 'data', 'sorting', 'filtering', 'tool'] },
+diff --git a/frontend/tests/announcementsTools.test.js b/frontend/tests/announcementsTools.test.js
+index 52f0db3..922ef7d 100644
+--- a/frontend/tests/announcementsTools.test.js
++++ b/frontend/tests/announcementsTools.test.js
+@@ -121,7 +121,7 @@ describe('MarkdownViewer', () => {
+     page = await mountView(viewer('/data-viz/dashboard-design'));
+     await flush();
+     const h1s = [...document.querySelectorAll('h1')];
+-    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard Design']);
++    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard Design Process']);
+     expect(document.querySelector('.md-prose h1')).toBeNull();
+     const tocLinks = [...document.querySelectorAll('.md-toc-link')].map((a) => a.textContent.trim());
+     expect(tocLinks).toEqual(['Choosing a type', 'Layout']);
