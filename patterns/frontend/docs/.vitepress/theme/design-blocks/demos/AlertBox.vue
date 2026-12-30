@@ -3,12 +3,13 @@
     <AppIcon :name="icons[tone]" />
     <div class="words"><strong>{{ title }} <slot name="title" /></strong><p v-if="text">{{ text }} <slot name="text" /></p></div>
     <span v-if="action" class="action">{{ action }}</span>
+    <AppIcon v-if="close" name="x" class="close" />
   </div>
 </template>
 
 <script setup>
 /** A message that stays on the page. The slots hold pins */
-defineProps({ tone: { type: String, default: 'info' }, title: { type: String, required: true }, text: { type: String, default: '' }, action: { type: String, default: '' } });
+defineProps({ tone: { type: String, default: 'info' }, title: { type: String, required: true }, text: { type: String, default: '' }, action: { type: String, default: '' }, close: { type: Boolean, default: false } });
 const icons = { info: 'info', success: 'circle-check', warning: 'triangle-alert', danger: 'circle-alert' };
 </script>
 
@@ -26,4 +27,5 @@ strong { font-weight: 600; color: var(--tc-text-strong); }
 .success > .app-icon { color: var(--tc-status-success-fg); }
 .warning > .app-icon { color: var(--tc-status-warning-fg); }
 .danger > .app-icon { color: var(--tc-status-danger-fg); }
+.alert > .close { color: var(--tc-text-secondary); }
 </style>

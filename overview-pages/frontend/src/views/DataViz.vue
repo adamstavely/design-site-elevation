@@ -58,8 +58,8 @@ const pages = [
 ];
 
 const related = [
-  { title: 'Data visualization pattern', to: '/guidelines/patterns/data-visualization', body: 'Charts that are clear and readable by everyone.', spot: 'patterns/data-visualization' },
   { title: 'Data display patterns', to: '/patterns/data-display', body: 'Tables, lists and cards for records.', spot: 'patterns/pattern-overview' },
+  { title: 'Empty and loading states', to: '/guidelines/patterns/empty-loading-states', body: 'What to show before the data arrives.', spot: 'patterns/empty-loading-states' },
   { title: 'Color contrast', to: '/guidelines/color-contrast', body: 'Colors people can tell apart.', spot: 'guidelines/color-contrast' },
   SECTIONS.tools,
 ];

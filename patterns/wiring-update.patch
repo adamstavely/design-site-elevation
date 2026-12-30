@@ -1,0 +1,65 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index a7ccb6d..8f4033b 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -145,3 +145,2 @@ export default defineConfig({
+           { text: 'Introducing new features', link: '/patterns/new-features-experiences' },
+-          { text: 'Data visualization', link: '/patterns/data-visualization' },
+           { text: 'Agent-oriented onboarding', link: '/patterns/agent-oriented-onboarding' },
+diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
+index c2be06e..bb0461a 100644
+--- a/frontend/src/components/ui/icons.js
++++ b/frontend/src/components/ui/icons.js
+@@ -79,2 +79,3 @@ import {
+   CirclePlay,
++  CirclePause,
+   CirclePlus,
+@@ -254,2 +255,3 @@ import {
+   Speech,
++  Square,
+   SquareCheck,
+@@ -318,2 +320,3 @@ import {
+   Languages,
++  DoorOpen,
+ } from 'lucide-vue-next';
+@@ -394,2 +397,3 @@ export const ICONS = {
+   'circle-play': CirclePlay,
++  'circle-pause': CirclePause,
+   'circle-plus': CirclePlus,
+@@ -570,2 +574,4 @@ export const ICONS = {
+   'speech': Speech,
++  'door-open': DoorOpen,
++  'square': Square,
+   'square-check': SquareCheck,
+diff --git a/frontend/src/data/patternGuides.js b/frontend/src/data/patternGuides.js
+index 5459911..61a408d 100644
+--- a/frontend/src/data/patternGuides.js
++++ b/frontend/src/data/patternGuides.js
+@@ -81,7 +81,2 @@ export const EXPERIENCE_PATTERNS = [
+   },
+-  {
+-    slug: 'data-visualization',
+-    title: 'Data visualization',
+-    lead: 'Charts that are clear, honest and readable by everyone.',
+-  },
+   {
+diff --git a/frontend/src/data/patternSnippets.js b/frontend/src/data/patternSnippets.js
+index 06956fa..f96e053 100644
+--- a/frontend/src/data/patternSnippets.js
++++ b/frontend/src/data/patternSnippets.js
+@@ -632,3 +632,3 @@ onMounted(async () => {
+       { title: 'Pattern status', to: '/patterns/status', body: 'A live table of the patterns library built the same way.' },
+-      { title: 'Data visualization', to: '/guidelines/patterns/data-visualization', body: 'When a chart says more than a table.' },
++      { title: 'Data visualization', to: '/data-viz', body: 'When a chart says more than a table.' },
+     ],
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index 1af30f8..85a6fc7 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -829,2 +829,6 @@ const router = createRouter({
+     },
++    {
++      path: '/guidelines/patterns/data-visualization', // Removed: the Data viz section covers it
++      redirect: '/data-viz',
++    },
+     {

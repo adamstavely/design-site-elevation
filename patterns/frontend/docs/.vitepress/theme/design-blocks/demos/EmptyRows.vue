@@ -12,11 +12,12 @@ import { computed } from 'vue';
 import UiButton from '../../../../../src/components/ui/UiButton.vue';
 import DocDemo from './DocDemo.vue';
 
-/** What to show where the content would be: empty, loading, problem or unsaved */
+/** What to show where the content would be: empty, loading, problem, page or unsaved */
 const props = defineProps({ kind: { type: String, required: true } });
 const states = {
   empty: { title: 'No permits yet', text: 'They’ll show up here.', action: 'Add a permit' },
   problem: { title: 'We couldn’t load these', text: 'Your permits are safe.', action: 'Try again' },
+  page: { title: 'We couldn’t load your permits', text: 'They’re safe. This is our problem.', action: 'Try again' },
   unsaved: { title: 'We couldn’t save that', text: 'Your changes are still here.', action: 'Try again' },
 };
 const state = computed(() => states[props.kind]);

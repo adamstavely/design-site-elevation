@@ -57,7 +57,7 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with 
 | `::: tabs` | `### Title {icon}` sections as tabs. A numbered list becomes numbered rows. A picture first goes beside the text, and a line of bold text after it is the heading |
 | `::: tone-picker` | `### Moment {icon}` sections: a line of text, `> example`, `- Tone: 0 to 100`, `- Where it appears: a, b` |
 | `::: cards 3` | `### Title {icon}` sections as cards, in 2, 3 or 4 columns. `::: cards art` gives the icon a picture area. `::: cards tiles` puts it on a tile. A section can start with a picture, `<ACard />`. `### Title \| Label` adds a label above the title (`\| *Label*` in blue), and `\| pass` or `\| fail` a result beside it |
-| `::: cards 2 heads` | The icon beside the title, `### Title {icon} \| success: Text` for a badge at the end (`accent`, `success`, `warning`, `danger`), and lines between list items. `::: cards 2 heads plain` has dots before list items instead, and shows `*a last line*` as quiet text |
+| `::: cards 2 heads` | The icon beside the title, `### Title {icon} \| success: Text` for a badge at the end (`accent`, `success`, `warning`, `danger`), and lines between list items. `::: cards 2 heads plain` has dots before list items instead, and shows `*a last line*` as quiet text. A picture first in a section goes under its title |
 | `::: cards 2 beside` | The icon, or the card's number, to the left of its title and text. Good with a picture first |
 | `::: cards 2 heads checks` | A check before each list item. `- {x} text` gets a cross |
 | `::: cards 2 fit wide` | `fit`: pictures as tall as what’s in them. `wide`: an odd last card fills the row |
@@ -82,8 +82,8 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with 
 | `::: depths` | `### Title \| When \| Who` sections from a little to a lot: a picture, then a line of text |
 | `::: message` | `- danger \| Words \| What this part is \| why`: one message in colored parts. Also `success`, `info` |
 | ```` ```lanes Name ```` | `\| Step \| Step`, then `Person {user} \| what they do \| …` for each row. `*Research* {search}` is the row to look at: with one, the other rows are quieter and the columns have no numbers |
-| `::: swaps words` | `- Old wording \| Better wording`, under "Instead of" and "Write". `::: swaps words Ask` renames "Write" |
-| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number |
+| `::: swaps words` | `- Old wording \| Better wording`, under "Instead of" and "Write". `::: swaps words Ask` renames "Write". `- Old wording \| Why \| Better wording` adds a "Why" column |
+| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number. `::: story when Name` is for times that are words, like `### They leave \| Title` |
 | `::: pairs First \| Then` | `- This \| That`: what leads to what, with a name over each side |
 | `::: phrases Name` | `- “Tell me more.”`: short things to say, side by side |
 | `::: swaps` | `- {icon} Old way \| Better way`. `::: swaps cards` shows them as cards |
@@ -106,7 +106,7 @@ In `::: related`, an item is a path (`- /colors`: title, text and picture come f
 
 **Pictures.** A `.vue` file in `.vitepress/theme/design-blocks/demos/` can be used in a page by its name: `<SpaceCard />`. Wrap it in `DocDemo` with a `label` that says what it shows. It's read as one image, and the keyboard skips it. Add `plain` to leave out the grid panel behind it. Number its parts with `<DocPin n="1" />`. Use tokens only.
 
-**AI examples.** `<ExampleCard title="Send this?" text="You can’t unsend it." :actions="['Send', 'No']" />` draws a small message, question or field, and describes itself to screen readers from its own words. The props are listed in `demos/ExampleCard.vue`. Bigger screens are built from `AppPicture`, `ChatBubble`, `ScreenCard`, `IconLine` and `AiLabel`.
+**AI examples.** `<ExampleCard title="Send this?" text="You can’t unsend it." :actions="['Send', 'No']" />` draws a small message, question or field, and describes itself to screen readers from its own words. The props are listed in `demos/ExampleCard.vue`. Bigger screens are built from `AppPicture`, `PictureFrame`, `ChatField`, `ChatBubble`, `ScreenCard`, `IconLine` and `AiLabel`.
 
 **Interface examples.** `<MessageExample kind="toast" title="Permit saved" action="Undo" />` draws a toast, a dialog (`kind="dialog"`) or an alert (`info`, `success`, `warning`, `danger`), and describes itself. Pictures with pins are built from the same parts: `AlertBox`, `ToastBox`, `DialogBox` and `FieldBox`.
 

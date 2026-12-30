@@ -1,7 +1,8 @@
 # Patterns section
 
-New layouts for the six core pattern pages, as finished code, with the chosen
-design board for each one. The other pattern pages will be added here later.
+New layouts for twelve pattern pages, as finished code, with the chosen design
+board for each one. One page, Data visualization, is removed. Empty and loading
+states and the code patterns will be added here later.
 
 ## Do these first
 
@@ -22,7 +23,7 @@ It would put back older shared files.
 
 ## The pages
 
-All six are Markdown, on the documentation site (VitePress):
+All twelve are Markdown, on the documentation site (VitePress):
 
 | Page | Address | Board | File in `frontend/docs/patterns/` |
 | --- | --- | --- | --- |
@@ -32,6 +33,12 @@ All six are Markdown, on the documentation site (VitePress):
 | Form patterns | `/guidelines/patterns/forms` | [Board](artboards/forms.png) | `forms.md` (new) |
 | Feedback patterns | `/guidelines/patterns/feedback` | [Board](artboards/feedback.png) | `feedback.md` (new) |
 | Notification patterns | `/guidelines/patterns/notifications` | [Board](artboards/notifications.png) | `notifications.md` (new) |
+| Error handling | `/guidelines/patterns/error-handling` | [Board](artboards/error-handling.png) | `error-handling.md` |
+| Introducing new features | `/guidelines/patterns/new-features-experiences` | [Board](artboards/new-features-experiences.png) | `new-features-experiences.md` |
+| Agent-oriented onboarding | `/guidelines/patterns/agent-oriented-onboarding` | [Board](artboards/agent-oriented-onboarding.png) | `agent-oriented-onboarding.md` |
+| AI thinking states | `/guidelines/patterns/ai-thinking-states` | [Board](artboards/ai-thinking-states.png) | `ai-thinking-states.md` |
+| AI timeouts and disengagement | `/guidelines/patterns/ai-disengagement-timeout-error` | [Board](artboards/ai-disengagement-timeout-error.png) | `ai-disengagement-timeout-error.md` |
+| Multi-agent orchestration | `/guidelines/patterns/multi-agent-orchestration` | [Board](artboards/multi-agent-orchestration.png) | `multi-agent-orchestration.md` |
 
 **Where a board and the code differ, follow the code.** It uses the site's own
 components and the [page frame](../guidelines/README.md#the-page-frame) from the
@@ -48,18 +55,37 @@ cloned next to it.
 cp -R ../design-site-elevation/patterns/frontend .
 ```
 
-This replaces the Navigation and Data display pages, the blocks' plugin and
+This replaces the pattern pages that already exist, the blocks' plugin and
 styles, the docs README and one test. Everything else is new.
 
-**2. Connect them:**
+**2. Remove the old Data visualization page.** The [Data viz section](../data-viz/README.md) covers it:
+
+```bash
+git rm frontend/docs/patterns/data-visualization.md frontend/public/docs/patterns/data-visualization.md
+```
+
+**3. Connect them:**
 
 ```bash
 git apply --3way ../design-site-elevation/patterns/wiring.patch
 ```
 
-This adds five icons, and puts the pages in the side menu.
+This adds eight icons, puts the pages in the side menu, and sends the app's old
+Data visualization address to `/data-viz`.
 
-**3. Check:**
+**Already added the first six pages?** Do steps 1 and 2, then use this instead:
+
+```bash
+git apply --3way ../design-site-elevation/patterns/wiring-update.patch
+```
+
+**Already added the overview pages?** Copy these two again. They no longer link to the removed page:
+
+```bash
+cp ../design-site-elevation/overview-pages/frontend/src/views/{DataViz,Patterns}.vue frontend/src/views/
+```
+
+**4. Check:**
 
 ```bash
 npm test --prefix frontend
@@ -69,7 +95,7 @@ npm test --prefix frontend
 npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
 ```
 
-**4. Look at them,** starting at `http://localhost:5175/guidelines/patterns/layout`:
+**5. Look at them,** starting at `http://localhost:5175/guidelines/patterns/layout`:
 
 ```bash
 npm run docs:dev --prefix frontend
@@ -84,10 +110,12 @@ They don't repeat each other. Keep it that way:
 | Page | What it covers |
 | --- | --- |
 | Data display patterns | Records: tables, lists and cards |
-| Data visualization, in Patterns | Choosing a chart |
 | The Data viz section | Dashboards, and the chart, map, timeline and table tools |
 
-Data display has a short section, "Showing a trend, not records?", that points to the other two.
+Data display has a short section, "Showing a trend, not records?", that points to the Data viz section.
+
+**How to choose a chart isn't covered anywhere now.** The page that was removed had it. If you want
+to keep that advice, the Data viz section is the place for it.
 
 ## What's new for writers
 
@@ -97,6 +125,9 @@ Listed with the other blocks in [`frontend/docs/README.md`](frontend/docs/README
 - `points`: short points in a box
 - `story` steps can show a time, like `10s`, in place of a number
 - `cards` can take `checks`, `fit` and `wide`
+- `swaps words` can have a Why column
+- `story when` is for times that are words, like "They leave"
+- `cards heads` can have a picture under the title
 - `<MessageExample />` draws a toast, a dialog or an alert, and describes itself
 
 ## Before you publish
@@ -105,7 +136,8 @@ Listed with the other blocks in [`frontend/docs/README.md`](frontend/docs/README
   these at `/patterns/layout`, `/patterns/forms` and so on, and its menu still opens them.
 - **Some numbers are rules of thumb, with no source.** They are "about seven" pages or
   questions, "at least five seconds" for a toast, and "three or more levels" for
-  breadcrumbs. Anything with a source has a number that links to it.
+  breadcrumbs. The times on AI timeouts and AI thinking states
+  are suggestions too, unless they have a number beside them. Anything with a source has a number that links to it.
 - **Read the examples.** The permits, fees and businesses in the pictures are made up.
 
 ## Accessibility

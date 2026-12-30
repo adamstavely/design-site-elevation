@@ -13,7 +13,7 @@ const GUIDES = ['color-contrast', 'content-organization-navigation', 'css-grid-l
   'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time'];
 const AI = ['designing-for-generative-ai', 'designing-for-agentic-experiences', 'designing-for-mcp-ui', 'human-machine-teaming', 'agent-roles-mental-models', 'identity-persona',
   'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states'];
-const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications'];
+const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration'];
 const PAGES = [...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
 const onWarning = vi.fn();
 let md;
@@ -63,6 +63,21 @@ describe('contrast blocks', () => {
     const { html } = render('::: faq plain Questions\n### One?\nYes.\n\n### Two?\nNo.\n:::');
     expect(html.match(/<details[^>]* open/g)).toHaveLength(1);
     expect(html).not.toMatch(/data-expand|data-vote/);
+  });
+});
+
+describe('wording and times', () => {
+  it('adds a Why column only when a line has a reason', () => {
+    const three = render('::: swaps words\n- Invalid date | It doesn’t help | Pick a date after today\n- Error 500 | Having trouble\n:::').html;
+    expect(three.match(/<th scope="col">/g)).toHaveLength(3);
+    expect(three.match(/<td>/g)).toHaveLength(6);
+    expect(three).toContain('<td>It doesn’t help</td>');
+    expect(render('::: swaps words\n- Error 500 | Having trouble\n:::').html).not.toContain('Why');
+  });
+  it('can tell a story by times that are words', () => {
+    const { html } = render('::: story when The clock\n### They leave | Keep it\nOr wait.\n:::');
+    expect(html).toContain('md-story--when" aria-label="The clock"');
+    expect(html).toContain('<p class="md-story__time">They leave</p>');
   });
 });
 

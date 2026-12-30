@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index f0a4c98..a7ccb6d 100644
+index f0a4c98..8f4033b 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -135,13 +135,17 @@ export default defineConfig({
+@@ -135,13 +135,16 @@ export default defineConfig({
          items: [
 -          { text: 'Layout Patterns', link: '/patterns' },
 -          { text: 'Navigation', link: '/patterns/navigation' },
@@ -25,53 +25,105 @@ index f0a4c98..a7ccb6d 100644
 +          { text: 'Empty and loading states', link: '/patterns/empty-loading-states' },
 +          { text: 'Error handling', link: '/patterns/error-handling' },
 +          { text: 'Introducing new features', link: '/patterns/new-features-experiences' },
-+          { text: 'Data visualization', link: '/patterns/data-visualization' },
 +          { text: 'Agent-oriented onboarding', link: '/patterns/agent-oriented-onboarding' },
 +          { text: 'AI thinking states', link: '/patterns/ai-thinking-states' },
 +          { text: 'AI timeouts and disengagement', link: '/patterns/ai-disengagement-timeout-error' },
 +          { text: 'Multi-agent orchestration', link: '/patterns/multi-agent-orchestration' }
          ]
 diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
-index 180b0d4..c2be06e 100644
+index 180b0d4..bb0461a 100644
 --- a/frontend/src/components/ui/icons.js
 +++ b/frontend/src/components/ui/icons.js
 @@ -69,2 +69,3 @@ import {
    CloudOff,
 +  Coffee,
    Columns2,
-@@ -191,2 +192,3 @@ import {
+@@ -78,2 +79,3 @@ import {
+   CirclePlay,
++  CirclePause,
+   CirclePlus,
+@@ -191,2 +193,3 @@ import {
    Moon,
 +  MoveHorizontal,
    MoveRight,
-@@ -258,2 +260,3 @@ import {
+@@ -252,2 +255,3 @@ import {
+   Speech,
++  Square,
+   SquareCheck,
+@@ -258,2 +262,3 @@ import {
    Star,
 +  Store,
    Subtitles,
-@@ -272,2 +275,3 @@ import {
+@@ -272,2 +277,3 @@ import {
    Ticket,
 +  Timer,
    TimerOff,
-@@ -292,2 +296,3 @@ import {
+@@ -292,2 +298,3 @@ import {
    Video,
 +  Volume2,
    WandSparkles,
-@@ -379,2 +384,3 @@ export const ICONS = {
+@@ -313,2 +320,3 @@ import {
+   Languages,
++  DoorOpen,
+ } from 'lucide-vue-next';
+@@ -379,2 +387,3 @@ export const ICONS = {
    'cloud-off': CloudOff,
 +  'coffee': Coffee,
    'columns-2': Columns2,
-@@ -502,2 +508,3 @@ export const ICONS = {
+@@ -388,2 +397,3 @@ export const ICONS = {
+   'circle-play': CirclePlay,
++  'circle-pause': CirclePause,
+   'circle-plus': CirclePlus,
+@@ -502,2 +512,3 @@ export const ICONS = {
    'moon': Moon,
 +  'move-horizontal': MoveHorizontal,
    'move-right': MoveRight,
-@@ -569,2 +576,3 @@ export const ICONS = {
+@@ -563,2 +574,4 @@ export const ICONS = {
+   'speech': Speech,
++  'door-open': DoorOpen,
++  'square': Square,
+   'square-check': SquareCheck,
+@@ -569,2 +582,3 @@ export const ICONS = {
    'star': Star,
 +  'store': Store,
    'subtitles': Subtitles,
-@@ -583,2 +591,3 @@ export const ICONS = {
+@@ -583,2 +597,3 @@ export const ICONS = {
    'ticket': Ticket,
 +  'timer': Timer,
    'timer-off': TimerOff,
-@@ -603,2 +612,3 @@ export const ICONS = {
+@@ -603,2 +618,3 @@ export const ICONS = {
    'video': Video,
 +  'volume-2': Volume2,
    'wand-sparkles': WandSparkles,
+diff --git a/frontend/src/data/patternGuides.js b/frontend/src/data/patternGuides.js
+index 5459911..61a408d 100644
+--- a/frontend/src/data/patternGuides.js
++++ b/frontend/src/data/patternGuides.js
+@@ -81,7 +81,2 @@ export const EXPERIENCE_PATTERNS = [
+   },
+-  {
+-    slug: 'data-visualization',
+-    title: 'Data visualization',
+-    lead: 'Charts that are clear, honest and readable by everyone.',
+-  },
+   {
+diff --git a/frontend/src/data/patternSnippets.js b/frontend/src/data/patternSnippets.js
+index 06956fa..f96e053 100644
+--- a/frontend/src/data/patternSnippets.js
++++ b/frontend/src/data/patternSnippets.js
+@@ -632,3 +632,3 @@ onMounted(async () => {
+       { title: 'Pattern status', to: '/patterns/status', body: 'A live table of the patterns library built the same way.' },
+-      { title: 'Data visualization', to: '/guidelines/patterns/data-visualization', body: 'When a chart says more than a table.' },
++      { title: 'Data visualization', to: '/data-viz', body: 'When a chart says more than a table.' },
+     ],
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index 1af30f8..85a6fc7 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -829,2 +829,6 @@ const router = createRouter({
+     },
++    {
++      path: '/guidelines/patterns/data-visualization', // Removed: the Data viz section covers it
++      redirect: '/data-viz',
++    },
+     {

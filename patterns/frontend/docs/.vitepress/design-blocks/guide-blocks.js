@@ -145,7 +145,7 @@ export function guideContainers(options) {
      * title ("| *Real text*" in blue), and "### Title | pass" or "| fail" a verdict beside it.
      *
      * "::: cards 2 heads" puts the icon beside the title, with "### Title {icon} | success: Text" as a badge at the end and lines
-     * between list items. "::: cards 2 beside" puts the icon, or the card's number, to the left of the title and text.
+     * between list items. A picture first goes under the title. "::: cards 2 beside" puts the icon, or the card's number, to the left of the title and text.
      * "::: cards 3 badges" makes the title itself the badge: "### Remember {check} | success".
      * Add "checks" for a check before each list item, "fit" for pictures as tall as what's in them, and "wide" to give an odd
      * last card the whole row.
@@ -165,9 +165,13 @@ export function guideContainers(options) {
           const mark = verdict(note, h.inline) || tonedBadge(note);
           const top = picture ? `<div class="md-card__picture">${picture}</div>` : art && s.icon ? `<div class="md-card__art"><span>${icon(s.icon)}</span></div>` : '';
           const tileOf = s.icon ? `<span class="md-tile">${icon(s.icon)}</span>` : '';
-          const words = () => (/\bchecks\b/.test(args) ? checkList(listItems(text), h) : h.block(text));
-          const card = (inner) => `<li class="md-card">${top}<div class="md-card__body">${inner}</div></li>`;
-          if (layout === 'heads') return card(`<div class="md-card__head">${tileOf}<h3>${h.inline(title)}</h3>${mark}</div>${words()}`);
+          const words = () => {
+            if (!/\bchecks\b/.test(args)) return h.block(text);
+            const at = text.search(/^[-*]\s/m);
+            return `${at > 0 ? h.block(text.slice(0, at).trim()) : ''}${checkList(listItems(text.slice(Math.max(at, 0))), h)}`;
+          };
+          const card = (inner) => `<li class="md-card">${layout === 'heads' ? '' : top}<div class="md-card__body">${inner}</div></li>`;
+          if (layout === 'heads') return card(`<div class="md-card__head">${tileOf}<h3>${h.inline(title)}</h3>${mark}</div>${picture}${words()}`);
           if (layout === 'beside') return card(`${tileOf || pin(i + 1)}<div class="md-card__text"><h3>${h.inline(title)}</h3>${h.block(text)}</div>`);
           if (layout === 'badges') return card(`<h3><span class="md-badge md-badge--${TONES[note] ?? 'neutral'}">${s.icon ? icon(s.icon) : ''}${esc(title)}</span></h3>${h.block(text)}`);
           const label = note && !mark ? `<p class="md-card__label"><span class="md-badge md-badge--${strong ? 'accent' : 'neutral'}">${esc(strong ? note.slice(1, -1) : note)}</span></p>` : '';
@@ -202,12 +206,15 @@ export function guideContainers(options) {
     },
 
     /** "- {bell} A blinking alert | A color, an icon and a sentence": what to stop, and what to do instead. "::: swaps cards" for a grid,
-     * and "::: swaps words" for wording: "- Ask me anything! | Ask about a permit" under Instead of and Write ("::: swaps words Say" renames Write) */
+     * and "::: swaps words" for wording: "- Ask me anything! | Ask about a permit" under Instead of and Write ("::: swaps words Say" renames Write).
+     * With three parts, the middle one says why: "- Invalid date | It doesn’t say what’s wrong | Pick a date after today" */
     swaps(args, body, h) {
       if (/^words\b/.test(args)) {
         const better = args.replace(/^words\s*/, '') || 'Write';
-        const rows = listItems(body).map(cells).map(([from, to = '']) => `<tr><td>${icon('x')}<span>${h.inline(from)}</span></td><td>${icon('check')}<span>${h.inline(to)}</span></td></tr>`);
-        return `<table class="md-block md-wording"><thead><tr><th scope="col">Instead of</th><th scope="col">${esc(better)}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+        const lines = listItems(body).map(cells);
+        const why = lines.some((line) => line.length > 2);
+        const rows = lines.map(([from, ...rest]) => [from, rest.at(-1) ?? '', rest.length > 1 ? rest[0] : '']).map(([from, to, reason]) => `<tr><td>${icon('x')}<span>${h.inline(from)}</span></td>${why ? `<td>${h.inline(reason)}</td>` : ''}<td>${icon('check')}<span>${h.inline(to)}</span></td></tr>`);
+        return `<table class="md-block md-wording${why ? ' md-wording--why' : ''}"><thead><tr><th scope="col">Instead of</th>${why ? '<th scope="col">Why</th>' : ''}<th scope="col">${esc(better)}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
       }
       const grid = /\bcards\b/.test(args);
       return `<ul class="md-block md-swaps${grid ? ' md-swaps--cards' : ''}">${listItems(body)
@@ -287,16 +294,20 @@ export function guideContainers(options) {
 
     /**
      * One thing followed from start to end: "### A note" sections, each with a picture of it at that point (<ExampleCard … />) and a line of text.
-     * "### 10s | They drift off" shows that time in place of the step's number.
+     * "### 10s | They drift off" shows that time in place of the step's number. "::: story when The clock" is for times
+     * that are words ("### They leave | Keep it for them").
      */
-    story: (args, body, h) =>
-      `<ol class="md-block md-story"${args ? ` aria-label="${esc(args)}"` : ''}>${sections(body)
+    story(args, body, h) {
+      const when = /^when\b/.test(args);
+      const label = args.replace(/^when\b\s*/, '');
+      return `<ol class="md-block md-story${when ? ' md-story--when' : ''}"${label ? ` aria-label="${esc(label)}"` : ''}>${sections(body)
         .map((s, i) => {
           const [picture, text] = pictureFirst(s.body);
           const [title, name] = cells(s.title);
           return `<li>${name ? `<p class="md-story__time">${esc(title)}</p>` : pin(i + 1)}<div class="md-story__text"><h3>${h.inline(name ?? title)}</h3>${h.block(text)}</div>${picture}</li>`;
         })
-        .join('')}</ol>`,
+        .join('')}</ol>`;
+    },
 
     /** What leads to what, with the columns' names after the block's: "::: pairs First | Then", then "- Analytics: half leave | Usability test: why" */
     pairs(args, body, h) {

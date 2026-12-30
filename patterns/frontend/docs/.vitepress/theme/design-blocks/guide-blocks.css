@@ -8,6 +8,9 @@
 :where(.vp-doc) .md-demo p { margin: 0; line-height: inherit; }
 :where(.vp-doc) .md-demo :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
 
+/* No citation left alone on a last line */
+:where(.vp-doc) > div > p { text-wrap: pretty; }
+
 /* The side nav shows Related from this width, so the cards at the end step aside */
 @media (min-width: 1280px) {
   .VPDoc.has-aside .md-related-end { display: none; }
@@ -39,6 +42,7 @@
   .md-rule .md-rule__body > .md-demo:first-child {
     order: -1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     min-height: 150px;
     padding: 20px;
@@ -599,6 +603,8 @@
     .md-checks__yes .md-app-icon { color: var(--tc-status-success-fg); }
     .md-checks__no .md-app-icon { color: var(--tc-status-danger-fg); }
   }
+  .md-cards--heads .md-card__body > .md-demo { margin: 14px 0; .md-example { width: 100%; } }
+  .md-cards--heads .md-card__body > .md-demo + p { font-size: 14px; }
   .md-cards--heads .md-checks { margin-top: 12px; li { padding: 0; border: 0; font-size: 14px; } }
 
   /* Short points in a box */
@@ -622,7 +628,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     align-items: center;
     gap: 16px 24px;
-    > .md-demo { display: grid; align-items: center; min-height: 200px; box-sizing: border-box; padding: 20px; border: 1px solid var(--app-accent-border); border-radius: var(--app-radius-xl); background-color: var(--tc-accent-subtle); background-image: var(--md-grid); background-size: 24px 24px; }
+    > .md-demo { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: 200px; box-sizing: border-box; padding: 20px; border: 1px solid var(--app-accent-border); border-radius: var(--app-radius-xl); background-color: var(--tc-accent-subtle); background-image: var(--md-grid); background-size: 24px 24px; }
     .md-example { margin-inline: auto; }
     .md-beside__text > p { margin: 0 0 8px; }
   }
@@ -657,6 +663,10 @@
     td > span { display: block; margin-left: 24px; }
     /* A long word breaks rather than pushing the table sideways */
     @media (max-width: 640px) { :is(th, td) { padding-inline: 12px; overflow-wrap: anywhere; hyphens: auto; } }
+  }
+  /* Three columns on a phone: the mark goes above its words */
+  @media (max-width: 640px) {
+    .md-wording--why.md-wording--why { td .md-app-icon { float: none; display: block; margin: 0 0 4px; } td > span { margin-left: 0; } }
   }
   .md-facts {
     overflow: hidden;
@@ -751,6 +761,16 @@
     .md-story__time { width: 64px; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; color: var(--tc-text-strong); }
     li:has(> .md-story__time) > * { align-self: center; }
     @media (max-width: 767px) { li { grid-template-columns: auto minmax(0, 1fr); } li > .md-demo { grid-column: 2; } }
+  }
+
+  /* Times in words, and each picture on the blueprint grid */
+  .md-story--when {
+    .md-story__text h3 { font-size: 14px; line-height: 22px; }
+    li { grid-template-columns: 92px minmax(0, 1fr) minmax(0, 330px); gap: 12px 18px; }
+    .md-story__time { width: auto; font-size: 14px; line-height: 22px; white-space: nowrap; letter-spacing: 0; color: var(--tc-accent-text); }
+    li > .md-demo { padding: 16px; border: 1px solid var(--app-accent-border); border-radius: var(--app-radius-xl); background-color: var(--tc-accent-subtle); background-image: var(--md-grid); background-size: 24px 24px; }
+    .md-example { margin-inline: auto; }
+    @media (max-width: 767px) { li { grid-template-columns: minmax(0, 1fr); } li > .md-demo { grid-column: 1; } }
   }
 
   /* Things to say */

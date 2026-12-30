@@ -141,7 +141,7 @@ Mark headings as headings, so screen readers can say which column they’re in.[
 This page is about records: permits, people, orders. Charts and dashboards have their own guides.
 
 ::: rows Guides for charts and dashboards
-- {chart-column} [Data visualization](/patterns/data-visualization) | Choosing a chart, and making it clear and honest
+- {chart-column} [Chart builder](app:/tools/chart-builder) | Make a chart from your own numbers
 - {layout-dashboard} [Dashboard patterns](app:/data-viz/dashboard-patterns) | Putting numbers, charts and tables together on one screen
 - {table-2} [Table generator](app:/tools/table-generator) | Build a table and copy the code
 :::
@@ -160,7 +160,7 @@ This page is about records: permits, people, orders. Charts and dashboards have 
 ## Sources
 
 ::: related aside
-- [Data visualization](/patterns/data-visualization) {patterns/data-visualization}: Charts that are clear, honest and readable by everyone.
+- [Data visualization](app:/data-viz) {foundations/data-viz}: Charts, maps, tables and dashboards.
 - [Dashboard patterns](app:/data-viz/dashboard-patterns) {foundations/dashboard-patterns}: Numbers, charts and tables together on one screen.
 - [Sortable data table](app:/patterns/sortable-data-table) {foundations/pattern-code-snippet}: Search, sorting and pages, ready to use.
 - [Empty and loading states](/patterns/empty-loading-states) {patterns/empty-loading-states}: What to show before the data arrives.
