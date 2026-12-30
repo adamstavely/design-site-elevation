@@ -1,6 +1,7 @@
 # Human-centered design
 
-The HCD overview, the Laws of UX and all 30 laws in the app, and seven Markdown pages on the guidance site.
+The HCD overview, two tools for usability tests, the Laws of UX and all 30 laws in the app, and seven Markdown pages on the
+guidance site.
 
 **Do [Artificial intelligence](../ai/README.md) first.** The [main guide](../README.md) has the full order.
 
@@ -23,6 +24,8 @@ The HCD overview, the Laws of UX and all 30 laws in the app, and seven Markdown 
 | Page | Address | Board | File in `frontend/src/views/` |
 | --- | --- | --- | --- |
 | HCD overview | `/hcd` | [Board](artboards/overview.png) | `HcdHub.vue` |
+| Sample size | `/hcd/sample-size` | [Board](artboards/sample-size.png) | `SampleSize.vue` |
+| Task success and ease | `/hcd/task-success` | [Record](artboards/task-success.png), [Results](artboards/task-success-results.png), [The question](artboards/task-success-question.png) | `TaskSuccess.vue` |
 | Laws of UX | `/hcd/laws-of-ux` | [Board](artboards/laws-of-ux.png) | `LawsOfUX.vue` |
 | Each of the 30 laws | `/hcd/laws-of-ux/hick-law`, and so on | [Board, using Hick's Law](artboards/laws-of-ux-hicks-law.png) | `LawDetail.vue` |
 
@@ -38,7 +41,7 @@ Run these from the root of `cautious-lamp`, on a new branch, with this repo clon
 cp -R ../design-site-elevation/hcd/frontend .
 ```
 
-**2. Connect them.** This adds the HCD group to the side menu, and updates one test.
+**2. Connect them.** This adds the HCD group to the side menu, adds the two tools to the menus and search, and updates one test.
 
 ```bash
 git apply --3way ../design-site-elevation/hcd/changes.patch
@@ -60,11 +63,28 @@ npm run check:styles --prefix frontend && npm run check:icons --prefix frontend 
 npm run docs:dev --prefix frontend
 ```
 
-The laws are in the app, at `/hcd/laws-of-ux`.
+The laws and the two tools are in the app, at `/hcd/laws-of-ux`, `/hcd/sample-size` and `/hcd/task-success`.
 
 ## Also in this folder
 
 **[Change one icon](SUS_ICON.md)** in the HCD side menu. Two tools share the same one today.
+
+## The study tools
+
+**Sample size** says how many people to test with. **Task success and ease** records how each task went, then shows which one to
+fix first. They link to each other.
+
+| File in `frontend/src/` | What it holds |
+| --- | --- |
+| `utils/studyMath.js` | The sums for both tools, and the typical scores they compare with |
+| `components/study/ease.js` | The question people are asked |
+| `composables/useTaskStudy.js` | The study being recorded, and the example |
+| `data/studySources.js` | The sources |
+| `components/study/` | The parts of the two pages |
+
+- **Keep the question's wording.** It's the Single Ease Question as MeasuringU words it. The typical score of 5.5 only compares if you ask the same question.
+- **Answers stay in one browser.** Nothing is sent to a server, so they don't follow someone to another device. Use **Download CSV** to keep them.
+- **It records numbers, not names.** The page says so too.
 
 ## The laws
 
@@ -84,6 +104,8 @@ doesn't allow changed copies, so **don't paste its text in**.
 
 ## Before you publish
 
+- **Open the three MeasuringU sources** on Task success and ease, and add the date you checked them in `studySources.js`. Their site
+  blocks automated reading, so the question and the typical scores were confirmed from search results, not the pages themselves.
 - **Check the rules that change.** The research pages cover clearance, consent and
   thank-you payments, and HCD principles lists federal policies. The sources were read on December 30, 2026.
 - **Clearance isn't on Recruiting users.** That was a design choice. It's still on
