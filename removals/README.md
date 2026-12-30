@@ -1,6 +1,6 @@
 # Pages to remove
 
-Twelve pages to take out of the design system site, and how to do it without leaving broken links.
+Twelve app pages and three documentation pages to take out of the design system site, and how to do it without leaving broken links.
 
 **Do this after the style guide (job 1) and the new homepage (job 2).** The style guide patch edits several of these
 pages, so it won't apply once they're deleted.
@@ -22,6 +22,18 @@ pages, so it won't apply once they're deleted.
 | HCD | User persona generator | `/research/user-personas` | `UserPersonaGenerator.vue` |
 | Tokens | Design extractor | `/tokens/extract` | `DesignExtractor.vue` |
 
+### And three documentation pages
+
+These are on the guidelines site. They were left out of the redesign.
+
+| Page | Address | Files, in `frontend/docs/` and `frontend/public/docs/` |
+| --- | --- | --- |
+| Buttons | `/guidelines/components/buttons` | `components/buttons.md` |
+| Forms | `/guidelines/components/forms` | `components/forms.md` |
+| Cards | `/guidelines/components/cards` | `components/cards.md` |
+
+Their steps are in [part 6](#6-the-three-documentation-pages).
+
 ## What the menus look like
 
 ![The Components, HCD and Tokens side menus, before and after](menus-before-after.png)
@@ -33,8 +45,6 @@ The picture doesn't show HCD's Accessibility page, because it was never in a sid
 - **`frontend/public/docs/hcd/accessibility.md`.** The main Accessibility page shows this file. Only HCD's own page and
   address go.
 - **All the illustrations.** Toolcraft tools and other pages use most of them.
-- **The Button guidelines** in `frontend/docs/components/buttons.md` and `frontend/public/docs/components/buttons.md`.
-  Only the app's Button page goes.
 - **The `UiButton` component**, and `UiDesignedButton`, which Token studio uses.
 - **Saved user personas, compositions and style dictionaries** (`user-personas`, `compositions` and `style-dictionaries`
   in the workspace code). That's people's data, and it stays in their workspaces.
@@ -46,7 +56,7 @@ The picture doesn't show HCD's Accessibility page, because it was never in a sid
 
 ### 1. Pages
 
-1. Delete the twelve files in the table.
+1. Delete the twelve files in the first table.
 2. In `frontend/src/main.js`, delete their twelve routes. No redirects: the old addresses show the "not found" page.
 3. Delete the files only these pages used:
    - `frontend/src/components/ComponentPreview.vue`
@@ -128,6 +138,31 @@ Update the mentions in `COMPONENT_TEMPLATE_GUIDE.md` (it uses the Button page as
 `FEATURE_IDEAS.md`, `GETTING_STARTED_COMPONENTS.md`, `INTEGRATIONS.md`, `PERFORMANCE_SECTION_SETUP.md` and
 `WORKSPACES.md`. Also change the Button page link in the README files of `loupe-tool-standalone/` and
 `vscode-design-system-extension/`, and in the extension's `package.json`.
+
+### 6. The three documentation pages
+
+**Do this after every other section is in.** It edits pages those folders replace.
+
+**Save the advice first.** These pages have rules that aren't all written down elsewhere, such as how to label a button and
+which control to use. Move what you want to keep into the new component pages.
+
+1. Delete `components/buttons.md`, `components/forms.md` and `components/cards.md` in both `frontend/docs/` and
+   `frontend/public/docs/`.
+2. Change what links to them:
+
+| File | Change |
+| --- | --- |
+| `frontend/docs/.vitepress/config.js` | Remove Buttons, Forms and Cards from the Components menu. |
+| `components.md`, in both folders | Remove the "Available Components" section. |
+| `frontend/docs/shadows.md` | Remove the Cards link from Related. |
+| `frontend/docs/guidelines/iconography.md`, `frontend/docs/guidelines/keyboard-gestures.md` | Remove the Buttons link from Related. |
+| `memory-personalization.md`, `designing-for-mcp-ui.md` and `safe-exploration.md`, in `frontend/docs/ai/` | Change the Forms link in Related to `[Form patterns](/patterns/forms)`. |
+| `frontend/src/components/Breadcrumbs.vue` | Remove the `/components/forms` and `/components/cards` lines. |
+| `frontend/src/services/componentMetadataService.js` | Change every `docs` link to `/components/forms` or `/components/cards` to `/components`. Loupe uses them. |
+| `frontend/src/views/ComponentColorPicker.vue` | Remove the `/components/forms` and `/components/cards` lines from `routeToIdMap`. |
+| `backend/src/ai-assistant/design-system-context.ts` | Remove the three files from `GUIDELINE_DOCS`. The AI assistant reads them for its answers today. |
+
+3. Check that `npm run docs:build --prefix frontend` passes.
 
 ## Good to know
 
