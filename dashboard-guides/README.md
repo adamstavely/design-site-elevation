@@ -42,7 +42,8 @@ cloned next to it.
 cp -R ../design-site-elevation/dashboard-guides/frontend .
 ```
 
-This replaces the five Data viz guides, the drawing of a dashboard and one test.
+This replaces the five Data viz guides, the drawing of a dashboard, the two cheatsheets with
+the script that draws them, and one test.
 Everything else is new.
 
 **2. Connect them:**
@@ -65,6 +66,38 @@ npm run check:styles --prefix frontend && npm run check:icons --prefix frontend 
 ```
 
 There are no new packages.
+
+## The cheatsheets
+
+"Take it with you" on Dashboard patterns has two sheets to download:
+
+| Sheet | File in `public/svgs/data-viz/figures` | Prints on |
+| --- | --- | --- |
+| [Wide](frontend/public/svgs/data-viz/figures/cheatsheet-compact.svg) | `cheatsheet-compact.svg` | One landscape page |
+| [Tall](frontend/public/svgs/data-viz/figures/cheatsheet-vertical.svg) | `cheatsheet-vertical.svg` | One portrait page |
+
+**Copied this folder before December 31, 2026?** The sheets are new since then. Copy just their four files:
+
+```bash
+cp ../design-site-elevation/dashboard-guides/frontend/scripts/build-dashboard-illustrations.mjs frontend/scripts/
+```
+
+```bash
+cp ../design-site-elevation/dashboard-guides/frontend/public/svgs/data-viz/figures/cheatsheet-*.svg frontend/public/svgs/data-viz/figures/
+```
+
+```bash
+cp ../design-site-elevation/dashboard-guides/frontend/tests/cheatsheets.test.js frontend/tests/
+```
+
+**Don't edit the SVGs.** Their groups, questions and names come from
+`src/data/dashboardPatterns.js`, the same list the page uses. After you change it, draw them again:
+
+```bash
+node frontend/scripts/build-dashboard-illustrations.mjs
+```
+
+`tests/cheatsheets.test.js` fails if a sheet and the page don't match.
 
 ## How to change a guide
 
