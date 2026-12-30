@@ -12,9 +12,9 @@ reading-time: auto
 - Design the phone version first
 :::
 
-## The frame every page shares
+## Anatomy of a page’s frame
 
-The parts stay put. Only the middle changes.
+Every page shares it. The parts stay put, and only the middle changes.
 
 ::: annotated The frame of a page
 <PageFrame />
@@ -89,6 +89,15 @@ Group with space first. Add a box only if you need one.
 Put boxes inside boxes.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {keyboard} Start with a skip link | The first Tab takes people past the menus[^bypass]
+- {volume-2} Mark each part of the page | With `header`, `nav` and `main`, screen readers can jump between them[^relations]
+- {eye} Don’t let a bar cover things | When a bar stays put, what someone has tabbed to can end up under it[^cover]
+- {smartphone} Work both ways round | Don’t lock it upright. Some people’s tablets are fixed to a wheelchair[^orient]
+:::
+
 ## Before you ship
 
 ::: checklist Layout checklist
@@ -117,4 +126,16 @@ Put boxes inside boxes.
   {accessed 2026-12-30}
 [^seq]: W3C, "Understanding SC 1.3.2: Meaningful Sequence".
   https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+  {accessed 2026-12-30}
+[^bypass]: W3C, "Understanding SC 2.4.1: Bypass Blocks".
+  https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
+  {accessed 2026-12-30}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^cover]: W3C, "Understanding SC 2.4.11: Focus Not Obscured (Minimum)".
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
+  {accessed 2026-12-30}
+[^orient]: W3C, "Understanding SC 1.3.4: Orientation".
+  https://www.w3.org/WAI/WCAG22/Understanding/orientation.html
   {accessed 2026-12-30}

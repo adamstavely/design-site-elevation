@@ -135,7 +135,14 @@ Stays until they deal with it, next to what they were doing
 3. What to do: One clear way on, and another if that fails
 :::
 
-## Say it out loud too
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Read out good news quietly | `role="status"` waits for a gap[^status]
+- {bell} Interrupt only for problems | `role="alert"` is read out right away[^status]
+- {circle-pause} Hold still when asked | For people who want less motion, swap the spinner for “Loading”[^anim]
+- {timer} Give people time to read | Keep messages somewhere, or let people make them stay[^timing]
+:::
 
 Screen readers need to hear it, without being moved away from what they’re doing.[^status]
 
@@ -178,4 +185,7 @@ Screen readers need to hear it, without being moved away from what they’re doi
   {accessed 2026-12-30}
 [^timing]: W3C, "Understanding SC 2.2.1: Timing Adjustable".
   https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+  {accessed 2026-12-30}
+[^anim]: W3C, "Understanding SC 2.3.3: Animation from Interactions".
+  https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
   {accessed 2026-12-30}

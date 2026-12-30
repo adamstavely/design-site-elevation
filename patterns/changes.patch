@@ -1,0 +1,137 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index f0a4c98c0504e999cea837a12a1ba85dcb0ae954..8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -133,17 +133,20 @@ export default defineConfig({
+       {
+         text: 'Patterns',
+         items: [
+-          { text: 'Layout Patterns', link: '/patterns' },
+-          { text: 'Navigation', link: '/patterns/navigation' },
+-          { text: 'Data Display', link: '/patterns/data-display' },
+-          { text: 'Agent-Oriented Onboarding', link: '/patterns/agent-oriented-onboarding' },
+-          { text: 'AI Disengagement Timeout Error', link: '/patterns/ai-disengagement-timeout-error' },
+-          { text: 'AI Thinking States', link: '/patterns/ai-thinking-states' },
+-          { text: 'Data Visualization', link: '/patterns/data-visualization' },
+-          { text: 'Empty Loading States', link: '/patterns/empty-loading-states' },
+-          { text: 'Error Handling', link: '/patterns/error-handling' },
+-          { text: 'Multi-Agent Orchestration', link: '/patterns/multi-agent-orchestration' },
+-          { text: 'New Features Experiences', link: '/patterns/new-features-experiences' }
++          { text: 'Patterns overview', link: '/patterns' },
++          { text: 'Layout patterns', link: '/patterns/layout' },
++          { text: 'Navigation patterns', link: '/patterns/navigation' },
++          { text: 'Data display patterns', link: '/patterns/data-display' },
++          { text: 'Form patterns', link: '/patterns/forms' },
++          { text: 'Feedback patterns', link: '/patterns/feedback' },
++          { text: 'Notification patterns', link: '/patterns/notifications' },
++          { text: 'Empty and loading states', link: '/patterns/empty-loading-states' },
++          { text: 'Error handling', link: '/patterns/error-handling' },
++          { text: 'Introducing new features', link: '/patterns/new-features-experiences' },
++          { text: 'Agent-oriented onboarding', link: '/patterns/agent-oriented-onboarding' },
++          { text: 'AI thinking states', link: '/patterns/ai-thinking-states' },
++          { text: 'AI timeouts and disengagement', link: '/patterns/ai-disengagement-timeout-error' },
++          { text: 'Multi-agent orchestration', link: '/patterns/multi-agent-orchestration' }
+         ]
+       },
+       {
+diff --git a/frontend/tests/componentPatternStatus.test.js b/frontend/tests/componentPatternStatus.test.js
+index c58092ee0d7942005a36e2bfe62ff5e9c78bc600..e3ebd973805149e5251ebeff880df699605c7f01 100644
+--- a/frontend/tests/componentPatternStatus.test.js
++++ b/frontend/tests/componentPatternStatus.test.js
+@@ -1,3 +1,4 @@
++import { readFileSync } from 'node:fs';
+ // Component status, pattern status and lifecycle management read the real
+ // components (GET /api/v1/components) and patterns (GET /patterns-library/patterns),
+ // save status changes and new items to the server, and keep nothing in localStorage.
+@@ -5,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import ComponentStatus from '../src/views/ComponentStatus.vue';
+ import ContentManagement from '../src/views/ContentManagement.vue';
+ import PatternStatus from '../src/views/PatternStatus.vue';
++import { STATUSES } from '../src/composables/useComponentPatternStatus.js';
+ import { fail, flush, stubApi } from './helpers/stubApi.js';
+ import { mountView } from './helpers/mountView.js';
+ 
+@@ -105,21 +107,74 @@ describe('Component status', () => {
+ });
+ 
+ describe('Pattern status', () => {
+-  it('lists the patterns library with real statuses and saves changes', async () => {
++  const section = (id) => document.querySelector(`#${id}`)?.textContent.replace(/\s+/g, ' ') ?? '';
++  const rows = () => [...document.querySelectorAll('#all-patterns tbody th')].map((th) => th.querySelector('.pattern-name').textContent);
++
++  beforeEach(() => {
++    responses['GET /patterns-library/patterns'] = [
++      ...PATTERNS,
++      { id: 'p3', name: 'Button with Icon', description: 'Icons and words', category: 'common', status: 'sunsetting', updatedAt: '2026-11-02T10:00:00.000Z' },
++      { id: 'p4', name: 'Lazy Loading Images', description: 'Load late', category: 'performance', status: 'planned', updatedAt: '2026-08-02T10:00:00.000Z' },
++      { id: 'p5', name: 'Tabs', description: 'Switch views', category: 'common', status: 'in-progress', updatedAt: '2026-12-02T10:00:00.000Z' },
++    ];
++  });
++
++  it('is read only, even for people who can edit patterns', async () => {
++    permissions.add('pattern:edit');
++    await open(PatternStatus);
++    expect(document.querySelectorAll('select')).toHaveLength(0);
++    expect(document.querySelectorAll('h1')).toHaveLength(1);
++  });
++
++  it('counts five stages, and keeps anti-patterns apart from them', async () => {
+     await open(PatternStatus);
+-    expect(text()).toContain('Form Validation');
+-    expect(text()).toContain('Anti-pattern');
+-    expect(page.state.counts).toEqual({ production: 1, 'in-progress': 0, planned: 1, sunsetting: 0, deprecated: 0 });
++    expect(page.state.counts).toEqual({ production: 1, 'in-progress': 1, planned: 1, sunsetting: 1, deprecated: 0 });
++    expect(section('where-things-stand')).toContain('Four patterns.');
++    expect(rows()).toEqual(['Button with Icon', 'Form Validation', 'Lazy Loading Images', 'Tabs']);
++    expect(section('avoid')).toContain('Inline Styles');
+     expect([...document.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/patterns/form-validation');
++  });
++
++  it('has a color for every stage’s bar and icon', () => {
++    const style = (name) => readFileSync(`src/components/patterns/${name}.vue`, 'utf8');
++    for (const { tone } of STATUSES) {
++      expect(style('StageButton')).toContain(`.stage-bar-${tone} {`);
++      expect(style('StageButton')).toContain(`.stage-icon-${tone} {`);
++      expect(style('PatternRow')).toContain(`-${tone} {`);
++    }
++  });
++
++  it('shows the last three to change, and what is being sunset', async () => {
++    await open(PatternStatus);
++    expect(section('just-changed')).toMatch(/Tabs is in progress.*Button with Icon is sunsetting.*Form Validation is production ready/);
++    expect(section('just-changed')).not.toContain('Lazy');
++    expect(section('on-the-way-out')).toContain('Button with Icon');
+     page.unmount();
++    responses['GET /patterns-library/patterns'] = PATTERNS;
++    await open(PatternStatus);
++    expect(section('on-the-way-out')).toContain('Nothing right now.');
++  });
+ 
+-    permissions.add('pattern:edit');
+-    responses['PUT /patterns-library/patterns/p2'] = (body) => ({ ...PATTERNS[1], ...body });
++  it('filters by stage, and back again, searches and sorts', async () => {
+     await open(PatternStatus);
+-    await page.state.changeStatus(page.state.patterns.find((p) => p.id === 'p2'), 'deprecated');
++    const stage = (name) => [...document.querySelectorAll('.stage')].find((b) => b.textContent.includes(name));
++    stage('Sunsetting').click();
++    await flush();
++    expect(rows()).toEqual(['Button with Icon']);
++    expect(stage('Sunsetting').getAttribute('aria-pressed')).toBe('true');
++    stage('Sunsetting').click();
++    page.state.search = 'load';
++    await flush();
++    expect(rows()).toEqual(['Lazy Loading Images']);
++    page.state.showAll();
++    await flush();
++    document.querySelector('.status-sort').click();
++    await flush();
++    expect(rows()[0]).toBe('Tabs');
++    expect(document.querySelector('#all-patterns th').getAttribute('aria-sort')).toBe('descending');
++    stage('Deprecated').click();
+     await flush();
+-    expect(api.calls.find((c) => c.key === 'PUT /patterns-library/patterns/p2').data).toEqual({ status: 'deprecated' });
+-    expect(page.state.counts.deprecated).toBe(1);
++    expect(section('all-patterns')).toContain('Nothing is deprecated right now.');
+   });
+ });
+ 

@@ -104,17 +104,6 @@ They show where the page lives, even if someone came from search.[^crumbs]
 - “Apply for a mobile food vending permit” | “Food trucks”, the same as the menu
 :::
 
-## With a keyboard
-
-Links use Tab. They don’t need arrow keys.
-
-::: facts
-- :key[Tab] | Moves to the next link
-- :key[Shift Tab] | Moves back
-- :key[Enter] | Opens the link
-- :key[Esc] | Closes an open menu, and goes back to its button
-:::
-
 ## The code
 
 ```html
@@ -126,6 +115,24 @@ Links use Tab. They don’t need arrow keys.
 
 <main id="main">…</main>
 ```
+
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Name every menu | “Main” and “Breadcrumb”, so people can tell them apart by ear
+- {volume-2} Say which page they’re on | Put `aria-current="page"` on its link, not only bold text[^name]
+- {hand} Open menus with a press | If a menu only opens on hover, some people never see it[^keyboard]
+- {zoom-in} Zoom in to 400% | The menu can fold behind a button. Every link should still be there[^reflow]
+:::
+
+Links use Tab. They don’t need arrow keys.
+
+::: facts
+- :key[Tab] | Moves to the next link
+- :key[Shift Tab] | Moves back
+- :key[Enter] | Opens the link
+- :key[Esc] | Closes an open menu, and goes back to its button
+:::
 
 ## Before you ship
 
@@ -164,4 +171,13 @@ Links use Tab. They don’t need arrow keys.
   {accessed 2026-12-30}
 [^disc]: W3C, "ARIA Authoring Practices: Disclosure Pattern".
   https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+  {accessed 2026-12-30}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^reflow]: W3C, "Understanding SC 1.4.10: Reflow".
+  https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
   {accessed 2026-12-30}

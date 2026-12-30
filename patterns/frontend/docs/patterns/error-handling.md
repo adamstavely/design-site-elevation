@@ -122,6 +122,15 @@ Leave these words out, and say what to do.
 <p role="alert">We couldn’t save your last change</p>
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Start the page title with “Error:” | Screen readers say it first[^valid]
+- {volume-2} Join the error to its field | With `aria-describedby`, people hear both together[^relations]
+- {zoom-in} Keep it close when zoomed in | Above or below the field. Off to the side, it can be out of view
+- {timer} Leave it there until it’s fixed | Never let an error fade away by itself[^timing]
+:::
+
 ## Before you ship
 
 ::: checklist Error checklist
@@ -156,4 +165,10 @@ Leave these words out, and say what to do.
   {accessed 2026-12-30}
 [^status]: W3C, "Understanding SC 4.1.3: Status Messages".
   https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^timing]: W3C, "Understanding SC 2.2.1: Timing Adjustable".
+  https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
   {accessed 2026-12-30}

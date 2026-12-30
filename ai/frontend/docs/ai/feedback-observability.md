@@ -82,6 +82,15 @@ Five numbers for one page, looked at every week.
 - Slow or failed | How often, and how long people waited
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Say which button is chosen | People should hear “Not helpful, pressed”[^name]
+- {keyboard} Open the steps by keyboard | And say if they’re open or closed[^name]
+- {volume-2} Say that it was sent | “Thanks. We got your report.” Leave focus where it is[^status2]
+- {timer} Don’t close the question by itself | Some people need longer to answer[^timing]
+:::
+
 ## Before you ship
 
 ::: checklist Feedback and observability checklist
@@ -114,3 +123,12 @@ Five numbers for one page, looked at every week.
 [^status]: W3C, WCAG 2.2, "Understanding 4.1.3: Status Messages".
   https://www.w3.org/WAI/WCAG22/Understanding/status-messages
   {accessed 2026-12-29}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}
+[^status2]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^timing]: W3C, "Understanding SC 2.2.1: Timing Adjustable".
+  https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+  {accessed 2026-12-30}

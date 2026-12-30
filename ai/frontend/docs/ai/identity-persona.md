@@ -63,6 +63,15 @@ Use the AI icon and the AI color, the same way everywhere.
 Use a photo, a drawn face or “typing…” to look like a person.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Put “AI” in the name screen readers say | Not only in the icon[^nontx]
+- {languages} Talk plainly | Jokes and sayings are hard to follow in a second language
+- {eye} If it speaks, show the words too | People who can’t hear it can still use it
+- {circle-pause} Keep its mark still | No bouncing or pulsing while it waits for them[^pause]
+:::
+
 ## Before you ship
 
 ::: checklist Identity and persona checklist
@@ -89,3 +98,9 @@ Use a photo, a drawn face or “typing…” to look like a person.
 [^nist]: NIST, "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile" (NIST AI 600-1).
   https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
   {accessed 2026-12-29}
+[^nontx]: W3C, "Understanding SC 1.1.1: Non-text Content".
+  https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+  {accessed 2026-12-30}
+[^pause]: W3C, "Understanding SC 2.2.2: Pause, Stop, Hide".
+  https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+  {accessed 2026-12-30}

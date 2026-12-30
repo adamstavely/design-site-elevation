@@ -1,13 +1,8 @@
-# Getting started section
+# Getting started
 
-New layouts for all 19 pages of the Getting started section, as finished Vue
-code, with the chosen design board for each one.
+All 19 pages of the Getting started section, in Vue.
 
-## Do these first
-
-It needs `cautious-lamp` `main` at `758416f` or later, with
-[the style guide](../docs/STYLE_GUIDE.md) applied. The pages use its colors,
-type sizes and dark code blocks.
+**Do [Shared parts](../common/README.md) first.** The [main guide](../README.md) has the full order.
 
 ## The pages
 
@@ -33,28 +28,22 @@ type sizes and dark code blocks.
 | Usability | `/getting-started/foundations/usability` | [Board](artboards/usability.png) | `Usability.vue` |
 | Writing and content | `/getting-started/foundations/writing-content` | [Board](artboards/writing-and-content.png) | `WritingContent.vue` |
 
-**Where a board and the code differ, follow the code.** The boards shorten some
-text and draw simplified controls. The code keeps the full text and uses the
-app's own components.
-
-**Accessibility is moving here** from Guidelines, as a sixth foundation. See
-[Move Accessibility](MOVE_ACCESSIBILITY.md).
+**Where a board and the code differ, follow the code.** The boards shorten some text and draw simplified controls.
 
 ## Steps
 
-Run these from the root of `cautious-lamp`, on a new branch, with this repo
-cloned next to it.
+Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces the 19 pages and one test, and adds the rest:
+**1. Copy the files.** This replaces the 19 pages and adds the parts they use.
 
 ```bash
 cp -R ../design-site-elevation/getting-started/frontend .
 ```
 
-**2. Connect them.** This makes small edits to four shared files:
+**2. Connect them.** This adds the new files to the style check.
 
 ```bash
-git apply --3way ../design-site-elevation/getting-started/wiring.patch
+git apply --3way ../design-site-elevation/getting-started/changes.patch
 ```
 
 **3. Check:**
@@ -64,45 +53,27 @@ npm test --prefix frontend
 ```
 
 ```bash
-npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend
+npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
 ```
 
-**4. Look at it**, then open `/getting-started`:
+**4. Look at it.** Then open `/getting-started`:
 
 ```bash
 VITE_USE_MOCKS=true npm run dev --prefix frontend
 ```
 
-There are no new packages, routes or menu changes.
+## Also in this folder
 
-## What's in the code
+**[Move Accessibility](MOVE_ACCESSIBILITY.md)** from Guidelines to Getting started → Foundations. Do it after the Guidelines section.
 
-| Folder | What it is |
+## Change something later
+
+| To change | Edit, in `frontend/src/` |
 | --- | --- |
-| `src/views/` | The 19 pages. They only arrange components: no inline styles and no `<style>` blocks. |
-| `src/components/ui/` | 17 new shared components, for any page. The patch adds them to the table in `RESKIN_GUIDE.md`. |
-| `src/components/getting-started/` | 25 components for this section: annotated screens, device frames, the contribution form. |
-| `src/styles/hero-panel.css` | The hero's text and grid colors. Its background and border are the same tokens as other blue cards. |
-| `src/data/` | Contacts, sources and the list of foundations, each kept in one place. |
-
-### The hero
-
-`PageHeroPanel` is the blue panel with the blueprint grid. Its sizes, grid and
-colors are copied from the guidance site's
-[`DocHero.vue`](../app/frontend/docs/.vitepress/theme/design-blocks/DocHero.vue),
-so change both together. Its buttons are the app's standard ones.
-
-### Sources
-
-Anything taken from published work has a numbered citation (`UiCite`) and a
-Sources section (`PageSources`), like the Markdown pages. Nine pages have one.
-The sources are in `src/data/sources.js`. Update `checked` when you edit a page
-that uses one.
-
-### Contribute
-
-The form does the same job as before, with the same permission. It's now
-`ContributionForm.vue`.
+| Email addresses and channels | `data/contacts.js` |
+| Sources | `data/sources.js`. Update `checked` when you edit a page that uses one |
+| The list of foundations | `data/foundations.js` |
+| Example screens and device frames | `components/getting-started/` |
 
 ## Before you publish
 
@@ -112,17 +83,3 @@ The form does the same job as before, with the same permission. It's now
   the password notice on Writing and content.
 - **"Up to 50%" less development time is gone** from Purpose and benefits. It
   had no source. Add it back only with one.
-
-## Accessibility
-
-- The example screens are pictures: a screen reader hears one description, and
-  the keyboard skips them.
-- An automated scan (axe, WCAG 2.2 AA) finds no problems on any page, in light
-  and dark at desktop width, in dark on a phone, and at 320px wide.
-- Every control can be reached by keyboard and shows a focus ring.
-- It hasn't been tested with a screen reader yet.
-
-## Verified
-
-Applied with the steps above to a clean copy of `main` (`758416f`) with the
-style guide: all 648 tests, the style, icon and component checks, and the build pass.

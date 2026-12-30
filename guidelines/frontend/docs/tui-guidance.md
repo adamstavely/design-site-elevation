@@ -269,19 +269,22 @@ Every operation that changes something supports `--dry-run`, and previews the di
 - No business logic in rendering
 - On resize, cut panels off rather than reflowing them
 
-### Accessibility standards
-- Everything works by keyboard, as fully as with a mouse
-- No state shown by color alone
-- Readable down to 80×24
-- An optional `--no-ansi --no-interactive` mode for screen readers
-- Static or step-by-step progress, rather than animation
-
 ### Test types
 - Render snapshots, to catch visual changes
 - Simulated keys, for selection and flow
 - Zero-color mode
 - Headless CI, for JSON output and non-interactive runs
 - Resizing to different widths
+:::
+
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Offer a plain mode | `--no-ansi --no-interactive` prints simple lines that screen readers can follow
+- {keyboard} Make everything work by keyboard | As fully as with a mouse
+- {circle-pause} Show progress without animation | Print each step as it finishes, not a spinner
+- {palette} Never show a state by color alone | Add a symbol or a word[^color]
+- {eye} Keep it readable when it's small | Down to 80×24
 :::
 
 ## Before you open a pull request

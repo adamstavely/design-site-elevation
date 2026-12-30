@@ -7,7 +7,7 @@ badges: WCAG 2.2 AA
 reading-time: auto
 :::
 
-## Every color at work
+## Anatomy of a screen's colors
 
 One screen in both themes. Each number is a color doing its one job. Values are light first, then dark.
 
@@ -81,6 +81,15 @@ Use the token name, never the hex value. Tokens follow the light and dark themes
 }
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {palette} Look at it without color | Print it in gray. Can you still tell what's what?[^color]
+- {languages} Name things, not colors | "Press Save", not "press the blue button"[^sensory]
+- {eye} Let people use their own colors | Some devices swap yours for a few strong ones. Check that nothing goes missing[^forced]
+- {accessibility} Check both themes | A pair that passes in light can fail in dark[^contrast]
+:::
+
 ## Sources
 
 ::: related aside
@@ -100,3 +109,9 @@ Use the token name, never the hex value. Tokens follow the light and dark themes
 [^color]: W3C, Understanding WCAG 2.2: 1.4.1 Use of Color.
   https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
   {accessed 2026-12-29}
+[^sensory]: W3C, "Understanding SC 1.3.3: Sensory Characteristics".
+  https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html
+  {accessed 2026-12-30}
+[^forced]: MDN, "forced-colors".
+  https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
+  {accessed 2026-12-30}

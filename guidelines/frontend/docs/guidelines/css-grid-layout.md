@@ -12,7 +12,7 @@ reading-time: auto
 - Keep the order in the HTML the same as the order on screen
 :::
 
-## One page, three widths
+## Anatomy of a page at three widths
 
 The same HTML each time. At 320px, nothing scrolls sideways.[^reflow]
 
@@ -83,6 +83,15 @@ Use steps from the [spacing scale](/spacing).
 | `1rem` 16px | Cards, form fields |
 | `1.5rem` 24px | Groups, and content beside a side panel |
 
+## Make it work for everyone
+
+::: everyone
+- {keyboard} Follow the Tab key | Press it all the way through. The ring should move the way you read[^order]
+- {zoom-in} Let rows grow | Use `minmax(4rem, auto)`, not a fixed height, so bigger text isn’t cut off[^resize]
+- {volume-2} Mark the parts of the page | With `header`, `nav` and `main`, screen readers can jump between them[^relations]
+- {eye} Don’t lay out a page with a table | Screen readers would read out rows and columns that mean nothing[^relations]
+:::
+
 ## Before you ship
 
 ::: checklist CSS grid layout checklist
@@ -112,3 +121,12 @@ Use steps from the [spacing scale](/spacing).
 [^seq]: W3C, WCAG 2.2, "Understanding 1.3.2: Meaningful Sequence".
   https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence
   {accessed 2026-12-29}
+[^order]: W3C, "Understanding SC 2.4.3: Focus Order".
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+  {accessed 2026-12-30}
+[^resize]: W3C, "Understanding SC 1.4.4: Resize Text".
+  https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+  {accessed 2026-12-30}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}

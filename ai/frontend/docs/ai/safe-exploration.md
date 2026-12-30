@@ -103,6 +103,15 @@ People work out what AI can do by using it.[^pmm]
 4. Then use the real thing | One click, and it says that it’s real now
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Say it’s practice in the page title | Screen readers say the title first, so people know before they start[^title]
+- {palette} Label “Before” and “After” in words | Two colors side by side aren’t enough[^color]
+- {volume-2} Say what changed | “2 rows changed”, not only a highlight[^status]
+- {timer} Keep Undo somewhere after the message goes | Some people need longer to find it[^timing]
+:::
+
 ## Before you ship
 
 ::: checklist Safe exploration checklist
@@ -132,3 +141,15 @@ People work out what AI can do by using it.[^pmm]
 [^pmm]: Google, People + AI Guidebook, "Mental Models".
   https://pair.withgoogle.com/chapter/mental-models/
   {accessed 2026-12-29}
+[^title]: W3C, "Understanding SC 2.4.2: Page Titled".
+  https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html
+  {accessed 2026-12-30}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+  {accessed 2026-12-30}
+[^status]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^timing]: W3C, "Understanding SC 2.2.1: Timing Adjustable".
+  https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+  {accessed 2026-12-30}

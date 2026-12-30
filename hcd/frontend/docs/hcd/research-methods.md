@@ -83,6 +83,15 @@ One method shows you what. Another shows you why.
 - Expert review: the button is hard to see | Usability test: does it stop anyone?
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {keyboard} Check the tool before you pick the method | Some card sort and survey tools don’t work with a keyboard or a screen reader[^keyboard]
+- {smartphone} Let people use their own device | It has their settings, and they know how it works
+- {timer} Don’t race people | Using a screen reader can take longer. That isn’t failing
+- {message-circle} Offer another way to take part | Read a survey out loud, or sort cards on a table
+:::
+
 ## Sources
 
 ::: related aside
@@ -106,4 +115,7 @@ One method shows you what. Another shows you why.
   {accessed 2026-12-30}
 [^nq]: Nielsen Norman Group, "How Many Participants for Quantitative Usability Studies: A Summary of Sample-Size Recommendations".
   https://www.nngroup.com/articles/summary-quant-sample-sizes/
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
   {accessed 2026-12-30}

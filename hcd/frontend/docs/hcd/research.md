@@ -94,6 +94,15 @@ Watch live, and write down what you see.
 Wait for the report, and skim it.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {accessibility} Plan for people with disabilities from the start | Interpreters and captions need time and money, so put them in the plan
+- {languages} Write the consent form in plain words | And offer to read it out loud
+- {smartphone} Go to where people are | Their own device, at home or by phone, may work better than your office
+- {timer} Leave room for breaks | Tired people tell you less
+:::
+
 ## Before you start
 
 ::: checklist User research checklist

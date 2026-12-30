@@ -65,6 +65,15 @@ From a pile of content to a structure that works.
 5. Keep it tidy | Give every section an owner. Check it when you add something new. | Review
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {users} Sort cards with all kinds of people | Include people with disabilities, and people reading in a second language
+- {volume-2} Try it by listening | Can someone find their way with only the headings and links read out?[^relations]
+- {languages} Call each thing one name | The same words in the menu, the title and the link[^ident]
+- {search} Let people search | Long menus are tiring by keyboard. Search skips them[^multi]
+:::
+
 ## Before you ship
 
 ::: checklist Information architecture checklist
@@ -94,3 +103,9 @@ From a pile of content to a structure that works.
 [^heads]: W3C, WCAG 2.2, "Understanding 2.4.6: Headings and Labels".
   https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels
   {accessed 2026-12-29}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^ident]: W3C, "Understanding SC 3.2.4: Consistent Identification".
+  https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html
+  {accessed 2026-12-30}

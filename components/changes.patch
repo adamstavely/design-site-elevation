@@ -1,0 +1,367 @@
+diff --git a/COMPONENT_TEMPLATE_GUIDE.md b/COMPONENT_TEMPLATE_GUIDE.md
+index 7cbd415d50f859dbc57f74e28473e92d4c755635..88d31577600728c66749a00fd76b2e4171a407f8 100644
+--- a/COMPONENT_TEMPLATE_GUIDE.md
++++ b/COMPONENT_TEMPLATE_GUIDE.md
+@@ -1,163 +1,75 @@
+ # Component page template guide
+ 
+-How to build a documentation page for a component in the app. The template is `frontend/src/views/ComponentButton.vue` (route `/components/buttons`); `ComponentColorPicker.vue` follows the same layout. Both are built from the design system's own page components and tokens, as every page must be. Read [frontend/RESKIN_GUIDE.md](./frontend/RESKIN_GUIDE.md) first: it lists the tokens and ui components this guide uses.
+-
+-## Page structure
+-
+-`ComponentButton.vue` is a `PageShell` holding a `PageHero` and a run of `PageSection`s:
+-
+-| Section | What it holds |
++Every component page has the same sections, in the same order. You write one data file, and the template draws the page.
++
++- **The template:** `frontend/src/views/ComponentDetail.vue`. Don't copy it, and don't change it for one component.
++- **The example to copy:** `frontend/src/data/components/textInput.js`, at `/components/text-input`.
++
++## What goes in each section
++
++| Section | Field in the data file | What you fill in | When |
++| --- | --- | --- | --- |
++| Hero | `title`, `lead`, `minutes`, `spot` | Name, one sentence, minutes to read, a picture from `src/assets/illustrations/spot/` | Every page |
++| Key points | `key` | Three short lines | Every page |
++| Try it | `tryIt` | The component, its settings, and the code they make | If it fits |
++| Anatomy of a … | `anatomy` | A picture with numbered parts, the code, and a note for each number | Every page |
++| Kinds | `kinds` | A picture, a name and when to use it | If it fits |
++| States, one by one | `states` | What people see, what they hear, and the code | Every page |
++| Easy to get wrong | `do`, `dont` | One of each: a picture and a sentence | Every page |
++| Settings | `settings` | Name, type and what it's for | Every page |
++| Is this the one you need? | `choices` | What someone needs, and the component for it | Every page |
++| Make it work for everyone | `everyone` | Three to five things to do | Every page |
++| Before you ship | `ship` | Six things to check | Every page |
++| Sources | `[key]` in your words, or `cite` | A key from `SOURCES` in `src/data/componentPages.js` | If you cite something |
++| Related | `related` | Two or three pages. Component status is added for you | Every page |
++
++**These fill themselves in** from the component's `id`:
++
++| What | Where it comes from |
+ | --- | --- |
+-| Hero | `PageHero` with a back link to `/components`, the title, a lead, a spot illustration and the lifecycle status as a `UiChip` |
+-| Breaking change alert | `BreakingChangeAlert`, shown when the component's versions include a breaking change |
+-| Playground | A props editor (`UiInput`, `UiSelect`, `UiCheckbox`), a live preview and generated code (`UiCodeBlock`) |
+-| Variants | Example variants, and a variant builder |
+-| API reference | Props in a `UiTable` inside `<UiPanel flush>` |
+-| Usage examples | `UiPanel`s with `UiCodeBlock`s |
+-| Accessibility | A `UiCallout` with the component's accessibility notes |
+-| Performance metrics | Measured bundle size from the API, as `UiStat`s |
+-| Version history | `ComponentVersionHistory`, from the design-system changelog (`useComponentChangelog`, `GET /api/v1/changelog/components/:id`) |
+-| Dependencies | `ComponentDependencyGraphCard` |
+-| Best practices and anti-patterns | `UiPanel`s marked with a "Do" (`tone="success"`) or "Avoid" (`tone="danger"`) `UiChip` |
+-| Related components | `UiCard` links |
++| Status | The component library, the same as Component status |
++| Version and "What's changed" | The changelog's latest three versions |
++| "Get the files" | The Figma and GitHub links, when the server has `COMPONENT_FIGMA_URL_TEMPLATE` and `COMPONENT_SOURCE_URL_TEMPLATE` set |
++| "On this page" | The sections the page has |
+ 
+-The examples, best practices and anti-patterns are data in `frontend/src/data/componentButtonExamples.js`, rendered with `v-for`. Put a new component's in its own data file.
++Anything with nothing to show is left out. Never type in a version, a status or a link to stand in for a real one.
+ 
+-## Create a page
++## Add a page
+ 
+-### 1. Copy the template
++1. Copy `src/data/components/textInput.js`, and change the words, pictures and settings. `id` is the component's id in the library.
++2. Draw the anatomy. Copy `src/components/component-page/TextInputAnatomy.vue`, and put a `PartPin` beside each part.
++3. Add the file to `componentPages` in `src/data/componentPages.js`. Its place in the list sets Previous and Next.
++4. Add its address in five places:
++   - `src/main.js`: a route to `ComponentDetail.vue`
++   - `src/components/DocumentationDrawer.vue`: `componentItems`, for the menu
++   - `src/router/searchIndex.js`: for search
++   - `src/views/Components.vue`: `pages`, for the overview
++   - `src/composables/useComponentPatternStatus.js`: `COMPONENT_PAGES`, so its name on Component status is a link
++5. If its name has more than one word, add it to `src/components/Breadcrumbs.vue`.
++6. Add the anatomy file to `scripts/reskinned.json`, so the style check covers it.
+ 
+-```bash
+-cp frontend/src/views/ComponentButton.vue frontend/src/views/ComponentCard.vue
+-cp frontend/src/data/componentButtonExamples.js frontend/src/data/componentCardExamples.js
+-```
++(All paths are in `frontend/`.)
+ 
+-Rename everything that says Button, replace the examples, and drop sections the component doesn't need.
+-
+-### 2. The hero
+-
+-```vue
+-<PageShell width="wide">
+-  <PageHero
+-    :back="{ to: '/components', label: 'Components' }"
+-    title="Card"
+-    lead="Groups related content and actions."
+-    spot="foundations/component-composition"
+-    size="tool"
+-  >
+-    <template #actions>
+-      <UiChip v-if="componentStatus" :tone="componentStatus.tone">{{ componentStatus.label }}</UiChip>
+-    </template>
+-  </PageHero>
+-  …
+-</PageShell>
+-```
++## Writing it
+ 
+-- Pick the closest illustration under `frontend/src/assets/illustrations/spot/` (component pages use `foundations/component-*`). There are no hand-drawn SVGs or icon heroes.
+-- The status comes from the component library: `const componentStatus = useComponentStatus('card')` (`src/composables/useComponentPatternStatus.js`, which reads `GET /api/v1/components/card`). The id must exist in the library; components are stored in Elasticsearch.
++- **Pictures use the real component.** A picture is `{ component, props }`, so it can't go out of date. Add `words` for text inside it, and `focused: true` to show it in use.
++- **Use short, plain words.** Say what people see and do.
++- **Put code in backticks**, and sources in square brackets: `` 'Set `autocomplete` [autofill]' ``. They number themselves.
++- **A component with no page yet** goes in `choices` with a `label` and no `to`. It shows as plain text, not a broken link.
++- **What people hear** is what a screen reader says. Listen to it; don't guess.
++- **Open each source** before you cite it, and set `checked` to today.
+ 
+-### 3. Sections
++## Check it
+ 
+-```vue
+-<PageSection title="Usage examples" description="Common patterns for the Card component." divided>
+-  <div class="space-y-6">
+-    <UiPanel v-for="example in usageExamples" :key="example.title" :title="example.title" :description="example.description">
+-      <UiCodeBlock :code="example.code" label="Example" />
+-    </UiPanel>
+-  </div>
+-</PageSection>
+-```
++From `frontend/`:
+ 
+-Every section after the first takes `divided`. Headings are sentence case, and the page has one `h1` (the hero's title).
+-
+-Props table:
+-
+-```vue
+-<UiPanel flush>
+-  <UiTable caption="Card props">
+-    <thead>
+-      <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr>
+-    </thead>
+-    <tbody>
+-      <tr v-for="prop in props" :key="prop.name">
+-        <th scope="row"><UiCode>{{ prop.name }}</UiCode></th>
+-        <td><UiCode>{{ prop.type }}</UiCode></td>
+-        <td><UiCode>{{ prop.default }}</UiCode></td>
+-        <td>{{ prop.description }}</td>
+-      </tr>
+-    </tbody>
+-  </UiTable>
+-</UiPanel>
++```bash
++npm run check:styles
++npm run check:sfc
++npm run check:icons
++npm test
+ ```
+ 
+-### 4. Data from the API
+-
+-Call the backend through the shared client, `apiClient` from `src/services/api.js`. It adds the signed-in user's token, uses the configured base URL (empty in development, so Vite proxies `/api` to the backend) and handles a `401` by sending the user to sign in. Never put an API key in frontend code.
+-
+-```js
+-import apiClient from '../services/api.js';
+-
+-const performanceData = ref(null);
+-const performanceLoading = ref(false);
+-
+-const loadPerformanceData = async () => {
+-  performanceLoading.value = true;
+-  try {
+-    const { data } = await apiClient.post('/api/v1/performance/bundle-analysis/analyze', {
+-      componentId: 'card',
+-      includeDependencies: true,
+-    });
+-    performanceData.value = data;
+-  } catch (error) {
+-    console.error('Error loading performance data:', error);
+-    performanceData.value = null;
+-  } finally {
+-    performanceLoading.value = false;
+-  }
+-};
+-
+-onMounted(loadPerformanceData);
+-```
++`tests/componentPages.test.js` checks every page in the list: its sections and their order, its numbers, and its links.
+ 
+-In the template, show `UiSpinner` while loading and `UiEmptyState` or a `UiCallout` when there's nothing, never made-up figures. The template maps routes to component ids in `getComponentId()`; add your route there if you reuse that function.
+-
+-### 5. Icons
+-
+-Icons are Lucide, by name: `<AppIcon name="circle-check" />`, or the `icon` prop on `UiButton`, `UiChip`, `UiStat` and `UiCallout`. An icon that isn't in `frontend/src/components/ui/icons.js` yet goes there (import plus an `ICONS` entry). Icon-only buttons take `icon-only` and a `label`. No icon fonts, emoji or inline SVG icons. `npm run check:icons` fails on Material Symbols markup and on icon names that `icons.js` doesn't have.
+-
+-### 6. Styling
+-
+-Use the token utilities from `tailwind.config.js` and the ui kit: `bg-surface-raised`, `text-ink-muted`, `border-line`, `rounded-card` and so on. Tokens follow the theme, so there are no `dark:` variants and no `isDarkMode` checks. No inline styles, no arbitrary values (`text-[#…]`), no raw palette classes (`bg-indigo-600`). A colour that comes from data goes through `UiSwatch`, `UiColorSample` or `v-bind()` in a `<style>` block.
+-
+-### 7. Route, breadcrumb and checks
+-
+-1. Add the route in `frontend/src/main.js`, next to the other component pages:
+-   ```js
+-   {
+-     path: '/components/cards',
+-     component: () => import('./views/ComponentCard.vue'),
+-   },
+-   ```
+-2. Add its label to the path labels in `frontend/src/components/Breadcrumbs.vue`:
+-   ```js
+-   '/components/cards': 'Cards',
+-   ```
+-3. Add the file to `frontend/scripts/reskinned.json` so the style check covers it.
+-4. From `frontend/`, run:
+-   ```bash
+-   npm run check:styles
+-   npm run check:sfc
+-   npm run check:icons
+-   npm test
+-   ```
+-5. Look at the page in light and dark, and try each control with the keyboard.
+-
+-## Checklist
+-
+-- [ ] Hero with back link, spot illustration and status from the library
+-- [ ] Examples in a data file, rendered with `v-for`
+-- [ ] API calls through `apiClient`, with loading and empty states
+-- [ ] Icons through `AppIcon` or `icon` props
+-- [ ] Tokens and ui components only
+-- [ ] Route in `main.js`, breadcrumb label, entry in `reskinned.json`
+-- [ ] Checks pass
++Then look at the page in light and dark and on a small screen, and use it with only the keyboard.
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 120eaf5d94e984762785eb2b1b153d2a4e7e7b10..20af907d7d01d293bac670d8f5e9bad425532242 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -324,6 +324,19 @@
+     "src/views/WorkspaceManagement.vue",
+     "src/views/WritingContent.vue",
+     "src/components/data-viz/GuideCite.vue",
++    "src/views/ComponentDetail.vue",
++    "src/components/component-page/ComponentChanges.vue",
++    "src/components/component-page/ComponentFiles.vue",
++    "src/components/component-page/ComponentKinds.vue",
++    "src/components/component-page/ComponentPicture.vue",
++    "src/components/component-page/ComponentTryIt.vue",
++    "src/components/component-page/TextInputAnatomy.vue",
++    "src/components/loupe-page/LoupeDetails.vue",
++    "src/components/loupe-page/LoupePanel.vue",
++    "src/components/loupe-page/LoupeRuler.vue",
++    "src/components/loupe-page/LoupeSite.vue",
++    "src/components/loupe-page/LoupeSizes.vue",
++    "src/components/loupe-page/PartRef.vue",
+     "src/components/patterns/AnatomyNotes.vue"
+   ]
+ }
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..270c8e16daf922171073480faddbb65c2fed6075 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -71,6 +71,7 @@ const crumbs = computed(() => {
+     '/components': 'Components',
+     '/components/status': 'Component Status',
+     '/components/buttons': 'Buttons',
++    '/components/text-input': 'Text input',
+     '/components/color-picker': 'Color Picker',
+     '/components/forms': 'Forms',
+     '/components/cards': 'Cards',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..d0c754a85cb4f091b43eeca0d856393e6648e4eb 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1205,6 +1205,7 @@ const componentUtilities = [
+ const componentItems = [
+   { text: 'Component Scaffolding Wizard', link: '/components/scaffold', icon: 'wand-sparkles' },
+   { text: 'Buttons', link: '/components/buttons', icon: 'rectangle-horizontal' },
++  { text: 'Text Input', link: '/components/text-input', icon: 'text-cursor-input' },
+   { text: 'Color Picker', link: '/components/color-picker', icon: 'pipette' }
+ ];
+ 
+diff --git a/frontend/src/composables/useComponentPatternStatus.js b/frontend/src/composables/useComponentPatternStatus.js
+index 930f922356c222aed66fdc364b953285b33aa3fa..fc058a354a07bb7ffeae659e065e0455595fd482 100644
+--- a/frontend/src/composables/useComponentPatternStatus.js
++++ b/frontend/src/composables/useComponentPatternStatus.js
+@@ -36,7 +36,7 @@ export const PATTERN_CATEGORIES = [
+ export const categoryLabel = (category) => PATTERN_CATEGORIES.find((c) => c.value === category)?.label ?? category;
+ 
+ // Components and patterns with a documentation page of their own
+-const COMPONENT_PAGES = { button: '/components/buttons', 'color-picker': '/components/color-picker' };
++const COMPONENT_PAGES = { button: '/components/buttons', input: '/components/text-input', 'color-picker': '/components/color-picker' };
+ const PATTERN_PAGES = new Set([
+   'navigation',
+   'notifications',
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index 296824a423ecafb675e2262c931fcf8a30ef5e18..b0489fbb6a2189c4df9e6f268f3c1d04749c3561 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -189,6 +189,10 @@ const router = createRouter({
+       path: '/components/export',
+       component: () => import('./views/ComponentLibraryExport.vue'),
+     },
++    {
++      path: '/components/text-input',
++      component: () => import('./views/ComponentDetail.vue'),
++    },
+     {
+       path: '/components/color-picker',
+       component: () => import('./views/ComponentColorPicker.vue'),
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..8b51c8371703761601f12f57e0927b702739fc60 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -25,6 +25,7 @@ export const PAGES = {
+   '/research': { title: 'HCD', description: 'Explore journey maps, user personas, HCD reports, and other human-centered design research artifacts', category: 'HCD', icon: 'notebook-tabs', tags: ['research', 'personas', 'journey-maps', 'hcd', 'user-studies'] },
+   '/components/buttons': { title: 'Button', description: 'Primary, secondary, ghost and danger buttons, and their states', category: 'Components', icon: 'rectangle-horizontal', tags: ['interactive', 'form', 'action'] },
+   '/components/loupe': { title: 'Loupe', description: 'Inspect design system components on any page with keyboard shortcut', category: 'Components', icon: 'zoom-in', tags: ['loupe', 'inspector', 'components', 'keyboard-shortcut'] },
++  '/components/text-input': { title: 'Text input', description: 'A box for a short answer, with its label and help', category: 'Components', icon: 'text-cursor-input', tags: ['input', 'field', 'form', 'text', 'component'] },
+   '/components/color-picker': { title: 'Color picker', description: 'Accessible color picker component with support for multiple color formats and WCAG compliance', category: 'Components', icon: 'pipette', tags: ['color', 'picker', 'accessibility', 'wcag', 'component'] },
+   '/components/status': { title: 'Component status', description: 'Track component development status and availability', category: 'Components', icon: 'circle-check', tags: ['status', 'tracking'] },
+   '/tokens/studio': { title: 'Token studio', description: 'Create and manage design tokens with Style Dictionary', category: 'Tokens', icon: 'sliders-horizontal', tags: ['tokens', 'design', 'style'] },
+diff --git a/frontend/tests/componentPatternStatus.test.js b/frontend/tests/componentPatternStatus.test.js
+index e3ebd973805149e5251ebeff880df699605c7f01..ff937d828d9975efa29e04e336a78dd972b76cab 100644
+--- a/frontend/tests/componentPatternStatus.test.js
++++ b/frontend/tests/componentPatternStatus.test.js
+@@ -75,28 +75,30 @@ describe('Component status', () => {
+     expect(localStorage.length).toBe(0);
+   });
+ 
+-  it('saves a status change for people with component:edit', async () => {
++  it('is read only, even for people who can edit components', async () => {
+     permissions.add('component:edit');
+-    responses['PUT /api/v1/components/modal/status'] = (body) => ({ ...COMPONENTS[1], status: body.status, updatedAt: '2026-11-15T10:00:00.000Z' });
+     await open(ComponentStatus);
+-    expect(document.querySelectorAll('select')).toHaveLength(3);
+-    await page.state.changeStatus(page.state.components.find((c) => c.id === 'modal'), 'production');
+-    await flush();
+-    expect(api.calls.find((c) => c.key === 'PUT /api/v1/components/modal/status').data).toEqual({ status: 'production' });
+-    expect(page.state.counts.production).toBe(2);
+-    expect(text()).toContain('Modal is now production ready.');
+-    expect(localStorage.length).toBe(0);
++    expect(document.querySelectorAll('select')).toHaveLength(0);
++    expect(api.calls.filter((c) => !c.key.startsWith('GET '))).toEqual([]);
+   });
+ 
+-  it("shows the server's refusal and keeps the old status", async () => {
+-    permissions.add('component:edit');
+-    responses['PUT /api/v1/components/modal/status'] = fail(403, "Requires the editor role in the component's workspace");
++  it('filters by stage, searches and sorts, like Pattern status', async () => {
+     await open(ComponentStatus);
+-    await page.state.changeStatus(page.state.components.find((c) => c.id === 'modal'), 'planned');
++    const rows = () => [...document.querySelectorAll('tbody th')].map((th) => th.querySelector('.pattern-name').textContent);
++    const stage = (name) => [...document.querySelectorAll('.stage')].find((b) => b.textContent.includes(name));
++    expect(rows()).toEqual(['Button', 'Modal', 'Old card']);
++    stage('Deprecated').click();
++    await flush();
++    expect(rows()).toEqual(['Old card']);
++    page.state.showAll();
++    page.state.search = 'dialog';
++    await flush();
++    expect(rows()).toEqual(['Modal']);
++    page.state.showAll();
++    await flush();
++    document.querySelector('.status-sort').click();
+     await flush();
+-    expect(page.state.components.find((c) => c.id === 'modal').status).toBe('in-progress');
+-    expect(document.querySelector('#status-modal').value).toBe('in-progress');
+-    expect(text()).toContain("Requires the editor role in the component's workspace");
++    expect(rows()[0]).toBe('Old card');
+   });
+ 
+   it('says so when the components cannot be loaded', async () => {

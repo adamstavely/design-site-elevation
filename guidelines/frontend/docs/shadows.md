@@ -71,9 +71,30 @@ Tooltip
 }
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {eye} Expect shadows to vanish | High contrast settings remove them. The border stays[^forced]
+- {focus} Don't use a shadow as the focus ring | It goes missing there too. Use an outline[^forced]
+- {volume-2} Say what's on top | Screen readers can't see a shadow. Mark a dialog as a dialog[^name]
+- {circle-pause} Hold still when asked | If a card lifts, turn that off for people who want less motion[^anim]
+:::
+
+## Sources
+
 ::: related aside
 - [Colors](/colors)
 - [Spacing](/spacing)
 - [Cards](/components/cards) {foundations/components}: Group related content and actions.
 - [Design tokens](app:/tokens) {foundations/tokens}: Create and manage tokens.
 :::
+
+[^forced]: MDN, "forced-colors".
+  https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
+  {accessed 2026-12-30}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}
+[^anim]: W3C, "Understanding SC 2.3.3: Animation from Interactions".
+  https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+  {accessed 2026-12-30}

@@ -58,13 +58,34 @@ Bold (700) isn't used in the interface.
 - The destination, not "Click here"[^links]
 :::
 
-## Example
+## Anatomy of a page's type
+
+::: annotated A page about permits, with its type styles numbered
+<TypeAnatomy />
+
+1. Page title: 24px semibold. One on each page
+2. Section heading: 20px semibold. Names what comes next
+3. Body text: 14px regular
+4. Link: The size of the text around it, underlined
+5. Field label: 12px semibold, above the field
+:::
+
+In code:
 
 ```html
 <h1 class="text-xl font-semibold tracking-tight">Token library</h1>
 <h2 class="text-lg font-semibold tracking-tight">Dictionaries</h2>
 <p class="text-base">Saved from Token studio.</p>
 ```
+
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Use a real heading, not big bold text | Screen readers use headings to jump around[^relations]
+- {zoom-in} Try it at double the text size | Nothing should be cut off, covered or lost[^resize]
+- {eye} Let people change the spacing | Don't fix the height of a box with text in it[^textspace]
+- {accessibility} Line text up on the left | Stretching it to both edges leaves gaps that are hard to read across[^lines]
+:::
 
 ## Sources
 
@@ -84,3 +105,9 @@ Bold (700) isn't used in the interface.
 [^links]: W3C, Understanding WCAG 2.2: 2.4.4 Link Purpose (In Context).
   https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html
   {accessed 2026-12-29}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^textspace]: W3C, "Understanding SC 1.4.12: Text Spacing".
+  https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+  {accessed 2026-12-30}

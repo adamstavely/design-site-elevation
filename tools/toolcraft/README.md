@@ -9,16 +9,8 @@ stay in [Toolcraft's own repo](https://github.com/pixel-point/toolcraft).
 
 ![The Tools page with the Toolcraft section](screenshots/tools-page.png)
 
-## Do you need this?
-
-Run this from the root of `cautious-lamp`:
-
-```bash
-ls frontend/src/services/toolcraftTools.js
-```
-
-- **The file is there:** the page code is already in (it's in `main` since `348675f`, #110). Skip to [Build the tools](#build-the-tools), because the built tools are never committed.
-- **No such file:** update to `main` if you can. If you can't yet, follow [Add it](#add-it).
+**The page is already in the app** (in `main` since `348675f`). What's left is to [build the tools](#build-the-tools) and
+host them, because built tools are never committed.
 
 ## The page, top to bottom
 
@@ -44,51 +36,6 @@ ls frontend/src/services/toolcraftTools.js
 Its card has no link, and says so. This stops people from landing on a missing page.
 
 ![Cards for tools that aren't built](screenshots/not-built.png)
-
-## Add it
-
-Work on a new branch, from the root of `cautious-lamp`, with this repo cloned next to it.
-
-**1. Copy the files:**
-
-```bash
-cp -R ../design-site-elevation/tools/toolcraft/toolcraft-tools ../design-site-elevation/tools/toolcraft/frontend .
-```
-
-**2. Apply the patch:**
-
-```bash
-git apply ../design-site-elevation/tools/toolcraft/wiring.patch
-```
-
-It makes small edits to six files:
-
-| File | Edit |
-| --- | --- |
-| `frontend/src/views/Tools.vue` | The new section |
-| `frontend/src/components/ui/PageSection.vue` | Lets a subtitle hold links |
-| `frontend/vite.config.js` | Serves the built tools while you develop |
-| `package.json` | Adds `npm run tools:build` |
-| `.gitignore` | Leaves out the built tools and the download folder |
-| `frontend/scripts/reskinned.json` | Adds the credit to the style check |
-
-**3. Test:**
-
-```bash
-(cd frontend && npx vitest run tests/toolcraftTools.test.js)
-```
-
-```bash
-npm test --prefix frontend
-```
-
-```bash
-npm run check:styles --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend
-```
-
-The app needs no new packages.
-
-You can do this before or after the [style guide](../../docs/STYLE_GUIDE.md). They don't change the same files.
 
 ## Build the tools
 
@@ -120,7 +67,7 @@ the design system's storage or keys.
 - [ ] Make `/toolcraft/<id>/` serve that folder's `index.html`
 - [ ] Send `Access-Control-Allow-Origin: *` for `/toolcraft/*`. Without it, every card says "Not built yet".
 
-More detail: [`toolcraft-tools/README.md`](toolcraft-tools/README.md#hosting).
+More detail: [`toolcraft-tools/README.md`](https://github.com/adamstavely/cautious-lamp/blob/main/toolcraft-tools/README.md#hosting).
 
 ## Add, change or remove a tool
 
@@ -129,7 +76,7 @@ Each tool is one small file, `toolcraft-tools/<id>/tool.json`. The page reads it
 | To | Do this |
 | --- | --- |
 | Change a title, sentence or illustration | Edit its `tool.json` |
-| Add a tool | Add a folder with a `tool.json` ([the fields](toolcraft-tools/README.md#adding-a-tool)), then build it |
+| Add a tool | Add a folder with a `tool.json` ([the fields](https://github.com/adamstavely/cautious-lamp/blob/main/toolcraft-tools/README.md#adding-a-tool)), then build it |
 | Remove a tool | Delete its folder |
 
 After any of these, update the cards:

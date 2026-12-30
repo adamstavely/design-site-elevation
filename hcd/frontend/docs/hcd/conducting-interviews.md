@@ -87,14 +87,6 @@ Watches {eye} | Camera and mic off | | Send questions in the chat | | Say what s
 - Whether a screen is easy to use
 :::
 
-## Make it work for the person
-
-::: rows Make it work for the person
-- {accessibility} People with disabilities | Ask what they need, early. Use their own device. Talk to them, not their interpreter
-- {id-card} Staff | Say it isn’t about their performance. Report themes, not who said what
-- {languages} People who prefer another language | Use a trained interpreter, not a relative
-:::
-
 ## While it’s fresh
 
 ::: rows While it’s fresh
@@ -102,6 +94,14 @@ Watches {eye} | Camera and mic off | | Send questions in the chat | | Say what s
 2. Tidy the notes | What you saw and heard, not what it means yet[^gan]
 3. Put recordings away | On the approved system, with a date to delete them
 4. Look for patterns | After three or four, not after one
+:::
+
+## Make it work for everyone
+
+::: everyone
+- {accessibility} People with disabilities | Ask what they need, early. Use their own device. Talk to them, not their interpreter
+- {id-card} Staff | Say it isn’t about their performance. Report themes, not who said what
+- {languages} People who prefer another language | Use a trained interpreter, not a relative
 :::
 
 ## Sources

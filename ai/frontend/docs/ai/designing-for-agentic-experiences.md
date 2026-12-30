@@ -67,6 +67,15 @@ Name the action, the details and the way back.
 Ask for a blank check.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Read out each step once | “Step 2 of 4 is done.” Not every small change along the way[^status]
+- {keyboard} Reach Stop by keyboard, any time | And leave focus where it is when a step finishes[^keyboard]
+- {timer} Let questions wait | Don’t choose for people because they took too long to answer[^timing]
+- {palette} Show each step’s state in words | “Done”, “Waiting” or “Failed”, beside the icon[^color]
+:::
+
 ## Before you ship
 
 ::: checklist Designing for agentic experiences checklist
@@ -96,3 +105,15 @@ Ask for a blank check.
 [^nheur]: Nielsen Norman Group, "10 Usability Heuristics for User Interface Design".
   https://www.nngroup.com/articles/ten-usability-heuristics/
   {accessed 2026-12-29}
+[^status]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^timing]: W3C, "Understanding SC 2.2.1: Timing Adjustable".
+  https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+  {accessed 2026-12-30}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+  {accessed 2026-12-30}

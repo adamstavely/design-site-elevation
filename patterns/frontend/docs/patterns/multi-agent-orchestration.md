@@ -132,6 +132,15 @@ Show a list. Add a diagram if it helps.
 Make a web of boxes the only way to see it.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Read out the big moments | “Date finder is done.” Not every step of every helper[^status]
+- {keyboard} Put Stop before the list | Nobody should have to Tab past every helper to reach it[^order]
+- {palette} Tell them apart by name | Not only by color or icon[^color]
+- {circle-pause} Keep the screen calm | Lots of moving parts are hard to follow. Let people stop the movement[^pause]
+:::
+
 ## Before you ship
 
 ::: checklist Multi-agent checklist
@@ -163,4 +172,16 @@ Make a web of boxes the only way to see it.
   {accessed 2026-12-30}
 [^mast]: Cemri and others, arXiv, "Why Do Multi-Agent LLM Systems Fail?".
   https://arxiv.org/abs/2503.13657
+  {accessed 2026-12-30}
+[^status]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^order]: W3C, "Understanding SC 2.4.3: Focus Order".
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+  {accessed 2026-12-30}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+  {accessed 2026-12-30}
+[^pause]: W3C, "Understanding SC 2.2.2: Pause, Stop, Hide".
+  https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
   {accessed 2026-12-30}

@@ -79,6 +79,15 @@ A spinner or progress bar.
 A new row fades in.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {keyboard} Work the player without a mouse | Play, volume, captions and full screen[^keyboard]
+- {volume-2} Name every button | “Turn on captions”, not “CC”[^name]
+- {eye} Say what you’re pointing at | “The blue line shows visits”, not “as you can see here”
+- {timer} Talk slowly, and leave gaps | Captions keep up, and there’s room to describe what’s on screen
+:::
+
 ## Before you ship
 
 ::: checklist Multimedia and animation checklist
@@ -114,3 +123,9 @@ A new row fades in.
 [^anim]: W3C, WCAG 2.2, "Understanding 2.3.3: Animation from Interactions".
   https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions
   {accessed 2026-12-29}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}

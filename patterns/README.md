@@ -1,29 +1,12 @@
-# Patterns section
+# Patterns
 
-New layouts for all 13 pattern guides, as finished code, with the chosen design
-board for each one. One page, Data visualization, is removed. The code patterns
-and the status page are in [their own folder](code-and-status/README.md), to add later.
+The Patterns overview, six code patterns and Pattern status in the app, and 13 Markdown pages on the guidance site.
 
-## Do these first
-
-It needs `cautious-lamp` `main` at `758416f` or later, with these applied in
-this order:
-
-1. [The style guide](../docs/STYLE_GUIDE.md)
-2. [The Getting started section](../getting-started/README.md)
-3. [The Guidelines section](../guidelines/README.md)
-4. [The AI section](../ai/README.md)
-5. [The HCD section](../hcd/README.md). These pages use its blocks, and add to them
-
-[The page not found page](../not-found/README.md) and
-[the overview pages](../overview-pages/README.md) can go in before or after.
-
-**If you copy one of those numbered folders again later, do these steps again.**
-It would put back older shared files.
+**Do [Human-centered design](../hcd/README.md) first.** The [main guide](../README.md) has the full order.
 
 ## The pages
 
-All 13 are Markdown, on the documentation site (VitePress):
+**On the guidance site**, in Markdown:
 
 | Page | Address | Board | File in `frontend/docs/patterns/` |
 | --- | --- | --- | --- |
@@ -41,66 +24,38 @@ All 13 are Markdown, on the documentation site (VitePress):
 | AI timeouts and disengagement | `/guidelines/patterns/ai-disengagement-timeout-error` | [Board](artboards/ai-disengagement-timeout-error.png) | `ai-disengagement-timeout-error.md` |
 | Multi-agent orchestration | `/guidelines/patterns/multi-agent-orchestration` | [Board](artboards/multi-agent-orchestration.png) | `multi-agent-orchestration.md` |
 
-**Where a board and the code differ, follow the code.** It uses the site's own
-components and the [page frame](../guidelines/README.md#the-page-frame) from the
-Guidelines section.
+**In the app**, in Vue:
+
+| Page | Address | Board |
+| --- | --- | --- |
+| Patterns overview | `/patterns` | [Board](artboards/overview.png) |
+| Form validation | `/patterns/form-validation` | [Board](artboards/code-patterns.png) |
+| Accessible modal | `/patterns/accessible-modal` | The same layout |
+| Sortable data table | `/patterns/sortable-data-table` | The same layout |
+| Login form | `/patterns/login-form` | The same layout |
+| Responsive navigation | `/patterns/responsive-navigation` | The same layout |
+| Toast notification | `/patterns/toast-notification` | The same layout |
+| Pattern status | `/patterns/status` | [Board](artboards/pattern-status.png) |
+
+**Where a board and the code differ, follow the code.** Status labels have no icon in the code, because the [style guide](../common/STYLE_GUIDE.md) says labels are text only.
 
 ## Steps
 
-Run these from the root of `cautious-lamp`, on a new branch, with this repo
-cloned next to it.
+Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files:**
+**1. Copy the files.** This replaces the pages that already exist and adds the rest.
 
 ```bash
 cp -R ../design-site-elevation/patterns/frontend .
 ```
 
-This replaces the pattern pages that already exist, the blocks' plugin and
-styles, the docs README and one test. Everything else is new.
-
-**2. Remove the old Data visualization page.** Its advice moves to a new page in the
-[Data viz section](../data-viz/README.md), Choosing and designing charts, which step 1 added:
+**2. Connect them.** This puts the pages in the side menu, and updates one test.
 
 ```bash
-git rm frontend/docs/patterns/data-visualization.md frontend/public/docs/patterns/data-visualization.md
+git apply --3way ../design-site-elevation/patterns/changes.patch
 ```
 
-**3. Connect them:**
-
-```bash
-git apply --3way ../design-site-elevation/patterns/wiring.patch
-```
-
-This adds eight icons, puts the pages in the side menu, and sends the app's old
-Data visualization address to `/data-viz/charts`, the new page in the Data viz section.
-
-**Already added the first six pages?** Do steps 1 and 2, then use this instead:
-
-```bash
-git apply --3way ../design-site-elevation/patterns/wiring-update.patch
-```
-
-**Already added all the pattern pages, before the charts page?** Do step 1, then use this instead:
-
-```bash
-git apply --3way ../design-site-elevation/patterns/charts-page.patch
-```
-
-**Already added the overview pages?** Copy these two again. They link to the
-new charts page, and no longer link to the removed one:
-
-```bash
-cp ../design-site-elevation/overview-pages/frontend/src/views/{DataViz,Patterns}.vue frontend/src/views/
-```
-
-**Haven't added them?** This puts a card for the charts page in the Data viz section:
-
-```bash
-git apply --3way ../design-site-elevation/patterns/charts-card.patch
-```
-
-**4. Check:**
+**3. Check:**
 
 ```bash
 npm test --prefix frontend
@@ -110,43 +65,41 @@ npm test --prefix frontend
 npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
 ```
 
-**5. Look at them,** starting at `http://localhost:5175/guidelines/patterns/layout`:
+**4. Look at it.** It's at `http://localhost:5175/guidelines/patterns/layout`:
 
 ```bash
 npm run docs:dev --prefix frontend
 ```
 
-There are no new packages.
+The code patterns are in the app, at `/patterns`.
 
-**Then do [Make it work for everyone](../make-it-work-for-everyone/README.md).** It gives every page the same accessibility section.
+## The five statuses
+
+| Status | What it means |
+| --- | --- |
+| Production ready | Use it. It's finished and tested |
+| In progress | Try it, but expect changes |
+| Planned | Not built yet |
+| Sunsetting | It still works. Don't start using it, and plan your move |
+| Deprecated | Don't use it. Switch to something else |
+
+- Patterns and components share the list. **Sunsetting** is new, and comes with [the shared parts](../common/README.md).
+- **Release the server and the app together.** An older server rejects Sunsetting.
+- Pattern status is read only. Statuses are changed on Content management, as before.
+
+## Change something later
+
+| To change | Edit, in `frontend/src/` |
+| --- | --- |
+| What a code pattern page says | `data/patternPages.js` |
+| Its code | `data/patternSnippets.js`. If the change affects the numbered picture, change both |
 
 ## Where Data display stops and Data viz starts
-
-They don't repeat each other. Keep it that way:
 
 | Page | What it covers |
 | --- | --- |
 | Data display patterns | Records: tables, lists and cards |
 | The Data viz section | Choosing and designing charts, dashboards, and the chart, map, timeline and table tools |
-
-Data display has a short section, "Showing a trend, not records?", that points to the Data viz section.
-
-The advice from the page that was removed is now in the Data viz section, at `/data-viz/charts`: how to
-choose a chart, make it clear and honest, and make it work for everyone.
-
-## What's new for writers
-
-Listed with the other blocks in [`frontend/docs/README.md`](frontend/docs/README.md):
-
-- `beside`: a picture next to when to use it, and when not to
-- `points`: short points in a box
-- `story` steps can show a time, like `10s`, in place of a number
-- `cards` can take `checks`, `fit` and `wide`
-- `swaps words` can have a Why column
-- `flow` steps with no icons are numbered pins on the grid, and `*Title*` marks one
-- `story when` is for times that are words, like "They leave"
-- `cards heads` can have a picture under the title
-- `<MessageExample />` draws a toast, a dialog or an alert, and describes itself
 
 ## Before you publish
 
@@ -157,25 +110,4 @@ Listed with the other blocks in [`frontend/docs/README.md`](frontend/docs/README
   breadcrumbs. The times on AI timeouts and AI thinking states
   are suggestions too, unless they have a number beside them. Anything with a source has a number that links to it.
 - **Read the examples.** The permits, fees and businesses in the pictures are made up.
-
-## Accessibility
-
-- An automated scan (axe, WCAG 2.2 AA) finds no problems on any of these pages, in
-  light and dark, at desktop and phone widths and at 320px. It also looked inside the
-  pictures. It didn't cover the site's own top bar and menus.
-- The example screens are pictures. Each has a text description, and nothing in
-  them can be pressed or reached with the keyboard.
-- The question tree on Notification patterns is hidden where it doesn't fit. The list
-  under it gives the same answers.
-- It hasn't been tested with a screen reader yet.
-
-## Verified
-
-With the sections above in place, the frontend tests, the style, icon and
-component checks, and the app and docs builds all pass.
-
-The steps were also tried on a clean copy of `main` (`758416f`) with every section
-in, and nothing new failed. Four unrelated tests fail in that copy with or without
-this section, in `phoneShell`, `sessionReplay` and `workspaceDetailLateResponses`.
-On a copy without the 404 and overview pages, the files went in cleanly, and the
-blocks' tests, the style and icon checks and the docs build passed.
+- **Listen to each code pattern with a screen reader.** "They hear" is what the code should make it say, and the words vary.

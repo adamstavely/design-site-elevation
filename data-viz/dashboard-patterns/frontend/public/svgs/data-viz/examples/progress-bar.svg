@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 56" width="132" height="56">
-  <title>A bar filled to three quarters, with a mark at the target</title>
-  <rect x="3" y="22" width="126" height="12" rx="6" style="fill:light-dark(#d7dbe2,#4a4c54)"/><rect x="3" y="22" width="95" height="12" rx="6" style="fill:light-dark(#2f5ea8,#8fb3ee)"/><path d="M112 16V40" style="fill:none;stroke:light-dark(#5b6270,#a3a8b2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
-</svg>

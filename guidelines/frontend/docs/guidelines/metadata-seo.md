@@ -12,7 +12,7 @@ reading-time: auto
 - Keep internal and test pages out of search on purpose
 :::
 
-## Where it shows up
+## Anatomy of a page’s title and description
 
 People meet these words before they see the page.
 
@@ -70,6 +70,15 @@ Start with the first three. They’re on every page.
 `noindex` only asks search engines to leave a page out, and they have to be able to read the page to see it.[^noidx] Anything private needs a sign-in.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Change the title when the page changes | “Error: Book a visit” tells people something’s wrong right away[^title2]
+- {languages} Mark words in another language | `lang="es"` on a Spanish link, so it’s said the right way[^parts]
+- {volume-2} Name every frame | `<iframe title="Map of our offices">`[^name]
+- {eye} Say it on the page too | Most people never see the description. Don’t leave anything important there
+:::
+
 ## Before you ship
 
 ::: checklist Metadata and SEO checklist
@@ -102,3 +111,12 @@ Start with the first three. They’re on every page.
 [^noidx]: Google Search Central, "Block Search indexing with noindex".
   https://developers.google.com/search/docs/crawling-indexing/block-indexing
   {accessed 2026-12-29}
+[^title2]: W3C, "Understanding SC 2.4.2: Page Titled".
+  https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html
+  {accessed 2026-12-30}
+[^parts]: W3C, "Understanding SC 3.1.2: Language of Parts".
+  https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html
+  {accessed 2026-12-30}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}

@@ -12,7 +12,7 @@ reading-time: auto
 - Every message ends with something to do
 :::
 
-## Every word on one screen
+## Anatomy of a screen’s words
 
 ::: annotated Every word on one screen
 <WordsOnScreen />
@@ -59,6 +59,15 @@ What happened, what’s safe, and what to do next.[^nerr]
 - info | Try a PDF under 10 MB. | What to do | One clear step
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {languages} Use short sentences and common words | They help people who are tired, in a hurry or new to English
+- {volume-2} Make each button make sense alone | Screen readers can list buttons without the words around them. “Send to Dana”, not “Yes”[^heads]
+- {palette} Say it in words, not only color or emoji | “I’m not sure” works for everyone. An orange dot doesn’t[^color]
+- {languages} Spell out short forms the first time | “Request for proposal (RFP)”[^abbr]
+:::
+
 ## Before you ship
 
 ::: checklist Content and microcopy checklist
@@ -88,3 +97,12 @@ What happened, what’s safe, and what to do next.[^nerr]
 [^status]: W3C, WCAG 2.2, "Understanding 4.1.3: Status Messages".
   https://www.w3.org/WAI/WCAG22/Understanding/status-messages
   {accessed 2026-12-29}
+[^heads]: W3C, "Understanding SC 2.4.6: Headings and Labels".
+  https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
+  {accessed 2026-12-30}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+  {accessed 2026-12-30}
+[^abbr]: W3C, "Understanding SC 3.1.4: Abbreviations".
+  https://www.w3.org/WAI/WCAG22/Understanding/abbreviations.html
+  {accessed 2026-12-30}

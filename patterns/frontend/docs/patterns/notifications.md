@@ -79,6 +79,19 @@ Opens when they ask for it, and closes any time.
 - {x} Not for anything that pops up by itself
 :::
 
+## Anatomy of a message
+
+All four are built from the same parts. A toast may only need the first two.
+
+::: annotated A message
+<MessageAnatomy />
+
+1. Icon: Its shape says what kind of message it is, so color isn’t the only clue
+2. What happened: The first few words carry the news
+3. What it means: One line, only if they need it
+4. What to do: One button, named for what it does
+5. Close: Only when it’s safe to miss
+:::
 
 ## Find one like yours
 
@@ -139,7 +152,7 @@ They’d never all show at once. This is just to see where each one goes.
 
 ## Make it work for everyone
 
-::: rows Make it work for everyone
+::: everyone
 - {volume-2} Read it out | `role="status"` for updates. `role="alert"` for problems[^status]
 - {focus} Move focus only for modals and dialogs | Into it when it opens, and back to the button when it closes[^modal]
 - {keyboard} Close it with Escape | And keep Tab inside while a modal is open[^modal]

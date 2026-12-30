@@ -86,6 +86,15 @@ On its own, name the button:
 </button>
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {languages} Don’t count on everyone knowing it | The same picture can mean different things to different people
+- {message-circle} Match the name to the words | If the button says “Search”, its spoken name does too, so people can say it to press it[^lin]
+- {zoom-in} Let icons grow with the text | When someone makes text bigger, the icon beside it should follow
+- {palette} Use the color of the text | With `currentColor`, icons still show when people pick their own colors[^forced]
+:::
+
 ## Before you ship
 
 ::: checklist Iconography checklist
@@ -118,3 +127,9 @@ On its own, name the button:
 [^target]: W3C, WCAG 2.2, "Understanding 2.5.8: Target Size (Minimum)".
   https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum
   {accessed 2026-12-29}
+[^lin]: W3C, "Understanding SC 2.5.3: Label in Name".
+  https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
+  {accessed 2026-12-30}
+[^forced]: MDN, "forced-colors".
+  https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
+  {accessed 2026-12-30}

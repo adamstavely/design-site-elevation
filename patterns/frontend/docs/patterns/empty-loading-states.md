@@ -149,7 +149,14 @@ A loading sign that blinks on and off feels slower than none.
 4. When it’s here | Swap it all at once, not piece by piece
 :::
 
-## Say it out loud
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Say each change once | The words for every moment are below[^status]
+- {eye} Hide the gray shapes from screen readers | “Loading permits” is all they need to hear
+- {focus} Keep people where they are | When the rows arrive, focus doesn’t move
+- {circle-pause} Hold the gray shapes still | For people who ask for less motion[^motion]
+:::
 
 What a screen reader should say at each moment.[^status]
 

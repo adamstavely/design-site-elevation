@@ -1,0 +1,44 @@
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 0a66695f363a805fd19a3a33eefb33d3b762cdae..097566089ef1ec70d48a57a1afef4ec8831df2a9 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -48,6 +48,31 @@
+     "src/components/font-previewer/FontDetail.vue",
+     "src/components/font-previewer/FontPreviewer.vue",
+     "src/components/font-previewer/FontSample.vue",
++    "src/components/getting-started/AnnotatedScreen.vue",
++    "src/components/getting-started/BreakpointTable.vue",
++    "src/components/getting-started/ContactCard.vue",
++    "src/components/getting-started/ContactPanel.vue",
++    "src/components/getting-started/ContributionForm.vue",
++    "src/components/getting-started/DemoCard.vue",
++    "src/components/getting-started/DemoLines.vue",
++    "src/components/getting-started/DemoPart.vue",
++    "src/components/getting-started/DemoScreen.vue",
++    "src/components/getting-started/DemoWord.vue",
++    "src/components/getting-started/DeviceFrame.vue",
++    "src/components/getting-started/EditedMessage.vue",
++    "src/components/getting-started/MethodCard.vue",
++    "src/components/getting-started/MoreFoundations.vue",
++    "src/components/getting-started/NumberedNotes.vue",
++    "src/components/getting-started/PackageRow.vue",
++    "src/components/getting-started/PageAnatomy.vue",
++    "src/components/getting-started/PhasePath.vue",
++    "src/components/getting-started/PrincipleSpread.vue",
++    "src/components/getting-started/ReasonCard.vue",
++    "src/components/getting-started/ReplyTimes.vue",
++    "src/components/getting-started/ScreenThumbs.vue",
++    "src/components/getting-started/StageColumn.vue",
++    "src/components/getting-started/StrayButton.vue",
++    "src/components/getting-started/ThemeRow.vue",
+     "src/components/gradient/GradientPreview.vue",
+     "src/components/ui/GuideSection.vue",
+     "src/components/ui/UiPageList.vue",
+@@ -290,6 +315,7 @@
+     "src/views/WorkspaceDetail.vue",
+     "src/views/WorkspaceManagement.vue",
+     "src/views/WritingContent.vue",
++    "src/components/data-viz/GuideCite.vue",
+     "src/components/patterns/AnatomyNotes.vue"
+   ]
+ }

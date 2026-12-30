@@ -111,9 +111,24 @@ Tone shifts with the moment, but the voice doesn't. People should recognize us i
 Treat this as a living guide: review feedback, test messages, and adjust to what works for the people we serve.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {languages} Choose the common word | "Use", not "utilize"[^reading]
+- {message-circle} Play less when it matters | Jokes and sayings can lose people reading in a second language
+- {volume-2} Read it out loud | If it's awkward to say, it's awkward to hear on a screen reader
+- {eye} Don't let an emoji carry the meaning | Screen readers say its name, like "party popper"
+:::
+
+## Sources
+
 ::: related aside
 - [Writing and content](app:/getting-started/foundations/writing-content) {site/writing-content}: Write for people, in plain language.
 - [Error handling](/patterns/error-handling) {ai/fallback-error-states}: Say what went wrong, and how to fix it.
 - [Empty and loading states](/patterns/empty-loading-states) {foundations/patterns}: What to show when there's nothing yet.
 - [Accessibility](/accessibility)
 :::
+
+[^reading]: W3C, "Understanding SC 3.1.5: Reading Level".
+  https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html
+  {accessed 2026-12-30}

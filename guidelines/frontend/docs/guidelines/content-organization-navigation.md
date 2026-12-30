@@ -104,6 +104,15 @@ Repeat a phrase that means nothing out of context.
 | Skip link[^bypass] | The first stop on the page jumps past the menus. | A |
 | Clear headings[^heads] | Each one describes what follows it. | AA |
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Make headings real headings | Screen reader users move from one to the next[^relations]
+- {volume-2} Give each menu a name | “Main”, “Section” or “Breadcrumb”, so people can tell them apart
+- {keyboard} Open every menu by keyboard | Enter opens it. Escape closes it and goes back to its button[^keyboard]
+- {zoom-in} Zoom in to 400% | Menus can fold behind a button. Nothing should disappear[^reflow]
+:::
+
 ## Before you ship
 
 ::: checklist Content organization and navigation checklist
@@ -139,3 +148,12 @@ Repeat a phrase that means nothing out of context.
 [^heads]: W3C, WCAG 2.2, "Understanding 2.4.6: Headings and Labels".
   https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels
   {accessed 2026-12-29}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^reflow]: W3C, "Understanding SC 1.4.10: Reflow".
+  https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+  {accessed 2026-12-30}

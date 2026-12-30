@@ -23,6 +23,8 @@
       </AnnotatedScreen>
     </PageSection>
 
+    <EveryoneSection :items="everyone" />
+
     <MoreFoundations />
     <PageSources :sources="sources" />
   </PageShell>
@@ -32,11 +34,11 @@
 import AnnotatedScreen from '../components/getting-started/AnnotatedScreen.vue';
 import MoreFoundations from '../components/getting-started/MoreFoundations.vue';
 import PageAnatomy from '../components/getting-started/PageAnatomy.vue';
-import { PageHeroPanel, PageLead, PageSection, PageShell, PageSources, UiCite } from '../components/ui';
+import { EveryoneSection, PageHeroPanel, PageLead, PageSection, PageShell, PageSources, UiCite } from '../components/ui';
 import { SOURCES } from '../data/sources.js';
 
 // In the order the page cites them
-const sources = [SOURCES.atomicDesign];
+const sources = [SOURCES.atomicDesign, SOURCES.infoRelationships, SOURCES.focusOrder, SOURCES.labelInName];
 
 const levels = [
   { title: 'Atoms', body: 'The smallest building blocks: buttons, inputs, labels, and other basic HTML elements that can’t be broken down further.', here: 'the Search button.' },
@@ -44,5 +46,12 @@ const levels = [
   { title: 'Organisms', body: 'Complex components made from molecules and atoms: headers, forms, card groups, and other substantial interface sections.', here: 'the header, with navigation and search.' },
   { title: 'Templates', body: 'Page-level objects that combine organisms to create the structure of a page. They focus on content structure rather than final content.', here: 'where the header, filters and results sit.' },
   { title: 'Pages', body: 'Specific instances of templates with real content. Pages are what users interact with, and where you test how well the design system works.', here: 'the finished screen, with real reports in it.' },
+];
+
+const everyone = [
+  { icon: 'accessibility', title: 'Get the atom right first', body: 'Fix a button once, and every page that uses it is fixed.' },
+  { icon: 'volume-2', title: 'Keep a label with its field', body: 'They’re one molecule. Join them in the code too, so screen readers say both together.', cite: 2 },
+  { icon: 'keyboard', title: 'Check again when parts come together', body: 'Two parts can each work well and still make a confusing order. Press Tab through the whole page.', cite: 3 },
+  { icon: 'message-circle', title: 'Give each part one name', body: 'What people see on a button is what they hear, and what they can say to press it.', cite: 4 },
 ];
 </script>

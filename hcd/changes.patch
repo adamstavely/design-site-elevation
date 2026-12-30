@@ -1,0 +1,52 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index 470452a0945622de5081d2eee4a4e18737cd719c..f0a4c98c0504e999cea837a12a1ba85dcb0ae954 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -118,6 +118,18 @@ export default defineConfig({
+           { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
+         ]
+       },
++      {
++        text: 'Human-centered design',
++        items: [
++          { text: 'HCD principles', link: '/hcd/principles' },
++          { text: 'HCD process', link: '/hcd/process' },
++          { text: 'User research', link: '/hcd/research' },
++          { text: 'Research methods', link: '/hcd/research-methods' },
++          { text: 'Recruiting users', link: '/hcd/recruiting-users' },
++          { text: 'Conducting interviews', link: '/hcd/conducting-interviews' },
++          { text: 'Research reports', link: '/hcd/research-reports' }
++        ]
++      },
+       {
+         text: 'Patterns',
+         items: [
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index bb4b61c94297bee4264713cfdd8237b652b9f5a9..120eaf5d94e984762785eb2b1b153d2a4e7e7b10 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -77,6 +77,11 @@
+     "src/components/not-found/MissingAddress.vue",
+     "src/components/not-found/NotFoundHelp.vue",
+     "src/components/not-found/PageTile.vue",
++    "src/components/laws/LawCard.vue",
++    "src/components/laws/LawCurve.vue",
++    "src/components/laws/LawScene.vue",
++    "src/components/laws/LawScreen.vue",
++    "src/components/laws/LawScreenPart.vue",
+     "src/components/ui/GuideSection.vue",
+     "src/components/ui/UiPageList.vue",
+     "src/components/ui/PageAside.vue",
+diff --git a/frontend/tests/researchLanding.test.js b/frontend/tests/researchLanding.test.js
+index 5bd3ab381e4c18cf889612f485bf4469472fa588..c91d2d58ed29cf9d7b5eda7a969980f0964774f4 100644
+--- a/frontend/tests/researchLanding.test.js
++++ b/frontend/tests/researchLanding.test.js
+@@ -111,7 +111,7 @@ describe('laws of UX', () => {
+     await flush();
+     const el = page.vm.$el.parentElement;
+     expect(el.querySelector('h1').textContent).toBe(lawsOfUXData['hick-law'].name);
+-    expect(el.textContent).toContain(lawsOfUXData['hick-law'].content.overview);
++    expect(el.textContent).toContain(lawsOfUXData['hick-law'].description);
+     expect(el.querySelector('[aria-current="page"]').textContent.trim()).toBe(lawsOfUXData['hick-law'].name);
+   });
+ 

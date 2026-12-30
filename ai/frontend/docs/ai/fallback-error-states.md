@@ -71,6 +71,15 @@ Don’t leave people guessing.[^nresp]
 | 10 seconds | “Still reading. This one’s long” | Stop, or leave and come back |
 | Your time limit | “This is taking too long” | Try again, or use the usual way |
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Read out the problem once | Not after every quiet try[^status2]
+- {focus} Leave people where they were | Their question is still there, ready to change
+- {palette} Use words and an icon, not only red | “I couldn’t open that file” tells everyone. A red line doesn’t[^color]
+- {phone} Offer more than one way to reach a person | A phone number alone leaves some people out. Add chat or email
+:::
+
 ## Before you ship
 
 ::: checklist Fallback and error states checklist
@@ -103,3 +112,9 @@ Don’t leave people guessing.[^nresp]
 [^status]: W3C, WCAG 2.2, "Understanding 4.1.3: Status Messages".
   https://www.w3.org/WAI/WCAG22/Understanding/status-messages
   {accessed 2026-12-29}
+[^status2]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+  {accessed 2026-12-30}

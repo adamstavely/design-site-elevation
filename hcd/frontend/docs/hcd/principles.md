@@ -60,17 +60,6 @@ Policy, code, content, access and people who’ve been through it.
 *__Try this:__ bring policy staff to a session*
 :::
 
-## Start with the people it’s hardest for
-
-If it works for them, it works better for everyone.
-
-::: rows Who to start with
-- {accessibility} People with disabilities | Try it with a screen reader, a keyboard or magnification
-- {languages} People still learning English | Short sentences. Words you’d say out loud
-- {smartphone} People on old phones or slow signal | Test on a cheap phone, away from the office
-- {headset} Staff who use it all day | One extra click, two hundred times a day
-:::
-
 ## In practice
 
 ::: swaps words Do
@@ -91,6 +80,17 @@ Federal policy points the same way.
 | **Executive Order 14058**[^eo] | Services designed around the people who use them |
 | **OMB Circular A-11, Section 280**[^cx] | Managing and measuring customer experience |
 | **Section 508**[^s508] | Technology that people with disabilities can use |
+
+## Make it work for everyone
+
+Start with the people it’s hardest for. If it works for them, it works better for everyone.
+
+::: everyone
+- {accessibility} People with disabilities | Try it with a screen reader, a keyboard or magnification
+- {languages} People still learning English | Short sentences. Words you’d say out loud
+- {smartphone} People on old phones or slow signal | Test on a cheap phone, away from the office
+- {headset} Staff who use it all day | One extra click, two hundred times a day
+:::
 
 ## Check your project
 
