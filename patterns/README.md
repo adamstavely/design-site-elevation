@@ -2,7 +2,7 @@
 
 New layouts for all 13 pattern guides, as finished code, with the chosen design
 board for each one. One page, Data visualization, is removed. The code patterns
-and the status page will be added here later.
+and the status page are in [their own folder](code-and-status/README.md), to add later.
 
 ## Do these first
 
