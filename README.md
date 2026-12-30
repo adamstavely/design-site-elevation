@@ -57,6 +57,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md) | The style guide work: how to add it, the rules, and what stays as it is. |
 | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) | How to add the code to the VitePress site, step by step. |
 | [`docs/HOMEPAGE.md`](docs/HOMEPAGE.md) | How to add the new homepage to the app, step by step. |
+| [`docs/OVERVIEW_PAGES.md`](docs/OVERVIEW_PAGES.md) | The layout every section's overview page follows, taken from Guidelines. |
 | [`docs/BLOCKS.md`](docs/BLOCKS.md) | The writer's reference: every block's syntax. |
 | [`docs/screenshots/`](docs/screenshots) | The homepage and the example pages, running in the real app and site with this code. |
 | [`app/frontend/docs/`](app/frontend/docs) | The Markdown blocks' code, laid out exactly where it goes in the app repo. |
