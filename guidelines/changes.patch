@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..d75d1e576013f9bdb4c65eebb33819f38e527571 100644
+index aca0e2ea96bf440179bf61cc058ab11ab6b31106..2b7b8f37a4b84c838ce6766d13ce336a840faec3 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -79,7 +79,7 @@ export default defineConfig({
+@@ -85,7 +85,7 @@ export default defineConfig({
        {
          text: 'Getting Started',
          items: [
@@ -11,7 +11,7 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..d75d1e576013f9bdb4c65eebb33819f3
            { text: 'Design Principles', link: '/principles' }
          ]
        },
-@@ -89,7 +89,8 @@ export default defineConfig({
+@@ -95,7 +95,8 @@ export default defineConfig({
            { text: 'Colors', link: '/colors' },
            { text: 'Typography', link: '/typography' },
            { text: 'Spacing', link: '/spacing' },
@@ -21,7 +21,7 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..d75d1e576013f9bdb4c65eebb33819f3
          ]
        },
        {
-@@ -136,18 +137,21 @@ export default defineConfig({
+@@ -142,18 +143,21 @@ export default defineConfig({
        {
          text: 'Guidelines',
          items: [
@@ -52,23 +52,11 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..d75d1e576013f9bdb4c65eebb33819f3
            { text: 'Typography', link: '/guidelines/typography' }
          ]
        },
-diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..7dbf41dfc29092fb5365cf88a082097735baaac2 100644
---- a/frontend/src/components/Breadcrumbs.vue
-+++ b/frontend/src/components/Breadcrumbs.vue
-@@ -84,6 +84,7 @@ const crumbs = computed(() => {
-     '/patterns/layout': 'Layout',
-     '/patterns/forms': 'Forms',
-     '/patterns/feedback': 'Feedback',
-+    '/guidelines/privacy': 'Privacy and sensitive data',
-     '/guidelines/patterns/agent-oriented-onboarding': 'Agent-Oriented Onboarding',
-     '/guidelines/patterns/ai-disengagement-timeout-error': 'AI Disengagement Timeout Error',
-     '/guidelines/patterns/ai-thinking-states': 'AI Thinking States',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..9540a89001f4c984c2bcc10cd1972391e3396b1f 100644
+index 37acb28e16b6b676c07a2da38f4885aedf902da1..2a9d4bf64871e2e18ba448e6080e90678847f6b6 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1073,6 +1073,7 @@ const guidelines = [
+@@ -1074,6 +1074,7 @@ const guidelines = [
    { text: 'Keyboard Gestures', link: '/guidelines/keyboard-gestures', icon: 'keyboard' },
    { text: 'Metadata SEO', link: '/guidelines/metadata-seo', icon: 'search' },
    { text: 'Multimedia Animation', link: '/guidelines/multimedia-animation', icon: 'wand-sparkles' },
@@ -76,6 +64,18 @@ index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..9540a89001f4c984c2bcc10cd1972391
    { text: 'Text Graphics', link: '/guidelines/text-graphics', icon: 'type' },
    { text: 'Time', link: '/guidelines/time', icon: 'clock' }
  ];
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+index 0084823163ec6a1dfbf815604454553af47000c3..c56401118b8c6f8f0286402a68048920ce926494 100644
+--- a/frontend/src/data/guidancePages.js
++++ b/frontend/src/data/guidancePages.js
+@@ -3,6 +3,7 @@
+  * Each is the address the app's menus, search and cards use, and the page it opens there.
+  */
+ export const GUIDANCE_PAGES = {
++  '/guidelines/privacy': '/guidelines/privacy',
+ };
+ 
+ /** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
 index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..287641d173974ef36ff935600f079879b5eede8f 100644
 --- a/frontend/src/router/searchIndex.js

@@ -1,3 +1,46 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index d317da3313c3e8ee5bd4e795bec56e250376c906..047d83eb5cfad4b05f5f5cf9491b42728df7297a 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -125,6 +125,16 @@ export default defineConfig({
+           { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
+         ]
+       },
++      {
++        text: 'Data visualization',
++        items: [
++          { text: 'Choosing and designing charts', link: '/data-viz/charts' },
++          { text: 'Types of dashboards', link: '/data-viz/types-of-dashboards' },
++          { text: 'Dashboard patterns', link: '/data-viz/dashboard-patterns' },
++          { text: 'Dashboard design process', link: '/data-viz/dashboard-design' },
++          { text: 'Dashboard design tradeoffs', link: '/data-viz/dashboard-tradeoffs' }
++        ]
++      },
+       {
+         text: 'Human-centered design',
+         items: [
+diff --git a/frontend/docs/patterns/data-display.md b/frontend/docs/patterns/data-display.md
+index 70c2482e6f7c96ff0dc8138afc71f1f6793fd3c5..3b554b7e9667b9f3873182676e0e55e988426ad7 100644
+--- a/frontend/docs/patterns/data-display.md
++++ b/frontend/docs/patterns/data-display.md
+@@ -142,7 +142,7 @@ This page is about records: permits, people, orders. Charts and dashboards have
+ 
+ ::: rows Guides for charts and dashboards
+ - {chart-column} [Chart builder](app:/tools/chart-builder) | Make a chart from your own numbers
+-- {layout-dashboard} [Dashboard patterns](app:/data-viz/dashboard-patterns) | Putting numbers, charts and tables together on one screen
++- {layout-dashboard} [Dashboard patterns](/data-viz/dashboard-patterns) | Putting numbers, charts and tables together on one screen
+ - {table-2} [Table generator](app:/tools/table-generator) | Build a table and copy the code
+ :::
+ 
+@@ -170,7 +170,7 @@ This page is about records: permits, people, orders. Charts and dashboards have
+ 
+ ::: related aside
+ - [Data visualization](app:/data-viz) {foundations/data-viz}: Charts, maps, tables and dashboards.
+-- [Dashboard patterns](app:/data-viz/dashboard-patterns) {foundations/dashboard-patterns}: Numbers, charts and tables together on one screen.
++- [Dashboard patterns](/data-viz/dashboard-patterns) {foundations/dashboard-patterns}: Numbers, charts and tables together on one screen.
+ - [Sortable data table](app:/patterns/sortable-data-table) {foundations/pattern-code-snippet}: Search, sorting and pages, ready to use.
+ - [Empty and loading states](/patterns/empty-loading-states) {patterns/empty-loading-states}: What to show before the data arrives.
+ :::
 diff --git a/frontend/docs/patterns/data-visualization.md b/frontend/docs/patterns/data-visualization.md
 deleted file mode 100644
 index 677ceff751091dfcb57db55d040ca5d0baf409f1..0000000000000000000000000000000000000000
@@ -24,6 +67,842 @@ index 677ceff751091dfcb57db55d040ca5d0baf409f1..00000000000000000000000000000000
 -## Overview
 -
 -Explore design patterns for presenting data in clear, accessible, and meaningful visual formats.
+-
+diff --git a/frontend/public/docs/data-viz/dashboard-design.md b/frontend/public/docs/data-viz/dashboard-design.md
+deleted file mode 100644
+index 3e520ad173a35579d9ae24615cac92134feca91d..0000000000000000000000000000000000000000
+--- a/frontend/public/docs/data-viz/dashboard-design.md
++++ /dev/null
+@@ -1,172 +0,0 @@
+-# Dashboard Design Process
+-
+-> **Source**: This content is adapted from the [Dashboard Design Patterns - Process and Guidelines](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/processguidelines.md) project, based on Bach et al., *Dashboard Design Patterns*, IEEE VIS 2022.
+-
+-## Introduction
+-
+-Dashboard design means making many interdependent decisions: what data to show, how much to abstract it, how to represent it, how to lay it out, how to use the available screen space, and how much interaction to ask of viewers. These decisions affect each other, so no single guideline produces a good dashboard on its own.
+-
+-This page gives you two things:
+-
+-- **Guidelines**: general advice for dashboard design, and guidelines that refer to specific [dashboard patterns](/data-viz/dashboard-patterns).
+-- **A design process**: seven stages, from clarifying the context to choosing interactions, each linked to the patterns that help you make that stage's decisions.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/design-factors.svg" alt="Dashboard design factors: user, workspace, information, KPIs, layout, interaction, data, visual design and screenspace, all connected to each other." class="dv-art dv-art-md" />
+-<figcaption>Every design factor influences the others, so decisions in one area often mean revisiting another.</figcaption>
+-</figure>
+-
+----
+-
+-## Guidelines
+-
+-### High-level guidelines
+-
+-These guidelines come from existing dashboard design literature. They are numbered for convenience, not ordered by priority.
+-
+-1. Don't overwhelm viewers.
+-2. Avoid visual clutter.
+-3. Avoid poor visual design.
+-4. Choose KPIs carefully.
+-5. Align with existing workflows.
+-6. Don't add too much data.
+-7. Provide for consistency.
+-8. Provide interaction affordances.
+-9. Manage complexity.
+-10. Organize charts symmetrically.
+-11. Group charts by attribute.
+-12. Order charts by time.
+-13. Balance data and space.
+-14. Increase information.
+-15. Avoid redundant information.
+-16. Show information, rather than data.
+-17. Treat design as an iterative process.
+-18. Remember that context is very important.
+-19. State your metadata.
+-20. Use color carefully.
+-
+-### Guidelines involving design patterns
+-
+-1. Consider the [design tradeoffs](/data-viz/dashboard-tradeoffs) between screenspace, number of pages, abstraction and interaction.
+-2. Where space allows, provide **redundant and complementary views** (*visual representations*) and levels of abstraction (*data information*) for your data:
+-   - show selected *numbers* alongside *trend arrows* and *signature charts*;
+-   - let more abstract encodings occupy more screen space to emphasize importance or relevance;
+-   - use *individual values*, *derived values* and *thresholds* to show key data points at a glance.
+-3. For transparency, provide **meta information**:
+-   - state the *data source*, and give *disclaimers* about how data were processed;
+-   - use *tooltips* or *multiple pages* if space is constrained.
+-4. **Avoid overflow in analytic dashboards**, to make comparison easier: use *screenfit* or *multiple page* dashboards that fit their encodings on screen.
+-5. **Minimize repetitive data** using abstraction (to emphasize key data) and *parameterization* (to support *personalization*).
+-6. Consider the [dashboard types](/data-viz/types-of-dashboards) best suited to your audience and their information needs, and use each type's characteristic patterns as a checklist.
+-7. Keep a **consistent color scheme** across the whole dashboard: either reuse colors for the same data and values, or give each visualization its own clearly distinguishable scheme.
+-8. Choose a **layout that expresses the relations between widgets**: follow a *schema*, *group* by type or task, structure as a *table*, or *stratify* to put the most important information at the top.
+-
+----
+-
+-## Process outline
+-
+-The stages below are a guide through the process, not strict instructions. Any design process is iterative: expect to revisit decisions, explore alternatives and critically evaluate your current solution as you go.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/process-stages.svg" alt="The seven stages of the design process: 0 context, 1 data, 2 structure, 3 visual representations, 4 page layout, 5 screenspace and 6 interaction, with a loop back to earlier stages." class="dv-art" />
+-</figure>
+-
+-### Stage 0: Clarify the context
+-
+-Clarify the context your dashboard will be used in. This can mean making decisions about some of the questions below. The more clearly you can state these decisions, the better your later design decisions will be.
+-
+-- **Audience**: who will use the dashboard?
+-  - What do they know about the data, and about visualization?
+-  - Think of real people who might use it. In design this is called a [persona](/research/user-personas).
+-- **Setting**: where and how will they use it?
+-  - On a computer screen, a phone, or embedded in a website?
+-  - Can they interact with it?
+-  - How much time do they have to view or interact with it, and how often will they consult it?
+-- **Tasks and decisions**: what does the audience want to do?
+-  - What decisions do they want to make with the data?
+-  - Do they want to look up values, compare, or analyze?
+-- **Information**: what do they need to complete those tasks and make those decisions?
+-  - Do they need to see all of the data?
+-  - Which data is most relevant?
+-
+-### Stage 1: Data and information
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-data-information.svg" alt="Data information patterns from more data to less data: detailed dataset, aggregated, filtered, thresholds, derived values and individual values." class="dv-art" />
+-</figure>
+-
+-Decide which information from the dataset matters for the tasks you identified in stage 0. The [data information patterns](/data-viz/dashboard-patterns#data-information) give you options for what, and how much, to show: some show *more* data, while others abstract it and show *less*.
+-
+-### Stage 2: Structure
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-structure.svg" alt="Structure patterns: single page, hierarchical, parallel, open and semantic." class="dv-art" />
+-</figure>
+-
+-Think about the overall structure of your information. Can you show everything on a single page (or screen), or do you need multiple pages to show all the information from stage 1?
+-
+-A *page* here is any consistent unit of information shown to the viewer at once. If you have several pages, decide how they relate and what goes on each one. A meaningful structure helps people navigate the dashboard, and helps you keep the design consistent. For example, a *parallel* structure implies visual consistency in the layout and information on each page, while a *hierarchical* structure implies more and more detail the further you drill down. See the [structure patterns](/data-viz/dashboard-patterns#structure).
+-
+-### Stage 3: Visual representations
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-visual-representations.svg" alt="Visual representation patterns from more detail to less detail: tables, text lists, maps, detailed charts, signature charts, gauges and progress bars, trend arrows, pictograms and numbers." class="dv-art" />
+-</figure>
+-
+-Find visual representations for your data and information on each page. Like data, representations can show more detail and use more screenspace, or be more concise and use less. Match the [visual representation patterns](/data-viz/dashboard-patterns#visual-representations) to the data information patterns you chose.
+-
+-**Guidelines for this stage**
+-
+-1. Where space allows, **provide redundant and complementary views** and levels of abstraction: show numbers alongside trend arrows and signature charts, and use individual values, derived values and thresholds to show key data points at a glance.
+-2. **Minimize repetitive data using abstraction** (to emphasize key data) and parameterization (to support personalization).
+-3. **Keep a consistent color scheme** across the whole dashboard, either by reusing colors for the same data and value, or by giving each visualization a clearly distinguishable scheme.
+-
+-### Stage 4: Page layout
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-page-layout.svg" alt="Page layout patterns: open, table, stratified, grouped and schematic." class="dv-art" />
+-</figure>
+-
+-Develop the layout of each page by organizing its components and visual representations into a meaningful structure. That structure should reflect how components relate to each other and how important they are to the viewer. For example, if you have lots of similar information, such as a line chart for each region, consider a *table* layout that emphasizes the repetition, with each widget showing similar information about its own data. See the [page layout patterns](/data-viz/dashboard-patterns#page-layout).
+-
+-### Stage 5: Screenspace
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-screenspace.svg" alt="Screenspace patterns from more concise to less concise: screenfit, overflow, detail on demand, parameterized and multiple pages." class="dv-art" />
+-</figure>
+-
+-Decide how to deal with screen space. You can:
+-
+-- try to fit everything onto a single screen, or
+-- find ways to show, interactively, the data that doesn't fit on a static screen.
+-
+-**Guidelines for this stage**
+-
+-1. **Avoid overflow in analytic dashboards**, to make comparison easier: use single-screen or paginated dashboards that fit their encodings on screen.
+-
+-See the [screenspace patterns](/data-viz/dashboard-patterns#screenspace) and the [design tradeoffs](/data-viz/dashboard-tradeoffs).
+-
+-### Stage 6: Interactivity
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-interactions.svg" alt="Interaction patterns: exploration, navigation, personalization, and filter and focus." class="dv-art" />
+-</figure>
+-
+-Decide which interaction components you need to support:
+-
+-- exploration,
+-- filter and focus,
+-- navigation, and
+-- personalization.
+-
+-1. Interaction is a powerful way to personalize, explore, navigate and focus.
+-2. **Minimize interaction**: if you can solve something with little or no interaction, do.
+-
+-See the [interaction patterns](/data-viz/dashboard-patterns#interactions).
+-
+----
+-
+-## References
+-
+-- [Dashboard Design Patterns - Process and Guidelines](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/processguidelines.md)
+-- Bach, B., Freeman, E., Abdul-Rahman, A., Turkay, C., Khan, S., Fan, Y., & Chen, M. (2023). [Dashboard Design Patterns](https://arxiv.org/abs/2205.00757). *IEEE Transactions on Visualization and Computer Graphics*, 29(1), 342–352.
+diff --git a/frontend/public/docs/data-viz/dashboard-patterns.md b/frontend/public/docs/data-viz/dashboard-patterns.md
+deleted file mode 100644
+index d902bb7edbf43c90ce4f519456c1c224198edb6a..0000000000000000000000000000000000000000
+--- a/frontend/public/docs/data-viz/dashboard-patterns.md
++++ /dev/null
+@@ -1,379 +0,0 @@
+-# Dashboard Patterns
+-
+-> **Source**: This content is adapted from the [Dashboard Design Patterns - Patterns](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/patterns.md) project, which provides a comprehensive catalog of dashboard design patterns.
+-
+-## Introduction
+-
+-We identified two kinds of dashboard design patterns:
+-
+-- **Component patterns** describe the crucial visual elements of a dashboard, relating to the data and its presentation: data information, meta information, visual representations and interactions.
+-- **Composition patterns** describe how those components are combined on screen: the use of screenspace, the structure of multiple pages, the page layout, and color.
+-
+-You can use the patterns as a vocabulary for discussing designs, as a checklist when exploring alternatives, and as a guide through the [dashboard design process](/data-viz/dashboard-design). For a one-page overview, see the [pattern cheatsheets](#pattern-cheatsheets).
+-
+----
+-
+-## Component patterns
+-
+-The **components** of a dashboard are the crucial visual elements of a dashboard, relating to the data and its presentation. We identified four groups of design patterns: **data information**, **meta information**, the **visual encoding** of the data, and the high level **interactions** supported by the dashboard. We disregard any visual components that purely serve as decoration or embellishment, e.g., illustrative pictures, dividers, borders, etc.
+-
+-### Data Information
+-
+-This group captures the type of information shown in a dashboard. We found that information in dashboards ranges from the presentation of *raw data* to several levels of *abstractions* which simplify and reduce the amount of information shown. In other words, given a data set with multiple data elements (e.g., rows in a data table) and attributes (columns), dashboards can provide many different abstractions of this data set.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-data-information.svg" alt="Data information patterns from more data to less data: detailed dataset, aggregated, filtered, thresholds, derived values and individual values." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/data-individual.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Individual values** are specific data points in a data set, e.g., the most recent value in a time series. Showing an individual value (compared to the entire or a filtered data set) implies the importance of the single, e.g., most recent, or highest, value in a given context.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/data-derived.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Derived values** include information derived from datasets or other values (e.g., trends). These provide a degree of abstraction over a data set, since they imply a specific interest in these derived values rather than the raw data. For example, derived values can be Key Performance Indicators in a given context. In many cases, derived values have been calculated independently from the dashboard (e.g., incidence values per fixed population).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/data-filtered.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Filtered** shows a subset of the original (detailed) data, e.g., the last 14 days or any other simple rule to show a subset of the data available.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/data-threshold.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Thresholds** make an explicit judgment about a data point, e.g., indicating whether a situation is *good*, *bad*, or *neutral*, according to objective thresholds for subjective labels. Thresholds are one of the highest levels of abstraction found in dashboards, as thresholds can have specific semantic meaning and implications.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/data-aggregated.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Aggregated data** are the result of bringing together numerous data points into a new and more concise data point. For example, data values from the individual regions of a country may be aggregated into a sum or mean value about the country as a whole. Aggregation often implies the presence of multiple related data values, which may be of particular interest to a dashboard user.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/data-detailed.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Detailed datasets** offer a more complete presentation of data. This can include multiple data elements and attributes, time series, and detailed geographic information which all show raw data. In the case of time series, a dataset is often filtered to a time range of relevance, e.g., the *last 14 days*. Showing raw data implies lots of details but little "judgement" about which characteristics of this data set are important. Datasets are shown to provide an overview, support comparison of multiple data sets, and to encourage individual exploration and analysis.
+-
+-</div></div>
+-
+-### Meta Information
+-
+-This group captures additional information to provide context and explanation about the data. Sometimes this information is *implicitly* understood from the context the dashboard is used in, e.g., the current date can imply when data was last updated, or data released by a specific organization can indicate the source of the raw data.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-meta-information.svg" alt="Meta information patterns: data source, disclaimer, description, update information and annotations." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/meta-source.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Data source:** identifies where data comes from, potentially including links and explanations about how data were collected and analyzed, and which tools were used. May also provide direct access to the data (e.g., in embedded tables).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/meta-disclaimer.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Disclaimer:** indicates specific assumptions and decisions in data processing and visualization, or gives context for data and how it is presented. For example, dashboards may outline limitations in the data and explain why data may be missing/misleading.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/meta-description.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Data description:** gives a high-level description of the data to explain what the dashboard is showing.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/meta-update.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Update information:** indicates when the data was last updated, typically specifying a date and/or time.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/meta-annotation.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Annotations:** extra graphical embellishments added by the dashboard author to highlight specific points, changes, or developments in the data.
+-
+-</div></div>
+-
+-### Visual Representations
+-
+-This group describes common solutions for presenting data information in dashboards.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-visual-representations.svg" alt="Visual representation patterns from more detail to less detail: tables, text lists, maps, detailed charts, signature charts, gauges and progress bars, trend arrows, pictograms and numbers." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-numbers.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Numbers:** individual numbers placed prominently on a dashboard, mostly used to indicate single key values. Numbers can represent absolute values, proportions (e.g., percentage or normalized *per million*) and have specific units. Numbers are usually large in text size, compared to, e.g., titles and descriptions, to draw attention to their value. They are sometimes colored to attract attention.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-trend-arrows.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Trend-arrows:** small arrows pointing up or down, used to indicate the direction of change in a data value. Some trend arrows are binary (up/down/neutral), whilst others include more fine-grained slopes. Trend arrows are often red or green, depending on semantics (positive/negative). These are often shown alongside *numbers* or included in *tables*.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-pictograms.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Pictograms:** abstract representations or symbols that illustrate concepts in the data. Can be used to represent data (i.e., conveying specific data information), or to designate the type of a data value found near the pictogram (but not conveying specific data information).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-gauges.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Gauges and progress bar:** any sort of visualization used to represent a scale or range of a value. Specific solutions include semi-circular gauges, linear progress bars, thermometers, etc. Values represented by range-representations can refer to both values that only grow (e.g., vaccination of population), as well as fluctuating values (e.g., cases per 1000 people). Some gauges come with an indication of 'critical' ranges, i.e., a *threshold* indicating if values are positive/negative.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-signature.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Signature Charts:** small and concise visualizations without axis descriptions, labels, or tickmarks. The idea is to give a quick understanding of a trend, akin to sparklines, rather than allowing the reading of precise values.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-detailed.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Detailed Charts:** detailed visualizations with sufficient details to read and understand precise values (e.g., axes, ticks, values, etc).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-tables.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Tables:** these show raw data values in a tabular format. The most simple form of a table is a simple key-value list, but tables can show several columns and may include *signature charts* and/or *trend-arrows*. Tables do not need to contain numerical values, but can also include information through color/darkness (e.g., heatmaps).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-lists.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Text Lists:** lists of textual information, such as tickers, that show non-quantitative information. Lists also suit categorical data, where the categories matter more than precise values.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/vis-maps.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Maps:** geographic visualizations that show data in relation to geographic locations. Maps can range from simple point maps to complex choropleth maps with detailed geographic boundaries.
+-
+-</div></div>
+-
+-### Interactions
+-
+-This group describes common interaction approaches found in dashboards. Interaction can happen through interactive data, user interface elements, and window-level interactions (e.g., scrolling). The patterns in this group refer to common roles interaction plays in dashboard use, expressed through specific user interface components. They are defined broadly, to identify general usage patterns and how they can be implemented in dashboard designs.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-interactions.svg" alt="Interaction patterns: exploration, navigation, personalization, and filter and focus." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/int-exploration.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Exploration** interactions allow users to explore data elements and the relations between them. Exploration can take many forms, including *brushing and linking*, which links data representations across different views, and *detail-on-demand*, which provides additional information through pop-ups or tooltips.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/int-navigation.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Navigation** interactions let designers direct users through facets of information in a particular order. Interaction elements can be used to navigate between dashboard components and layout structures (e.g., pages, tabs). Techniques and elements such as *scrolling*, *navigation buttons* or *tab links* create a journey through which viewers explore the information. Navigation can be *constrained*, following a particular sequence, or *unconstrained*, allowing free navigation. Examples of navigation interactions include:
+-
+-- **Tabs** that tell the user what content is available and allow navigation between views.
+-- **Links** that support navigation through clickable visual elements (e.g., charts, titles, clickable text).
+-- **Navigation buttons** that let users move forwards or backwards through the pages of a dashboard, in or out of sequence.
+-- **Animated transitions** that advance through dashboard pages automatically, like a slide show.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/int-personalization.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Personalization** interactions allow users to redefine and reconfigure the information shown in a dashboard. For example, users may be able to add new representations (e.g., by choosing a new data feature to visualize), resize dashboard elements, or reorder existing elements. Such interactions can lead to more specialized, bespoke dashboard configurations, where viewers engage more actively with the content after the dashboard is designed and deployed.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/int-filter.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Filter and Focus** interactions allow users to find or focus on specific data, e.g., by searching for particular data values or applying filter criteria so that only relevant information remains. These interactions are typically provided by user interface elements such as text fields, checkboxes, radio buttons and range sliders.
+-
+-</div></div>
+-
+----
+-
+-## Composition patterns
+-
+-The **composition** of a dashboard determines how its individual components are combined on screen. Dashboards show many information elements, and their structure and layout on the page are meaningful decisions made by the designer. We identified four groups of composition patterns: the use of available **screenspace** (including strategies for reducing the amount of information shown at once), the **structure** of multiple dashboard pages and the relationships between them, the **layout** of components on a single page, and the use of **color** throughout a dashboard.
+-
+-### Screenspace
+-
+-Dashboards can only show a certain amount of information on screen at once: available screen space is consumed by the amount of *data information* to be shown and the dimensions of its *visual encodings*. While some dashboards fit entirely on screen, others need display strategies that reduce the amount of information shown at a given time. We identify a range of strategies, from concise **screenfit** dashboards that fit entirely on screen, to less concise dashboards with **multiple pages** of information.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-screenspace.svg" alt="Screenspace patterns from more concise to less concise: screenfit, overflow, detail on demand, parameterized and multiple pages." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/space-screenfit.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Screenfit** dashboards are fully visible on screen and all information is visible at all times. No interaction is needed to view any of the dashboard content, as all information fits on screen and is available at a glance.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/space-overflow.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Overflow** designs allow a dashboard to exceed the available screen boundaries, so that additional content is rendered off-screen and is revealed as the user scrolls. This approach allows all dashboard views to be made available on a single page, even if not all are visible on screen at once.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/space-detail.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Detail-on-demand** interactions allow dashboards to reduce the amount of information shown on screen at once, by revealing more details only when the user asks (for example, using tooltips or pop-ups).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/space-parameterized.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Parameterized** dashboards allow users to control what content is currently shown on screen. We found several approaches for providing dashboard parameters, including checkboxes, drop-down menus, lists and search fields for filtering data, sliders and pickers for selecting date ranges, or radio buttons and switches for changing the data. These typically allow users to choose which data is shown through the dashboard widgets.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/space-pages.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Multiple page** dashboards are composed of elements distributed across several pages, with one page shown on screen at a time; here, 'page' refers to a single composite view within a dashboard and does not necessarily mean, e.g., distinct web pages. There were many strategies for presenting an overview of available dashboard pages and allowing viewers to navigate between them, including *tabs*, *navigation buttons* and *links*.
+-
+-</div></div>
+-
+-### Structure
+-
+-These **page structure** patterns describe how a dashboard organizes information across multiple pages, and the implied relationships between those pages. These patterns may influence how a user navigates through the various pages of a dashboard, and may also be influenced by the intended use of the dashboard (e.g., providing a *hierarchical* page structure so that users can 'drill down' into increasing levels of detail, or using a *parallel* page structure when users only need a high-level overview of small number of views).
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-structure.svg" alt="Structure patterns: single page, hierarchical, parallel, open and semantic." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/struct-single.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Single Page:** a dashboard presents all information on one page, e.g., using *screenfit* or *overflow* to utilise available screenspace.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/struct-hierarchical.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Hierarchical**: a dashboard has multiple pages organized in a hierarchy that implies a structured relationship between pages and the information they convey. Dashboard pages at adjacent levels of the hierarchy might, for example, differ in the amount of detail they show and support users in *drilling down* to greater levels of detail (e.g., abstract representations in a top-level page vs detailed representations in a low-level page). Dashboard pages from the same level of the hierarchy will typically be related in some way (e.g., a top-level page showing data from a whole country, with multiple lower-level pages showing data from the individual regions of that country).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/struct-parallel.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Parallel**: a dashboard has information distributed across multiple pages, all considered to be at the same 'level' with no hierarchical relationships between them. For example, each page might represent distinct facets of the data set. Navigation between pages is typically unconstrained via top-level navigation widgets like *tabs* or *links*.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/struct-open.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Open**: a dashboard has multiple pages but with less rigid relationships between them. Contrast with a *hierarchical* or *parallel* dashboard structure, where there are more clearly defined relationships between pages and the data information they show.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/struct-semantic.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Semantic**: a dashboard with multiple pages, whose relationships are determined by the semantics of the information being shown. For example, a dashboard for an organization may have pages relating to distinct divisions within the company, with pages following the operational structure of those divisions.
+-
+-</div></div>
+-
+-### Page Layout
+-
+-Layout patterns describe how the widgets are laid out and sometimes implicitly grouped together in a dashboard view - i.e., the prominent layout decision used to group a potentially large set of visual components. We emphasize that none of these layout patterns are exclusive and combinations can be used. Note: when describing layout patterns, we define a *widget* as the smallest unit on screen.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-page-layout.svg" alt="Page layout patterns: open, table, stratified, grouped and schematic." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/layout-open.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Open Layouts:** widgets of different sizes and aspect ratios are laid out in an open way without apparent specific rules. Often these widgets are aligned at a grid following classical design guidelines. There is no strong semantic associated with the location and adjacency of widgets and each widget seems to have equal importance. Widgets can be arranged closely if they are related (e.g., first and second vaccine dose) or they have similar visual types for aesthetics reason (e.g., top rows are all gauges and bottom rows are all line charts). Tiled layouts invite reordering and adjustment of widgets by the user.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/layout-table.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Table Layouts:** these align widgets (or groups of widgets) into columns and rows, each with a specific semantic and inducing a repetition of information and visual encoding. Rows and columns can represent facets of the data set such as time, data elements, or any other grouping. Table layouts make it easy to retrieve and relate specific information in a multidimensional dataset. Usually, the visual content along a column uses the same visual encoding. Table layouts imply direct comparison and juxtaposition of information across widgets.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/layout-stratified.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Stratified Layouts:** these emphasize a top-down ordering of widgets and their information. For example, dashboards may show general high-level information along the top, while showing more detailed information further down. A strata layout can be used to emphasize some information (e.g., further up) over other information (e.g., further down).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/layout-grouped.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Grouped Layouts:** these visibly group two or more widgets with a specific relation. For example, using dividing lines, whitespace borders, or shaded background regions to emphasize grouping of related widgets. A dashboard with clear explicit grouping may help viewers observe the data more easily, especially for intended public audience.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/layout-schematic.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Schematic Layouts:** these place widgets in a dashboard informed by some external property such as a physical layout or other types of schematic relationships (e.g., widgets placed on a map to represent geographic location of data points). Such dashboards can leverage a user's spatial/geographical/etc knowledge to support visual analytics tasks.
+-
+-</div></div>
+-
+-### Color
+-
+-Color is an important visual variable in visualization and can be used for different purposes in dashboard design as well.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/patterns-color.svg" alt="Color patterns: distinct, shared, data encoding, semantic and emotive." class="dv-art" />
+-</figure>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/color-distinct.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Distinct** color schemes use unique colors (or colour palettes) for different widgets or data types.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/color-shared.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Shared** color schemes use a shared color palette across all dashboard components (e.g., re-using colours to conform with branding).
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/color-encoding.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Data Encoding** color schemes use colour to encode categories or scales within the data.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/color-semantic.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Semantic** color schemes use color to indicate specific semantics about the data. This requires a mapping between data indicators and a real-life outcome with semantic connotations, e.g., traffic light schemes, green/red for positive/negative sentiment, etc.
+-
+-</div></div>
+-
+-<div class="dv-pattern"><img src="/svgs/data-viz/patterns/color-emotive.svg" alt="" class="dv-pattern-icon" /><div>
+-
+-**Emotive** color schemes can be a powerful means to add aesthetic strength and develop an emotive response in viewers.
+-
+-</div></div>
+-
+----
+-
+-## Pattern cheatsheets
+-
+-The cheatsheets put all eight pattern groups on one page, numbered in the order of the [design process](/data-viz/dashboard-design). Print one, pin it next to your workspace, or use it in a design workshop.
+-
+-- <a href="/svgs/data-viz/figures/cheatsheet-compact.svg" download="dashboard-design-cheatsheet-compact.svg">Download the compact cheatsheet (SVG)</a>: two columns, for a landscape page or screen.
+-- <a href="/svgs/data-viz/figures/cheatsheet-vertical.svg" download="dashboard-design-cheatsheet-vertical.svg">Download the vertical cheatsheet (SVG)</a>: one column, for a portrait page or a narrow screen.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/cheatsheet-compact.svg" alt="Dashboard design cheatsheet: eight numbered cards showing the patterns for data, structure, visual representation, page layout, screenspace, interaction, meta information and color." class="dv-art" />
+-<figcaption>The compact cheatsheet.</figcaption>
+-</figure>
+-
+----
+-
+-## References
+-
+-- [Dashboard Design Patterns - Patterns](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/patterns.md)
+-- [Dashboard Design Patterns - Types](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/types.md)
+-- Bach, B., Freeman, E., Abdul-Rahman, A., Turkay, C., Khan, S., Fan, Y., & Chen, M. (2023). [Dashboard Design Patterns](https://arxiv.org/abs/2205.00757). *IEEE Transactions on Visualization and Computer Graphics*, 29(1), 342–352.
+diff --git a/frontend/public/docs/data-viz/dashboard-tradeoffs.md b/frontend/public/docs/data-viz/dashboard-tradeoffs.md
+deleted file mode 100644
+index 463257b9aea6ad897644fef2301cdce0da03908a..0000000000000000000000000000000000000000
+--- a/frontend/public/docs/data-viz/dashboard-tradeoffs.md
++++ /dev/null
+@@ -1,95 +0,0 @@
+-# Dashboard Design Tradeoffs
+-
+-> **Source**: This content is adapted from the [Dashboard Design Patterns - Tradeoffs](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/tradeoffs.md) project, based on Bach et al., *Dashboard Design Patterns*, IEEE VIS 2022.
+-
+-## Introduction
+-
+-Every design problem is unique: you have to consider its users, tasks, context, devices and more. Design tradeoffs are inevitable when no solution is optimal, that is, when what you know about a design problem (guidelines, heuristics, existing solutions) contradicts itself.
+-
+-You can use what you know to inform your approach, but you will also need other activities: reasoning, experimentation and prototyping, and user-centered design and evaluation. One decision will often influence or conflict with another, causing further tradeoffs and requiring constant iteration towards a good design.
+-
+----
+-
+-## Four parameters
+-
+-Dashboard design has **four parameters**, listed here in no particular order:
+-
+-- the **screenspace** you have available for your design;
+-- the number of **pages** you distribute your information across, given that viewers can see only one page at a time;
+-- the amount of **abstraction** in your data and information;
+-- the amount of **interactivity** viewers need to access the information in your dashboard.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/tradeoffs-parameters.svg" alt="The four parameters, screenspace, number of pages, abstraction and interaction, each connected to the other three by two-way arrows." class="dv-art dv-art-md" />
+-<figcaption>Each parameter is connected to the other three: changing one puts pressure on the rest.</figcaption>
+-</figure>
+-
+-You can **increase** or **decrease** each parameter:
+-
+-| Parameter | Increase it by… | Decrease it by… |
+-| --- | --- | --- |
+-| Screenspace | showing the dashboard on a larger screen, or letting it overflow (page scroll) | showing it on a phone, or embedding it in an existing interface |
+-| Pages | distributing content across more pages | combining content onto the same page |
+-| Abstraction | showing aggregated data, single values or derived values | showing more detail about your data and information |
+-| Interactivity | providing exploration, navigation, filter and focus, and personalization | reducing the interactive means |
+-
+-Ideally, you want to **minimize all four**:
+-
+-- **Minimize screenspace**, because the less space a dashboard takes, the easier it is to embed or show on a phone.
+-- **Minimize abstraction**, to show viewers as much of your data and information as possible.
+-- **Minimize the number of pages**, so viewers see all the information at a glance.
+-- **Minimize interaction**, so viewers can do other things while watching the dashboard, and no information is hidden.
+-
+----
+-
+-## Balancing parameters
+-
+-If your data, information and context let you minimize all four parameters easily, you're done. In many cases, though, there is too much data and information to minimize them all.
+-
+-These tradeoffs are best explained through the metaphor of **stress**:
+-
+-- The more you minimize one parameter, the more stress you put on the others.
+-- The more you maximize your parameters, the less stress you induce.
+-
+-The goal of the design process is to balance the parameters so that the overall stress in your design is as low as possible.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/tradeoffs-balancing.svg" alt="Four sliders: screenspace is decreased, so pages, abstraction and interaction are each increased." class="dv-art dv-art-sm" />
+-<figcaption>Decreasing screenspace pushes up the number of pages, abstraction or interaction.</figcaption>
+-</figure>
+-
+-Here is how changing one parameter affects the others:
+-
+-- To **decrease screenspace**, you must do at least one of these:
+-  - **increase the number of pages**, for example by moving content to other pages;
+-  - **increase interactivity**, for example by adding filtering and detail on demand;
+-  - **increase abstraction**, for example by aggregating your data or removing detail from the visualizations.
+-- Conversely, if you can **increase screenspace** (for example by switching to a larger screen), you **can**:
+-  - **decrease the number of pages**,
+-  - **decrease interactivity**, or
+-  - **decrease abstraction**.
+-
+-The same holds for every pair of the four parameters. You can also compensate in either of these ways:
+-
+-- increase a **single other parameter**, for example reducing space by increasing interactivity;
+-- increase **several other parameters a little each**, for example reducing space by adding some interactivity and somewhat increasing abstraction.
+-
+-This leads to one conclusion:
+-
+-> **Minimizing one parameter requires increasing one or more of the others.**
+-
+----
+-
+-## Putting it into practice
+-
+-- Decide early which parameter is fixed by your context. A dashboard embedded in a sidebar has fixed screenspace; a wall display can't be interacted with. Then balance the rest.
+-- Use the [screenspace patterns](/data-viz/dashboard-patterns#screenspace) to trade space for pages or interaction, and the [data information patterns](/data-viz/dashboard-patterns#data-information) to trade detail for abstraction.
+-- Check your choices against the [dashboard type](/data-viz/types-of-dashboards) you're designing. Analytic dashboards, for example, should avoid overflow so views stay comparable.
+-- Work through the tradeoffs as part of the [dashboard design process](/data-viz/dashboard-design).
+-
+----
+-
+-## References
+-
+-- [Dashboard Design Patterns - Tradeoffs](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/tradeoffs.md)
+-- Bach, B., Freeman, E., Abdul-Rahman, A., Turkay, C., Khan, S., Fan, Y., & Chen, M. (2023). [Dashboard Design Patterns](https://arxiv.org/abs/2205.00757). *IEEE Transactions on Visualization and Computer Graphics*, 29(1), 342–352.
+diff --git a/frontend/public/docs/data-viz/types-of-dashboards.md b/frontend/public/docs/data-viz/types-of-dashboards.md
+deleted file mode 100644
+index bd333b558b20134e8321c600f29f6afeba2bc8fa..0000000000000000000000000000000000000000
+--- a/frontend/public/docs/data-viz/types-of-dashboards.md
++++ /dev/null
+@@ -1,166 +0,0 @@
+-# Types of Dashboards
+-
+-> **Source**: This content is adapted from the [Dashboard Design Patterns - Types](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/types.md) project, which provides a comprehensive analysis of dashboard types and design patterns.
+-
+-## Introduction
+-
+-Our analysis reveals several *dashboard types*, with shared characteristics, similar use of design patterns, and similar goals. These demonstrate common ways of putting design patterns into practice. These dashboard types can be used in design exploration and can inform discussion about the 'best' dashboard design for a given context.
+-
+-We see a distinction between **curated dashboards** and **data collection dashboards**:
+-
+-- **Curated dashboards**:
+-    - Highly selective of data and visual representations;
+-    - Have a specific goal, e.g., to inform viewers about something in particular;
+-    - Could be considered as *author-driven storytelling* [Segel and Heer]
+-- **Data collection dashboards**:
+-    - Aim to transmit large volumes of information;
+-    - Allow viewers to seek the information most relevant to *their* needs.
+-    - Could be considered as *reader-driven storytelling* [Segel and Heer]
+-
+----
+-
+-## Curated Dashboards
+-
+-### Static Dashboards
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/types/static.svg" alt="A static dashboard: three key numbers with trend arrows and sparklines, above two charts, all on one screen." class="dv-art dv-art-sm" />
+-<figcaption>Static dashboards fit key values on a single, non-interactive screen.</figcaption>
+-</figure>
+-
+-Common design patterns:
+-
+-- **Flat** structure
+-- **Signature Charts**
+-- **Trend Arrows**
+-- **Numbers**
+-- **Open** layout
+-
+-By static dashboard, we refer to the traditional notion of a dashboard as a *non-interactive* and *flat* structured display of information. These are less common now than one might imagine, which we attribute to the fact that modern dashboards are digital and it is easy to support interaction and drill-down tasks through more complex structures. Another reason might be that the range of display sizes on desktop computers, tablets, and mobiles encourages adaptive solutions (e.g., use of **overflow** or **paginated** structures).
+-
+----
+-
+-### Magazine Dashboards
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/types/magazine.svg" alt="A magazine dashboard: a headline and paragraphs of text with a chart, a list and a table placed within a long scrolling page." class="dv-art dv-art-sm" />
+-<figcaption>Magazine dashboards interleave narrative text with charts and tables down a long page.</figcaption>
+-</figure>
+-
+-Common design patterns:
+-
+-- **Visualizations**
+-- **Annotations**
+-- **Tables**
+-- **Table/Grid** layout
+-- **Overflow** page structure
+-
+-Many dashboards relating to Covid-19, climate change, politics, etc, are typically created by news agencies and similar media outlets. These dashboards are found as integral part of journalistic articles and resemble visualizations of the *magazine* genre. The text goes beyond basic meta information to provide additional commentary and storytelling about the data. These dashboards are often broken into several pages and have an **overflow** page structure with **linear layout**, with visualizations positioned at appropriate points in the text to tell a story about what the data shows.
+-
+-As an example, The Economist Covid-19 tracker provides viewers with a snapshot of Covid-19 cases and deaths across Europe, with tables, timeseries, trend lines and spike maps interleaved with narrative text. In addition to regular visualization updates, written content is also frequently updated as the 'story' changes, e.g., responding to emerging trends, the effects of vaccination, etc. These dashboards naturally require more effort to design and maintain; whilst visualizations may update automatically as the data changes, editorial oversight is necessary to ensure the story remains consistent with the changing data and its visual representation.
+-
+----
+-
+-### Infographic Dashboards
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/types/infographic.svg" alt="An infographic dashboard: a decorative header, a row of person pictograms with a large "7 in 10" figure, and an annotated area chart." class="dv-art dv-art-sm" />
+-<figcaption>Infographic dashboards use pictograms, annotation and decoration to tell a story.</figcaption>
+-</figure>
+-
+-Common design patterns:
+-
+-- **Annotations**
+-- **Pictograms**
+-- **Open** layout
+-- **Overflow** page structure
+-
+-Some dashboards have similar designs to infographics, including decorative graphical elements and other non-data ink shown alongside data representations. Similar to magazine dashboards, they use non-data media to annotate and embellish data. For example, infographic style dashboards use text, annotations and other embellishments to enhance data presentation and, in turn, help the data to convey a story.
+-
+-Infographic dashboards are often used to represent static datasets; e.g., presenting snapshots of key data on a monthly or yearly basis. Often these infographics exceeded the vertical screen-space and could be explored through scrolling). The artistic content of infographic dashboards may require additional design time and chosen annotations and embellishments will be tailored to particular data points, so are less suited for dynamic dashboard use where data changes often. These dashboards may thus have a different intended use, with an audience expected to discover them over a longer period of time, rather than checking in frequently for updates.
+-
+----
+-
+-### Embedded Mini Dashboards
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/types/mini.svg" alt="An embedded mini dashboard: a small highlighted panel with a key number, a sparkline and a progress bar beside article text in another interface." class="dv-art dv-art-sm" />
+-<figcaption>Mini dashboards sit inside another interface and link out to a fuller dashboard.</figcaption>
+-</figure>
+-
+-Common design patterns:
+-
+-- **Flat** structure
+-- **Parameterized** page structure
+-- **Navigation** interactions
+-
+-Dashboards can be embedded into other applications such as news websites. These concise *miniature* dashboards only occupy a small area on screen and usually come with a range of interactive features for navigation, or to parameterize the content. Mini dashboards use *navigation* interactions to allow movement between pages and are *linked* to a more in-depth narrative dashboard that invites further exploration beyond the initial data at-a-glance.
+-
+----
+-
+-## Data Collection Dashboards
+-
+-### Analytic Dashboards
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/types/analytic.svg" alt="An analytic dashboard: tabs and a filter dropdown above a list, a line chart with a brushed range, a bar chart and a scatter plot with a tooltip." class="dv-art dv-art-sm" />
+-<figcaption>Analytic dashboards link interactive charts that fit on one screen for comparison.</figcaption>
+-</figure>
+-
+-Common design patterns:
+-
+-- **Visualizations**
+-- **Tables**
+-- **Exploration** interactions
+-- **Navigation** interactions
+-- **Personalization** interactions
+-- **Parameterized** page structure
+-- **Tabbed** page structure
+-- **Linked** page structure
+-- **Animated** page transitions
+-
+-This dashboard type is what Stephen Few would call a *Faceted Analytic Display*. We see strong parallels to the concept of *Multiple Coordinates Views*. This type generally uses complete **visualizations** (rather than simpler **signature charts** and **trend arrows**). Many of the dashboard elements are fully interactive, providing for pan+zoom, focus+context, tooltips, brushing+linking and other **exploration** and **navigation** strategies. These dashboards can also provide **parameterization**, and use **tabs** or **linking** to switch between *multiple pages* of the dashboard. Importantly, these dashboards generally do not use *overflow* pagination, since scrolling makes it more difficult to compare visualizations.
+-
+----
+-
+-### Repository Dashboards
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/types/repository.svg" alt="A repository dashboard: a search field above a grid of twelve small charts that continues past the bottom of the screen." class="dv-art dv-art-sm" />
+-<figcaption>Repository dashboards collect many charts on one searchable, scrolling page.</figcaption>
+-</figure>
+-
+-Common design patterns:
+-
+-- **Overflow** page structure
+-- **Tabbed** page structures
+-- **Data source** metadata
+-- **Data descriptions**
+-- **Disclaimers**
+-- **Update information**
+-- **Visualizations**
+-- **Numbers**
+-- **Navigation** interactions
+-
+-Many dashboards list a multitude of charts on a single website, with **overflow** page structures that make proper analytics difficult, i.e., making it more challenging to compare views. Their charts often lack textual or other narrative explanations, except for meta data information (which is often extensive). Charts may provide some interaction and usually provide links to *explore*, *filter*, and eventually *download* the raw data. Data and visualizations are updated, while choosing very common **visualizations** and **numbers** to visualize data. Extensive **meta information** is often provided for transparency and to support reuse. Repository dashboards act like landing pages for large collections of data.
+-
+----
+-
+-## Design Tradeoffs
+-
+-Each type balances four parameters differently: **screenspace**, the number of **pages**, the amount of **abstraction**, and the amount of **interaction**. Minimizing one means increasing one or more of the others. A mini dashboard, for example, has very little screenspace, so it relies on abstraction and navigation; an analytic dashboard avoids overflow, so it relies on interaction and multiple pages.
+-
+-<figure class="dv-figure">
+-<img src="/svgs/data-viz/figures/tradeoffs-parameters.svg" alt="The four parameters, screenspace, number of pages, abstraction and interaction, each connected to the other three by two-way arrows." class="dv-art dv-art-md" />
+-</figure>
+-
+-Read [Dashboard design tradeoffs](/data-viz/dashboard-tradeoffs) for how to balance them, and the [dashboard design process](/data-viz/dashboard-design) for where they come up.
+-
+----
+-
+-## References
+-
+-- [Dashboard Design Patterns - Types](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io/blob/main/types.md)
+-- Segel, E., & Heer, J. (2010). Narrative visualization: Telling stories with data. *IEEE transactions on visualization and computer graphics*, 16(6), 1139-1148.
+-- Few, S. (2006). *Information dashboard design: The effective visual communication of data*. O'Reilly Media.
 -
 diff --git a/frontend/public/docs/patterns/data-visualization.md b/frontend/public/docs/patterns/data-visualization.md
 deleted file mode 100644
@@ -63,64 +942,69 @@ index 16e43b7317ddbb0b93ad2032674f66a0d1188b3a..00000000000000000000000000000000
 -- Keep 3:1 contrast between series and the background, and don't use colour as the only difference: add patterns, markers or labels.
 -- Make interactive charts usable with the keyboard, with tooltips that also appear on focus.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index e68cea99ccd141c86435fface9beeffca3bf1289..07ba62d3aebec675bf84307ce560df56f73c1bb8 100644
+index a2f6270f8d72056c941c1f3c8eca61b9e166ef0e..7d63ef0ddb389e7c5a31de0b8d9c0307f425e860 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -325,9 +325,49 @@
+@@ -323,6 +323,54 @@
+     "src/views/WorkspaceDetail.vue",
+     "src/views/WorkspaceManagement.vue",
      "src/views/WritingContent.vue",
-     "src/components/data-viz/CheckCards.vue",
-     "src/components/data-viz/CheckLines.vue",
-+    "src/components/data-viz/DashboardChoices.vue",
-+    "src/components/data-viz/DashboardPlan.vue",
-+    "src/components/data-viz/DashboardSituations.vue",
-+    "src/components/data-viz/DataVizArt.vue",
-+    "src/components/data-viz/FinishedDashboard.vue",
-+    "src/components/data-viz/GiveUpTable.vue",
-     "src/components/data-viz/GuideCite.vue",
-+    "src/components/data-viz/GuideFigure.vue",
-     "src/components/data-viz/GuideText.vue",
-     "src/components/data-viz/LinkRows.vue",
-+    "src/components/data-viz/PatternCheatsheets.vue",
-+    "src/components/data-viz/PatternIcon.vue",
-+    "src/components/data-viz/PatternPairs.vue",
-+    "src/components/data-viz/PatternQuestions.vue",
-+    "src/components/data-viz/RuleExample.vue",
-+    "src/components/data-viz/SituationPicture.vue",
-+    "src/components/data-viz/SketchAndAsk.vue",
-+    "src/components/data-viz/ThreeFacts.vue",
-+    "src/components/data-viz/TypeAnatomy.vue",
-+    "src/components/data-viz/TypeChooser.vue",
-+    "src/components/data-viz/TypeFamilies.vue",
-+    "src/components/data-viz/TypeMatrix.vue",
-+    "src/components/data-viz/process/ChoicePicture.vue",
-+    "src/components/data-viz/screens/DashBars.vue",
-+    "src/components/data-viz/screens/DashBox.vue",
-+    "src/components/data-viz/screens/DashDevice.vue",
-+    "src/components/data-viz/screens/DashLine.vue",
-+    "src/components/data-viz/screens/DashLines.vue",
-+    "src/components/data-viz/screens/DashLink.vue",
-+    "src/components/data-viz/screens/DashList.vue",
-+    "src/components/data-viz/screens/DashMenu.vue",
-+    "src/components/data-viz/screens/DashMore.vue",
-+    "src/components/data-viz/screens/DashNumber.vue",
-+    "src/components/data-viz/screens/DashPart.vue",
-+    "src/components/data-viz/screens/DashScreen.vue",
-+    "src/components/data-viz/screens/DashTabs.vue",
-+    "src/components/data-viz/screens/DashTip.vue",
-+    "src/components/data-viz/types/AnalyticScreen.vue",
-+    "src/components/data-viz/types/InfographicScreen.vue",
-+    "src/components/data-viz/types/MagazineScreen.vue",
-+    "src/components/data-viz/types/MiniScreen.vue",
-+    "src/components/data-viz/types/RepositoryScreen.vue",
-+    "src/components/data-viz/types/StaticScreen.vue",
++    "docs/.vitepress/theme/design-blocks/demos/AnatomyPicture.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/DashboardChoices.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/DashboardPlan.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/DashboardSituations.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/DashboardTypeTabs.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/FinishedDashboard.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/GiveUpTable.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/GuideFigure.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/PatternCheatsheets.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/PatternPairs.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/PatternQuestions.vue",
++    "docs/.vitepress/theme/design-blocks/demos/RuleExample.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/SketchAndAsk.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/TypeChooser.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/TypeFamilies.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/TypeMatrix.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/ChartAnatomy.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/CheckLines.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/DashboardAnatomy.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/DataVizArt.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/GuideCite.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/GuideText.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/LinkRows.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/NumberedNotes.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/PatternIcon.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/SituationPicture.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/parts/ThreeFacts.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/process/ChoicePicture.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashBars.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashBox.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashDevice.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashLine.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashLines.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashLink.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashList.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashMenu.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashMore.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashNumber.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashPart.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashScreen.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashTabs.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/screens/DashTip.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/types/AnalyticScreen.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/types/InfographicScreen.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/types/MagazineScreen.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/types/MiniScreen.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/types/RepositoryScreen.vue",
++    "docs/.vitepress/theme/design-blocks/data-viz/types/StaticScreen.vue",
      "src/views/ComponentDetail.vue",
      "src/components/component-page/ComponentChanges.vue",
      "src/components/component-page/ComponentFiles.vue",
 diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index 1323e4766a1537e09c287aa3a5d1ad8a90bcfeb2..4e2aa18f5419baa9eacb1aa848b31274642b07ac 100644
+index 270c8e16daf922171073480faddbb65c2fed6075..cd88888b17b009a58424a256bea19b24c8dc6906 100644
 --- a/frontend/src/components/Breadcrumbs.vue
 +++ b/frontend/src/components/Breadcrumbs.vue
-@@ -107,6 +107,7 @@ const crumbs = computed(() => {
+@@ -102,6 +102,7 @@ const crumbs = computed(() => {
      '/hcd': 'HCD',
      '/hcd/session-replay': 'Session Replay',
      '/tools': 'Tools',
@@ -129,10 +1013,23 @@ index 1323e4766a1537e09c287aa3a5d1ad8a90bcfeb2..4e2aa18f5419baa9eacb1aa848b31274
      '/data-viz/dashboard-tradeoffs': 'Dashboard Design Tradeoffs',
      '/tools/gradient-generator': 'Gradient Generator',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index c252080d380b577e596ebe436527fd10bd75126c..e335ea370013bed74b60e37b9feb7eebd79ac6d8 100644
+index 02228e41bfeba428b7ceb1b98675ab29b5e2e444..fd9edaa500a677ce43c49924cbf577db47b96fb3 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1304,6 +1304,7 @@ const dataVizUtilities = [
+@@ -997,11 +997,7 @@ const navigateToDoc = (link) => {
+   
+   emit('navigate-doc', link);
+   // Navigate to appropriate page based on link
+-  if (link.startsWith('/data-viz/')) {
+-    if (route.path !== '/data-viz' && !route.path.startsWith('/data-viz/')) {
+-      router.push('/data-viz');
+-    }
+-  } else if (link.startsWith('/tools/references/')) {
++  if (link.startsWith('/tools/references/')) {
+     // For reference pages, navigate directly to the specific page
+     // This keeps the drawer in Tools mode (showTools will be true)
+     router.push(link);
+@@ -1305,6 +1301,7 @@ const dataVizUtilities = [
  ];
  
  const dataVizGuidance = [
@@ -140,100 +1037,38 @@ index c252080d380b577e596ebe436527fd10bd75126c..e335ea370013bed74b60e37b9feb7eeb
    { text: 'Types of Dashboards', link: '/data-viz/types-of-dashboards', icon: 'layout-dashboard' },
    { text: 'Dashboard Patterns', link: '/data-viz/dashboard-patterns', icon: 'layout-template' },
    { text: 'Dashboard Design', link: '/data-viz/dashboard-design', icon: 'layout-panel-left' }
-diff --git a/frontend/src/components/MarkdownViewer.vue b/frontend/src/components/MarkdownViewer.vue
-index a5e544dccf766ded85e99f23b64e862f82d69db4..7be9be6996f7311e216311c1e0a08c1d95a45feb 100644
---- a/frontend/src/components/MarkdownViewer.vue
-+++ b/frontend/src/components/MarkdownViewer.vue
-@@ -80,9 +80,26 @@
- <script setup>
- import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, provide } from 'vue';
- import { marked } from 'marked';
-+import ChartAnatomy from './data-viz/ChartAnatomy.vue';
- import CheckCards from './data-viz/CheckCards.vue';
-+import DashboardAnatomy from './data-viz/DashboardAnatomy.vue';
-+import DashboardChoices from './data-viz/DashboardChoices.vue';
-+import DashboardPlan from './data-viz/DashboardPlan.vue';
-+import DashboardSituations from './data-viz/DashboardSituations.vue';
-+import FinishedDashboard from './data-viz/FinishedDashboard.vue';
-+import GiveUpTable from './data-viz/GiveUpTable.vue';
-+import GuideFigure from './data-viz/GuideFigure.vue';
- import GuideText from './data-viz/GuideText.vue';
- import LinkRows from './data-viz/LinkRows.vue';
-+import PatternCheatsheets from './data-viz/PatternCheatsheets.vue';
-+import PatternPairs from './data-viz/PatternPairs.vue';
-+import PatternQuestions from './data-viz/PatternQuestions.vue';
-+import RuleExample from './data-viz/RuleExample.vue';
-+import SketchAndAsk from './data-viz/SketchAndAsk.vue';
-+import TypeAnatomy from './data-viz/TypeAnatomy.vue';
-+import TypeChooser from './data-viz/TypeChooser.vue';
-+import TypeFamilies from './data-viz/TypeFamilies.vue';
-+import TypeMatrix from './data-viz/TypeMatrix.vue';
- import AnnotatedScreen from './getting-started/AnnotatedScreen.vue';
- import ShipList from './patterns/ShipList.vue';
- import { EveryoneRows, PageAside, PageHeroPanel, PageKeyPoints, PagePager, PageReadingTime, PageSources, UiCallout, UiDoDont, UiLink, UiLoading, UiSpinner } from './ui';
-@@ -208,20 +225,41 @@ const foundationHeroCards = {
-     description: 'Design standards for Terminal User Interfaces (TUIs) across command-line and console-based applications. Ensure consistency, accessibility, and scriptability in all terminal interfaces.',
-     spot: 'foundations/tui-guidance'
-   },
-+  '/data-viz/charts': {
-+    eyebrow: 'Data viz',
-+    title: 'Choosing and designing charts',
-+    description: 'Pick a chart that answers the question, make it clear and honest, and make it work for everyone.',
-+    spot: 'patterns/data-visualization',
-+    minutes: 3,
-+    previous: { to: '/data-viz', label: 'Data viz overview' },
-+    next: { to: '/data-viz/types-of-dashboards', label: 'Types of dashboards' },
-+  },
-   '/data-viz/types-of-dashboards': {
--    title: 'Types of Dashboards',
--    description: 'Learn about different dashboard types and their characteristics. Understand the distinction between curated dashboards and data collection dashboards, and discover when to use each type.',
--    spot: 'foundations/dashboard-types'
-+    eyebrow: 'Data viz',
-+    title: 'Types of dashboards',
-+    description: 'Open each type up, and see what it’s made of.',
-+    spot: 'foundations/dashboard-types',
-+    minutes: 5,
-+    previous: { to: '/data-viz/charts', label: 'Choosing and designing charts' },
-+    next: { to: '/data-viz/dashboard-patterns', label: 'Dashboard patterns' },
-   },
-   '/data-viz/dashboard-design': {
--    title: 'Dashboard Design Process',
--    description: 'Guidelines for dashboard design, and a seven-stage process from clarifying the context to choosing interactions, linked to the dashboard patterns for each stage.',
-+    eyebrow: 'Data viz',
-+    title: 'Dashboard design process',
-+    description: 'Plan it on one page, then follow one dashboard from start to finish.',
-     spot: 'foundations/dashboard-process',
-+    minutes: 6,
-+    previous: { to: '/data-viz/dashboard-patterns', label: 'Dashboard patterns' },
-+    next: { to: '/data-viz/dashboard-tradeoffs', label: 'Dashboard design tradeoffs' },
-   },
-   '/data-viz/dashboard-tradeoffs': {
--    title: 'Dashboard Design Tradeoffs',
--    description: 'Balance screenspace, number of pages, abstraction and interaction: minimizing one means increasing one or more of the others.',
-+    eyebrow: 'Data viz',
-+    title: 'Dashboard design tradeoffs',
-+    description: 'Find your situation, and see what to give up.',
-     spot: 'foundations/dashboard-tradeoffs',
-+    minutes: 3,
-+    previous: { to: '/data-viz/dashboard-design', label: 'Dashboard design process' },
-+    next: { to: '/data-viz', label: 'Data viz overview' },
-   },
-   '/privacy': {
-     eyebrow: 'Guideline',
-@@ -471,7 +509,7 @@ const loadSvgFiles = async () => {
- const BLOCK = /^::: (key-points|annotated|dont|do|rows|cards|everyone|checklist)[ \t]*(.*)\n([\s\S]*?)^:::[ \t]*$|^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>[ \t]*$/gm;
- const BLOCK_SLOT = '<div data-block></div>';
- /** What a guide can show, as `<ChartAnatomy />` */
--const PICTURES = {};
-+const PICTURES = { ChartAnatomy, DashboardAnatomy, DashboardChoices, DashboardPlan, DashboardSituations, FinishedDashboard, GiveUpTable, GuideFigure, PatternCheatsheets, PatternPairs, PatternQuestions, RuleExample, SketchAndAsk, TypeAnatomy, TypeChooser, TypeFamilies, TypeMatrix };
- 
- const PICTURE = /^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>$/m;
- const readPicture = ([, picture, attributes]) => ({ picture, props: Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value])) });
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+index 61d2147b84b68fe0cf5e16f4e013bb14ff14f618..ece8f29b9347e25e44da9695a25c00824fc55cad 100644
+--- a/frontend/src/data/guidancePages.js
++++ b/frontend/src/data/guidancePages.js
+@@ -8,6 +8,11 @@ export const GUIDANCE_PAGES = {
+   '/patterns/search-filtering': '/patterns/search-filtering',
+   '/patterns/file-upload': '/patterns/file-upload',
+   '/patterns/delete-undo': '/patterns/delete-undo',
++  '/data-viz/charts': '/data-viz/charts',
++  '/data-viz/types-of-dashboards': '/data-viz/types-of-dashboards',
++  '/data-viz/dashboard-patterns': '/data-viz/dashboard-patterns',
++  '/data-viz/dashboard-design': '/data-viz/dashboard-design',
++  '/data-viz/dashboard-tradeoffs': '/data-viz/dashboard-tradeoffs',
+   '/guidelines/patterns/search-filtering': '/patterns/search-filtering',
+   '/guidelines/patterns/file-upload': '/patterns/file-upload',
+   '/guidelines/patterns/delete-undo': '/patterns/delete-undo',
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index ed8bef088c7452c9b776380ac592edca951d36e7..b2e71ff913b6e3f749eaf904f88118844981186a 100644
+index 624b7ddb3cc882d9130129425ee38c498894478a..5230e5a54fcf0c31f0dfbc2832dae89b07683086 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -844,6 +844,10 @@ const router = createRouter({
+@@ -154,10 +154,6 @@ const router = createRouter({
+       path: '/data-viz',
+       component: () => import('./views/DataViz.vue'),
+     },
+-    {
+-      path: '/data-viz/:pathMatch(.*)*',
+-      component: () => import('./views/DataViz.vue'),
+-    },
+     {
+       path: '/ai',
+       component: () => import('./views/AI.vue'),
+@@ -834,6 +830,10 @@ const router = createRouter({
        path: '/guidelines/tui-guidance',
        component: () => import('./views/Guidelines.vue'),
      },
@@ -264,16 +1099,21 @@ index f0ff77e15016f4d0d86539eef7ecec79b75ce0e4..02f898b9e83e8c77681888e8f5df8e50
    '/tools/chart-builder': { title: 'Chart builder', description: 'Create interactive charts and data visualizations with customizable options', category: 'Tools', icon: 'chart-column', tags: ['chart', 'data-visualization', 'graph', 'chartjs', 'tool'] },
    '/tools/timeline-generator': { title: 'Timeline generator', description: 'Create interactive timelines with events, dates, and custom styling', category: 'Tools', icon: 'chart-gantt', tags: ['timeline', 'events', 'history', 'visualization', 'tool'] },
    '/tools/table-generator': { title: 'Table generator', description: 'Generate data tables with sorting, filtering, and pagination', category: 'Tools', icon: 'table-2', tags: ['table', 'datatable', 'data', 'sorting', 'filtering', 'tool'] },
-diff --git a/frontend/tests/announcementsTools.test.js b/frontend/tests/announcementsTools.test.js
-index 4053ebdaf34a1c41c79fedc08b2c08c4eecb87d4..ef6f7e27a0d7073749388e319cd7f84b96e46a8d 100644
---- a/frontend/tests/announcementsTools.test.js
-+++ b/frontend/tests/announcementsTools.test.js
-@@ -121,7 +121,7 @@ describe('MarkdownViewer', () => {
-     page = await mountView(viewer('/data-viz/dashboard-design'));
-     await flush();
-     const h1s = [...document.querySelectorAll('h1')];
--    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard Design Process']);
-+    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard design process']);
-     expect(document.querySelector('.md-prose h1')).toBeNull();
-     const tocLinks = [...document.querySelectorAll('.page-aside-link')].map((a) => a.textContent.trim());
-     expect(tocLinks).toEqual(['Choosing a type', 'Layout']);
+diff --git a/frontend/tests/helpers/appRoutes.js b/frontend/tests/helpers/appRoutes.js
+index a7dd43b1aca21b74e288410b23eaed07bd22ada1..15e8d524561100e9a2acc388a1617c76b2e8e391 100644
+--- a/frontend/tests/helpers/appRoutes.js
++++ b/frontend/tests/helpers/appRoutes.js
+@@ -44,12 +44,11 @@ export function docFileFor(link) {
+   else if (link === '/guidelines/accessibility') candidates.push('docs/hcd/accessibility');
+   else if (link.startsWith('/guidelines/')) candidates.push(`docs/${rest('/guidelines/')}`, `docs/guidelines/${rest('/guidelines/')}`);
+   else if (link.startsWith('/tools/references/')) candidates.push(`docs/tools/references/${rest('/tools/references/')}`);
+-  else if (link.startsWith('/data-viz/')) candidates.push(`docs/data-viz/${rest('/data-viz/')}`);
+   else if (link.startsWith('/patterns/')) candidates.push(`docs/patterns/${rest('/patterns/')}`);
+   return candidates.map((c) => `public/${c}.md`).find((file) => existsSync(path.join(root, file))) ?? null;
+ }
+ 
+-const DOC_ROUTES = ['/guidelines/:pathMatch(.*)*', '/guidelines/patterns/:pathMatch(.*)*', '/tools/references/:pathMatch(.*)*', '/data-viz/:pathMatch(.*)*', '/patterns/:pathMatch(.*)*'];
++const DOC_ROUTES = ['/guidelines/:pathMatch(.*)*', '/guidelines/patterns/:pathMatch(.*)*', '/tools/references/:pathMatch(.*)*', '/patterns/:pathMatch(.*)*'];
+ 
+ /** Why a link goes nowhere, or null when it opens a real page (a route, or a document behind a catch-all) */
+ export function brokenLinkReason(router, link) {

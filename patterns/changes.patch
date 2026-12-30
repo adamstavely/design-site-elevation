@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 79a06dd4b0ec21ed34fd406537dd55846336bf17..74bd34b2594bab10460fcb937d77ec5341ec4453 100644
+index 827ea55e540584662270b8132ca0fcc920671665..d317da3313c3e8ee5bd4e795bec56e250376c906 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -134,17 +134,23 @@ export default defineConfig({
+@@ -140,17 +140,23 @@ export default defineConfig({
        {
          text: 'Patterns',
          items: [
@@ -37,25 +37,240 @@ index 79a06dd4b0ec21ed34fd406537dd55846336bf17..74bd34b2594bab10460fcb937d77ec53
          ]
        },
        {
-diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index dc1277e7bc09f5e74198a3f49307d0d908d79007..099965ba7bef0844402f158f8ac04680ecb75bdd 100644
---- a/frontend/src/components/Breadcrumbs.vue
-+++ b/frontend/src/components/Breadcrumbs.vue
-@@ -84,6 +84,9 @@ const crumbs = computed(() => {
-     '/patterns/layout': 'Layout',
-     '/patterns/forms': 'Forms',
-     '/patterns/feedback': 'Feedback',
-+    '/patterns/search-filtering': 'Search and filtering',
-+    '/patterns/file-upload': 'File upload',
-+    '/patterns/delete-undo': 'Delete and undo',
-     '/guidelines/privacy': 'Privacy and sensitive data',
-     '/guidelines/ai/ai-safety-quality': 'AI safety and quality',
-     '/guidelines/patterns/agent-oriented-onboarding': 'Agent-Oriented Onboarding',
+diff --git a/frontend/docs/patterns/data-display.md b/frontend/docs/patterns/data-display.md
+index 1757cb6b681b21edd3ab9184352257036f3615d4..70c2482e6f7c96ff0dc8138afc71f1f6793fd3c5 100644
+--- a/frontend/docs/patterns/data-display.md
++++ b/frontend/docs/patterns/data-display.md
+@@ -1,37 +1,201 @@
+-# Data Display Patterns
++::: hero
++eyebrow: Pattern · Core
++title: Data display patterns
++description: Start with what people do with the data. Then build the table, list or card, piece by piece.
++spot: tools/table-generator
++reading-time: auto
++:::
+ 
+-Patterns for presenting data effectively and clearly.
++::: key-points
++- Ask what people do next with the data
++- Put the name first, and make it the link
++- Say the status in words
++:::
+ 
+-## Tables
++## Five things people do with data
+ 
+-Use tables for structured, tabular data.
++The first four are what people mostly do with tables.[^tasks]
+ 
+-### Best Practices
++::: story Five things people do with data
++### Find one
++<PermitTask kind="find" />
+ 
+-- Use clear headers
+-- Ensure proper alignment
+-- Make tables responsive
+-- Provide sorting and filtering when needed
++Search, filters, and the name first.
+ 
+-## Lists
++:badge[accent: List or table]
+ 
+-Use lists for sequential or hierarchical information.
++### Compare
++<PermitTask kind="compare" />
+ 
+-### Best Practices
++Numbers lined up on the right. Sorting.
+ 
+-- Use consistent spacing
+-- Provide clear visual hierarchy
+-- Support keyboard navigation
+-- Consider pagination for long lists
++:badge[accent: Table]
+ 
+-## Cards
++### Look closer, or change one
++<PermitTask kind="change" />
+ 
+-Use cards to display related information groups.
++Open it beside the list, so they keep their place.
+ 
+-### Best Practices
++:badge[accent: Table, with a side panel]
+ 
+-- Keep content focused
+-- Use consistent layouts
+-- Ensure proper spacing
+-- Make cards interactive when appropriate
++### Do something to several
++<PermitTask kind="several" />
+ 
++Checkboxes, and a button that counts.
++
++:badge[accent: Table]
++
++### Look around
++<PermitTask kind="browse" />
++
++A picture and a title, for things that differ.[^cards]
++
++:badge[accent: Cards]
++:::
++
++## Anatomy of a table
++
++For comparing things.
++
++::: annotated A table of permits
++<TableAnatomy />
++
++1. A title: Says what’s in it
++2. Search: For when there are more rows than fit
++3. Sorting: An arrow shows which column, and which way
++4. Numbers: Lined up on the right, so they’re easy to compare
++5. Status: A word with the color[^color]
++6. Where you are: How many there are, and how to see more
++:::
++
++## Anatomy of a list
++
++For finding one thing and opening it.
++
++::: annotated One row of a list
++<ListAnatomy />
++
++1. Name: The link. The only bold thing in the row
++2. Details: Two at most, in the same order every time
++3. Status: In the same place on every row
++:::
++
++## Anatomy of a card
++
++For looking around.
++
++::: annotated A card
++<CardAnatomy />
++
++1. Picture: Only if it tells people something
++2. Title: The link. One link for each card
++3. One line: Enough to decide whether to open it
++:::
++
++## On a phone
++
++::: do
++<PhoneTable />
++
++Let the table scroll inside its own box.[^reflow]
++:::
++::: dont
++<PhoneTable shrunk />
++
++Shrink the text until it all fits.
++:::
++
++## When there’s nothing to show
++
++::: cards 3 fit
++### Empty
++<EmptyRows kind="empty" />
++
++Say what goes here, and how to start
++
++### Loading
++<EmptyRows kind="loading" />
++
++Gray lines in the shape of the rows
++
++### Problem
++<EmptyRows kind="problem" />
++
++Say what’s safe, and offer another go
++:::
++
++## The code
++
++Mark headings as headings, so screen readers can say which column they’re in.[^tables]
++
++```html
++<table>
++  <caption>Permits waiting</caption>
++  <tr><th scope="col">Name</th> <th scope="col">Due</th></tr>
++  <tr><th scope="row">Main Street café</th> <td>May 4</td></tr>
++</table>
++```
++
++## Showing a trend, not records?
++
++This page is about records: permits, people, orders. Charts and dashboards have their own guides.
++
++::: rows Guides for charts and dashboards
++- {chart-column} [Chart builder](app:/tools/chart-builder) | Make a chart from your own numbers
++- {layout-dashboard} [Dashboard patterns](app:/data-viz/dashboard-patterns) | Putting numbers, charts and tables together on one screen
++- {table-2} [Table generator](app:/tools/table-generator) | Build a table and copy the code
++:::
++
++## Make it work for everyone
++
++::: everyone
++- {volume-2} Name the table | A caption says what it is before the first row[^tables]
++- {volume-2} Say which way it’s sorted | Put `aria-sort` on the heading, not only an arrow[^name]
++- {keyboard} Scroll it without a mouse | People need to be able to Tab to a box that scrolls[^keyboard]
++- {hand} Say which row a button is for | “Edit Harbor market”, not ten buttons called “Edit”[^heads]
++:::
++
++## Before you ship
++
++::: checklist Data display checklist
++- [ ] Every column and list has a clear name
++- [ ] Table headings are marked as headings[^tables]
++- [ ] Status has a word, not just a color[^color]
++- [ ] On phones, only the table scrolls sideways[^reflow]
++- [ ] There’s a message for “nothing here yet”
++- [ ] Loading and errors have been designed too
++:::
++
++## Sources
++
++::: related aside
++- [Data visualization](app:/data-viz) {foundations/data-viz}: Charts, maps, tables and dashboards.
++- [Dashboard patterns](app:/data-viz/dashboard-patterns) {foundations/dashboard-patterns}: Numbers, charts and tables together on one screen.
++- [Sortable data table](app:/patterns/sortable-data-table) {foundations/pattern-code-snippet}: Search, sorting and pages, ready to use.
++- [Empty and loading states](/patterns/empty-loading-states) {patterns/empty-loading-states}: What to show before the data arrives.
++:::
++
++[^tasks]: Nielsen Norman Group, "Data Tables: Four Major User Tasks".
++  https://www.nngroup.com/articles/data-tables/
++  {accessed 2026-12-30}
++[^cards]: Nielsen Norman Group, "Cards: UI-Component Definition".
++  https://www.nngroup.com/articles/cards-component/
++  {accessed 2026-12-30}
++[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
++  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
++  {accessed 2026-12-30}
++[^reflow]: W3C, "Understanding SC 1.4.10: Reflow".
++  https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
++  {accessed 2026-12-30}
++[^tables]: W3C, "Tables Tutorial".
++  https://www.w3.org/WAI/tutorials/tables/
++  {accessed 2026-12-30}
++[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
++  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
++  {accessed 2026-12-30}
++[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
++  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
++  {accessed 2026-12-30}
++[^heads]: W3C, "Understanding SC 2.4.6: Headings and Labels".
++  https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
++  {accessed 2026-12-30}
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 01c371c8391ea17d440bf385337e316b6f105702..ce2407f62407bce97b10e7f5e38bcc5c7fda4eaf 100644
+index c2f56b7e4415e86f9e1692e55d41b2fe5867b527..40caa7fc6bb96b020d7c912ae41d2be448691404 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1084,8 +1084,11 @@ const designPatterns = [
+@@ -1085,8 +1085,11 @@ const designPatterns = [
    { text: 'Layout Patterns', link: '/patterns/layout', icon: 'layout-dashboard' },
    { text: 'Navigation', link: '/patterns/navigation', icon: 'navigation' },
    { text: 'Data Display', link: '/patterns/data-display', icon: 'table-2' },
@@ -67,29 +282,23 @@ index 01c371c8391ea17d440bf385337e316b6f105702..ce2407f62407bce97b10e7f5e38bcc5c
    { text: 'Empty Loading States', link: '/guidelines/patterns/empty-loading-states', icon: 'hourglass' },
    { text: 'Error Handling', link: '/guidelines/patterns/error-handling', icon: 'circle-alert' },
    { text: 'New Features Experiences', link: '/guidelines/patterns/new-features-experiences', icon: 'badge-alert' }
-diff --git a/frontend/src/main.js b/frontend/src/main.js
-index 296824a423ecafb675e2262c931fcf8a30ef5e18..9e3569e23253ab070344996ea49cecf81b506552 100644
---- a/frontend/src/main.js
-+++ b/frontend/src/main.js
-@@ -435,6 +435,18 @@ const router = createRouter({
-       path: '/patterns/feedback',
-       component: () => import('./views/PatternDetail.vue'),
-     },
-+    {
-+      path: '/patterns/search-filtering',
-+      component: () => import('./views/PatternDetail.vue'),
-+    },
-+    {
-+      path: '/patterns/file-upload',
-+      component: () => import('./views/PatternDetail.vue'),
-+    },
-+    {
-+      path: '/patterns/delete-undo',
-+      component: () => import('./views/PatternDetail.vue'),
-+    },
-     {
-       path: '/patterns/form-validation',
-       component: () => import('./views/PatternCodeSnippet.vue'),
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+index 0eebda63c0bacee63e3a5dd3fcf4e8a979e491bd..61d2147b84b68fe0cf5e16f4e013bb14ff14f618 100644
+--- a/frontend/src/data/guidancePages.js
++++ b/frontend/src/data/guidancePages.js
+@@ -5,6 +5,12 @@
+ export const GUIDANCE_PAGES = {
+   '/guidelines/privacy': '/guidelines/privacy',
+   '/guidelines/ai/ai-safety-quality': '/ai/ai-safety-quality',
++  '/patterns/search-filtering': '/patterns/search-filtering',
++  '/patterns/file-upload': '/patterns/file-upload',
++  '/patterns/delete-undo': '/patterns/delete-undo',
++  '/guidelines/patterns/search-filtering': '/patterns/search-filtering',
++  '/guidelines/patterns/file-upload': '/patterns/file-upload',
++  '/guidelines/patterns/delete-undo': '/patterns/delete-undo',
+ };
+ 
+ /** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
 index 290dbf002ef115d706a1d502547fe26faa106f95..22565b9c9ebb3ebeace644c6e3d273ded506c44b 100644
 --- a/frontend/src/router/searchIndex.js

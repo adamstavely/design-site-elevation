@@ -35,7 +35,7 @@ index 82a7071637c3b5182b8d8c3eb8877c7b3d4877b1..fe3d94ed93f1522981914227e3feecd1
      <Content />
    </div>
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index c1b0a0ed5f2e24ea43724f5caf2eb9d577d1946c..c4473d1dd0d9eb10c8cd70bfaee72d45272f4b42 100644
+index 396991703af8c8da345ef9832fcfa2dcf2d0af1f..c85d7daaebcb0c547f82c3dad718a32f833c0d6e 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
 @@ -74,6 +74,9 @@

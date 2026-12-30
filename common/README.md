@@ -65,7 +65,7 @@ Then do [Getting started](../getting-started/README.md).
 | `src/components/ui/` | Shared components, such as the blue hero (`PageHeroPanel`), "On this page" (`PageAside`) and Sources (`PageSources`) |
 | `src/components/overview/` | The layout every overview page uses |
 | `src/data/`, `src/utils/`, `src/styles/` | Section names, sources and the hero's colors |
-| `src/components/data-viz/`, `src/components/getting-started/` | The parts `MarkdownViewer.vue` uses to show a guide in the app |
+| `src/data/guidancePages.js` | The guides VitePress renders. Add a new guide's address here, and the app's menus and search open it there |
 | `docs/.vitepress/` | The Markdown blocks: how they're read, and how they look |
 | `tests/` | Tests for all of these |
 

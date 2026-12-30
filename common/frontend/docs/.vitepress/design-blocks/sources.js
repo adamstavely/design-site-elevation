@@ -36,6 +36,18 @@ export function parseSources(markdown, state) {
   return `${body.trimEnd()}\n\n## Sources\n\n${PLACEHOLDER}\n`;
 }
 
+/** A picture that cites a source says which, `<TypeFamilies cites="segel" />`, and is given its number and a place for the source to link back to */
+export const componentCites = (html, state) =>
+  html.replace(/(<[A-Z]\w*\b[^<>]*?) cites="([\w\s-]+)"/g, (_, open, ids) => {
+    const cites = {};
+    for (const id of ids.trim().split(/\s+/)) {
+      const source = state.sources.get(id);
+      if (source) cites[id] = { number: source.number, ref: `md-fnref-${id}-${++source.refs}` };
+      else state.warnings.push(`No source “${id}” for ${open.slice(1).split(' ')[0]}`);
+    }
+    return `${open} :cites="${esc(JSON.stringify(cites))}"`;
+  });
+
 export function renderSources(state) {
   const list = [...state.sources.values()]
     .sort((a, b) => a.number - b.number)

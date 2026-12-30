@@ -90,11 +90,6 @@ Pages are Markdown only: no HTML layout, classes or styles. The blocks are in
 - **Read the example messages** on Voice and tone, and the page descriptions on
   the overview. They're new.
 
-## Privacy, in the app too
-
-The app has its own copy at `/guidelines/privacy`, in `frontend/public/docs/guidelines/privacy.md`. It's words only: the
-app's Markdown reader can't show the guidance site's pictures. **When you change one copy, change the other.**
-
 ## Accessibility
 
 - Color contrast shows some pairs that fail, on purpose. Their "Aa" samples are marked as pictures, so a scan skips them.

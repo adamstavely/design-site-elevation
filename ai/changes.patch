@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index d75d1e576013f9bdb4c65eebb33819f38e527571..74b3f2211db54c4cd65532924c58a284460f3d65 100644
+index 2b7b8f37a4b84c838ce6766d13ce336a840faec3..0e7642fba45d73505063cdeb68a3b6a60ba4d9ee 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -103,19 +103,20 @@ export default defineConfig({
+@@ -109,19 +109,20 @@ export default defineConfig({
          ]
        },
        {
@@ -34,23 +34,11 @@ index d75d1e576013f9bdb4c65eebb33819f38e527571..74b3f2211db54c4cd65532924c58a284
          ]
        },
        {
-diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index 7dbf41dfc29092fb5365cf88a082097735baaac2..dc1277e7bc09f5e74198a3f49307d0d908d79007 100644
---- a/frontend/src/components/Breadcrumbs.vue
-+++ b/frontend/src/components/Breadcrumbs.vue
-@@ -85,6 +85,7 @@ const crumbs = computed(() => {
-     '/patterns/forms': 'Forms',
-     '/patterns/feedback': 'Feedback',
-     '/guidelines/privacy': 'Privacy and sensitive data',
-+    '/guidelines/ai/ai-safety-quality': 'AI safety and quality',
-     '/guidelines/patterns/agent-oriented-onboarding': 'Agent-Oriented Onboarding',
-     '/guidelines/patterns/ai-disengagement-timeout-error': 'AI Disengagement Timeout Error',
-     '/guidelines/patterns/ai-thinking-states': 'AI Thinking States',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 9540a89001f4c984c2bcc10cd1972391e3396b1f..01c371c8391ea17d440bf385337e316b6f105702 100644
+index 2a9d4bf64871e2e18ba448e6080e90678847f6b6..c2f56b7e4415e86f9e1692e55d41b2fe5867b527 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1037,6 +1037,7 @@ const foundations = [
+@@ -1038,6 +1038,7 @@ const foundations = [
  const artificialIntelligence = [
    { text: 'AI Patterns', link: '/ai/patterns', icon: 'sparkles' },
    { text: 'AI Components', link: '/ai/components', icon: 'bot' },
@@ -58,6 +46,18 @@ index 9540a89001f4c984c2bcc10cd1972391e3396b1f..01c371c8391ea17d440bf385337e316b
    { text: 'Agent Roles Mental Models', link: '/guidelines/ai/agent-roles-mental-models', icon: 'brain' },
    { text: 'Content Microcopy', link: '/guidelines/ai/content-microcopy', icon: 'type' },
    { text: 'Designing for Agentic Experiences', link: '/guidelines/ai/designing-for-agentic-experiences', icon: 'sparkles' },
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+index c56401118b8c6f8f0286402a68048920ce926494..0eebda63c0bacee63e3a5dd3fcf4e8a979e491bd 100644
+--- a/frontend/src/data/guidancePages.js
++++ b/frontend/src/data/guidancePages.js
+@@ -4,6 +4,7 @@
+  */
+ export const GUIDANCE_PAGES = {
+   '/guidelines/privacy': '/guidelines/privacy',
++  '/guidelines/ai/ai-safety-quality': '/ai/ai-safety-quality',
+ };
+ 
+ /** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
 index 287641d173974ef36ff935600f079879b5eede8f..290dbf002ef115d706a1d502547fe26faa106f95 100644
 --- a/frontend/src/router/searchIndex.js

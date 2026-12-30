@@ -16,7 +16,8 @@ const AI = ['designing-for-generative-ai', 'designing-for-agentic-experiences', 
   'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states', 'ai-safety-quality'];
 const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'empty-loading-states', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration', 'search-filtering', 'file-upload', 'delete-undo'];
 const TOOLS = ['jaws-commands', 'penpot-for-beginners', 'units-of-measure'].map((name) => `tools/references/${name}`);
-const PAGES = [...TOOLS, ...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
+const DATA_VIZ = ['charts', 'types-of-dashboards', 'dashboard-patterns', 'dashboard-design', 'dashboard-tradeoffs'].map((name) => `data-viz/${name}`);
+const PAGES = [...TOOLS, ...DATA_VIZ, ...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
 const HCD = ['principles', 'process', 'research', 'research-methods', 'recruiting-users', 'conducting-interviews', 'research-reports'];
 // Every page of guidance says how to make it work for everyone, except the overview and the pages that are all about that
 const ALL_ABOUT_IT = ['index', 'accessibility', 'guidelines/color-contrast', 'guidelines/flashing', 'guidelines/focus', 'guidelines/keyboard-gestures'];
@@ -59,7 +60,7 @@ describe.each(GUIDANCE)('%s', (name) => {
     const titles = [...src.matchAll(/^## (.+)$/gm)].map(([, title]) => title);
     const after = titles.slice(titles.indexOf('Make it work for everyone') + 1);
     expect(titles.filter((title) => title === 'Make it work for everyone')).toHaveLength(1);
-    expect(after.every((title) => /^(Before you|Check your project|Sources)/.test(title)), after.join(', ')).toBe(true);
+    expect(after.every((title) => /^(Before you|Take it with you|Check your project|Sources)/.test(title)), after.join(', ')).toBe(true);
     const blocks = [...src.matchAll(/^## Make it work for everyone\n\n(?:[^#:\n].*\n\n)?::: everyone\n((?:- \{[\w-]+\} .+ \| .+\n)+):::$/gm)];
     expect(blocks).toHaveLength(1);
     expect(blocks[0][1].trim().split('\n').length).toBeGreaterThanOrEqual(3);

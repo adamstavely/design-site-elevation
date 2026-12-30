@@ -1,6 +1,5 @@
 <template>
   <OverviewPage
-    v-model:doc-link="docLink"
     eyebrow="Design and build"
     title="Data visualization"
     lead="Tools for making charts, maps, timelines and tables, and guidance for choosing charts and planning dashboards."
@@ -16,24 +15,9 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
 import OverviewPage from '../components/overview/OverviewPage.vue';
 import VisitsDashboard from '../components/overview/pictures/VisitsDashboard.vue';
 import { SECTIONS } from '../data/sections.js';
-
-const route = useRoute();
-
-// /data-viz/<slug> shows that guidance document (public/docs/data-viz) in place of the page
-const docLink = ref(null);
-watch(
-  () => route.path,
-  (path) => {
-    if (path.startsWith('/data-viz/')) docLink.value = path;
-    else if (path === '/data-viz') docLink.value = null;
-  },
-  { immediate: true },
-);
 
 // Each part of the picture, then the pages about it
 const parts = [

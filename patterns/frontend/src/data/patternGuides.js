@@ -2,6 +2,7 @@
 // guides (/patterns/<slug>) and the experience patterns
 // (/guidelines/patterns/<slug>, also reachable as /patterns/<slug>). Their text
 // is Markdown in public/docs/patterns/<slug>.md; this is their hero and links.
+// The ones in data/guidancePages.js are on the guidance site instead.
 import { snippetForSlug } from './patternSnippets.js';
 
 /** Core UI pattern guides; navigation and notifications have pages of their own */

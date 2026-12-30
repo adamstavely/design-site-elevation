@@ -1,0 +1,25 @@
+@config "./tailwind.config.js";
+
+/* What the pictures expect to start from, as in the app. VitePress keeps its own text styles off `.vp-raw` (see config.js) */
+:where(.vp-raw, .vp-raw *, .vp-raw *::before, .vp-raw *::after) {
+  border: 0 solid var(--app-border);
+}
+:where(.vp-raw) {
+  margin: 24px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+:where(.vp-raw) :where(dd) {
+  margin: 0;
+}
+:where(.md-demo) :where(.vp-raw) {
+  width: 100%;
+  margin: 0;
+}
+
+/* A wide table scrolls in its own box, hidden words and all */
+.vp-raw .ui-table-wrap {
+  position: relative;
+}
+
+@tailwind utilities;

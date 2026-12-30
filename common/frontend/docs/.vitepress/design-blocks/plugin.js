@@ -23,7 +23,7 @@
 import { containerBlocks, fenceBlocks, renderRules, RULE_NAMES, INLINE, renderTerm, renderBadge, renderFootnote, renderFigure, unwrapFigures, newState } from './blocks.js';
 import { guideContainers, guideFences, GUIDE_INLINE, renderGuideInline } from './guide-blocks.js';
 import { parseHero } from './hero.js';
-import { parseSources, renderSources, PLACEHOLDER } from './sources.js';
+import { componentCites, parseSources, renderSources, PLACEHOLDER } from './sources.js';
 
 const OPEN = /^:::[ \t]*([a-z][\w-]*)(?:[ \t]+(.*?))?[ \t]*$/;
 const CLOSE = /^:::[ \t]*$/;
@@ -202,6 +202,7 @@ export function designBlocks(md, options = {}) {
     }
     markdown = parseSources(markdown, env.designBlocks);
     let html = unwrapFigures(render(markdown, env));
+    html = componentCites(html, env.designBlocks);
     html = html.replace(PLACEHOLDER, () => renderSources(env.designBlocks));
     if (hero) {
       env.frontmatter = { ...env.frontmatter, hero, title: env.frontmatter?.title ?? hero.title };

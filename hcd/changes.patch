@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 74b3f2211db54c4cd65532924c58a284460f3d65..79a06dd4b0ec21ed34fd406537dd55846336bf17 100644
+index 0e7642fba45d73505063cdeb68a3b6a60ba4d9ee..827ea55e540584662270b8132ca0fcc920671665 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -119,6 +119,18 @@ export default defineConfig({
+@@ -125,6 +125,18 @@ export default defineConfig({
            { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
          ]
        },
@@ -22,7 +22,7 @@ index 74b3f2211db54c4cd65532924c58a284460f3d65..79a06dd4b0ec21ed34fd406537dd5584
          text: 'Patterns',
          items: [
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index c4473d1dd0d9eb10c8cd70bfaee72d45272f4b42..41d6e16f69e1ac226563016164a43e10232989a8 100644
+index c85d7daaebcb0c547f82c3dad718a32f833c0d6e..f05f93163ba9cc891d85ed9ebdc7dd45e48e2d72 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
 @@ -77,6 +77,11 @@

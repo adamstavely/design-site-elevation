@@ -68,11 +68,6 @@ npm run docs:dev --prefix frontend
 - **Decide how people get here.** The app's own AI menu still opens its old
   pages, and nothing publishes the documentation site yet.
 
-## AI safety and quality, in the app too
-
-The app has its own copy at `/guidelines/ai/ai-safety-quality`, in `frontend/public/docs/ai/ai-safety-quality.md`. It's
-words only: the app's Markdown reader can't show the guidance site's pictures. **When you change one copy, change the other.**
-
 ## Accessibility
 
 - The example screens are pictures, so each one has a text description. Their buttons can't be pressed or reached with the keyboard.

@@ -1,11 +1,12 @@
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 971c16e694495b06c7cd58c34ebc22f4d40e43ca..c1b0a0ed5f2e24ea43724f5caf2eb9d577d1946c 100644
+index 0a66695f363a805fd19a3a33eefb33d3b762cdae..396991703af8c8da345ef9832fcfa2dcf2d0af1f 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -49,8 +49,30 @@
+@@ -48,6 +48,31 @@
+     "src/components/font-previewer/FontDetail.vue",
      "src/components/font-previewer/FontPreviewer.vue",
      "src/components/font-previewer/FontSample.vue",
-     "src/components/getting-started/AnnotatedScreen.vue",
++    "src/components/getting-started/AnnotatedScreen.vue",
 +    "src/components/getting-started/BreakpointTable.vue",
 +    "src/components/getting-started/ContactCard.vue",
 +    "src/components/getting-started/ContactPanel.vue",
@@ -13,13 +14,13 @@ index 971c16e694495b06c7cd58c34ebc22f4d40e43ca..c1b0a0ed5f2e24ea43724f5caf2eb9d5
 +    "src/components/getting-started/DemoCard.vue",
 +    "src/components/getting-started/DemoLines.vue",
 +    "src/components/getting-started/DemoPart.vue",
-     "src/components/getting-started/DemoScreen.vue",
++    "src/components/getting-started/DemoScreen.vue",
 +    "src/components/getting-started/DemoWord.vue",
 +    "src/components/getting-started/DeviceFrame.vue",
 +    "src/components/getting-started/EditedMessage.vue",
 +    "src/components/getting-started/MethodCard.vue",
 +    "src/components/getting-started/MoreFoundations.vue",
-     "src/components/getting-started/NumberedNotes.vue",
++    "src/components/getting-started/NumberedNotes.vue",
 +    "src/components/getting-started/PackageRow.vue",
 +    "src/components/getting-started/PageAnatomy.vue",
 +    "src/components/getting-started/PhasePath.vue",

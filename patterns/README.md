@@ -104,12 +104,6 @@ The code patterns are in the app, at `/patterns`.
 | Data display patterns | Records: tables, lists and cards |
 | The Data viz section | Choosing and designing charts, dashboards, and the chart, map, timeline and table tools |
 
-## The three new patterns, in the app too
-
-Search and filtering, File upload, and Delete and undo have copies in the app, at `/patterns/search-filtering` and so on. They're
-in `frontend/public/docs/patterns/`, and they're words only: the app's Markdown reader can't show the guidance site's
-pictures. **When you change one copy, change the other.**
-
 ## Before you publish
 
 - **Ask your records people to read Delete and undo.** Federal records can't be deleted without an approved schedule.

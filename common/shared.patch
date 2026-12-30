@@ -182,12 +182,15 @@ index f07c8cb113d63042ba4e89e11a3ddee791987d8b..d7fd122a43fe672286e9fdcd5c803f9c
  
  ## Colours and sizes from data
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c69e3be8b 100644
+index f30c0614709ec712965fc0997d48d0997e2c9970..aca0e2ea96bf440179bf61cc058ab11ab6b31106 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -1,5 +1,14 @@
+@@ -1,5 +1,16 @@
  import { fileURLToPath } from 'node:url'
- import { defineConfig } from 'vitepress'
+-import { defineConfig } from 'vitepress'
++import autoprefixer from 'autoprefixer'
++import tailwindcss from 'tailwindcss'
++import { defineConfig, postcssIsolateStyles } from 'vitepress'
 +import codeTheme from './design-blocks/code-theme.js'
 +import { designBlocks } from './design-blocks/plugin.js'
 +import { pagesFrom } from './design-blocks/pages.js'
@@ -200,7 +203,7 @@ index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c
  
  // The pages' illustrations live in the app's public/svgs, which the app serves too
  const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
-@@ -7,7 +16,21 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+@@ -7,7 +18,21 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
  export default defineConfig({
    title: 'Design System Guidelines',
    description: 'Design guidelines, best practices, and usage documentation',
@@ -223,7 +226,18 @@ index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c
    // The folder's own README is for contributors, not a page of the site
    srcExclude: ['README.md'],
    
-@@ -35,6 +58,11 @@ export default defineConfig({
+@@ -19,6 +44,10 @@ export default defineConfig({
+   
+   // Vite configuration
+   vite: {
++    css: {
++      // Pictures made with the app's kit sit in .vp-raw, where VitePress's text styles don't apply
++      postcss: { plugins: [tailwindcss({ config: fileURLToPath(new URL('../../tailwind.config.js', import.meta.url)) }), autoprefixer(), postcssIsolateStyles({ includeFiles: [/vp-doc\.css/] })] },
++    },
+     resolve: {
+       // Pages reference them as /svgs/..., so they build as hashed assets under the site's base
+       alias: [{ find: /^\/svgs\//, replacement: sharedSvgs }]
+@@ -35,6 +64,11 @@ export default defineConfig({
    },
    
    themeConfig: {
@@ -286,10 +300,10 @@ index 042d3ae1b8866802b8779eebf019ae9827c9bb2f..0c16873a0b542cd52fbbebf716ce6d68
      
      // Check if embedded
 diff --git a/frontend/docs/README.md b/frontend/docs/README.md
-index e847dc730f6694a98182573d9d90bc07925d440e..5e104bd7d0af7a68c3c7214706d55b00cbed925f 100644
+index e847dc730f6694a98182573d9d90bc07925d440e..c5bb60a78c876c6ff0c38991b5fb7a7a6281c45e 100644
 --- a/frontend/docs/README.md
 +++ b/frontend/docs/README.md
-@@ -32,19 +32,98 @@ npm run docs:preview
+@@ -32,19 +32,104 @@ npm run docs:preview
  
  ## Structure
  
@@ -388,20 +402,22 @@ index e847dc730f6694a98182573d9d90bc07925d440e..5e104bd7d0af7a68c3c7214706d55b00
  ## Integration
  
 -This site is standalone: the main app doesn't embed it. The app's Guidelines pages render their own copies of these topics from `public/docs` with `MarkdownViewer`. The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
-+This site is standalone: the main app doesn't embed it, and `MarkdownViewer` doesn't render the blocks. The app's Guidelines pages render their own copies of these topics from `public/docs` with `MarkdownViewer`. It does know some of them: `::: key-points`, `::: annotated`, `::: do`, `::: dont`, `::: rows` (with a link at the end of each), `::: cards 2 checks`, `::: everyone`, `::: checklist` and `::: related aside`, and `[^id]` for sources. The list is above `BLOCK` in `MarkdownViewer.vue`. Its pages with a hero (the Data viz guides) have this site's layout: the blue hero, "On this page" and the gray Related box. Bigger parts, like the eight questions, are components in `src/components/data-viz`, written as `<PatternQuestions />`. Sourcing goes in one Sources section at the end, made from the `[^id]:` lines. The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
++**New guides live only here.** VitePress renders them, and the app's menus, search and cards open them on this site. Add each one's address to `src/data/guidancePages.js`. Don't make a copy in `public/docs`, and don't teach `MarkdownViewer` anything new.
++
++This site is standalone: the main app doesn't embed it. The app still shows its own older copies of some topics from `public/docs` with `MarkdownViewer`, which reads plain Markdown and none of these blocks.
++
++**The Data viz guides** have bigger pictures, like the eight questions. They're in `.vitepress/theme/design-blocks/data-viz`, made with the app's own kit, and written as `<PatternQuestions />`. Each sits in `.vp-raw`, where VitePress's text styles don't apply. One that cites a source says which: `<PatternPairs cites="process" />`.
++
++The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
  
  CI runs `npm run docs:build`, which fails on dead links and missing images.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 802d5d50646a0879a530b1f684144027c7286f4d..971c16e694495b06c7cd58c34ebc22f4d40e43ca 100644
+index 802d5d50646a0879a530b1f684144027c7286f4d..0a66695f363a805fd19a3a33eefb33d3b762cdae 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -48,7 +48,13 @@
-     "src/components/font-previewer/FontDetail.vue",
+@@ -49,6 +49,9 @@
      "src/components/font-previewer/FontPreviewer.vue",
      "src/components/font-previewer/FontSample.vue",
-+    "src/components/getting-started/AnnotatedScreen.vue",
-+    "src/components/getting-started/DemoScreen.vue",
-+    "src/components/getting-started/NumberedNotes.vue",
      "src/components/gradient/GradientPreview.vue",
 +    "src/components/ui/GuideSection.vue",
 +    "src/components/ui/UiPageList.vue",
@@ -409,7 +425,7 @@ index 802d5d50646a0879a530b1f684144027c7286f4d..971c16e694495b06c7cd58c34ebc22f4
      "src/components/loupe/LoupeBox.vue",
      "src/components/maps/BubbleMap.js",
      "src/components/maps/ChoroplethMap.js",
-@@ -61,6 +67,24 @@
+@@ -61,6 +64,24 @@
      "src/components/maps/MapRowEditor.vue",
      "src/components/maps/mapLegend.js",
      "src/components/maps/mapMarks.js",
@@ -434,7 +450,7 @@ index 802d5d50646a0879a530b1f684144027c7286f4d..971c16e694495b06c7cd58c34ebc22f4
      "src/components/palettes/HarmonyPaletteGrid.vue",
      "src/components/review-ui/AlertModal.vue",
      "src/components/review-ui/ApprovedPeopleEditor.vue",
-@@ -84,6 +108,7 @@
+@@ -84,6 +105,7 @@
      "src/components/tokens/TokenList.vue",
      "src/components/tokens/TokenPreviewCard.vue",
      "src/components/tokens/TokenSpacingBar.vue",
@@ -442,7 +458,7 @@ index 802d5d50646a0879a530b1f684144027c7286f4d..971c16e694495b06c7cd58c34ebc22f4
      "src/components/ui/UiAnnounce.vue",
      "src/components/visual-regression/VrNotificationSettings.vue",
      "src/components/workspaces/ConfirmDialog.vue",
-@@ -197,6 +222,18 @@
+@@ -197,6 +219,18 @@
      "src/views/NASA-TLX.vue",
      "src/views/NotFound.vue",
      "src/views/PNGToICO.vue",
@@ -461,16 +477,11 @@ index 802d5d50646a0879a530b1f684144027c7286f4d..971c16e694495b06c7cd58c34ebc22f4
      "src/views/PatternCodeSnippet.vue",
      "src/views/PatternDetail.vue",
      "src/views/PatternNavigation.vue",
-@@ -256,6 +293,11 @@
+@@ -256,6 +290,6 @@
      "src/views/WorkspaceDetail.vue",
      "src/views/WorkspaceManagement.vue",
      "src/views/WritingContent.vue",
 -    "src/components/toolcraft/ToolcraftCredit.vue"
-+    "src/components/data-viz/CheckCards.vue",
-+    "src/components/data-viz/CheckLines.vue",
-+    "src/components/data-viz/GuideCite.vue",
-+    "src/components/data-viz/GuideText.vue",
-+    "src/components/data-viz/LinkRows.vue",
 +    "src/components/patterns/AnatomyNotes.vue"
    ]
  }
@@ -490,390 +501,27 @@ index 007648706b3bd7e549c7fbc53275d6c4b38942d3..6339b16405446894f0f7ab10a055750c
  
  const statusFill = (status) => STATUS[status]?.fill || 'fill-chart-neutral';
  const statusBg = (status) => STATUS[status]?.bg || 'bg-chart-neutral';
-diff --git a/frontend/src/components/MarkdownViewer.vue b/frontend/src/components/MarkdownViewer.vue
-index b854b6fb22269bd08ffe44087dd94a335adfe54a..a5e544dccf766ded85e99f23b64e862f82d69db4 100644
---- a/frontend/src/components/MarkdownViewer.vue
-+++ b/frontend/src/components/MarkdownViewer.vue
-@@ -1,5 +1,5 @@
- <template>
--  <div class="md-viewer" :class="{ 'md-viewer-embedded': embedded }">
-+  <div class="md-viewer" :class="{ 'md-viewer-embedded': embedded, 'md-viewer-guide': isGuide }">
-     <div class="md-main">
-       <!-- VitePress iframe for VitePress pages -->
-       <div v-if="isVitePressPage" class="relative w-full h-full">
-@@ -22,21 +22,43 @@
-         <div class="md-page">
-           <UiLoading v-if="loading" label="Loading content…" variant="text" />
-           <UiCallout v-else-if="error" tone="danger" title="This page didn't load">{{ error }}</UiCallout>
--          <template v-else>
--            <PageHero v-if="hero" size="tool" :title="hero.title" :lead="hero.description" :spot="hero.spot" class="md-hero" />
--            <div ref="markdownContentRef" class="md-prose markdown-content" v-html="renderedMarkdown"></div>
-+          <!-- A guide has the guidance site's layout: the blue hero, with "On this page" and Related beside it -->
-+          <component :is="isGuide ? PageAside : 'div'" v-else v-bind="isGuide ? { sections, related, reading: activeHeading } : {}">
-+            <PageHeroPanel v-if="hero" :eyebrow="hero.eyebrow" :title="hero.title" :lead="hero.description" :spot="hero.spot">
-+              <template v-if="hero.minutes" #actions><PageReadingTime :minutes="hero.minutes" /></template>
-+            </PageHeroPanel>
-+            <div ref="markdownContentRef" class="markdown-content">
-+              <template v-for="(part, index) in contentParts" :key="index">
-+                <PageKeyPoints v-if="part.points" :points="part.points" />
-+                <EveryoneRows v-else-if="part.rows" v-slot="{ item }" :items="part.rows"><GuideText :text="item.body" /></EveryoneRows>
-+                <AnnotatedScreen v-else-if="part.notes" :notes="part.notes" :description="part.description" :bare="part.picture === 'DashboardAnatomy'" stacked><component :is="PICTURES[part.picture]" /></AnnotatedScreen>
-+                <div v-else-if="part.rules" class="md-rules">
-+                  <UiDoDont v-for="rule in part.rules" :key="rule.text" :tone="rule.tone">
-+                    <template #example><component :is="PICTURES[rule.picture]" v-bind="rule.props" /></template>
-+                    <GuideText :text="rule.text" />
-+                  </UiDoDont>
-+                </div>
-+                <LinkRows v-else-if="part.links" :rows="part.links" />
-+                <CheckCards v-else-if="part.cards" :cards="part.cards" />
-+                <ShipList v-else-if="part.checklist" :items="part.checklist" />
-+                <component :is="PICTURES[part.picture]" v-else-if="part.picture" v-bind="part.props" />
-+                <div v-else class="md-prose" v-html="part.html"></div>
-+              </template>
-+              <PageSources v-if="sources.length" :sources="sources" :cited="cited" guide />
-+            </div>
-+            <PagePager v-if="hero?.next" class="mt-14" :previous="hero.previous" :next="hero.next" />
- 
-             <footer class="md-footer">
-               <UiLink :href="editPageUrl" external>Edit this page</UiLink>
-               <span v-if="lastUpdated">Last updated {{ lastUpdated }}</span>
-             </footer>
--          </template>
-+          </component>
-         </div>
-       </div>
-     </div>
- 
-     <!-- Table of contents -->
--    <aside v-if="!isVitePressPage && toc.length > 0 && !loading && !error" class="md-toc" aria-labelledby="md-toc-title">
-+    <aside v-if="!isGuide && !isVitePressPage && toc.length > 0 && !loading && !error" class="md-toc" aria-labelledby="md-toc-title">
-       <h2 id="md-toc-title" class="md-toc-title">On this page</h2>
-       <nav aria-labelledby="md-toc-title">
-         <a
-@@ -56,9 +78,14 @@
- </template>
- 
- <script setup>
--import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
-+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, provide } from 'vue';
- import { marked } from 'marked';
--import { PageHero, UiCallout, UiLink, UiLoading, UiSpinner } from './ui';
-+import CheckCards from './data-viz/CheckCards.vue';
-+import GuideText from './data-viz/GuideText.vue';
-+import LinkRows from './data-viz/LinkRows.vue';
-+import AnnotatedScreen from './getting-started/AnnotatedScreen.vue';
-+import ShipList from './patterns/ShipList.vue';
-+import { EveryoneRows, PageAside, PageHeroPanel, PageKeyPoints, PagePager, PageReadingTime, PageSources, UiCallout, UiDoDont, UiLink, UiLoading, UiSpinner } from './ui';
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..37acb28e16b6b676c07a2da38f4885aedf902da1 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -945,6 +945,7 @@ import { useRoute, useRouter, RouterLink } from 'vue-router';
+ import { Pipette, ScanEye, Captions, Tag, TextInitial, SwatchBook, FolderKanban } from 'lucide-vue-next';
+ import { getFeatureFlagForRoute } from '../router/featureFlagGuards';
+ import { flagCache, getUserContext } from '../composables/useFeatureFlags';
++import { GUIDANCE_PAGES } from '../data/guidancePages.js';
  
  const props = defineProps({
-   docPath: {
-@@ -88,6 +115,8 @@ const scroller = () => {
- };
- const toc = ref([]);
- const activeHeading = ref('');
-+/** A guide's "On this page" lists its main sections only, like the guidance site */
-+const sections = computed(() => toc.value.filter((item) => item.level === 2).map(({ id, text }) => ({ id, title: text })));
- const lastUpdated = ref(null);
- const editPageUrl = ref('');
+   isOpen: {
+@@ -988,7 +989,7 @@ const toggle = () => {
  
-@@ -144,31 +173,37 @@ marked.setOptions({
- // Foundation page hero card data
- const foundationHeroCards = {
-   '/colors': {
-+    eyebrow: 'Foundations',
-     title: 'Colors',
-     description: 'Our color system is built on a foundation of semantic colors and a comprehensive palette that supports both light and dark modes.',
-     spot: 'foundations/colors'
-   },
-   '/typography': {
-+    eyebrow: 'Foundations',
-     title: 'Typography',
-     description: 'Typography establishes visual hierarchy and ensures readability across all interfaces. Our type system includes font families, sizes, weights, and line heights.',
-     spot: 'foundations/typography'
-   },
-   '/spacing': {
-+    eyebrow: 'Foundations',
-     title: 'Spacing',
-     description: 'Consistent spacing creates rhythm and improves visual hierarchy. Our spacing system uses a consistent scale to maintain harmony across all components.',
-     spot: 'foundations/spacing'
-   },
-   '/shadows': {
-+    eyebrow: 'Foundations',
-     title: 'Shadows',
-     description: 'Shadows add depth and elevation to our interface, helping users understand the hierarchy and relationships between elements.',
-     spot: 'foundations/shadows'
-   },
-   '/accessibility': {
-+    eyebrow: 'Foundations',
-     title: 'Accessibility',
-     description: 'Guidelines and best practices for creating accessible, inclusive experiences that work for everyone. Ensure your designs meet WCAG standards and provide equal access to all users.',
-     spot: 'foundations/accessibility'
-   },
-   '/tui-guidance': {
-+    eyebrow: 'Foundations',
-     title: 'Terminal UI (TUI) Guidance',
-     description: 'Design standards for Terminal User Interfaces (TUIs) across command-line and console-based applications. Ensure consistency, accessibility, and scriptability in all terminal interfaces.',
-     spot: 'foundations/tui-guidance'
-@@ -188,10 +223,32 @@ const foundationHeroCards = {
-     description: 'Balance screenspace, number of pages, abstraction and interaction: minimizing one means increasing one or more of the others.',
-     spot: 'foundations/dashboard-tradeoffs',
-   },
-+  '/privacy': {
-+    eyebrow: 'Guideline',
-+    title: 'Privacy and sensitive data',
-+    description: 'Ask for less, say why you’re asking, and hide what people don’t need to see.',
-+    spot: 'guidelines/privacy',
-+    minutes: 4,
-+    previous: { to: '/guidelines/multimedia-animation', label: 'Multimedia and animation' },
-+    next: { to: '/guidelines/text-graphics', label: 'Text in graphics' },
-+  },
-+  '/ai/ai-safety-quality': {
-+    eyebrow: 'AI guideline · Trust and recovery',
-+    title: 'AI safety and quality',
-+    description: 'How to know it’s ready: what to test, what to block, and what good looks like.',
-+    spot: 'ai/ai-safety-quality',
-+    minutes: 5,
-+    previous: { to: '/guidelines/ai/safe-exploration', label: 'Safe exploration' },
-+    next: { to: '/guidelines/ai/fallback-error-states', label: 'Fallback and error states' },
-+  },
-   '/data-viz/dashboard-patterns': {
--    title: 'Dashboard Patterns',
--    description: 'Explore comprehensive design patterns for dashboards including data information, visual representations, layout strategies, interactions, and color schemes. Learn how to effectively organize and present data.',
--    spot: 'foundations/dashboard-patterns'
-+    eyebrow: 'Data viz',
-+    title: 'Dashboard patterns',
-+    description: 'Eight questions that lead you to the right ones.',
-+    spot: 'foundations/dashboard-patterns',
-+    minutes: 4,
-+    previous: { to: '/data-viz/types-of-dashboards', label: 'Types of dashboards' },
-+    next: { to: '/data-viz/dashboard-design', label: 'Dashboard design process' },
-   }
- };
- 
-@@ -200,6 +257,8 @@ const isFoundationPage = computed(() => {
- });
- 
- const hero = computed(() => (isFoundationPage.value ? foundationHeroCards[props.docPath] : null));
-+/** A page with its own hero has the guidance site's layout */
-+const isGuide = computed(() => !!hero.value && !props.embedded);
- /** A hero is shown above the document: this viewer's own, or the page's when embedded */
- const hasOwnHero = computed(() => !!hero.value || props.embedded);
- 
-@@ -400,6 +459,94 @@ const loadSvgFiles = async () => {
-   }
- };
- 
-+// Some of the guidelines site's blocks, written the same way here:
-+// `::: key-points`, with one `- point` a line, straight after the title
-+// `::: annotated What it shows`, with a picture and one `1. Part: text` a line, for "Anatomy of"
-+// `::: do` and `::: dont`, one after the other, each with a picture and a line of text
-+// `::: rows`, with one `- Title | text | [Link](/page)` a line
-+// `::: cards 2 checks`, with `### Title` sections of things to do
-+// `::: everyone`, with one `- {icon} What to do | text` a line, for "Make it work for everyone"
-+// `::: checklist`, with one `- [ ] Thing to check` a line
-+// `<Picture />` on a line of its own is one of the PICTURES below, with any `name="value"` it needs
-+const BLOCK = /^::: (key-points|annotated|dont|do|rows|cards|everyone|checklist)[ \t]*(.*)\n([\s\S]*?)^:::[ \t]*$|^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>[ \t]*$/gm;
-+const BLOCK_SLOT = '<div data-block></div>';
-+/** What a guide can show, as `<ChartAnatomy />` */
-+const PICTURES = {};
-+
-+const PICTURE = /^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>$/m;
-+const readPicture = ([, picture, attributes]) => ({ picture, props: Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value])) });
-+const lines = (body, pattern) => [...body.matchAll(pattern)].map(([, ...parts]) => parts);
-+
-+const READ = {
-+  'key-points': (body) => ({ points: lines(body, /^- (.+)$/gm).map(([point]) => point) }),
-+  annotated: (body, label) => ({
-+    picture: body.match(PICTURE)?.[1],
-+    description: label,
-+    notes: lines(body, /^\d+\. (.+?): (.+)$/gm).map(([title, text]) => ({ title, body: text })),
-+  }),
-+  do: (body) => ({ rules: [{ tone: 'do', ...readPicture(body.match(PICTURE)), text: body.replace(PICTURE, '').trim() }] }),
-+  dont: (body) => ({ rules: [{ tone: 'dont', ...readPicture(body.match(PICTURE)), text: body.replace(PICTURE, '').trim() }] }),
-+  rows: (body) => ({ links: lines(body, /^- (.+?) \| (.+?) \| \[(.+?)\]\((.+?)\)$/gm).map(([title, text, label, to]) => ({ title, body: text, link: { label, to: to.startsWith('#') ? { hash: to } : to } })) }),
-+  cards: (body) => ({ cards: body.split(/^### /m).slice(1).map((card) => ({ title: card.split('\n')[0], items: lines(card, /^- (.+)$/gm).map(([item]) => item) })) }),
-+  everyone: (body) => ({ rows: lines(body, /^- \{([\w-]+)\} (.+?) \| (.+)$/gm).map(([icon, title, text]) => ({ icon, title, body: text })) }),
-+  checklist: (body) => ({ checklist: lines(body, /^- \[ \] (.+)$/gm).map(([item]) => item.replace(CITE, (_, id) => (sourceNumber(id) ? `[${sourceNumber(id)}]` : ''))) }),
-+};
-+
-+const readBlock = ([, name, label, body, ...picture]) => (name ? READ[name](body, label) : readPicture([null, ...picture]));
-+
-+/**
-+ * The guide's sources, written as on the guidelines site, and numbered in that order:
-+ *   [^types]: Dashboard Design Patterns project, "Dashboard Design Patterns: Types".
-+ *     https://example.com/types.md
-+ *     {adapted, accessed 2026-12-30}
-+ * `[^types]` in the text is its number. They show in one Sources section at the end.
-+ */
-+const SOURCE = /^\[\^([\w-]+)\]:[ \t]*(.+?), "(.+)"\.\n[ \t]+(https?:\/\/\S+)\n[ \t]+\{(.+)\}[ \t]*\n?/gm;
-+const sources = computed(() =>
-+  lines(markdownContent.value, SOURCE).map(([id, publisher, title, url, notes]) => ({
-+    id,
-+    publisher,
-+    title,
-+    url,
-+    use: /\badapted\b/.test(notes) ? 'This page is adapted from it' : '',
-+    checked: notes.match(/accessed (\d{4}-\d{2}-\d{2})/)?.[1],
-+  }))
-+);
-+provide('guide-sources', sources);
-+/** Each source is cited somewhere on the page, so it can link back to there */
-+const cited = ref(false);
-+
-+const CITE = /\[\^([\w-]+)\]/g;
-+const sourceNumber = (id) => sources.value.findIndex((source) => source.id === id) + 1;
-+
-+/** `[^types]` in running text becomes its number, linked to the source */
-+const withCites = (markdown) =>
-+  markdown.replace(CITE, (_, id) => {
-+    const number = sourceNumber(id);
-+    return number ? `<sup class="md-cite"><a href="#source-${number}"><span class="sr-only">Source </span>${number}</a></sup>` : '';
-+  });
-+
-+/** Each source links back to the first place it's cited, skipping tabs and rows that can be closed */
-+const linkBacks = () => {
-+  const page = markdownContentRef.value;
-+  if (!page || !sources.value.length) return;
-+  page.querySelectorAll('[id^="cite-"]').forEach((link) => link.removeAttribute('id'));
-+  const firsts = sources.value.map((_, index) => {
-+    const links = [...page.querySelectorAll(`a[href="#source-${index + 1}"]`)];
-+    return links.find((link) => !link.closest('details, [role="tabpanel"]')) ?? links[0];
-+  });
-+  firsts.forEach((link, index) => link && (link.id = `cite-${index + 1}`));
-+  cited.value = firsts.every(Boolean);
-+};
-+
-+// `::: related aside`, with one `- [Page](/path)` a line, for the gray Related box
-+const RELATED = /^::: related aside[ \t]*\n([\s\S]*?)^:::[ \t]*$/m;
-+const related = computed(() =>
-+  [...(markdownContent.value.match(RELATED)?.[1] ?? '').matchAll(/^- \[(.+?)\]\((\/[^)]*)\)$/gm)].map(([, label, to]) => ({ to, label }))
-+);
-+
-+const blocks = computed(() => [...markdownContent.value.matchAll(BLOCK)].map(readBlock));
-+
- const renderedMarkdown = computed(() => {
-   if (!markdownContent.value) return '';
-   headings.length = 0; // Clear previous headings
-@@ -408,7 +555,7 @@ const renderedMarkdown = computed(() => {
-   const _ = svgCacheVersion.value;
-   
-   // Parse markdown - marked should preserve HTML img tags
--  let parsedMarkdown = marked.parse(markdownContent.value);
-+  let parsedMarkdown = marked.parse(withCites(markdownContent.value.replace(SOURCE, '').replace(RELATED, '').replace(BLOCK, BLOCK_SLOT)));
-   
-   // Process SVG img tags - embed cached SVGs directly, keep img tags for uncached ones
-   parsedMarkdown = processSvgImages(parsedMarkdown);
-@@ -420,6 +567,19 @@ const renderedMarkdown = computed(() => {
-   return wrapTables(parsedMarkdown);
- });
- 
-+/** The document in order: HTML, with each block between. A do and the don't after it are one pair, so pairs share a grid */
-+const contentParts = computed(() =>
-+  renderedMarkdown.value
-+    .split(BLOCK_SLOT)
-+    .flatMap((html, index) => (index ? [blocks.value[index - 1], { html }] : [{ html }]))
-+    .filter((part) => part.html === undefined || part.html.trim())
-+    .reduce((parts, part) => {
-+      const before = parts.at(-1);
-+      if (part.rules && before?.rules) return [...parts.slice(0, -1), { rules: [...before.rules, ...part.rules] }];
-+      return [...parts, part];
-+    }, [])
-+);
-+
- // Watch for markdown content changes to load SVG files
- watch(markdownContent, async () => {
-   // Load SVG files asynchronously and cache them
-@@ -442,6 +602,10 @@ watch(renderedMarkdown, async () => {
-   toc.value = headings
-     .map((item) => (item.level === 1 && hasOwnHero.value ? { ...item, level: 2 } : item))
-     .filter((item) => item.level > 1 && document.getElementById(item.id));
-+  if (sources.value.length) toc.value.push({ text: 'Sources', level: 2, id: 'sources' });
-+  linkBacks();
-+  // "On this page" moves the keyboard to the section too
-+  if (isGuide.value) for (const { id } of sections.value) document.getElementById(id).tabIndex = -1;
-   updateActiveHeading();
-   setupScrollSpy();
- }, { immediate: false });
-@@ -543,6 +707,7 @@ const getFilePath = (docPath) => {
-     '/patterns/feedback': '/docs/patterns/feedback.md',
-     '/guidelines/tui-guidance': '/docs/guidelines/tui-guidance.md',
-     '/tui-guidance': '/docs/guidelines/tui-guidance.md',
-+    '/data-viz/charts': '/docs/data-viz/charts.md',
-     '/data-viz/types-of-dashboards': '/docs/data-viz/types-of-dashboards.md',
-     '/data-viz/dashboard-patterns': '/docs/data-viz/dashboard-patterns.md',
-     '/data-viz/dashboard-design': '/docs/data-viz/dashboard-design.md',
-@@ -810,19 +975,38 @@ onBeforeUnmount(() => {
- .md-viewer-embedded .md-page {
-   @apply max-w-3xl mx-0 px-0 pt-10 pb-0;
- }
--.md-viewer-embedded .md-prose :deep(h2:first-child) {
-+.md-viewer-embedded .md-prose:first-child :deep(h2:first-child) {
-   @apply mt-0 pt-0 border-t-0;
- }
- .md-overlay {
-   @apply absolute inset-0 z-10 flex items-center justify-center p-6 bg-surface;
- }
--.md-hero {
--  @apply mb-10;
--}
- .md-footer {
-   @apply mt-16 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4 text-sm text-ink-secondary;
- }
- 
-+/* A guide: the 760px column with 220px beside it (PageAside). The page scrolls,
-+   not a box inside it, so the side nav can stay in view */
-+.md-viewer-guide,
-+.md-viewer-guide .md-main,
-+.md-viewer-guide .md-scroll,
-+:global(.page-main :has(> .md-viewer-guide)) {
-+  @apply h-auto overflow-visible;
-+}
-+.md-viewer-guide .md-page {
-+  @apply max-w-6xl px-4 sm:px-6 md:px-10 pt-10 md:pt-12;
-+}
-+.md-viewer-guide .md-prose :deep(h2) {
-+  @apply mt-9 mb-3.5 pt-6 text-xl scroll-mt-20 focus:outline-none;
-+}
-+/* Each section already has a line above it */
-+.md-viewer-guide .md-prose :deep(hr:has(+ h2)) {
-+  @apply hidden;
-+}
-+.md-viewer-guide .md-prose:first-child :deep(h2:first-child) {
-+  @apply mt-0 pt-9 border-t-0;
-+}
-+
- /* Table of contents */
- .md-toc {
-   @apply hidden xl:block sticky top-0 self-start w-64 shrink-0 max-h-screen overflow-y-auto border-l border-line bg-surface px-5 py-8;
-@@ -866,6 +1050,28 @@ onBeforeUnmount(() => {
- .md-prose :deep(p) {
-   @apply my-4;
- }
-+/* A line that leads into a block, like a GuideSection's description */
-+.md-viewer-guide .md-prose :deep(h2 + p:last-child) {
-+  @apply -mt-1 mb-4 text-md;
-+}
-+.md-prose :deep(.md-cite) {
-+  @apply text-xs font-semibold leading-none;
-+}
-+.md-prose :deep(.md-cite a) {
-+  @apply px-0.5 scroll-mt-24 rounded-control no-underline hover:underline focus-visible:outline focus-visible:outline-2 outline-focus;
-+}
-+.md-rules {
-+  @apply grid sm:grid-cols-2 gap-4;
-+}
-+/* The words start level in each pair, however long they are */
-+@media (min-width: 640px) {
-+  .md-rules > * {
-+    display: grid;
-+    grid-row: span 2;
-+    grid-template-rows: subgrid;
-+    row-gap: 0;
-+  }
-+}
- .md-prose :deep(ul),
- .md-prose :deep(ol) {
-   @apply my-4 pl-6 space-y-1.5;
+ const navigateToDoc = (link) => {
+   // Handle standalone component routes that should navigate directly
+-  const standaloneRoutes = ['/guidelines/voice-and-tone', '/guidelines/tui-guidance'];
++  const standaloneRoutes = ['/guidelines/voice-and-tone', '/guidelines/tui-guidance', ...Object.keys(GUIDANCE_PAGES)];
+   if (standaloneRoutes.includes(link)) {
+     router.push(link);
+     return;
 diff --git a/frontend/src/components/ui/PageShell.vue b/frontend/src/components/ui/PageShell.vue
 index fa72dc15b43bfad78b9ac45d417f65aff8867ce6..a7a68a29f53d74dfe0778e86918231ca70b893ac 100644
 --- a/frontend/src/components/ui/PageShell.vue
@@ -1555,11 +1203,45 @@ index 15c9564d70f9fea1e553b62ad638b01ad1c23870..930f922356c222aed66fdc364b953285
  ];
  
  export const STATUS_OPTIONS = STATUSES.map(({ value, label }) => ({ value, label }));
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..0084823163ec6a1dfbf815604454553af47000c3
+--- /dev/null
++++ b/frontend/src/data/guidancePages.js
+@@ -0,0 +1,20 @@
++/**
++ * Guides that live only on the guidance site, which VitePress renders from docs/.
++ * Each is the address the app's menus, search and cards use, and the page it opens there.
++ */
++export const GUIDANCE_PAGES = {
++};
++
++/** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
++export const guidanceUrl = (page, dev = import.meta.env.DEV) => (dev ? `http://localhost:5175/guidelines${page}` : `/guidelines${page}.html`);
++
++/** A route for each: it leaves the app for the guidance site. Opened directly, it takes the app's place, so Back works. */
++export const guidanceRoutes = (site = window.location) =>
++  Object.entries(GUIDANCE_PAGES).map(([path, page]) => ({
++    path,
++    component: { render: () => null },
++    beforeEnter: (to, from) => {
++      site[from.matched.length ? 'assign' : 'replace'](guidanceUrl(page) + to.hash);
++      return false;
++    },
++  }));
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..296824a423ecafb675e2262c931fcf8a30ef5e18 100644
+index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..d66747968ac5b57fb698822ddbb45cd70a7d8a45 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -68,7 +68,8 @@ const router = createRouter({
+@@ -14,6 +14,7 @@ import { createRouter, createWebHistory } from 'vue-router';
+ import { setPageTitle, titleFromPath } from './utils/pageTitle.js';
+ import App from './App.vue';
+ import AppIcon from './components/ui/AppIcon.vue';
++import { guidanceRoutes } from './data/guidancePages.js';
+ import '@fontsource-variable/inter';
+ import './style.css';
+ import './styles/tokens.css';
+@@ -68,7 +69,8 @@ const router = createRouter({
    // A new page starts at the top; back/forward restores where you were; #links go to their heading
    scrollBehavior(to, from, savedPosition) {
      if (savedPosition) return savedPosition;
@@ -1569,6 +1251,14 @@ index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..296824a423ecafb675e2262c931fcf8a
      if (to.path !== from.path) return { top: 0 };
      return false;
    },
+@@ -434,6 +436,7 @@ const router = createRouter({
+       path: '/patterns/feedback',
+       component: () => import('./views/PatternDetail.vue'),
+     },
++    ...guidanceRoutes(),
+     {
+       path: '/patterns/form-validation',
+       component: () => import('./views/PatternCodeSnippet.vue'),
 diff --git a/frontend/src/views/ComponentDependencyGraph.vue b/frontend/src/views/ComponentDependencyGraph.vue
 index 8b94e46776ee20ffd39d22c4edf3dca290a37aa4..78a641403d0f8a7736d59f4d9611765f1b51414d 100644
 --- a/frontend/src/views/ComponentDependencyGraph.vue
@@ -1664,28 +1354,6 @@ index 933d427faa6e620c6e570fa0d6c36723e5d85e34..44e560597c35497bcd263d64d885925b
          },
          // Active, selected and focused only: never a button's fill
          accent: {
-diff --git a/frontend/tests/announcementsTools.test.js b/frontend/tests/announcementsTools.test.js
-index 922ef7dd5366683f03d5821894fdcba3e2bf9061..4053ebdaf34a1c41c79fedc08b2c08c4eecb87d4 100644
---- a/frontend/tests/announcementsTools.test.js
-+++ b/frontend/tests/announcementsTools.test.js
-@@ -123,7 +123,7 @@ describe('MarkdownViewer', () => {
-     const h1s = [...document.querySelectorAll('h1')];
-     expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard Design Process']);
-     expect(document.querySelector('.md-prose h1')).toBeNull();
--    const tocLinks = [...document.querySelectorAll('.md-toc-link')].map((a) => a.textContent.trim());
-+    const tocLinks = [...document.querySelectorAll('.page-aside-link')].map((a) => a.textContent.trim());
-     expect(tocLinks).toEqual(['Choosing a type', 'Layout']);
-   });
- 
-@@ -137,7 +137,7 @@ describe('MarkdownViewer', () => {
-   it('moves focus to the heading a TOC link points to', async () => {
-     page = await mountView(viewer('/data-viz/dashboard-design'));
-     await flush();
--    const link = [...document.querySelectorAll('.md-toc-link')].find((a) => a.textContent.trim() === 'Layout');
-+    const link = [...document.querySelectorAll('.page-aside-link')].find((a) => a.textContent.trim() === 'Layout');
-     link.click();
-     await flush();
-     const heading = document.getElementById('layout');
 diff --git a/frontend/tests/componentPatternStatus.test.js b/frontend/tests/componentPatternStatus.test.js
 index 1bb0a0b9ee82f6021f52782e7bbff4f504c28c49..c58092ee0d7942005a36e2bfe62ff5e9c78bc600 100644
 --- a/frontend/tests/componentPatternStatus.test.js
@@ -1708,6 +1376,44 @@ index 1bb0a0b9ee82f6021f52782e7bbff4f504c28c49..c58092ee0d7942005a36e2bfe62ff5e9
      expect([...document.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/patterns/form-validation');
      page.unmount();
  
+diff --git a/frontend/tests/helpers/appRoutes.js b/frontend/tests/helpers/appRoutes.js
+index d1916785afb25595dfa50c36e29b1ab0258ade71..a7dd43b1aca21b74e288410b23eaed07bd22ada1 100644
+--- a/frontend/tests/helpers/appRoutes.js
++++ b/frontend/tests/helpers/appRoutes.js
+@@ -1,6 +1,7 @@
+ import { existsSync, readFileSync } from 'node:fs';
+ import path from 'node:path';
+ import { createMemoryHistory, createRouter } from 'vue-router';
++import { GUIDANCE_PAGES } from '../../src/data/guidancePages.js';
+ 
+ const root = path.resolve(__dirname, '../..');
+ export const readSource = (file) => readFileSync(path.join(root, file), 'utf8');
+@@ -23,6 +24,8 @@ export function appRouter() {
+       meta: { bare: /bare: true/.test(meta), public: /public: true/.test(meta), title: /title: '([^']*)'/.exec(meta)?.[1] },
+     };
+   });
++  // Before the catch-alls, as main.js has them
++  routes.unshift(...Object.keys(GUIDANCE_PAGES).map((path) => ({ path, component: { render: () => null }, meta: {} })));
+   // The same path can appear twice (aliases); the router keeps the last one
+   return createRouter({ history: createMemoryHistory(), routes });
+ }
+@@ -32,6 +35,8 @@ export function appRouter() {
+  * Mirrors MarkdownViewer's mapping for the paths links use.
+  */
+ export function docFileFor(link) {
++  // Shown by the guidance site, from docs/
++  if (GUIDANCE_PAGES[link]) return `docs${GUIDANCE_PAGES[link]}.md`;
+   const candidates = [];
+   const rest = (prefix) => link.slice(prefix.length);
+   if (link.startsWith('/guidelines/ai/')) candidates.push(`docs/ai/${rest('/guidelines/ai/')}`);
+@@ -52,6 +57,6 @@ export function brokenLinkReason(router, link) {
+   const record = matched[matched.length - 1];
+   if (!record || record.path === '/:pathMatch(.*)*') return 'no route';
+   if (record.redirect) return 'redirect';
+-  if (DOC_ROUTES.includes(record.path) && !docFileFor(link)) return 'no document';
++  if ((DOC_ROUTES.includes(record.path) || GUIDANCE_PAGES[link]) && !docFileFor(link)) return 'no document';
+   return null;
+ }
 diff --git a/mcp-server/src/tools/components.tool.ts b/mcp-server/src/tools/components.tool.ts
 index 17935619162ac60e1d0fcfa3fcf5b5a84160e845..d675b22b34adbf22f6b4c435751e17576a13c7c2 100644
 --- a/mcp-server/src/tools/components.tool.ts
