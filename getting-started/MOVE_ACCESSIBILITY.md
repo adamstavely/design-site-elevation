@@ -10,7 +10,8 @@ Foundations**, first in the list.
 
 Do this after the [Getting started](README.md) and
 [Guidelines](../guidelines/README.md) sections. The HCD section's own
-Accessibility page, `/hcd/accessibility`, stays where it is.
+Accessibility page, `/hcd/accessibility`, is [being removed](../removals/README.md).
+Keep its text file, `frontend/public/docs/hcd/accessibility.md`: this page shows it.
 
 ## In the app
 
@@ -85,7 +86,8 @@ keeps today's text and look in the new place.
 
 - `/guidelines/accessibility` in the app opens the new address.
 - Accessibility is in the Getting started menu, and not in Guidelines.
-- Search finds it once under Getting started, and once under HCD.
+- Search finds it once, under Getting started. Until HCD's own page is
+  removed, it finds that one too.
 
 These steps were tried on a clean copy with jobs 1, 11 and the Guidelines
 section applied: all 671 tests and both builds pass.

@@ -111,7 +111,7 @@ describe('laws of UX', () => {
     await flush();
     const el = page.vm.$el.parentElement;
     expect(el.querySelector('h1').textContent).toBe(lawsOfUXData['hick-law'].name);
-    expect(el.textContent).toContain(lawsOfUXData['hick-law'].content.overview);
+    expect(el.textContent).toContain(lawsOfUXData['hick-law'].description);
     expect(el.querySelector('[aria-current="page"]').textContent.trim()).toBe(lawsOfUXData['hick-law'].name);
   });
 

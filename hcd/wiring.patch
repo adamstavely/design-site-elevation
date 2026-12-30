@@ -1,0 +1,198 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index 470452a..5c04377 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -120,2 +120,13 @@ export default defineConfig({
+       },
++      {
++        text: 'Human-centered design',
++        items: [
++          { text: 'HCD process', link: '/hcd/process' },
++          { text: 'User research', link: '/hcd/research' },
++          { text: 'Research methods', link: '/hcd/research-methods' },
++          { text: 'Recruiting users', link: '/hcd/recruiting-users' },
++          { text: 'Conducting interviews', link: '/hcd/conducting-interviews' },
++          { text: 'Research reports', link: '/hcd/research-reports' }
++        ]
++      },
+       {
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 08b8cbf..fc78180 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -76,2 +76,9 @@
+     "src/components/gradient/GradientPreview.vue",
++    "src/components/laws/LawCard.vue",
++    "src/components/laws/LawCurve.vue",
++    "src/components/laws/LawScene.vue",
++    "src/components/laws/LawScreen.vue",
++    "src/components/laws/LawScreenPart.vue",
++    "src/components/ui/GuideSection.vue",
++    "src/components/ui/PageAside.vue",
+     "src/components/loupe/LoupeBox.vue",
+diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
+index 02bee6c..652860d 100644
+--- a/frontend/src/components/ui/icons.js
++++ b/frontend/src/components/ui/icons.js
+@@ -23,2 +23,3 @@ import {
+   Award,
++  Baby,
+   BadgeAlert,
+@@ -41,2 +42,3 @@ import {
+   Building2,
++  Bus,
+   Calculator,
+@@ -46,2 +48,3 @@ import {
+   Captions,
++  Car,
+   ChartArea,
+@@ -89,2 +92,4 @@ import {
+   Cpu,
++  CreditCard,
++  Crosshair,
+   Database,
+@@ -98,2 +103,3 @@ import {
+   EyeOff,
++  FileCheck,
+   FileCode,
+@@ -104,2 +110,4 @@ import {
+   FilePenLine,
++  Files,
++  FileSearch,
+   FileText,
+@@ -110,2 +118,3 @@ import {
+   Focus,
++  FolderLock,
+   FoldVertical,
+@@ -118,2 +127,3 @@ import {
+   Gavel,
++  Gift,
+   GitCommitHorizontal,
+@@ -134,2 +144,3 @@ import {
+   History,
++  Hospital,
+   Hourglass,
+@@ -143,2 +154,3 @@ import {
+   Keyboard,
++  Landmark,
+   Layers,
+@@ -155,2 +167,3 @@ import {
+   ListFilter,
++  ListOrdered,
+   LoaderCircle,
+@@ -174,2 +187,3 @@ import {
+   Minimize,
++  Minimize2,
+   Minus,
+@@ -192,2 +206,3 @@ import {
+   Pause,
++  PencilRuler,
+   PenTool,
+@@ -251,2 +266,3 @@ import {
+   Terminal,
++  TestTube,
+   TextCursorInput,
+@@ -254,2 +270,3 @@ import {
+   ThumbsUp,
++  Ticket,
+   TimerOff,
+@@ -259,2 +276,3 @@ import {
+   Trash2,
++  Trees,
+   TrendingDown,
+@@ -262,2 +280,3 @@ import {
+   TriangleAlert,
++  Truck,
+   Type,
+@@ -313,2 +332,3 @@ export const ICONS = {
+   'award': Award,
++  'baby': Baby,
+   'badge-alert': BadgeAlert,
+@@ -331,2 +351,3 @@ export const ICONS = {
+   'building-2': Building2,
++  'bus': Bus,
+   'calculator': Calculator,
+@@ -336,2 +357,3 @@ export const ICONS = {
+   'captions': Captions,
++  'car': Car,
+   'chart-area': ChartArea,
+@@ -379,2 +401,4 @@ export const ICONS = {
+   'cpu': Cpu,
++  'credit-card': CreditCard,
++  'crosshair': Crosshair,
+   'database': Database,
+@@ -388,2 +412,3 @@ export const ICONS = {
+   'eye-off': EyeOff,
++  'file-check': FileCheck,
+   'file-code': FileCode,
+@@ -394,2 +419,3 @@ export const ICONS = {
+   'file-pen-line': FilePenLine,
++  'file-search': FileSearch,
+   'file-text': FileText,
+@@ -398,2 +424,3 @@ export const ICONS = {
+   'figma': Figma,
++  'files': Files,
+   'flag': Flag,
+@@ -404,2 +431,3 @@ export const ICONS = {
+   'folder-kanban': FolderKanban,
++  'folder-lock': FolderLock,
+   'folder-open': FolderOpen,
+@@ -409,2 +437,3 @@ export const ICONS = {
+   'gavel': Gavel,
++  'gift': Gift,
+   'git-commit-horizontal': GitCommitHorizontal,
+@@ -425,2 +454,3 @@ export const ICONS = {
+   'history': History,
++  'hospital': Hospital,
+   'hourglass': Hourglass,
+@@ -434,2 +464,3 @@ export const ICONS = {
+   'keyboard': Keyboard,
++  'landmark': Landmark,
+   'layers': Layers,
+@@ -446,2 +477,3 @@ export const ICONS = {
+   'list-filter': ListFilter,
++  'list-ordered': ListOrdered,
+   'loader-circle': LoaderCircle,
+@@ -465,2 +497,3 @@ export const ICONS = {
+   'minimize': Minimize,
++  'minimize-2': Minimize2,
+   'minus': Minus,
+@@ -486,2 +519,3 @@ export const ICONS = {
+   'pencil-line': PencilLine,
++  'pencil-ruler': PencilRuler,
+   'person-standing': PersonStanding,
+@@ -542,2 +576,3 @@ export const ICONS = {
+   'terminal': Terminal,
++  'test-tube': TestTube,
+   'text-cursor-input': TextCursorInput,
+@@ -545,2 +580,3 @@ export const ICONS = {
+   'thumbs-up': ThumbsUp,
++  'ticket': Ticket,
+   'timer-off': TimerOff,
+@@ -550,2 +586,3 @@ export const ICONS = {
+   'trash-2': Trash2,
++  'trees': Trees,
+   'trending-down': TrendingDown,
+@@ -553,2 +590,3 @@ export const ICONS = {
+   'triangle-alert': TriangleAlert,
++  'truck': Truck,
+   'type': Type,
+diff --git a/frontend/src/components/ui/index.js b/frontend/src/components/ui/index.js
+index 2ae713b..f3747e7 100644
+--- a/frontend/src/components/ui/index.js
++++ b/frontend/src/components/ui/index.js
+@@ -1,2 +1,4 @@
+ export { default as AppIcon } from './AppIcon.vue';
++export { default as GuideSection } from './GuideSection.vue';
++export { default as PageAside } from './PageAside.vue';
+ export { default as PageCta } from './PageCta.vue';
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index 38222e8..1af30f8 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -69,3 +69,4 @@ const router = createRouter({
+     if (savedPosition) return savedPosition;
+-    if (to.hash) return { el: to.hash };
++    // Clear of the top bar
++    if (to.hash) return { el: to.hash, top: 72 };
+     if (to.path !== from.path) return { top: 0 };

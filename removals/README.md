@@ -1,6 +1,6 @@
 # Pages to remove
 
-Eleven pages to take out of the design system site, and how to do it without leaving broken links.
+Twelve pages to take out of the design system site, and how to do it without leaving broken links.
 
 **Do this after the style guide (job 1) and the new homepage (job 2).** The style guide patch edits several of these
 pages, so it won't apply once they're deleted.
@@ -18,6 +18,7 @@ pages, so it won't apply once they're deleted.
 | Components | Progress generator | `/components/progress-generator` | `ProgressGenerator.vue` |
 | Components | Loading spinner generator | `/components/loading-generator` | `LoadingSpinnerGenerator.vue` |
 | HCD | HCD council | `/hcd/council` | `HcdCouncil.vue` |
+| HCD | Accessibility (HCD's own) | `/hcd/accessibility` | `HcdAccessibility.vue` |
 | HCD | User persona generator | `/research/user-personas` | `UserPersonaGenerator.vue` |
 | Tokens | Design extractor | `/tokens/extract` | `DesignExtractor.vue` |
 
@@ -25,8 +26,12 @@ pages, so it won't apply once they're deleted.
 
 ![The Components, HCD and Tokens side menus, before and after](menus-before-after.png)
 
+The picture doesn't show HCD's Accessibility page, because it was never in a side menu.
+
 ## Keep these
 
+- **`frontend/public/docs/hcd/accessibility.md`.** The main Accessibility page shows this file. Only HCD's own page and
+  address go.
 - **All the illustrations.** Toolcraft tools and other pages use most of them.
 - **The Button guidelines** in `frontend/docs/components/buttons.md` and `frontend/public/docs/components/buttons.md`.
   Only the app's Button page goes.
@@ -41,8 +46,8 @@ pages, so it won't apply once they're deleted.
 
 ### 1. Pages
 
-1. Delete the eleven files in the table.
-2. In `frontend/src/main.js`, delete their eleven routes. No redirects: the old addresses show the "not found" page.
+1. Delete the twelve files in the table.
+2. In `frontend/src/main.js`, delete their twelve routes. No redirects: the old addresses show the "not found" page.
 3. Delete the files only these pages used:
    - `frontend/src/components/ComponentPreview.vue`
    - `frontend/src/data/componentButtonExamples.js`
@@ -58,12 +63,13 @@ All paths are in `frontend/src/`. If you've added [the overview pages](../overvi
 
 | File | Change |
 | --- | --- |
-| `components/DocumentationDrawer.vue` | Remove the eleven menu links. |
-| `router/searchIndex.js` | Remove the eleven search entries. |
-| `components/Breadcrumbs.vue` | Remove the `/components/buttons` line. |
+| `components/DocumentationDrawer.vue` | Remove the eleven menu links. HCD's Accessibility page has none. |
+| `router/searchIndex.js` | Remove the twelve search entries. |
+| `components/Breadcrumbs.vue` | Remove the `/components/buttons` and `/hcd/accessibility` lines. |
 | `views/Components.vue` | Remove the "Generators" section and its `generators` list, and the Button, scaffolding, composition, testing and documentation cards. End the intro "…with the tools to build and ship them." Change the "Build and ship" description to "Get components ready for release." |
-| `views/HcdHub.vue` | Remove the HCD council and User persona generator cards. |
+| `views/HcdHub.vue` | Remove the HCD council, Accessibility and User persona generator cards. |
 | `views/ForResearchers.vue`, `views/ResearchRepo.vue` | Remove the User persona generator card. |
+| `views/ForResearchers.vue` | Also remove the Accessibility card. |
 | `views/ForDevelopers.vue` | Remove the scaffolding, testing, documentation and Design extractor cards. Change the Components description to "Find a component and inspect it on any page." |
 | `views/Tokens.vue` | Remove the Design extractor card. |
 | `views/StyleLibrary.vue` | Remove the Design extractor button, and its mentions in the intro and the empty message. |
@@ -78,6 +84,8 @@ All paths are in `frontend/src/`. If you've added [the overview pages](../overvi
 
 In `frontend/public/docs/`:
 
+- `hcd/principles.md`, `hcd/research-methods.md` and `ai/components.md`: change the link `/hcd/accessibility` to
+  `/guidelines/accessibility`.
 - `hcd/process.md`: remove the sentence about the HCD council.
 - `hcd/research.md`: remove the User persona generator link.
 - `data-viz/dashboard-design.md`: keep the word "persona", but remove its link.
@@ -102,7 +110,7 @@ In `vscode-design-system-extension/src/docsUrl.ts`, remove the `button` and `but
 
 | File | Change |
 | --- | --- |
-| `frontend/tests/guidanceDocPage.test.js` | Remove `'hcd/council'` from the list. |
+| `frontend/tests/guidanceDocPage.test.js` | Remove `'hcd/council'` from the list. Keep `'hcd/accessibility'`: it checks the file, which stays. |
 | `frontend/tests/userInputHtml.test.js` | Remove the `UserPersonaGenerator` import and test. Keep the chat tests. |
 | `frontend/tests/componentPatternStatus.test.js` | Expect **no** link to `/components/buttons`. |
 | `frontend/tests/appLinks.test.js` | Change `/components/composition` to `/components/status`. |
@@ -138,8 +146,11 @@ Update the mentions in `COMPONENT_TEMPLATE_GUIDE.md` (it uses the Button page as
 - [ ] The three side menus match the picture above
 - [ ] `npm test` passes in `vscode-design-system-extension/`
 - [ ] Each old address shows the "not found" page
+- [ ] The main Accessibility page still shows its text
 - [ ] Searching for "badge generator" or "persona" doesn't offer a removed page
 
 We tried steps 1 to 4 on a copy of `main` at `758416f` with jobs 1 and 2 applied. The frontend and backend tests, the checks
 and the build passed, and all eleven old addresses show the "not found" page. For the VS Code extension, we ran only the
-test for its links. We didn't run the `npm uninstall` command; we only removed the line from `package.json`.
+test for its links. HCD's Accessibility page was added to the list later, and we tried its steps on a copy with the HCD
+section and the overview pages: the checks and build
+passed, and no new frontend test failed. We didn't run the `npm uninstall` command; we only removed the line from `package.json`.

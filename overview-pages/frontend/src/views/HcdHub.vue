@@ -23,7 +23,7 @@ import { SECTIONS } from '../data/sections.js';
 const parts = [
   ['The question', 'User research', 'HCD principles', 'HCD process'],
   ['The method', 'Research methods'],
-  ['The people', 'Recruiting users', 'Accessibility'],
+  ['The people', 'Recruiting users'],
   ['The session', 'Conducting interviews', 'Session replay'],
   ['The score', 'System Usability Scale', 'NASA-TLX', 'Heuristic evaluation'],
   ['A finding', 'Research reports', 'Laws of UX'],
@@ -33,7 +33,6 @@ const parts = [
 const pages = [
   { title: 'HCD principles', to: '/hcd/principles' },
   { title: 'HCD process', to: '/hcd/process' },
-  { title: 'Accessibility', to: '/hcd/accessibility' },
   { title: 'Laws of UX', to: '/hcd/laws-of-ux' },
   { title: 'User research', to: '/hcd/research' },
   { title: 'Research methods', to: '/hcd/research-methods' },
