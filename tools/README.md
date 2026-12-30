@@ -19,6 +19,7 @@ A new layout for the first four comes later, once these are in: see [its guide](
 
 - [Toolcraft](toolcraft/README.md): 27 creative tools for the Tools page.
 - [Gradient generator](gradient-generator/README.md): the same new layout, as design boards and a guide.
+- [Photosensitivity analysis](photosensitivity/README.md): catches flashing the tool misses today, and shows when it happens. One patch.
 
 ## Which route?
 

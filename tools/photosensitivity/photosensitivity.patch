@@ -1,0 +1,1779 @@
+diff --git a/backend/.env.example b/backend/.env.example
+index ae3164b..c14e604 100644
+--- a/backend/.env.example
++++ b/backend/.env.example
+@@ -86,6 +86,11 @@ RATE_LIMIT_PER_MINUTE=600
+ # build and IRIS's config/appsettings.json.
+ IRIS_EXECUTABLE_PATH=
+ IRIS_CONFIG_PATH=
++# FFmpeg prepares videos for IRIS (default: ffmpeg on PATH)
++FFMPEG_PATH=
++# IRIS processes for each video at once (default 2). Raise it on a server with
++# more cores: analyses finish sooner.
++IRIS_WINDOWS_AT_ONCE=
+ # Per video, in milliseconds (default 10 minutes). IrisApp is killed (SIGKILL)
+ # and its files deleted when it runs longer.
+ IRIS_TIMEOUT_MS=
+diff --git a/backend/Dockerfile b/backend/Dockerfile
+index 747e0d1..a57857d 100644
+--- a/backend/Dockerfile
++++ b/backend/Dockerfile
+@@ -14,7 +14,9 @@
+ # ---------------------------------------------------------------------------
+ FROM debian:bookworm-slim AS iris
+ 
+-# electronicarts/IRIS main as of January 2025, pinned so builds are repeatable
++# electronicarts/IRIS main as of January 2025, pinned so builds are repeatable.
++# IRIS is used exactly as EA ships it. To update, change this commit and run
++# backend/docker/smoke-test.sh, which checks videos with known answers.
+ ARG IRIS_COMMIT=d96978ac1107f3463b77f69a9c1b1ec5d45291a0
+ 
+ RUN apt-get update \
+@@ -94,6 +96,11 @@ COPY eslint-plugin-design-system/package.json eslint-plugin-design-system/
+ RUN npm ci --workspace backend --include-workspace-root=false --omit=dev --ignore-scripts \
+  && npm cache clean --force
+ 
++# FFmpeg prepares videos for IRIS (src/photosensitivity/video-analysis.ts)
++RUN apt-get update \
++ && apt-get install -y --no-install-recommends ffmpeg \
++ && rm -rf /var/lib/apt/lists/*
++
+ # Chromium and the system libraries it needs, at the version the installed Playwright expects
+ RUN cd backend && npx --no-install playwright install --with-deps chromium \
+  && rm -rf /var/lib/apt/lists/*
+diff --git a/backend/docker/smoke-test.sh b/backend/docker/smoke-test.sh
+index d90af26..d051120 100755
+--- a/backend/docker/smoke-test.sh
++++ b/backend/docker/smoke-test.sh
+@@ -2,44 +2,45 @@
+ # Checks a built backend image: IRIS analyses real videos through the
+ # backend's own runner and parser, and Playwright's Chromium starts.
+ #   backend/docker/smoke-test.sh <image>
+-# Needs ffmpeg on the host to make the test videos.
++# Run it after changing IRIS_COMMIT in backend/Dockerfile: it fails if the new
++# IRIS gets a video with a known answer wrong. The videos are made with the
++# image's own FFmpeg.
+ set -euo pipefail
+ 
+ IMAGE="${1:?usage: smoke-test.sh <image>}"
+-VIDEOS="$(mktemp -d)"
+-trap 'rm -rf "$VIDEOS"' EXIT
+ 
+-# 4 seconds at 30 fps. "flash" alternates black and white every 3 frames
+-# (5 flashes a second, over IRIS's limit of 3); "steady" is mid-grey.
+-ffmpeg -loglevel error -f lavfi -i "nullsrc=s=320x240:r=30:d=4,geq=lum='if(mod(floor(N/3)\,2)\,235\,16)':cb=128:cr=128" \
+-  -c:v libx264 -pix_fmt yuv420p "$VIDEOS/flash.mp4"
+-ffmpeg -loglevel error -f lavfi -i "color=c=gray:s=320x240:r=30:d=4" -c:v libx264 -pix_fmt yuv420p "$VIDEOS/steady.mp4"
+-chmod -R a+rX "$VIDEOS"
+-
+-docker run --rm -v "$VIDEOS:/videos:ro" "$IMAGE" node -e '
+-const fs = require("fs");
+-const { runIris, irisSettingsFromEnv, locateIris } = require("./dist/photosensitivity/iris-runner");
++docker run --rm "$IMAGE" node -e '
++const { execFileSync } = require("child_process");
++const { irisSettingsFromEnv } = require("./dist/photosensitivity/iris-runner");
++const { analyzeVideoFile } = require("./dist/photosensitivity/video-analysis");
+ const { chromium } = require("playwright");
+ 
+-(async () => {
+-  const settings = irisSettingsFromEnv();
+-  const location = await locateIris(settings);
+-  if (location.problem) throw new Error(location.problem);
+-
+-  const analyse = async (name) => {
+-    // runIris moves the video, and /videos is read-only
+-    const copy = `/tmp/${name}`;
+-    fs.copyFileSync(`/videos/${name}`, copy);
+-    return runIris(copy, { patternDetection: true }, settings);
+-  };
++// 5 flashes a second is over the limit of 3. Greys are video levels, 16 to 235.
++const flash = (low, high, area, size, still = 126) =>
++  `nullsrc=s=${size}:r=30:d=3,geq=lum=\x27if(lt(abs(X-W/2)\\,W*${Math.sqrt(area) / 2})*lt(abs(Y-H/2)\\,H*${Math.sqrt(area) / 2})\\,if(mod(floor(N/3)\\,2)\\,${high}\\,${low})\\,${still})\x27:cb=128:cr=128`;
++const videos = [
++  { name: "steady grey", source: "color=c=gray:s=640x360:r=30:d=3", expect: "pass" },
++  { name: "full-screen flash", source: flash(16, 235, 1, "640x360"), expect: "failure" },
++  { name: "flash over 11% of a 1080p screen", source: flash(16, 235, 0.11, "1920x1080", 220), expect: "failure" },
++  { name: "dim flash over 40% of the screen", source: flash(16, 122, 0.4, "640x360", 90), expect: "failure" },
++  { name: "tiny flash, 0.3% of a 1080p screen", source: flash(16, 235, 0.003, "1920x1080", 220), expect: "pass" },
++  { name: "flash in an uneven screen recording", source: flash(16, 235, 1, "640x360"), uneven: true, expect: "failure" },
++  { name: "full-screen stripes", source: "nullsrc=s=640x360:r=30:d=2,geq=lum=\x27if(mod(floor(X/16)\\,2)\\,235\\,16)\x27:cb=128:cr=128", expect: "warning" },
++];
+ 
+-  const flash = await analyse("flash.mp4");
+-  const steady = await analyse("steady.mp4");
+-  const failing = (frames) => frames.filter((f) => f.luminanceFrameResult >= 2).length;
+-  console.log(`flash: ${flash.length} frames, ${failing(flash)} failing; steady: ${steady.length} frames, ${failing(steady)} failing`);
+-  if (flash.length < 100 || steady.length < 100) throw new Error("IRIS returned too few frames");
+-  if (failing(flash) === 0) throw new Error("IRIS found no luminance failures in the flashing video");
+-  if (failing(steady) !== 0) throw new Error("IRIS found luminance failures in the steady video");
++(async () => {
++  let wrong = 0;
++  for (const { name, source, uneven, expect } of videos) {
++    const file = "/tmp/smoke.mp4";
++    // Uneven: after 2 seconds nothing changes, and one frame a second is stored
++    const thin = uneven ? ["-vf", "trim=0:2,tpad=stop_mode=clone:stop_duration=10,select=\x27lt(t\\,2)+not(mod(n\\,30))\x27", "-vsync", "vfr"] : [];
++    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "lavfi", "-i", source, ...thin, "-c:v", "libx264", "-crf", "8", "-pix_fmt", "yuv420p", file]);
++    const { events } = await analyzeVideoFile(file, { patternDetection: true }, irisSettingsFromEnv());
++    const got = events.some((e) => e.level === "failure") ? "failure" : events.length ? "warning" : "pass";
++    if (got !== expect) wrong += 1;
++    console.log(`${got === expect ? "ok   " : "WRONG"} ${name}: ${got}${got === expect ? "" : `, expected ${expect}`}`);
++  }
++  if (wrong) throw new Error(`IRIS got ${wrong} of ${videos.length} videos wrong`);
+ 
+   const browser = await chromium.launch();
+   const page = await browser.newPage();
+diff --git a/backend/src/photosensitivity/iris-runner.ts b/backend/src/photosensitivity/iris-runner.ts
+index 7381d76..22c1c96 100644
+--- a/backend/src/photosensitivity/iris-runner.ts
++++ b/backend/src/photosensitivity/iris-runner.ts
+@@ -5,10 +5,12 @@ import * as os from 'os';
+ import * as path from 'path';
+ import { Transform, pipeline } from 'stream';
+ import { promisify } from 'util';
++import { Logger } from '@nestjs/common';
+ import { parse as parseStream } from 'csv-parse';
+ import { parse } from 'csv-parse/sync';
+ 
+ const execFileAsync = promisify(execFile);
++const logger = new Logger('IrisRunner');
+ 
+ /**
+  * Runs EA's IRIS (github.com/electronicarts/IRIS) through its console program,
+@@ -53,6 +55,10 @@ export interface IrisSettings {
+   maxFrames?: number;
+   /** IRIS's framedata.csv larger than this is refused unread */
+   maxOutputBytes?: number;
++  /** FFmpeg, which prepares videos for IRIS: an absolute path, or a name looked up on PATH */
++  ffmpeg?: string;
++  /** How many windows of one video IRIS checks at once */
++  windowsAtOnce?: number;
+ }
+ 
+ /** How many analyses run and wait at once, and how long a refused caller should wait */
+@@ -76,6 +82,7 @@ export const IRIS_DEFAULTS = {
+   maxQueued: 4,
+   maxPerCaller: 2,
+   retryAfterSeconds: 30,
++  windowsAtOnce: 2,
+ };
+ 
+ export function irisSettingsFromEnv(env: NodeJS.ProcessEnv = process.env): IrisSettings {
+@@ -85,6 +92,8 @@ export function irisSettingsFromEnv(env: NodeJS.ProcessEnv = process.env): IrisS
+     timeoutMs: positive(env.IRIS_TIMEOUT_MS, IRIS_DEFAULTS.timeoutMs),
+     maxFrames: positive(env.IRIS_MAX_FRAMES, IRIS_DEFAULTS.maxFrames),
+     maxOutputBytes: positive(env.IRIS_MAX_OUTPUT_BYTES, IRIS_DEFAULTS.maxOutputBytes),
++    ffmpeg: env.FFMPEG_PATH?.trim() || 'ffmpeg',
++    windowsAtOnce: positive(env.IRIS_WINDOWS_AT_ONCE, IRIS_DEFAULTS.windowsAtOnce),
+   };
+ }
+ 
+@@ -122,6 +131,13 @@ export async function locateIris(settings: IrisSettings): Promise<IrisLocation>
+       problem: `IRIS's appsettings.json wasn't found at ${config}. Set IRIS_CONFIG_PATH to IRIS's config/appsettings.json.`,
+     };
+   }
++  if (settings.ffmpeg && !(await resolveExecutable(settings.ffmpeg))) {
++    return {
++      executable,
++      config,
++      problem: `FFmpeg isn't installed: "${settings.ffmpeg}" wasn't found, and videos are prepared with it. Use the backend Docker image, which includes it, or set FFMPEG_PATH.`,
++    };
++  }
+   return { executable, config, problem: null };
+ }
+ 
+@@ -187,7 +203,9 @@ export async function runIris(
+       if (err.killed || err.signal === 'SIGKILL' || err.signal === 'SIGTERM') {
+         throw new IrisAnalysisError(`IRIS took longer than ${Math.ceil(settings.timeoutMs / 1000)} seconds`, 'IRIS_TIMEOUT');
+       }
+-      throw new IrisAnalysisError(`IRIS failed: ${err.message}`);
++      // The message holds the command line and server paths, so it goes to the log, not the person
++      logger.warn(`IRIS failed: ${err.message}`);
++      throw new IrisAnalysisError("This video couldn't be analysed. Check that it plays, or export it again as an MP4.");
+     }
+ 
+     const csvPath = path.join(work, 'Results', videoName, 'framedata.csv');
+@@ -336,7 +354,7 @@ async function readTail(file: string, bytes = 64 * 1024): Promise<string> {
+   }
+ }
+ 
+-async function moveFile(from: string, to: string): Promise<void> {
++export async function moveFile(from: string, to: string): Promise<void> {
+   try {
+     await fs.rename(from, to);
+   } catch (error) {
+diff --git a/backend/src/photosensitivity/photosensitivity.concurrency.spec.ts b/backend/src/photosensitivity/photosensitivity.concurrency.spec.ts
+index 04378cf..6bb4596 100644
+--- a/backend/src/photosensitivity/photosensitivity.concurrency.spec.ts
++++ b/backend/src/photosensitivity/photosensitivity.concurrency.spec.ts
+@@ -3,6 +3,7 @@ import * as os from 'os';
+ import * as path from 'path';
+ import { HttpException } from '@nestjs/common';
+ import { AnalysisRejectedException, PhotosensitivityService } from './photosensitivity.service';
++import { WINDOWS, fakeFfmpeg } from './testing/fake-ffmpeg';
+ 
+ const HEADER =
+   'Frame,TimeStamp,AverageLuminance,FlashAreaLuminance,AverageLuminanceDiff,AverageLuminanceDiffAcc,AverageRed,FlashAreaRed,AverageRedDiff,AverageRedDiffAcc,LuminanceTransitions,RedTransitions,LuminanceExtendedFailCount,RedExtendedFailCount,LuminanceFrameResult,RedFrameResult,PatternArea,PatternDetectedLines,PatternFrameResult';
+@@ -43,6 +44,9 @@ const timer = setInterval(() => {
+   return script;
+ }
+ 
++/** With IRIS_WINDOWS_AT_ONCE=1, one IRIS process at a time for each video */
++const FLASHES_ONLY = { enablePatternDetection: false };
++
+ const until = async (check: () => Promise<boolean> | boolean, ms = 5000) => {
+   const end = Date.now() + ms;
+   while (!(await check())) {
+@@ -72,6 +76,8 @@ describe('IRIS analysis limits', () => {
+ 
+   beforeEach(async () => {
+     dir = await fs.mkdtemp(path.join(os.tmpdir(), 'iris-limits-'));
++    process.env.FFMPEG_PATH = await fakeFfmpeg(dir);
++    process.env.IRIS_WINDOWS_AT_ONCE = '1';
+   });
+ 
+   afterEach(async () => {
+@@ -107,7 +113,7 @@ describe('IRIS analysis limits', () => {
+     for (let i = 0; i < 9; i++) {
+       try {
+         const ticket = service.admit(`user:${i}`);
+-        accepted.push(service.analyzeVideo(await upload(`clip-${i}.mp4`), {}, ticket));
++        accepted.push(service.analyzeVideo(await upload(`clip-${i}.mp4`), FLASHES_ONLY, ticket));
+       } catch (error) {
+         refused.push(error as AnalysisRejectedException);
+       }
+@@ -130,7 +136,7 @@ describe('IRIS analysis limits', () => {
+     const results = (await Promise.all(accepted)) as Array<{ summary: { totalFrames: number } }>;
+     expect(results.map((r) => r.summary.totalFrames)).toEqual([2, 2, 2, 2, 2]);
+     expect(Math.max(...(await peaks()))).toBeLessThanOrEqual(2);
+-    expect(await peaks()).toHaveLength(5);
++    expect(await peaks()).toHaveLength(5 * WINDOWS);
+     expect(service.pool.stats()).toEqual({ running: 0, queued: 0, admitted: 0 });
+   });
+ 
+@@ -159,14 +165,14 @@ describe('IRIS analysis limits', () => {
+ 
+     const runningVideo = await upload('running.mp4');
+     const runningTicket = service.admit('user:a');
+-    const running = service.analyzeVideo(runningVideo, {}, runningTicket).catch((e) => e);
++    const running = service.analyzeVideo(runningVideo, FLASHES_ONLY, runningTicket).catch((e) => e);
+     await until(async () => (await runningPids()).length === 1);
+     const [pid] = await runningPids();
+     const workDir = await fs.readFile(path.join(dir, 'running', String(pid)), 'utf8');
+ 
+     const queuedVideo = await upload('queued.mp4');
+     const queuedTicket = service.admit('user:b');
+-    const queued = service.analyzeVideo(queuedVideo, {}, queuedTicket).catch((e) => e);
++    const queued = service.analyzeVideo(queuedVideo, FLASHES_ONLY, queuedTicket).catch((e) => e);
+     await until(() => service.pool.stats().queued === 1);
+ 
+     queuedTicket.cancel();
+@@ -185,7 +191,7 @@ describe('IRIS analysis limits', () => {
+ 
+   it('kills IRIS when it runs past IRIS_TIMEOUT_MS, even though it ignores SIGTERM, and deletes its files', async () => {
+     process.env.IRIS_EXECUTABLE_PATH = await blockingIrisApp(dir, 1);
+-    process.env.IRIS_TIMEOUT_MS = '300';
++    process.env.IRIS_TIMEOUT_MS = '1000';
+     const service = new PhotosensitivityService();
+     const video = await upload('slow.mp4');
+ 
+diff --git a/backend/src/photosensitivity/photosensitivity.controller.ts b/backend/src/photosensitivity/photosensitivity.controller.ts
+index 7ff7f96..bdf8483 100644
+--- a/backend/src/photosensitivity/photosensitivity.controller.ts
++++ b/backend/src/photosensitivity/photosensitivity.controller.ts
+@@ -82,7 +82,7 @@ export class PhotosensitivityController {
+     let saveError: string | undefined;
+     try {
+       analysisId = await this.photosensitivityService.saveSummary(
+-        { videoName: file.originalname, applicationName, summary: result.summary, resultsCount: result.results.length },
++        { videoName: file.originalname, applicationName, summary: result.summary, resultsCount: result.resultsCount },
+         principal,
+       );
+     } catch (error) {
+@@ -97,7 +97,7 @@ export class PhotosensitivityController {
+       videoName: file.originalname,
+       summary: result.summary,
+       complianceChecks,
+-      resultsCount: result.results.length,
++      resultsCount: result.resultsCount,
+     };
+   }
+ 
+diff --git a/backend/src/photosensitivity/photosensitivity.http.spec.ts b/backend/src/photosensitivity/photosensitivity.http.spec.ts
+index 71b8b2c..5d4abdf 100644
+--- a/backend/src/photosensitivity/photosensitivity.http.spec.ts
++++ b/backend/src/photosensitivity/photosensitivity.http.spec.ts
+@@ -10,6 +10,7 @@ import { AuthPrincipal } from '../auth/principal';
+ import { SecurityAuditService } from '../common/security/security-audit.service';
+ import { PhotosensitivityController } from './photosensitivity.controller';
+ import { PhotosensitivityService } from './photosensitivity.service';
++import { fakeFfmpeg } from './testing/fake-ffmpeg';
+ 
+ const HEADER =
+   'Frame,TimeStamp,AverageLuminance,FlashAreaLuminance,AverageLuminanceDiff,AverageLuminanceDiffAcc,AverageRed,FlashAreaRed,AverageRedDiff,AverageRedDiffAcc,LuminanceTransitions,RedTransitions,LuminanceExtendedFailCount,RedExtendedFailCount,LuminanceFrameResult,RedFrameResult,PatternArea,PatternDetectedLines,PatternFrameResult';
+@@ -70,8 +71,10 @@ describe('Photosensitivity HTTP API admission', () => {
+ 
+   beforeEach(async () => {
+     dir = await fs.mkdtemp(path.join(os.tmpdir(), 'iris-http-'));
++    process.env.FFMPEG_PATH = await fakeFfmpeg(dir);
+     process.env.IRIS_EXECUTABLE_PATH = await waitingIrisApp(dir);
+     process.env.IRIS_MAX_CONCURRENT = '1';
++    process.env.IRIS_WINDOWS_AT_ONCE = '1';
+     process.env.IRIS_MAX_QUEUED = '1';
+     process.env.IRIS_MAX_PER_CALLER = '1';
+     process.env.IRIS_RETRY_AFTER_SECONDS = '7';
+diff --git a/backend/src/photosensitivity/photosensitivity.service.spec.ts b/backend/src/photosensitivity/photosensitivity.service.spec.ts
+index bfff940..019e1c4 100644
+--- a/backend/src/photosensitivity/photosensitivity.service.spec.ts
++++ b/backend/src/photosensitivity/photosensitivity.service.spec.ts
+@@ -4,6 +4,7 @@ import * as path from 'path';
+ import { ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
+ import { locateIris, parseIrisCsv } from './iris-runner';
+ import { PhotosensitivityService } from './photosensitivity.service';
++import { fakeFfmpeg } from './testing/fake-ffmpeg';
+ 
+ /** framedata.csv as IRIS writes it: this header, "12.34%" areas, and a NUL at the end of each row */
+ const HEADER =
+@@ -46,6 +47,7 @@ describe('IRIS', () => {
+ 
+   beforeEach(async () => {
+     dir = await fs.mkdtemp(path.join(os.tmpdir(), 'iris-spec-'));
++    process.env.FFMPEG_PATH = await fakeFfmpeg(dir);
+   });
+ 
+   afterEach(async () => {
+@@ -86,9 +88,9 @@ describe('IRIS', () => {
+     process.env.IRIS_EXECUTABLE_PATH = await fakeIrisApp(dir, [row(0, 0, 0, 0), row(1, 1, 0, 0)]);
+     const video = await upload('x.$(touch pwned).mp4');
+ 
+-    const { summary, results } = await new PhotosensitivityService().analyzeVideo(video, { enablePatternDetection: false });
++    const { summary, resultsCount } = await new PhotosensitivityService().analyzeVideo(video, { enablePatternDetection: false });
+ 
+-    expect(results).toHaveLength(2);
++    expect(resultsCount).toBe(2);
+     expect(summary).toMatchObject({ totalFrames: 2, luminanceWarnings: 1, status: 'warning' });
+     const call = await lastCall();
+     expect(call.args).toEqual(['-v', 'video.mp4', '-p', '0', '-j', '0']);
+@@ -115,16 +117,31 @@ describe('IRIS', () => {
+       status: 'failure',
+     });
+     const checks = service.convertToComplianceChecks(summary, 'App');
+-    expect(checks.filter((c) => c.status === 'error')).toHaveLength(3);
+-    expect(checks.find((c) => c.rule === 'Photosensitivity: Luminance Flashes' && c.status === 'error')?.message).toContain('sustained over 5 seconds (1 of them)');
++    expect(checks.filter((c) => c.status === 'error')).toHaveLength(2);
++    expect(checks.find((c) => c.rule === 'Photosensitivity: Spatial Patterns')?.status).toBe('warning');
++    expect(checks.find((c) => c.rule === 'Photosensitivity: Luminance Flashes' && c.status === 'error')?.message).toContain('two to three flashes a second for five seconds');
+   });
+ 
+-  it("reports an unreadable video as 422 with the reason from IRIS's log", async () => {
++  it("doesn't also call flashing close to the limit when it goes over it", async () => {
++    process.env.IRIS_EXECUTABLE_PATH = await fakeIrisApp(dir, [row(0, 1, 0, 0), row(1, 3, 0, 0), row(2, 1, 0, 0)]);
++    const service = new PhotosensitivityService();
++    const { summary } = await service.analyzeVideo(await upload('clip.mp4'));
++    expect(service.convertToComplianceChecks(summary, 'App').map((c) => c.status)).toEqual(['error']);
++  });
++
++  it('treats stripes on their own as a warning to review, never a failure', async () => {
++    process.env.IRIS_EXECUTABLE_PATH = await fakeIrisApp(dir, [row(0, 0, 0, 1)]);
++    const { summary } = await new PhotosensitivityService().analyzeVideo(await upload('clip.mp4'));
++    expect(summary).toMatchObject({ patternFailures: 1, hasFailures: false, hasWarnings: true, status: 'warning' });
++  });
++
++  it("reports an unreadable video as 422, without server details", async () => {
+     process.env.IRIS_EXECUTABLE_PATH = await fakeIrisApp(dir, []);
+     const video = await upload('clip.mov', 'broken bytes');
+     const error = await new PhotosensitivityService().analyzeVideo(video).catch((e) => e);
+     expect(error).toBeInstanceOf(UnprocessableEntityException);
+-    expect(error.message).toContain('Could not open video file');
++    expect(error.message).toContain("couldn't be read as a video");
++    expect(error.message).not.toContain('/');
+     await expect(fs.access(video)).rejects.toThrow();
+   });
+ 
+@@ -137,6 +154,7 @@ describe('IRIS', () => {
+     await expect(fs.access(video)).rejects.toThrow();
+ 
+     const script = await fakeIrisApp(dir, []);
++    expect((await locateIris({ executable: script, timeoutMs: 1000, ffmpeg: path.join(dir, 'no-ffmpeg') })).problem).toContain("FFmpeg isn't installed");
+     await fs.rm(path.join(dir, 'appsettings.json'));
+     expect((await locateIris({ executable: script, timeoutMs: 1000 })).problem).toContain('appsettings.json');
+   });
+diff --git a/backend/src/photosensitivity/photosensitivity.service.ts b/backend/src/photosensitivity/photosensitivity.service.ts
+index 61a55b3..698abeb 100644
+--- a/backend/src/photosensitivity/photosensitivity.service.ts
++++ b/backend/src/photosensitivity/photosensitivity.service.ts
+@@ -16,7 +16,6 @@ import * as fs from 'fs/promises';
+ import * as path from 'path';
+ import { AdmissionCancelledError, AdmissionPool, AdmissionRejectedError, AdmissionTicket } from '../common/concurrency/admission-pool';
+ import {
+-  IRISAnalysisResult,
+   IrisAnalysisError,
+   IrisConcurrency,
+   IrisLocation,
+@@ -25,21 +24,26 @@ import {
+   irisConcurrencyFromEnv,
+   irisSettingsFromEnv,
+   locateIris,
+-  runIris,
+ } from './iris-runner';
++import { PhotosensitivityEvent, VideoAnalysis, analyzeVideoFile } from './video-analysis';
+ 
+ export type { IRISAnalysisResult } from './iris-runner';
+ 
+ const SUMMARY_INDEX = 'design-system-photosensitivity';
+ 
+ export interface IRISSummary {
++  /** Frames checked, at an even 60 a second whatever the video's own rate */
+   totalFrames: number;
++  durationSeconds: number;
++  /** When each problem happens, first to last. At most 100. */
++  events: PhotosensitivityEvent[];
+   /** Frames failing for luminance flashes: flash failures and extended failures */
+   luminanceFailures: number;
+   /** Of those, extended failures (2-3 flashes per second sustained over 5 seconds) */
+   luminanceExtendedFailures: number;
+   redFailures: number;
+   redExtendedFailures: number;
++  /** Frames IRIS marks for stripes. IRIS gets some of these wrong, so they ask for a review and never fail a video. */
+   patternFailures: number;
+   /** Frames that pass with a warning (approaching the flash threshold) */
+   luminanceWarnings: number;
+@@ -128,13 +132,13 @@ export class PhotosensitivityService {
+     options: { enablePatternDetection?: boolean } = {},
+     ticket?: AdmissionTicket,
+     caller = 'internal',
+-  ): Promise<{ summary: IRISSummary; results: IRISAnalysisResult[] }> {
++  ): Promise<{ summary: IRISSummary; resultsCount: number }> {
+     try {
+       const place = ticket ?? this.admit(caller);
+-      const results = await place.run((signal) =>
+-        runIris(videoPath, { patternDetection: options.enablePatternDetection !== false, signal }, this.iris),
++      const analysis = await place.run((signal) =>
++        analyzeVideoFile(videoPath, { patternDetection: options.enablePatternDetection !== false, signal }, this.iris),
+       );
+-      return { summary: this.generateSummary(results), results };
++      return { summary: this.generateSummary(analysis), resultsCount: analysis.frames.length };
+     } catch (error) {
+       if (error instanceof AdmissionCancelledError) {
+         throw new ServiceUnavailableException({ statusCode: 503, code: 'IRIS_CANCELLED', message: error.message });
+@@ -151,7 +155,7 @@ export class PhotosensitivityService {
+       }
+       throw error;
+     } finally {
+-      // runIris has normally deleted it already; not when the ticket was refused or cancelled first
++      // analyzeVideoFile has normally deleted it already; not when the ticket was refused or cancelled first
+       await fs.rm(videoPath, { force: true });
+     }
+   }
+@@ -225,28 +229,29 @@ export class PhotosensitivityService {
+   /**
+    * Generate summary from analysis results
+    */
+-  private generateSummary(results: IRISAnalysisResult[]): IRISSummary {
++  private generateSummary({ frames, patterns, extended, max, events, durationSeconds }: VideoAnalysis): IRISSummary {
+     // IRIS FlashResult: 1 pass with warning, 2 extended failure, 3 flash failure
+-    const count = (pick: (r: IRISAnalysisResult) => boolean) => results.filter(pick).length;
+-    const luminanceFailures = count((r) => r.luminanceFrameResult >= 2);
+-    const redFailures = count((r) => r.redFrameResult >= 2);
+-    const patternFailures = count((r) => r.patternFrameResult === 1);
+-    const luminanceWarnings = count((r) => r.luminanceFrameResult === 1);
+-    const redWarnings = count((r) => r.redFrameResult === 1);
+-    const hasFailures = luminanceFailures > 0 || redFailures > 0 || patternFailures > 0;
+-    const hasWarnings = luminanceWarnings > 0 || redWarnings > 0;
++    const luminanceFailures = frames.filter((f) => f.luminance >= 2).length;
++    const redFailures = frames.filter((f) => f.red >= 2).length;
++    const patternFailures = patterns.filter((p) => p.patternFrameResult === 1).length;
++    const luminanceWarnings = frames.filter((f) => f.luminance === 1).length;
++    const redWarnings = frames.filter((f) => f.red === 1).length;
++    const hasFailures = luminanceFailures > 0 || redFailures > 0;
++    const hasWarnings = luminanceWarnings > 0 || redWarnings > 0 || patternFailures > 0;
+ 
+     return {
+-      totalFrames: results.length,
++      totalFrames: frames.length,
++      durationSeconds,
++      events: events.slice(0, 100),
+       luminanceFailures,
+-      luminanceExtendedFailures: count((r) => r.luminanceFrameResult === 2),
++      luminanceExtendedFailures: extended.luminance,
+       redFailures,
+-      redExtendedFailures: count((r) => r.redFrameResult === 2),
++      redExtendedFailures: extended.red,
+       patternFailures,
+       luminanceWarnings,
+       redWarnings,
+-      maxLuminanceTransitions: results.reduce((max, r) => Math.max(max, r.luminanceTransitions), 0),
+-      maxRedTransitions: results.reduce((max, r) => Math.max(max, r.redTransitions), 0),
++      maxLuminanceTransitions: max.luminanceTransitions,
++      maxRedTransitions: max.redTransitions,
+       hasFailures,
+       hasWarnings,
+       status: hasFailures ? 'failure' : hasWarnings ? 'warning' : 'pass',
+@@ -277,7 +282,7 @@ export class PhotosensitivityService {
+         id: `iris-luminance-failure-${Date.now()}`,
+         rule: 'Photosensitivity: Luminance Flashes',
+         status: 'error' as const,
+-        message: `Detected ${summary.luminanceFailures} frames failing for luminance flashes: more than 3 flashes in a second${summary.luminanceExtendedFailures ? `, or 2-3 flashes a second sustained over 5 seconds (${summary.luminanceExtendedFailures} of them)` : ''}. This may cause photosensitive epileptic seizures.`,
++        message: `Light and dark flashing goes over the limit: more than three flashes in a second${summary.luminanceExtendedFailures ? ', or two to three flashes a second for five seconds' : ''}. It could cause a seizure. Don't publish this video until it's fixed.`,
+         application: applicationName,
+         file: videoPath,
+         impact: 'critical' as const,
+@@ -290,7 +295,7 @@ export class PhotosensitivityService {
+         id: `iris-red-failure-${Date.now()}`,
+         rule: 'Photosensitivity: Red Saturation Flashes',
+         status: 'error' as const,
+-        message: `Detected ${summary.redFailures} frames failing for red saturation flashes: more than 3 flashes in a second${summary.redExtendedFailures ? `, or 2-3 flashes a second sustained over 5 seconds (${summary.redExtendedFailures} of them)` : ''}. This may cause photosensitive epileptic seizures.`,
++        message: `Red flashing goes over the limit: more than three flashes in a second${summary.redExtendedFailures ? ', or two to three flashes a second for five seconds' : ''}. It could cause a seizure. Don't publish this video until it's fixed.`,
+         application: applicationName,
+         file: videoPath,
+         impact: 'critical' as const,
+@@ -300,23 +305,23 @@ export class PhotosensitivityService {
+     // Pattern failures
+     if (summary.patternFailures > 0) {
+       checks.push({
+-        id: `iris-pattern-failure-${Date.now()}`,
++        id: `iris-pattern-review-${Date.now()}`,
+         rule: 'Photosensitivity: Spatial Patterns',
+-        status: 'error' as const,
+-        message: `Detected ${summary.patternFailures} frames with harmful spatial patterns (present for ≥0.5 seconds). This may cause photosensitive epileptic seizures.`,
++        status: 'warning' as const,
++        message: 'There may be bold, regular stripes on screen for half a second or more. This check is often wrong, so watch the video and decide.',
+         application: applicationName,
+         file: videoPath,
+-        impact: 'critical' as const,
++        impact: 'serious' as const,
+       });
+     }
+ 
+-    // Luminance warnings
+-    if (summary.luminanceWarnings > 0) {
++    // Luminance warnings, unless they only lead up to a failure
++    if (summary.events.some((e) => e.kind === 'luminance' && e.level === 'warning')) {
+       checks.push({
+         id: `iris-luminance-warning-${Date.now()}`,
+         rule: 'Photosensitivity: Luminance Flashes',
+         status: 'warning' as const,
+-        message: `Detected ${summary.luminanceWarnings} frames with luminance flash warnings (more than 2 flashes in a second, below the failure threshold). Review for potential issues.`,
++        message: 'Light and dark flashing reaches two to three flashes in a second, close to the limit. Watch it and reduce it if you can.',
+         application: applicationName,
+         file: videoPath,
+         impact: 'serious' as const,
+@@ -324,12 +329,12 @@ export class PhotosensitivityService {
+     }
+ 
+     // Red warnings
+-    if (summary.redWarnings > 0) {
++    if (summary.events.some((e) => e.kind === 'red' && e.level === 'warning')) {
+       checks.push({
+         id: `iris-red-warning-${Date.now()}`,
+         rule: 'Photosensitivity: Red Saturation Flashes',
+         status: 'warning' as const,
+-        message: `Detected ${summary.redWarnings} frames with red saturation flash warnings (more than 2 flashes in a second, below the failure threshold). Review for potential issues.`,
++        message: 'Red flashing reaches two to three flashes in a second, close to the limit. Watch it and reduce it if you can.',
+         application: applicationName,
+         file: videoPath,
+         impact: 'serious' as const,
+@@ -342,7 +347,7 @@ export class PhotosensitivityService {
+         id: `iris-pass-${Date.now()}`,
+         rule: 'Photosensitivity Analysis',
+         status: 'pass' as const,
+-        message: 'No photosensitivity issues detected. Video content appears safe for photosensitive viewers.',
++        message: "No flashing close to the limit was found. This check can miss things, so it doesn't prove the video is safe.",
+         application: applicationName,
+         file: videoPath,
+         impact: 'minor' as const,
+diff --git a/backend/src/photosensitivity/testing/fake-ffmpeg.ts b/backend/src/photosensitivity/testing/fake-ffmpeg.ts
+new file mode 100644
+index 0000000..a10bcac
+--- /dev/null
++++ b/backend/src/photosensitivity/testing/fake-ffmpeg.ts
+@@ -0,0 +1,34 @@
++import * as fs from 'fs/promises';
++import * as path from 'path';
++
++/** How many windows the stand-in's video is cut into */
++export const WINDOWS = 5;
++
++/**
++ * A stand-in for FFmpeg in tests. It reports a long, thin frame, which
++ * makes WINDOWS flash windows, and copies the video to every other output. A video starting with "broken" can't be read.
++ */
++export async function fakeFfmpeg(dir: string): Promise<string> {
++  const script = path.join(dir, 'ffmpeg');
++  await fs.writeFile(
++    script,
++    `#!/bin/sh
++input=
++previous=
++for arg in "$@"; do
++  [ "$previous" = "-i" ] && input="$arg"
++  previous="$arg"
++done
++case "$(cat "$input")" in broken*) echo '/secret/path: moov atom not found' >&2; exit 1;; esac
++for arg in "$@"; do
++  case "$arg" in
++    "$input") ;;
++    *.ppm) printf 'P6\\n100 4\\n255\\n' > "$arg" ;;
++    *.mp4) cp "$input" "$arg" ;;
++  esac
++done
++`,
++    { mode: 0o755 },
++  );
++  return script;
++}
+diff --git a/backend/src/photosensitivity/video-analysis.spec.ts b/backend/src/photosensitivity/video-analysis.spec.ts
+new file mode 100644
+index 0000000..74d6a1c
+--- /dev/null
++++ b/backend/src/photosensitivity/video-analysis.spec.ts
+@@ -0,0 +1,44 @@
++import { flashEvents, flashGrid } from './video-analysis';
++
++const frames = (...runs: Array<[seconds: number, result: number]>) => runs.flatMap(([seconds, result]) => Array<number>(seconds * 60).fill(result));
++
++describe('flashGrid', () => {
++  it("cuts a desktop recording into overlapping windows of WCAG's 341 x 256 CSS pixels, at a third of the size", () => {
++    const { frame, window, windows } = flashGrid(1920, 1080);
++    expect(frame).toEqual({ width: 640, height: 360 });
++    expect(window).toEqual({ width: 114, height: 86 });
++    expect(windows).toHaveLength(88);
++  });
++
++  it.each([[1920, 1080], [3840, 2160], [640, 360], [390, 844], [1206, 2622], [3440, 1440], [101, 99], [4000, 50]])('covers all of a %i x %i video, with neighbours at least half overlapping', (width, height) => {
++    const { frame, window, windows } = flashGrid(width, height);
++    for (const [axis, side] of [['x', 'width'], ['y', 'height']] as const) {
++      const starts = [...new Set(windows.map((w) => w[axis]))].sort((a, b) => a - b);
++      expect(starts[0]).toBe(0);
++      expect(starts[starts.length - 1] + window[side]).toBe(frame[side]);
++      for (let i = 1; i < starts.length; i++) expect(starts[i] - starts[i - 1]).toBeLessThanOrEqual(window[side] / 2 + 2);
++      expect([...starts, frame[side], window[side]].every((n) => n % 2 === 0)).toBe(true);
++    }
++  });
++});
++
++describe('flashEvents', () => {
++  it('starts a span a second before the first marked frame, the second IRIS looked back over', () => {
++    expect(flashEvents('luminance', frames([5, 0], [2, 3], [5, 0]))).toEqual([{ kind: 'luminance', level: 'failure', start: 4, end: 7 }]);
++  });
++
++  it('folds warnings around a failure into it, and keeps separate ones', () => {
++    expect(flashEvents('red', frames([3, 0], [1, 1], [2, 3], [1, 1], [10, 0], [1, 1]))).toEqual([
++      { kind: 'red', level: 'failure', start: 3, end: 6 },
++      { kind: 'red', level: 'warning', start: 16, end: 18 },
++    ]);
++  });
++
++  it('looks back five seconds for sustained flashing', () => {
++    expect(flashEvents('luminance', frames([8, 0], [1, 2]))).toEqual([{ kind: 'luminance', level: 'failure', start: 3, end: 9 }]);
++  });
++
++  it('finds nothing in a clean video', () => {
++    expect(flashEvents('luminance', frames([3, 0]))).toEqual([]);
++  });
++});
+diff --git a/backend/src/photosensitivity/video-analysis.ts b/backend/src/photosensitivity/video-analysis.ts
+new file mode 100644
+index 0000000..cc64792
+--- /dev/null
++++ b/backend/src/photosensitivity/video-analysis.ts
+@@ -0,0 +1,289 @@
++import { execFile } from 'child_process';
++import * as fs from 'fs/promises';
++import * as os from 'os';
++import * as path from 'path';
++import { promisify } from 'util';
++import { IRISAnalysisResult, IRIS_DEFAULTS, IrisAnalysisError, IrisSettings, IrisUnavailableError, locateIris, moveFile, runIris } from './iris-runner';
++
++const execFileAsync = promisify(execFile);
++
++/**
++ * Prepares a video for IRIS and combines what IRIS says about it. IRIS itself
++ * is unmodified, so moving to a newer version only means changing IRIS_COMMIT
++ * in backend/Dockerfile and running backend/docker/smoke-test.sh.
++ *
++ * Given a whole video, IRIS misses flashing that WCAG 2.3.1 counts. Each step
++ * here works around one cause, using FFmpeg:
++ * - It assumes evenly spaced frames, but screen recorders store uneven ones.
++ *   Every frame is put on an even 60 per second first.
++ * - It only counts a flash over 25% of the whole frame. WCAG means 25% of any
++ *   10 degree field of view, 341 x 256 CSS pixels. So IRIS is given
++ *   overlapping windows of that size, one at a time.
++ * - It averages a flash with the still area around it, which hides dim ones.
++ *   In a window there is little or no still area left.
++ * - It misses stripes that fill the frame, and at some frame sizes. So stripes
++ *   are checked with a plain border, at one size that works.
++ */
++
++/** Even frame rate the flash check runs at */
++export const FLASH_FPS = 60;
++/** Stripes only need to be there for half a second, so half the frames will do */
++const PATTERN_FPS = 30;
++/** WCAG's 10 degree field of view, in CSS pixels */
++const FIELD = { width: 341, height: 256 };
++/** The flash check runs at a third of the size: finer detail is under 0.1 degrees, which WCAG ignores */
++const SHRINK = 3;
++/**
++ * How wide (its longer side) the video is taken to be on screen, in CSS pixels.
++ * A small video may be played full screen, and a larger one is usually a
++ * high-density recording of a screen about this size.
++ */
++const ON_SCREEN = { min: 1024, max: 1920 };
++
++export interface FlashWindow {
++  x: number;
++  y: number;
++}
++export interface FlashGrid {
++  /** The shrunken frame */
++  frame: { width: number; height: number };
++  window: { width: number; height: number };
++  /** Top left corners; neighbours overlap by half, and the last ones touch the far edges */
++  windows: FlashWindow[];
++}
++
++const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
++
++export function flashGrid(width: number, height: number): FlashGrid {
++  const longer = Math.max(width, height);
++  const scale = Math.min(ON_SCREEN.max, Math.max(ON_SCREEN.min, longer)) / longer / SHRINK;
++  const frame = { width: even(width * scale), height: even(height * scale) };
++  const window = { width: Math.min(frame.width, even(FIELD.width / SHRINK)), height: Math.min(frame.height, even(FIELD.height / SHRINK)) };
++  const starts = (total: number, size: number) => {
++    const steps = Math.ceil((total - size) / (size / 2));
++    // Even offsets: the video stores colour at half resolution
++    return Array.from({ length: steps + 1 }, (_, i) => (steps ? 2 * Math.floor(((total - size) * i) / steps / 2) : 0));
++  };
++  const windows = starts(frame.height, window.height).flatMap((y) => starts(frame.width, window.width).map((x) => ({ x, y })));
++  return { frame, window, windows };
++}
++
++/** The worst result for one 60th of a second, over every window */
++interface WorstFrame {
++  luminance: number;
++  red: number;
++}
++
++export interface PhotosensitivityEvent {
++  kind: 'luminance' | 'red' | 'pattern';
++  level: 'failure' | 'warning';
++  /** Seconds from the start of the video */
++  start: number;
++  end: number;
++}
++
++export interface VideoAnalysis {
++  frames: WorstFrame[];
++  /** Pattern frames, 30 a second; empty when pattern detection is off */
++  patterns: IRISAnalysisResult[];
++  extended: { luminance: number; red: number };
++  max: { luminanceTransitions: number; redTransitions: number };
++  events: PhotosensitivityEvent[];
++  durationSeconds: number;
++}
++
++const UNREADABLE = "This file couldn't be read as a video. Check that it plays, or export it again as an MP4.";
++
++export async function analyzeVideoFile(
++  videoPath: string,
++  options: { patternDetection: boolean; signal?: AbortSignal },
++  settings: IrisSettings,
++): Promise<VideoAnalysis> {
++  const work = await fs.mkdtemp(path.join(os.tmpdir(), 'photosensitivity-'));
++  const deadline = Date.now() + settings.timeoutMs;
++  const ffmpeg = settings.ffmpeg ?? 'ffmpeg';
++  const maxFrames = settings.maxFrames ?? IRIS_DEFAULTS.maxFrames;
++  // Stops the other windows as soon as one fails, times out or the caller cancels
++  const stop = new AbortController();
++  const cancel = () => stop.abort();
++  options.signal?.addEventListener('abort', cancel, { once: true });
++  if (options.signal?.aborted) cancel();
++
++  const timedOut = () =>
++    new IrisAnalysisError(`The analysis took longer than ${Math.ceil(settings.timeoutMs / 1000)} seconds, so it was stopped. Try a shorter clip.`, 'IRIS_TIMEOUT');
++  const remaining = () => {
++    const ms = deadline - Date.now();
++    if (ms <= 0) throw timedOut();
++    return ms;
++  };
++  const convert = async (args: string[]) => {
++    if (stop.signal.aborted) throw new IrisAnalysisError('The analysis was cancelled', 'IRIS_CANCELLED');
++    const run = execFileAsync(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-nostdin', '-y', ...args], {
++      timeout: remaining(),
++      killSignal: 'SIGKILL',
++      maxBuffer: 16 * 1024 * 1024,
++    });
++    const kill = () => run.child.kill('SIGKILL');
++    stop.signal.addEventListener('abort', kill, { once: true });
++    try {
++      await run;
++    } catch (error) {
++      if (stop.signal.aborted) throw new IrisAnalysisError('The analysis was cancelled', 'IRIS_CANCELLED');
++      if (Date.now() >= deadline) throw timedOut();
++      if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new IrisUnavailableError("FFmpeg isn't installed, so videos can't be analysed. Use the backend Docker image, or set FFMPEG_PATH.");
++      throw new IrisAnalysisError(UNREADABLE);
++    } finally {
++      stop.signal.removeEventListener('abort', kill);
++    }
++  };
++  const iris = (file: string, patternDetection: boolean) =>
++    runIris(file, { patternDetection, signal: stop.signal }, { ...settings, timeoutMs: remaining() }).catch((error) => {
++      throw error instanceof IrisAnalysisError && error.code === 'IRIS_TIMEOUT' ? timedOut() : error;
++    });
++
++  try {
++    const { problem } = await locateIris(settings);
++    if (problem) throw new IrisUnavailableError(problem);
++    // Out of the upload folder, under a fixed name, so nothing from the upload reaches a command line
++    const source = path.join(work, 'source');
++    await moveFile(videoPath, source);
++    // The first frame, as an image whose header gives the size with any phone rotation applied
++    const probe = path.join(work, 'first.ppm');
++    await convert(['-i', source, '-map', '0:v:0', '-frames:v', '1', probe]);
++    const grid = flashGrid(...(await ppmSize(probe)));
++
++    const file = (i: number) => path.join(work, `window-${i}.mp4`);
++    const split = grid.windows.map((_, i) => `[s${i}]`).join('');
++    const crops = grid.windows.map(({ x, y }, i) => `[s${i}]crop=${grid.window.width}:${grid.window.height}:${x}:${y}[w${i}]`);
++    const filter = [`[0:v:0]fps=${FLASH_FPS},scale=${grid.frame.width}:${grid.frame.height}:flags=area,setsar=1,format=yuv420p,split=${grid.windows.length}${split}`, ...crops].join(';');
++    const outputs = grid.windows.flatMap((_, i) => [
++      '-map', `[w${i}]`, '-frames:v', String(maxFrames + 1), '-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0', '-threads', '1', file(i),
++    ]);
++    await convert(['-i', source, '-filter_complex', filter, ...outputs]);
++
++    const frames: WorstFrame[] = [];
++    const extended = { luminance: 0, red: 0 };
++    const max = { luminanceTransitions: 0, redTransitions: 0 };
++    await eachAtOnce(grid.windows.map((_, i) => i), settings.windowsAtOnce ?? IRIS_DEFAULTS.windowsAtOnce, async (i) => {
++      const results = await iris(file(i), false);
++      results.forEach((r, n) => {
++        const worst = (frames[n] ??= { luminance: 0, red: 0 });
++        worst.luminance = Math.max(worst.luminance, r.luminanceFrameResult);
++        worst.red = Math.max(worst.red, r.redFrameResult);
++        max.luminanceTransitions = Math.max(max.luminanceTransitions, r.luminanceTransitions);
++        max.redTransitions = Math.max(max.redTransitions, r.redTransitions);
++      });
++    }).catch((error) => {
++      cancel();
++      throw error;
++    });
++    for (const f of frames) {
++      if (f.luminance === 2) extended.luminance++;
++      if (f.red === 2) extended.red++;
++    }
++
++    let patterns: IRISAnalysisResult[] = [];
++    if (options.patternDetection) {
++      const padded = path.join(work, 'pattern.mp4');
++      await convert([
++        '-i', source, '-map', '0:v:0',
++        '-vf', `fps=${PATTERN_FPS},scale=1152:648:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=gray,setsar=1,format=yuv420p`,
++        '-frames:v', String(maxFrames + 1), '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '10', padded,
++      ]);
++      patterns = await iris(padded, true);
++    }
++
++    return {
++      frames,
++      patterns,
++      extended,
++      max,
++      events: [
++        ...flashEvents('luminance', frames.map((f) => f.luminance)),
++        ...flashEvents('red', frames.map((f) => f.red)),
++        ...spans(patterns.map((p) => p.patternFrameResult === 1), PATTERN_FPS, 0.5).map((s) => ({ kind: 'pattern' as const, level: 'warning' as const, ...s })),
++      ].sort((a, b) => a.start - b.start),
++      durationSeconds: round(frames.length / FLASH_FPS),
++    };
++  } finally {
++    cancel();
++    options.signal?.removeEventListener('abort', cancel);
++    await fs.rm(work, { recursive: true, force: true });
++    await fs.rm(videoPath, { force: true });
++  }
++}
++
++/**
++ * When flashing happens. IRIS marks a frame for what happened in the second
++ * before it (five seconds for sustained flashing), so each span starts that
++ * much earlier. A warning that touches a failure is the same flashing, and is
++ * left out.
++ */
++export function flashEvents(kind: 'luminance' | 'red', results: number[]): PhotosensitivityEvent[] {
++  const failures = merge([...spans(results.map((r) => r === 3), FLASH_FPS, 1), ...spans(results.map((r) => r === 2), FLASH_FPS, 5)]);
++  const warnings = merge(spans(results.map((r) => r === 1), FLASH_FPS, 1)).filter((w) => !failures.some((f) => w.start <= f.end && f.start <= w.end));
++  return [
++    ...failures.map((s) => ({ kind, level: 'failure' as const, ...s })),
++    ...warnings.map((s) => ({ kind, level: 'warning' as const, ...s })),
++  ];
++}
++
++const round = (seconds: number) => Math.round(seconds * 10) / 10;
++
++function spans(flags: boolean[], fps: number, lookBack: number): Array<{ start: number; end: number }> {
++  const found: Array<{ start: number; end: number }> = [];
++  let from = -1;
++  for (let i = 0; i <= flags.length; i++) {
++    if (flags[i] && from < 0) from = i;
++    if (!flags[i] && from >= 0) {
++      found.push({ start: round(Math.max(0, from / fps - lookBack)), end: round(i / fps) });
++      from = -1;
++    }
++  }
++  return merge(found);
++}
++
++function merge(list: Array<{ start: number; end: number }>) {
++  const merged: Array<{ start: number; end: number }> = [];
++  for (const span of [...list].sort((a, b) => a.start - b.start)) {
++    const last = merged[merged.length - 1];
++    if (last && span.start <= last.end) last.end = Math.max(last.end, span.end);
++    else merged.push({ ...span });
++  }
++  return merged;
++}
++
++async function eachAtOnce<T>(items: T[], atOnce: number, work: (item: T) => Promise<void>): Promise<void> {
++  const queue = [...items];
++  let failed = false;
++  const outcomes = await Promise.allSettled(
++    Array.from({ length: Math.min(atOnce, items.length) }, async () => {
++      while (queue.length && !failed) {
++        try {
++          await work(queue.shift()!);
++        } catch (error) {
++          failed = true;
++          throw error;
++        }
++      }
++    }),
++  );
++  const rejected = outcomes.find((o): o is PromiseRejectedResult => o.status === 'rejected');
++  if (rejected) throw rejected.reason;
++}
++
++/** Width and height from a binary PPM image's header: "P6\n640 360\n255\n" */
++async function ppmSize(file: string): Promise<[number, number]> {
++  const handle = await fs.open(file, 'r').catch(() => {
++    throw new IrisAnalysisError(UNREADABLE);
++  });
++  try {
++    const buffer = Buffer.alloc(64);
++    await handle.read(buffer, 0, 64, 0);
++    const [, width, height] = /^P6\s+(\d+)\s+(\d+)/.exec(buffer.toString('latin1')) ?? [];
++    if (!width || !height) throw new IrisAnalysisError(UNREADABLE);
++    return [Number(width), Number(height)];
++  } finally {
++    await handle.close();
++  }
++}
+diff --git a/docs/INTEGRATIONS.md b/docs/INTEGRATIONS.md
+index 9bd823b..b4afadb 100644
+--- a/docs/INTEGRATIONS.md
++++ b/docs/INTEGRATIONS.md
+@@ -36,6 +36,7 @@ Build IrisApp yourself (see the Dockerfile's `iris` stage for the steps, or IRIS
+ | --- | --- |
+ | `IRIS_EXECUTABLE_PATH` | IrisApp: an absolute path, or a name on `PATH`. Default `IrisApp`. |
+ | `IRIS_CONFIG_PATH` | IRIS's `config/appsettings.json`. Default: next to the executable. |
++| `FFMPEG_PATH` | FFmpeg 5 or later, with libx264: an absolute path, or a name on `PATH`. Default `ffmpeg`. |
+ | `IRIS_TIMEOUT_MS` | Per video. Default 10 minutes. |
+ 
+ The limits on how many analyses run at once (`IRIS_MAX_CONCURRENT` and the rest) are in [IRIS_PHOTOSENSITIVITY_SERVICE.md](IRIS_PHOTOSENSITIVITY_SERVICE.md#limits).
+@@ -47,10 +48,10 @@ The limits on how many analyses run at once (`IRIS_MAX_CONCURRENT` and the rest)
+ IrisApp has no output-path option. It reads `appsettings.json` from its working directory and writes `Results/<video file name>/framedata.csv` there, and it exits 0 even when it can't read the video. So for each analysis the backend:
+ 1. Creates a temporary working directory with IRIS's config.
+ 2. Moves the upload into it under a fixed name (`video.mp4`), so nothing from the client reaches the command line.
+-3. Runs `IrisApp -v video.mp4 -p <0|1> -j 0`.
++3. Runs `IrisApp -v video.mp4 -p <0|1> -j 0`. This happens once for each window of the video; [how a video is checked](IRIS_PHOTOSENSITIVITY_SERVICE.md#how-a-video-is-checked) explains why.
+ 4. Reads the CSV, streamed and capped, then deletes the directory and the video.
+ 
+-No CSV means a `422` with the reason from IRIS's log. No IRIS means a `503` (`IRIS_UNAVAILABLE`).
++A video that can't be read is a `422`; the reason is in the server's log. No IRIS means a `503` (`IRIS_UNAVAILABLE`).
+ 
+ Frame results follow IRIS: `0` pass, `1` pass with warning, `2` extended failure (2–3 flashes a second sustained over 5 seconds), `3` flash failure (more than 3 flashes in a second). Both `2` and `3` count as failures (`luminanceFailures`, `redFailures`). The extended ones are also counted separately (`luminanceExtendedFailures`, `redExtendedFailures`).
+ 
+diff --git a/docs/IRIS_PHOTOSENSITIVITY_SERVICE.md b/docs/IRIS_PHOTOSENSITIVITY_SERVICE.md
+index 143521c..6ed0bb5 100644
+--- a/docs/IRIS_PHOTOSENSITIVITY_SERVICE.md
++++ b/docs/IRIS_PHOTOSENSITIVITY_SERVICE.md
+@@ -14,11 +14,12 @@ Each analysis runs IrisApp for up to `IRIS_TIMEOUT_MS`, so the backend bounds th
+ 
+ | Variable | Default | |
+ | --- | --- | --- |
+-| `IRIS_MAX_CONCURRENT` | 2 | IrisApp processes running at once. |
++| `IRIS_MAX_CONCURRENT` | 2 | Videos analysed at once. |
++| `IRIS_WINDOWS_AT_ONCE` | 2 | IrisApp processes for each video at once. |
+ | `IRIS_MAX_QUEUED` | 4 | Analyses admitted beyond those running: waiting for a slot, or still uploading. |
+ | `IRIS_MAX_PER_CALLER` | 2 | Analyses one user or API key may have running or queued. |
+ | `IRIS_RETRY_AFTER_SECONDS` | 30 | The `Retry-After` sent with a refusal. |
+-| `IRIS_TIMEOUT_MS` | 600000 (10 minutes) | Per video. IrisApp is then killed with SIGKILL and its files deleted. |
++| `IRIS_TIMEOUT_MS` | 600000 (10 minutes) | Per video, all steps together. IrisApp is then killed with SIGKILL and its files deleted. |
+ | `IRIS_MAX_FRAMES` | 216000 (an hour at 60fps) | Longer videos are refused. IRIS writes one CSV row per frame; the CSV is streamed and reading stops at the limit. |
+ | `IRIS_MAX_OUTPUT_BYTES` | 67108864 (64MB) | A larger `framedata.csv` is refused without being read. |
+ 
+@@ -33,6 +34,29 @@ Analyses that can't finish answer `422` with a code: `IRIS_TIMEOUT`, `IRIS_VIDEO
+ 
+ The limits are per backend process. With several replicas, each has its own.
+ 
++## How a video is checked
++
++IRIS is used exactly as EA ships it. `backend/src/photosensitivity/video-analysis.ts` prepares the video with FFmpeg and combines the results, because IRIS on its own passes flashing that WCAG 2.3.1 doesn't:
++
++| IRIS on its own | What we do |
++| --- | --- |
++| Assumes evenly spaced frames; screen recordings often aren't | Put every video on an even 60 frames a second |
++| Needs a flash over 25% of the whole frame | Give it overlapping windows the size of WCAG's 10 degree field (341 x 256 CSS pixels), one at a time |
++| Averages a flash with the still area around it, so dim ones pass | The same windows leave little or no still area |
++| Misses stripes that fill the frame, and at some sizes | Add a plain border and use one size, 1280 x 720 |
++
++Stripes are often wrong in both directions, so they ask for a review and never fail a video.
++
++A pass is not proof that a video is safe, and IRIS doesn't certify compliance. A flash right at the size limit can fall between two windows. The frame's longer side is taken to be 1024 to 1920 CSS pixels on screen.
++
++### Updating IRIS
++
++1. Change `IRIS_COMMIT` in `backend/Dockerfile` to the new commit.
++2. Build the image: `docker build -f backend/Dockerfile -t cautious-lamp-backend .`
++3. Run `backend/docker/smoke-test.sh cautious-lamp-backend`. It analyses videos with known answers and fails if any is wrong.
++
++EA's December 2026 release (`6b901de`) needs no code changes. Its flash results are the same. It raises fewer false alarms about stripes but misses more real ones, so the older commit is still the one pinned.
++
+ ## What IRIS Detects
+ 
+ 1. **Luminance Flashes**: More than 3 flashes per second in any given second
+diff --git a/frontend/src/components/FlashPlayer.vue b/frontend/src/components/FlashPlayer.vue
+new file mode 100644
+index 0000000..7e987b0
+--- /dev/null
++++ b/frontend/src/components/FlashPlayer.vue
+@@ -0,0 +1,167 @@
++<template>
++  <div class="space-y-4">
++    <div class="flash-stage">
++      <video
++        v-if="playable"
++        ref="video"
++        class="block h-full w-full object-contain"
++        :src="source"
++        :aria-label="`${file.name}, at ${formatTime(position)}`"
++        muted
++        playsinline
++        preload="auto"
++        @loadeddata="onLoaded"
++        @timeupdate="onTime"
++        @seeked="onTime"
++        @play="playing = true"
++        @pause="playing = false"
++        @error="unplayable"
++      ></video>
++      <p v-else class="max-w-sm p-6 text-center text-sm text-ink-secondary">
++        Your browser can't play this file, but it can still be checked. To see it here, use an MP4.
++      </p>
++    </div>
++
++    <template v-if="playable && events">
++      <!-- A picture of the list beside it, for the mouse: the list has the same actions for everyone -->
++      <div v-if="events.length" class="flash-track" aria-hidden="true">
++        <span
++          v-for="(event, i) in events"
++          :key="i"
++          class="flash-mark"
++          :class="[event.level === 'failure' ? 'bg-danger' : 'bg-warning', { 'flash-mark-current': i === current }]"
++          :style="{ left: percent(event.start), width: percent(event.end - event.start) }"
++          @click="show(i)"
++        ></span>
++        <span class="flash-playhead" :style="{ left: percent(position) }"></span>
++      </div>
++
++      <div class="flex flex-wrap items-center gap-2">
++        <UiButton icon="chevron-left" size="sm" @click="step(-1)">Back a frame</UiButton>
++        <UiButton :icon="playing ? 'pause' : 'play'" size="sm" @click="toggle">{{ playing ? 'Pause' : 'Play slowly' }}</UiButton>
++        <UiButton trailing-icon="chevron-right" size="sm" @click="step(1)">Forward a frame</UiButton>
++        <span class="ml-auto text-sm tabular-nums text-ink-secondary">{{ formatTime(position) }} of {{ formatTime(duration) }}</span>
++      </div>
++      <p v-if="events.length" class="text-sm text-ink-secondary">
++        <strong class="font-semibold text-ink-strong">This video could trigger a seizure.</strong>
++        Playing it at quarter speed lowers the risk but doesn't remove it.
++      </p>
++    </template>
++  </div>
++</template>
++
++<script setup>
++import { onBeforeUnmount, ref, watch } from 'vue';
++import { UiButton } from './ui';
++import { formatTime } from '../utils/flashTimes.js';
++
++/**
++ * Plays the analyzed video from the person's own computer (it's never fetched
++ * from the server, which deletes it) and jumps to each problem. The video can
++ * trigger seizures, so nothing here starts it: it opens paused, showing a
++ * section only moves to it, and it plays at quarter speed without sound.
++ * While the analysis runs (`events` is null) it's a still with no controls.
++ */
++const props = defineProps({
++  file: { type: File, required: true },
++  /** `summary.events` from the analysis: { kind, level, start, end } in seconds; null until it's done */
++  events: { type: Array, default: null },
++  duration: { type: Number, default: 0 },
++});
++const emit = defineEmits(['unplayable']);
++
++/** Which problem is showing */
++const current = defineModel('current', { type: Number, default: 0 });
++
++const SLOW = 0.25;
++const FRAME = 1 / 30;
++
++const source = URL.createObjectURL(props.file);
++onBeforeUnmount(() => URL.revokeObjectURL(source));
++
++const video = ref(null);
++const playable = ref(true);
++const loaded = ref(false);
++const playing = ref(false);
++const position = ref(0);
++// Playback stops here, at the end of the section being shown
++let stopAt = null;
++// The next play starts from the beginning of the section
++let fromStart = false;
++
++const percent = (seconds) => `${Math.min(100, Math.max(0, (seconds / (props.duration || 1)) * 100))}%`;
++
++const seek = (seconds) => {
++  if (!video.value) return;
++  video.value.pause();
++  video.value.currentTime = Math.min(props.duration, Math.max(0, seconds));
++};
++
++const show = (i) => {
++  current.value = i;
++  const { start, end } = props.events[i];
++  stopAt = end;
++  fromStart = true;
++  // The middle, where the problem is on screen: a section starts a little before it
++  seek((start + end) / 2);
++};
++defineExpose({ show });
++
++const step = (frames) => {
++  fromStart = false;
++  seek((video.value?.currentTime ?? 0) + frames * FRAME);
++};
++
++const toggle = () => {
++  if (!video.value) return;
++  if (playing.value) {
++    video.value.pause();
++    return;
++  }
++  if (fromStart || (stopAt !== null && video.value.currentTime >= stopAt - FRAME)) video.value.currentTime = props.events[current.value].start;
++  fromStart = false;
++  video.value.playbackRate = SLOW;
++  video.value.play()?.catch(() => {});
++};
++
++const unplayable = () => {
++  playable.value = false;
++  emit('unplayable');
++};
++
++const onLoaded = () => {
++  // An audio track on its own, or a codec the browser can't draw
++  if (!video.value.videoWidth) unplayable();
++  else loaded.value = true;
++};
++
++// The results can come before or after the browser has the video ready
++watch([loaded, () => props.events], () => {
++  if (loaded.value && props.events?.length) show(0);
++});
++
++const onTime = () => {
++  if (!video.value) return;
++  position.value = video.value.currentTime;
++  if (playing.value && stopAt !== null && position.value >= stopAt) video.value.pause();
++};
++</script>
++
++<style scoped>
++.flash-stage {
++  @apply flex aspect-video items-center justify-center overflow-hidden rounded-card border border-line bg-surface-sunken;
++}
++.flash-track {
++  @apply relative h-6 overflow-hidden rounded-tile border border-line bg-surface-sunken;
++}
++.flash-mark {
++  @apply absolute inset-y-1 cursor-pointer rounded-sm opacity-60;
++  min-width: 4px;
++}
++.flash-mark-current {
++  @apply opacity-100;
++}
++.flash-playhead {
++  @apply absolute inset-y-0 w-0.5 bg-ink-strong;
++}
++</style>
+diff --git a/frontend/src/components/FlashResults.vue b/frontend/src/components/FlashResults.vue
+new file mode 100644
+index 0000000..34de0e8
+--- /dev/null
++++ b/frontend/src/components/FlashResults.vue
+@@ -0,0 +1,102 @@
++<template>
++  <div class="flash-results">
++    <div>
++      <p class="flex items-center gap-2 text-xl font-semibold tracking-tight" :class="tone.text">
++        <AppIcon :name="tone.icon" />
++        {{ tone.label }}
++      </p>
++      <p v-for="check in advice" :key="check.id" class="mt-2 text-sm leading-relaxed text-ink-secondary">{{ check.message }}</p>
++    </div>
++
++    <ol v-if="events.length" class="flash-list" aria-label="When it happens">
++      <li v-for="(event, i) in events" :key="i">
++        <component
++          :is="playable ? 'button' : 'div'"
++          :type="playable ? 'button' : undefined"
++          class="flash-row"
++          :class="{ 'flash-row-current': playable && i === current }"
++          :aria-current="playable && i === current ? 'true' : undefined"
++          @click="playable && $emit('show', i)"
++        >
++          <span class="font-medium tabular-nums text-ink-strong">{{ formatTime(event.start) }} to {{ formatTime(event.end) }}</span>
++          <span class="col-span-2 row-start-2 text-ink-secondary">{{ describeEvent(event).what }}</span>
++          <span class="text-right font-medium" :class="event.level === 'failure' ? 'text-danger' : 'text-warning'">{{ describeEvent(event).result }}</span>
++        </component>
++      </li>
++    </ol>
++
++    <dl class="flash-facts">
++      <div><dt>Most flashes in a second</dt><dd>{{ flashes(summary.maxLuminanceTransitions) }}</dd></div>
++      <div><dt>Most red flashes in a second</dt><dd>{{ flashes(summary.maxRedTransitions) }}</dd></div>
++      <div><dt>Limit for each</dt><dd>3</dd></div>
++      <div><dt>Bold stripes</dt><dd>{{ stripes }}</dd></div>
++    </dl>
++  </div>
++</template>
++
++<script setup>
++import { computed } from 'vue';
++import { describeEvent, formatTime } from '../utils/flashTimes.js';
++
++/** What a photosensitivity analysis found, beside its FlashPlayer: the result, when each problem happens, and the counts */
++const props = defineProps({
++  /** `summary` and `complianceChecks` from POST /photosensitivity/analyze */
++  summary: { type: Object, required: true },
++  checks: { type: Array, default: () => [] },
++  /** Whether the stripe check ran */
++  patterns: { type: Boolean, default: true },
++  /** Whether the browser can show the sections */
++  playable: { type: Boolean, default: true },
++  current: { type: Number, default: 0 },
++});
++defineEmits(['show']);
++
++const events = computed(() => props.summary.events ?? []);
++const TONES = {
++  failure: { label: 'Over the limit', icon: 'circle-x', text: 'text-danger' },
++  warning: { label: 'Needs a look', icon: 'triangle-alert', text: 'text-warning' },
++  pass: { label: 'Nothing found', icon: 'circle-check', text: 'text-success' },
++};
++// Over the limit is what matters: the list still shows anything close to it
++const advice = computed(() => {
++  const failures = props.checks.filter((c) => c.status === 'error');
++  return failures.length ? failures : props.checks;
++});
++const tone = computed(() => TONES[props.summary.status] ?? TONES.pass);
++// IRIS counts each change of brightness; two make a flash
++const flashes = (transitions) => Math.floor((transitions || 0) / 2);
++const stripes = computed(() => {
++  if (!props.patterns) return 'Not checked';
++  return props.summary.patternFailures ? 'May be present' : 'None found';
++});
++</script>
++
++<style scoped>
++.flash-results {
++  @apply flex flex-col gap-4;
++}
++.flash-list {
++  @apply max-h-72 overflow-y-auto rounded-tile border border-line;
++}
++.flash-row {
++  @apply grid w-full grid-cols-2 gap-0.5 border-b border-line-faint px-4 py-2 text-left text-sm;
++}
++button.flash-row {
++  @apply hover:bg-fill-hover;
++}
++.flash-list li:last-child .flash-row {
++  @apply border-b-0;
++}
++.flash-row-current {
++  @apply bg-fill-selected;
++}
++.flash-facts > div {
++  @apply flex justify-between gap-4 border-t border-line-faint py-1.5 text-sm;
++}
++.flash-facts dt {
++  @apply text-ink-secondary;
++}
++.flash-facts dd {
++  @apply font-medium tabular-nums text-ink-strong;
++}
++</style>
+diff --git a/frontend/src/utils/flashTimes.js b/frontend/src/utils/flashTimes.js
+new file mode 100644
+index 0000000..40df58c
+--- /dev/null
++++ b/frontend/src/utils/flashTimes.js
+@@ -0,0 +1,15 @@
++/** 65.24 -> "1:05.2": minutes, seconds and tenths, as the analysis reports them */
++export function formatTime(seconds) {
++  const tenths = Math.max(0, Math.round((Number(seconds) || 0) * 10));
++  const minutes = Math.floor(tenths / 600);
++  return `${minutes}:${((tenths % 600) / 10).toFixed(1).padStart(4, '0')}`;
++}
++
++const KINDS = { luminance: 'Light and dark flashing', red: 'Red flashing', pattern: 'Bold stripes' };
++
++/** What a problem is and what to do about it, in words */
++export function describeEvent(event) {
++  const what = KINDS[event.kind] ?? 'Flashing';
++  if (event.kind === 'pattern') return { what, result: 'Check by eye' };
++  return { what, result: event.level === 'failure' ? 'Over the limit' : 'Close to the limit' };
++}
+diff --git a/frontend/src/views/PhotosensitivityAnalysis.vue b/frontend/src/views/PhotosensitivityAnalysis.vue
+index 6099f18..a1e6d23 100644
+--- a/frontend/src/views/PhotosensitivityAnalysis.vue
++++ b/frontend/src/views/PhotosensitivityAnalysis.vue
+@@ -8,8 +8,12 @@
+       size="tool"
+     />
+ 
+-    <PageSection>
+-      <UiPanel title="Upload video for analysis">
++    <!-- Progress and the outcome, said briefly: an analysis can take minutes -->
++    <UiAnnounce :text="progressAnnouncement" />
++
++    <!-- One place on the page: the upload, then the video while it's checked, then the results beside it -->
++    <PageSection v-if="!analyzedFile">
++      <UiPanel id="photosensitivity-upload" title="Upload video for analysis">
+         <div class="space-y-6">
+           <UiInput v-model="applicationName" label="Application name (optional)" placeholder="Enter application name" />
+ 
+@@ -34,9 +38,6 @@
+           <UiCallout v-if="busy" tone="warning" role="status" title="The analyzer is busy">{{ busy }}</UiCallout>
+ 
+           <UiCallout v-if="error" tone="danger" role="alert">{{ error }}</UiCallout>
+-
+-          <!-- Progress and the outcome, said briefly: an analysis can take minutes -->
+-          <UiAnnounce :text="progressAnnouncement" />
+         </div>
+ 
+         <template #footer>
+@@ -44,70 +45,68 @@
+             variant="primary"
+             icon="play"
+             class="w-full"
+-            :loading="isAnalyzing"
+             :disabled="!selectedFile || irisUnavailable"
+             @click="analyzeVideo"
+           >
+-            {{ isAnalyzing ? 'Analyzing...' : 'Analyze video' }}
++            Analyze video
+           </UiButton>
+         </template>
+       </UiPanel>
+     </PageSection>
+ 
+-    <PageSection v-if="analysisResult && analysisResult.summary" id="photosensitivity-results" title="Analysis results" divided>
++    <PageSection v-else id="photosensitivity-results" class="scroll-mt-20" :title="analyzedFile.name">
++      <template v-if="analysisResult" #actions>
++        <UiButton icon="upload" @click="startOver">Check another video</UiButton>
++      </template>
++
+       <div class="space-y-6">
+-        <UiCallout v-if="analysisResult.saved === false" tone="warning" role="status" title="This result wasn't saved">
+-          The analysis finished, but it couldn't be stored, so it won't appear in saved analyses.
++        <UiCallout v-if="analysisResult?.saved === false" tone="warning" role="status" title="This result wasn't saved">
++          The analysis finished, but it couldn't be stored, so note down what you need from it.
+           {{ analysisResult.saveError ? `Reason: ${analysisResult.saveError}` : '' }}
+         </UiCallout>
+-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+-          <UiStat label="Status" :icon="statusIcon" :tone="statusTone">
+-            <span class="capitalize">{{ analysisResult.summary.status }}</span>
+-          </UiStat>
+-          <UiStat
+-            label="Failures"
+-            tone="danger"
+-            :value="analysisResult.summary.luminanceFailures + analysisResult.summary.redFailures + analysisResult.summary.patternFailures"
+-          />
+-          <UiStat label="Warnings" tone="warning" :value="analysisResult.summary.luminanceWarnings + analysisResult.summary.redWarnings" />
+-          <UiStat label="Total frames" tone="accent" :value="analysisResult.summary.totalFrames" />
+-        </div>
+ 
+-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+-          <UiStat
+-            label="Luminance failures"
+-            tone="danger"
+-            :value="analysisResult.summary.luminanceFailures"
+-            :hint="`Max transitions: ${analysisResult.summary.maxLuminanceTransitions}`"
++        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
++          <FlashPlayer
++            ref="player"
++            class="lg:col-span-2"
++            v-model:current="currentEvent"
++            :file="analyzedFile"
++            :events="analysisResult ? analysisResult.summary.events ?? [] : null"
++            :duration="analysisResult?.summary.durationSeconds"
++            @unplayable="playable = false"
+           />
+-          <UiStat
+-            label="Red saturation failures"
+-            tone="danger"
+-            :value="analysisResult.summary.redFailures"
+-            :hint="`Max transitions: ${analysisResult.summary.maxRedTransitions}`"
++
++          <FlashResults
++            v-if="analysisResult"
++            :summary="analysisResult.summary"
++            :checks="analysisResult.complianceChecks"
++            :patterns="checkedPatterns"
++            :playable="playable"
++            :current="currentEvent"
++            @show="player.show($event)"
+           />
+-          <UiStat label="Pattern failures" tone="danger" :value="analysisResult.summary.patternFailures" />
++          <div v-else class="space-y-4">
++            <p class="flex items-center gap-2 text-xl font-semibold tracking-tight text-ink-strong">
++              <AppIcon name="loader-circle" class="animate-spin text-accent-text motion-reduce:animate-none" />
++              {{ uploaded < 100 ? 'Uploading' : 'Checking for flashing' }}
++            </p>
++            <UiMeter v-if="uploaded < 100" :value="uploaded" label="Upload" :value-text="`${uploaded}% uploaded`" />
++            <p class="text-sm leading-relaxed text-ink-secondary">
++              {{ uploaded < 100 ? `${uploaded}% uploaded.` : 'This can take a few minutes for a long video. The results will appear here.' }}
++            </p>
++            <UiButton @click="cancelAnalysis">Cancel</UiButton>
++          </div>
+         </div>
+       </div>
+     </PageSection>
+-
+-    <PageSection
+-      v-if="analysisResult && analysisResult.summary && analysisResult.complianceChecks && analysisResult.complianceChecks.length > 0"
+-      title="Compliance checks"
+-      divided
+-    >
+-      <ul class="space-y-3">
+-        <li v-for="check in analysisResult.complianceChecks" :key="check.id">
+-          <UiCallout :tone="checkTone(check.status)" :title="check.rule">{{ check.message }}</UiCallout>
+-        </li>
+-      </ul>
+-    </PageSection>
+   </PageShell>
+ </template>
+ 
+ <script setup>
+-import { computed, onMounted, ref } from 'vue';
+-import { PageHero, PageSection, PageShell, UiAnnounce, UiButton, UiCallout, UiCheckbox, UiInput, UiPanel, UiStat } from '../components/ui';
++import { computed, onBeforeUnmount, nextTick, onMounted, ref } from 'vue';
++import { PageHero, PageSection, PageShell, UiAnnounce, UiButton, UiCallout, UiCheckbox, UiInput, UiMeter, UiPanel } from '../components/ui';
++import FlashPlayer from '../components/FlashPlayer.vue';
++import FlashResults from '../components/FlashResults.vue';
+ import UiFileDropzone from '../components/ui/UiFileDropZone.vue';
+ import apiClient from '../services/api.js';
+ import { focusSoon } from '../utils/focusAfterRemoval.js';
+@@ -118,8 +117,15 @@ const VIDEO_EXTENSIONS = ['.mp4', '.webm', '.mov', '.avi'];
+ const VIDEO_ACCEPT = [...VIDEO_TYPES, ...VIDEO_EXTENSIONS].join(',');
+ 
+ const selectedFile = ref(null);
+-const isAnalyzing = ref(false);
+ const analysisResult = ref(null);
++// The video being checked, or that the results are about. Null shows the upload.
++const analyzedFile = ref(null);
++const checkedPatterns = ref(true);
++const uploaded = ref(0);
++const player = ref(null);
++const playable = ref(true);
++const currentEvent = ref(0);
++let request = null;
+ const error = ref(null);
+ // Set when the server refused the analysis for now (503 PHOTOSENSITIVITY_BUSY
+ // or 429 PHOTOSENSITIVITY_QUOTA_EXCEEDED): retryable, so not shown as a failure
+@@ -151,9 +157,19 @@ const handleFileSelect = (file) => {
+   }
+ };
+ 
+-const statusTone = computed(() => ({ failure: 'danger', warning: 'warning' })[analysisResult.value?.summary?.status] ?? 'success');
+-const statusIcon = computed(() => ({ failure: 'circle-x', warning: 'triangle-alert' })[analysisResult.value?.summary?.status] ?? 'circle-check');
+-const checkTone = (status) => (status === 'pass' ? 'success' : status === 'warning' ? 'warning' : 'danger');
++const showUpload = () => {
++  analyzedFile.value = null;
++  analysisResult.value = null;
++};
++const startOver = () => {
++  selectedFile.value = null;
++  progressAnnouncement.value = '';
++  showUpload();
++  focusSoon('#photosensitivity-upload h2');
++};
++// The server stops the analysis and deletes the video when the request ends
++const cancelAnalysis = () => request?.abort();
++onBeforeUnmount(cancelAnalysis);
+ 
+ const analyzeVideo = async () => {
+   if (!selectedFile.value) {
+@@ -161,15 +177,24 @@ const analyzeVideo = async () => {
+     return;
+   }
+ 
+-  isAnalyzing.value = true;
++  const file = selectedFile.value;
++  checkedPatterns.value = enablePatternDetection.value;
++  uploaded.value = 0;
++  playable.value = true;
++  currentEvent.value = 0;
++  request = new AbortController();
+   error.value = null;
+   busy.value = null;
+   analysisResult.value = null;
++  analyzedFile.value = file;
+   progressAnnouncement.value = 'Uploading video…';
++  focusSoon('#photosensitivity-results h2');
++  // Past the page's hero, so the video and what's beside it are on screen together
++  nextTick(() => document.querySelector('#photosensitivity-results')?.scrollIntoView?.({ block: 'start' }));
+ 
+   try {
+     const formData = new FormData();
+-    formData.append('video', selectedFile.value);
++    formData.append('video', file);
+     formData.append('enablePatternDetection', enablePatternDetection.value ? 'true' : 'false');
+     if (applicationName.value) {
+       formData.append('applicationName', applicationName.value);
+@@ -185,8 +210,11 @@ const analyzeVideo = async () => {
+       // The server gives IRIS up to 10 minutes (IRIS_TIMEOUT_MS), and an
+       // admitted video may first wait in its queue (IRIS_MAX_QUEUED)
+       timeout: 31 * 60 * 1000,
++      signal: request.signal,
+       onUploadProgress: (event) => {
+-        if (event.total && event.loaded >= event.total) progressAnnouncement.value = 'Analyzing video…';
++        if (!event.total) return;
++        uploaded.value = Math.min(100, Math.floor((event.loaded / event.total) * 100));
++        if (uploaded.value === 100) progressAnnouncement.value = 'Checking for flashing…';
+       },
+     });
+ 
+@@ -195,11 +223,18 @@ const analyzeVideo = async () => {
+     }
+     analysisResult.value = response.data;
+     const { summary } = response.data;
+-    const failures = (summary.luminanceFailures || 0) + (summary.redFailures || 0) + (summary.patternFailures || 0);
++    const places = summary.events?.length || 0;
++    const outcome = { failure: 'over the limit', warning: 'needs a look' }[summary.status] ?? 'nothing found';
+     const notSaved = response.data.saved === false ? ' The result was not saved.' : '';
+-    progressAnnouncement.value = `Analysis complete: ${summary.status}, ${failures} ${failures === 1 ? 'failure' : 'failures'}.${notSaved}`;
+-    focusSoon('#photosensitivity-results h2');
++    progressAnnouncement.value = `Analysis complete: ${outcome}. ${places} ${places === 1 ? 'place' : 'places'} to check.${notSaved}`;
+   } catch (err) {
++    // Back to the upload, with the file still chosen and what went wrong
++    showUpload();
++    focusSoon('#photosensitivity-upload h2');
++    if (err.code === 'ERR_CANCELED') {
++      progressAnnouncement.value = 'Analysis cancelled';
++      return;
++    }
+     const data = err.response?.data;
+     const message = data?.message;
+     if (data?.code === 'PHOTOSENSITIVITY_BUSY' || data?.code === 'PHOTOSENSITIVITY_QUOTA_EXCEEDED') {
+@@ -226,7 +261,7 @@ const analyzeVideo = async () => {
+     progressAnnouncement.value = '';
+     console.error('IRIS analysis error:', err);
+   } finally {
+-    isAnalyzing.value = false;
++    request = null;
+   }
+ };
+ 
+diff --git a/frontend/tests/flashPlayer.test.js b/frontend/tests/flashPlayer.test.js
+new file mode 100644
+index 0000000..1c40eac
+--- /dev/null
++++ b/frontend/tests/flashPlayer.test.js
+@@ -0,0 +1,177 @@
++// The photosensitivity result says when flashing happens, and the player for
++// it must never start a video that can trigger seizures by itself.
++import { nextTick } from 'vue';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import apiClient from '../src/services/api.js';
++import { describeEvent, formatTime } from '../src/utils/flashTimes.js';
++import PhotosensitivityAnalysis from '../src/views/PhotosensitivityAnalysis.vue';
++import { mountView } from './helpers/mountView.js';
++
++const EVENTS = [
++  { kind: 'luminance', level: 'failure', start: 5, end: 7 },
++  { kind: 'pattern', level: 'warning', start: 62.5, end: 64 },
++];
++const summary = (events) => ({
++  status: events.length ? 'failure' : 'pass', events, durationSeconds: 80, totalFrames: 4800, maxLuminanceTransitions: 10, maxRedTransitions: 0,
++  luminanceFailures: events.length ? 60 : 0, redFailures: 0, patternFailures: events.length ? 45 : 0, luminanceWarnings: 0, redWarnings: 0,
++});
++
++const originalAdapter = apiClient.defaults.adapter;
++let page;
++let play;
++let pause;
++let events;
++
++beforeEach(() => {
++  events = EVENTS;
++  URL.createObjectURL = vi.fn(() => 'blob:clip');
++  URL.revokeObjectURL = vi.fn();
++  play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
++  pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
++  apiClient.defaults.adapter = async (config) => ({
++    status: 200, statusText: 'OK', headers: {}, config,
++    data: config.url.endsWith('/verify') ? { installed: true } : { saved: true, analysisId: 'ps_1', summary: summary(events), complianceChecks: [] },
++  });
++});
++
++afterEach(() => {
++  apiClient.defaults.adapter = originalAdapter;
++  page?.unmount();
++  page = undefined;
++  vi.restoreAllMocks();
++});
++
++const open = async () => {
++  page = await mountView(PhotosensitivityAnalysis);
++  page.state.selectedFile = new File(['v'], 'clip.mp4', { type: 'video/mp4' });
++  await nextTick();
++  return page.vm.$el.parentNode;
++};
++const analyze = async () => {
++  const root = await open();
++  await page.state.analyzeVideo();
++  await nextTick();
++  return root;
++};
++const load = async (video) => {
++  Object.defineProperty(video, 'videoWidth', { value: 640 });
++  video.dispatchEvent(new Event('loadeddata'));
++  await nextTick();
++};
++const button = (root, text) => [...root.querySelectorAll('button')].find((b) => b.textContent.includes(text));
++const upload = (root) => root.querySelector('#photosensitivity-upload');
++
++describe('Photosensitivity analysis page', () => {
++  it('replaces the upload with the video and a progress state, then the results', async () => {
++    let finish;
++    const answer = apiClient.defaults.adapter;
++    apiClient.defaults.adapter = async (config) => {
++      if (!config.url.endsWith('/verify')) await new Promise((resolve) => (finish = resolve));
++      return answer(config);
++    };
++    const root = await open();
++    expect(upload(root)).not.toBeNull();
++    const done = page.state.analyzeVideo();
++    await vi.waitFor(() => expect(finish).toBeDefined());
++    expect(upload(root)).toBeNull();
++    expect(root.querySelector('video')).not.toBeNull();
++    expect(root.textContent).toContain('Uploading');
++    expect(button(root, 'Play slowly')).toBeUndefined();
++
++    finish();
++    await done;
++    await nextTick();
++    expect(upload(root)).toBeNull();
++    expect(root.textContent).toContain('Over the limit');
++    expect(button(root, 'Cancel')).toBeUndefined();
++
++    button(root, 'Check another video').click();
++    await nextTick();
++    expect(upload(root)).not.toBeNull();
++    expect(root.querySelector('video')).toBeNull();
++  });
++
++  it('goes back to the upload, with the file still chosen, when cancelled', async () => {
++    let started = false;
++    const answer = apiClient.defaults.adapter;
++    apiClient.defaults.adapter = (config) => {
++      if (config.url.endsWith('/verify')) return answer(config);
++      started = true;
++      return new Promise((_, reject) => config.signal.addEventListener('abort', () => reject(Object.assign(new Error('canceled'), { code: 'ERR_CANCELED' }))));
++    };
++    const root = await open();
++    const done = page.state.analyzeVideo();
++    await vi.waitFor(() => expect(started).toBe(true));
++    button(root, 'Cancel').click();
++    await done;
++    await nextTick();
++    expect(upload(root).textContent).toContain('clip.mp4');
++    expect(root.querySelector('[role=alert]')).toBeNull();
++  });
++
++  it('lists when each problem happens', async () => {
++    const root = await analyze();
++    const rows = [...root.querySelectorAll('ol li')].map((r) => r.textContent);
++    expect(rows).toHaveLength(2);
++    expect(rows[0]).toContain('0:05.0 to 0:07.0');
++    expect(rows[0]).toContain('Over the limit');
++    expect(rows[1]).toContain('1:02.5 to 1:04.0');
++    expect(rows[1]).toContain('Check by eye');
++  });
++
++  it('opens paused in the middle of the first problem, and only moves when a section is chosen', async () => {
++    const root = await analyze();
++    const video = root.querySelector('video');
++    expect(video.hasAttribute('autoplay')).toBe(false);
++    await load(video);
++    expect(video.currentTime).toBe(6);
++    button(root, '1:02.5 to 1:04.0').click();
++    expect(video.currentTime).toBe(63.25);
++    expect(pause).toHaveBeenCalled();
++    expect(play).not.toHaveBeenCalled();
++  });
++
++  it('plays at quarter speed and stops at the end of the section', async () => {
++    const root = await analyze();
++    const video = root.querySelector('video');
++    await load(video);
++    button(root, 'Play slowly').click();
++    expect(play).toHaveBeenCalledOnce();
++    expect(video.playbackRate).toBe(0.25);
++    expect(video.currentTime).toBe(5);
++    video.dispatchEvent(new Event('play'));
++    pause.mockClear();
++    video.currentTime = 7;
++    video.dispatchEvent(new Event('timeupdate'));
++    expect(pause).toHaveBeenCalledOnce();
++  });
++
++  it("keeps the times when the browser can't play the file", async () => {
++    const root = await analyze();
++    root.querySelector('video').dispatchEvent(new Event('error'));
++    await nextTick();
++    expect(root.querySelector('video')).toBeNull();
++    expect(root.textContent).toContain("Your browser can't play this file");
++    expect(root.querySelectorAll('ol li')).toHaveLength(2);
++    expect(root.querySelector('ol button')).toBeNull();
++  });
++
++  it('says so when nothing was found, and lets go of the file when the page closes', async () => {
++    events = [];
++    const root = await analyze();
++    expect(root.textContent).toContain('Nothing found');
++    expect(root.querySelector('ol')).toBeNull();
++    page.unmount();
++    page = undefined;
++    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:clip');
++  });
++});
++
++describe('flash times', () => {
++  it('formats seconds, carrying rounding into minutes', () => {
++    expect([0, 5.25, 59.96, 65.2, 3600].map(formatTime)).toEqual(['0:00.0', '0:05.3', '1:00.0', '1:05.2', '60:00.0']);
++  });
++  it('says what each problem is', () => {
++    expect(describeEvent({ kind: 'red', level: 'warning' })).toEqual({ what: 'Red flashing', result: 'Close to the limit' });
++  });
++});
