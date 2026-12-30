@@ -1,6 +1,6 @@
 <template>
   <main class="doc-not-found">
-    <DocHero :content="{ eyebrow: 'Page not found', title: 'We can’t find that page', spot: 'site/not-found' }">
+    <DocHero :content="{ eyebrow: '404 Page not found', title: 'We can’t find that page', spot: 'site/off-the-map' }">
       <template #lead>
         <template v-if="address">There’s nothing at <MissingAddress :address="address" />{{ ' ' }}</template>
         <template v-else>There’s nothing at this address.{{ ' ' }}</template>

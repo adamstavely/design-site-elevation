@@ -6,6 +6,10 @@ code, with [the chosen design board](artboards/not-found.png).
 It says which address doesn't exist, suggests up to three pages with a similar
 address, offers six places to start, and lets people report the broken link.
 
+**Updated December 30, 2026:** the picture is now a map with a trail to a question
+mark, and the line above the title says "404 Page not found". If you added this page
+before then, do step 1 again and skip step 2.
+
 ## The rule: this is the only 404 page
 
 **Use this page for every address that doesn't exist, anywhere on the site.** That
@@ -82,6 +86,7 @@ with no close match, such as `/zzzzzz`.
 | --- | --- |
 | `src/views/NotFound.vue` | The app's page |
 | `docs/.vitepress/theme/DocNotFound.vue` | The guidelines site's page |
+| `src/assets/illustrations/spot/site/off-the-map.svg` | The map. The old picture, `not-found.svg`, stays: other pages use it |
 | `src/components/not-found/` | What both show under the hero |
 | `src/components/ui/UiPageList.vue` | The list of suggestions. Any page can use it |
 | `src/utils/closestPages.js` | Finds the pages most like an address |

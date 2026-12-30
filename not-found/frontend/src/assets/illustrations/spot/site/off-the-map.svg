@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-site-off-the-map">
+  <title>Off the map</title>
+  <defs>
+    <filter id="tcs-site-off-the-map-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-site-off-the-map:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-site-off-the-map{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-site-off-the-map{color-scheme:light}
+    .tcs-site-off-the-map .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#c9ced6,#5c5f67)}
+    .tcs-site-off-the-map .line{stroke:light-dark(#d5dae2,#5c5f67)}
+    .tcs-site-off-the-map .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-site-off-the-map .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-site-off-the-map .ink-fill{fill:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-site-off-the-map .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    .tcs-site-off-the-map path,.tcs-site-off-the-map circle,.tcs-site-off-the-map rect{stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="172" rx="54" ry="9" filter="url(#tcs-site-off-the-map-glow)"/>
+  <path class="tile" stroke-width="3" d="M20 66 L73 48 V152 L20 170 Z M127 66 L180 48 V152 L127 170 Z"/>
+  <path class="mark" stroke-width="3" d="M73 48 L127 66 V170 L73 152 Z"/>
+  <path class="line" fill="none" stroke-width="5" d="M34 86 L58 78 M34 102 L50 97 M144 148 L166 141"/>
+  <circle class="ink" cx="42" cy="142" r="6.5" fill="none" stroke-width="4.5"/>
+  <path class="ink" fill="none" stroke-width="4.5" stroke-dasharray="1 11" d="M57 137 C74 122 84 122 94 134 S122 142 136 118"/>
+  <path class="mark" stroke-width="3.5" d="M142 112 C128 93 113 78 113 57 A29 29 0 1 1 171 57 C171 78 156 93 142 112 Z"/>
+  <path class="ink" fill="none" stroke-width="5.5" d="M132 50 C132 36 153 37 153 50 C153 58 142 58 142 67"/>
+  <circle class="ink-fill" cx="142" cy="78.5" r="3.6"/>
+</svg>

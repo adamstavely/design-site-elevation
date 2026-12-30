@@ -1,7 +1,7 @@
 // The "page not found" pages: guessing which page an address meant, and what the app's page and the report link do with it
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { buildSearchIndex } from '../src/router/searchIndex.js';
 import { closestPages } from '../src/utils/closestPages.js';
@@ -69,6 +69,14 @@ describe("the app's page", () => {
     const links = [...el.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
     expect(links.filter((href) => href === '/tools/color-contrast')).toHaveLength(2);
     expect(links).toContain('/feedback?broken-link=/tools/colour-contrast');
+  });
+
+  it('says 404, with the map', async () => {
+    await open('/tools/colour-contrast');
+    const hero = document.querySelector('.hero-panel');
+    expect(hero.querySelector('.hero-panel-eyebrow').textContent).toBe('404 Page not found');
+    // Pictures load on their own, a moment after the page
+    await vi.waitFor(() => expect(hero.querySelector('.tcs-site-off-the-map')).toBeTruthy());
   });
 
   it('has no suggestions to show when nothing is close', async () => {

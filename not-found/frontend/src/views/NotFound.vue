@@ -1,6 +1,6 @@
 <template>
   <PageShell :breadcrumbs="false">
-    <PageHeroPanel eyebrow="Page not found" title="We can’t find that page" spot="site/not-found">
+    <PageHeroPanel eyebrow="404 Page not found" title="We can’t find that page" spot="site/off-the-map">
       <template #lead>
         There’s nothing at <MissingAddress :address="route.path" />{{ ' ' }}
         <template v-if="matches.length">but it looks a lot like {{ matches.length === 1 ? 'this one' : 'one of these' }}.</template>
