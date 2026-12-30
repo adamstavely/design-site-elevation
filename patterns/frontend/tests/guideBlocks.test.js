@@ -13,7 +13,7 @@ const GUIDES = ['color-contrast', 'content-organization-navigation', 'css-grid-l
   'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time'];
 const AI = ['designing-for-generative-ai', 'designing-for-agentic-experiences', 'designing-for-mcp-ui', 'human-machine-teaming', 'agent-roles-mental-models', 'identity-persona',
   'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states'];
-const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration'];
+const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'empty-loading-states', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration'];
 const PAGES = [...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
 const onWarning = vi.fn();
 let md;
@@ -63,6 +63,16 @@ describe('contrast blocks', () => {
     const { html } = render('::: faq plain Questions\n### One?\nYes.\n\n### Two?\nNo.\n:::');
     expect(html.match(/<details[^>]* open/g)).toHaveLength(1);
     expect(html).not.toMatch(/data-expand|data-vote/);
+  });
+});
+
+describe('steps', () => {
+  it('number themselves when they have no icons, and can mark one', () => {
+    const pins = render('::: flow When\n1. Right away | Nothing\n2. *After ten* | How far\n:::').html;
+    expect(pins).toContain('md-flow--pins');
+    expect(pins.match(/md-pin/g)).toHaveLength(2);
+    expect(pins).toContain('<li class="md-flow__star">');
+    expect(render('::: flow When\n1. {user} Asks | First\n:::').html).not.toContain('md-flow--pins');
   });
 });
 

@@ -78,7 +78,7 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with 
 | `::: rows Name` with bullets | `- {icon} Title \| text \| when to use it` |
 | `::: facts` | `- Name \| What it means` |
 | `::: beliefs` | `- What people think \| What’s true \| How to close the gap` |
-| `::: flow Name` | `1. {icon} Title \| text` as steps from left to right. With bullets, parts that talk to each other |
+| `::: flow Name` | `1. {icon} Title \| text` as steps from left to right. With bullets, parts that talk to each other. With no icons, `1. Title \| text` as numbered steps on the grid, and `*Title*` marks one |
 | `::: depths` | `### Title \| When \| Who` sections from a little to a lot: a picture, then a line of text |
 | `::: message` | `- danger \| Words \| What this part is \| why`: one message in colored parts. Also `success`, `info` |
 | ```` ```lanes Name ```` | `\| Step \| Step`, then `Person {user} \| what they do \| …` for each row. `*Research* {search}` is the row to look at: with one, the other rows are quieter and the columns have no numbers |

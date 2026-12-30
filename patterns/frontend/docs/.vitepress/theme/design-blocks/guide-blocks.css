@@ -48,6 +48,7 @@
     padding: 20px;
     background: var(--tc-surface-sunken);
   }
+  .md-rule .md-demo:first-child > .md-demo__inner { max-width: 100%; }
 
   /* On its own in a page: on the blueprint grid */
   > div > .md-demo:not(.md-demo--plain), .md-annotated__stage {
@@ -729,6 +730,20 @@
     li:nth-child(2) { border-color: var(--tc-accent); }
     .md-flow__arrow { position: absolute; top: calc(50% - 10px); right: calc(100% + 15px); font-size: 20px; color: var(--tc-accent-text); }
     @media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; .md-flow__arrow { top: auto; right: auto; bottom: calc(100% + 15px); transform: rotate(90deg); } }
+  }
+
+  /* Steps with no icons: numbered pins on the blueprint grid */
+  .md-flow--pins {
+    padding: 18px;
+    border: 1px solid var(--app-accent-border);
+    border-radius: var(--app-radius-xl);
+    background-color: var(--tc-accent-subtle);
+    background-image: var(--md-grid);
+    background-size: 24px 24px;
+    li { padding: 12px 14px; }
+    .md-flow__star { border-color: var(--tc-accent); }
+    .md-flow__top { margin-bottom: 8px; }
+    .md-pin { margin: 0; }
   }
 
   .md-depths {

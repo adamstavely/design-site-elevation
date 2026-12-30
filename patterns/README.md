@@ -1,8 +1,8 @@
 # Patterns section
 
-New layouts for twelve pattern pages, as finished code, with the chosen design
-board for each one. One page, Data visualization, is removed. Empty and loading
-states and the code patterns will be added here later.
+New layouts for all 13 pattern guides, as finished code, with the chosen design
+board for each one. One page, Data visualization, is removed. The code patterns
+and the status page will be added here later.
 
 ## Do these first
 
@@ -23,7 +23,7 @@ It would put back older shared files.
 
 ## The pages
 
-All twelve are Markdown, on the documentation site (VitePress):
+All 13 are Markdown, on the documentation site (VitePress):
 
 | Page | Address | Board | File in `frontend/docs/patterns/` |
 | --- | --- | --- | --- |
@@ -33,6 +33,7 @@ All twelve are Markdown, on the documentation site (VitePress):
 | Form patterns | `/guidelines/patterns/forms` | [Board](artboards/forms.png) | `forms.md` (new) |
 | Feedback patterns | `/guidelines/patterns/feedback` | [Board](artboards/feedback.png) | `feedback.md` (new) |
 | Notification patterns | `/guidelines/patterns/notifications` | [Board](artboards/notifications.png) | `notifications.md` (new) |
+| Empty and loading states | `/guidelines/patterns/empty-loading-states` | [Board](artboards/empty-loading-states.png) | `empty-loading-states.md` |
 | Error handling | `/guidelines/patterns/error-handling` | [Board](artboards/error-handling.png) | `error-handling.md` |
 | Introducing new features | `/guidelines/patterns/new-features-experiences` | [Board](artboards/new-features-experiences.png) | `new-features-experiences.md` |
 | Agent-oriented onboarding | `/guidelines/patterns/agent-oriented-onboarding` | [Board](artboards/agent-oriented-onboarding.png) | `agent-oriented-onboarding.md` |
@@ -126,6 +127,7 @@ Listed with the other blocks in [`frontend/docs/README.md`](frontend/docs/README
 - `story` steps can show a time, like `10s`, in place of a number
 - `cards` can take `checks`, `fit` and `wide`
 - `swaps words` can have a Why column
+- `flow` steps with no icons are numbered pins on the grid, and `*Title*` marks one
 - `story when` is for times that are words, like "They leave"
 - `cards heads` can have a picture under the title
 - `<MessageExample />` draws a toast, a dialog or an alert, and describes itself

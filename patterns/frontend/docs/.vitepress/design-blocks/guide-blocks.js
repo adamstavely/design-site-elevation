@@ -255,15 +255,20 @@ export function guideContainers(options) {
         .map(([think, really, fix]) => `<li><p><span>People think</span><strong>“${h.inline(think)}”</strong></p>${icon('arrow-right')}<p><span>Really</span><strong>${h.inline(really)}</strong></p><p class="md-beliefs__fix">${icon('wrench')}<span><strong>Close the gap:</strong> ${h.inline(fix)}</span></p></li>`)
         .join('')}</ul>`,
 
-    /** Steps from left to right: "1. {inbox} It’s sorted | By problem". A bulleted list is parts that talk to each other: "- {user} A person | Asks and decides" */
+    /** Steps from left to right: "1. {inbox} It’s sorted | By problem". A bulleted list is parts that talk to each other: "- {user} A person | Asks and decides". Steps with no icons are numbered pins on the grid, and "1. *After ten* | Say how far" marks one */
     flow(args, body, h) {
       const parts = /^\s*-/.test(body);
-      const items = listItems(body).map(iconFirst).map(([mark, rest], i) => {
-        const [title, text = ''] = cells(rest);
-        return `<li><p class="md-flow__top"><span class="md-tile">${icon(mark)}</span>${parts ? '' : `<span class="md-flow__num" aria-hidden="true">${i + 1}</span>`}</p><strong>${h.inline(title)}</strong><span>${h.inline(text)}</span>${parts && i ? icon('arrow-left-right', 'md-flow__arrow') : ''}</li>`;
+      const list = listItems(body).map(iconFirst);
+      const pins = !parts && list.every(([mark]) => !mark);
+      const items = list.map(([mark, rest], i) => {
+        const [name, text = ''] = cells(rest);
+        const star = name.match(/^\*([^*]+)\*$/);
+        const title = star ? star[1] : name;
+        const top = pins ? pin(i + 1) : `<span class="md-tile">${icon(mark)}</span>${parts ? '' : `<span class="md-flow__num" aria-hidden="true">${i + 1}</span>`}`;
+        return `<li${star ? ' class="md-flow__star"' : ''}><p class="md-flow__top">${top}</p><strong>${h.inline(title)}</strong><span>${h.inline(text)}</span>${parts && i ? icon('arrow-left-right', 'md-flow__arrow') : ''}</li>`;
       });
       const tag = parts ? 'ul' : 'ol';
-      return `<${tag} class="md-block md-flow${parts ? ' md-flow--parts' : ''}"${args ? ` aria-label="${esc(args)}"` : ''}>${items.join('')}</${tag}>`;
+      return `<${tag} class="md-block md-flow${parts ? ' md-flow--parts' : pins ? ' md-flow--pins' : ''}"${args ? ` aria-label="${esc(args)}"` : ''}>${items.join('')}</${tag}>`;
     },
 
     /** From a little to a lot: "### A glance | Always there | Everyone" (when, who), a picture, then a line of text */
