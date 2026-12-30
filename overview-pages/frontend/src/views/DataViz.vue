@@ -3,7 +3,7 @@
     v-model:doc-link="docLink"
     eyebrow="Design and build"
     title="Data visualization"
-    lead="Tools for making charts, maps, timelines and tables, and guidance for planning dashboards."
+    lead="Tools for making charts, maps, timelines and tables, and guidance for choosing charts and planning dashboards."
     spot="foundations/data-viz"
     :find="{ title: 'Find a tool from the dashboard', description: 'Start from the part you’re making.' }"
     :parts="parts"
@@ -38,7 +38,7 @@ watch(
 // Each part of the picture, then the pages about it
 const parts = [
   ['The whole dashboard', 'Types of dashboards', 'Dashboard patterns', 'Dashboard design process', 'Dashboard design tradeoffs'],
-  ['Charts', 'Chart builder'],
+  ['Charts', 'Choosing and designing charts', 'Chart builder'],
   ['Maps', 'Map maker'],
   ['Dates and events', 'Timeline generator'],
   ['Rows and columns', 'Table generator'],
@@ -51,6 +51,7 @@ const pages = [
   { title: 'Timeline generator', to: '/tools/timeline-generator' },
   { title: 'Table generator', to: '/tools/table-generator' },
   { title: 'Color scale generator', to: '/tools/color-scale' },
+  { title: 'Choosing and designing charts', to: '/data-viz/charts' },
   { title: 'Types of dashboards', to: '/data-viz/types-of-dashboards' },
   { title: 'Dashboard patterns', to: '/data-viz/dashboard-patterns' },
   { title: 'Dashboard design process', to: '/data-viz/dashboard-design' },

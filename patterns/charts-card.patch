@@ -1,0 +1,18 @@
+diff --git a/frontend/src/views/DataViz.vue b/frontend/src/views/DataViz.vue
+index 50ffc3f..9fe3a95 100644
+--- a/frontend/src/views/DataViz.vue
++++ b/frontend/src/views/DataViz.vue
+@@ -15,3 +15,3 @@
+ 
+-    <PageSection title="Dashboard guidance" description="How to plan, lay out and design dashboards." divided>
++    <PageSection title="Chart and dashboard guidance" description="How to choose a chart, and how to plan, lay out and design dashboards." divided>
+       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+@@ -52,2 +52,8 @@ const tools = [
+ const guidanceLinks = [
++  {
++    text: 'Choosing and designing charts',
++    link: '/data-viz/charts',
++    art: 'patterns/data-visualization',
++    description: 'Pick a chart that answers the question, make it clear and honest, and make it work for everyone.',
++  },
+   {

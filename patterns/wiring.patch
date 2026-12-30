@@ -30,6 +30,38 @@ index f0a4c98..8f4033b 100644
 +          { text: 'AI timeouts and disengagement', link: '/patterns/ai-disengagement-timeout-error' },
 +          { text: 'Multi-agent orchestration', link: '/patterns/multi-agent-orchestration' }
          ]
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index ab2029a..8bc19f9 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -103,2 +103,3 @@ const crumbs = computed(() => {
+     '/tools': 'Tools',
++    '/data-viz/charts': 'Choosing and Designing Charts',
+     '/data-viz/dashboard-design': 'Dashboard Design Process',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index 9b6a64b..92e217e 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1300,2 +1300,3 @@ const dataVizUtilities = [
+ const dataVizGuidance = [
++  { text: 'Choosing and Designing Charts', link: '/data-viz/charts', icon: 'chart-column' },
+   { text: 'Types of Dashboards', link: '/data-viz/types-of-dashboards', icon: 'layout-dashboard' },
+diff --git a/frontend/src/components/MarkdownViewer.vue b/frontend/src/components/MarkdownViewer.vue
+index 608c497..8f15d49 100644
+--- a/frontend/src/components/MarkdownViewer.vue
++++ b/frontend/src/components/MarkdownViewer.vue
+@@ -175,2 +175,7 @@ const foundationHeroCards = {
+   },
++  '/data-viz/charts': {
++    title: 'Choosing and Designing Charts',
++    description: 'Pick a chart that answers the question, make it clear and honest, and make it work for everyone.',
++    spot: 'patterns/data-visualization',
++  },
+   '/data-viz/types-of-dashboards': {
+@@ -545,2 +550,3 @@ const getFilePath = (docPath) => {
+     '/tui-guidance': '/docs/guidelines/tui-guidance.md',
++    '/data-viz/charts': '/docs/data-viz/charts.md',
+     '/data-viz/types-of-dashboards': '/docs/data-viz/types-of-dashboards.md',
 diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
 index 180b0d4..bb0461a 100644
 --- a/frontend/src/components/ui/icons.js
@@ -117,13 +149,21 @@ index 06956fa..f96e053 100644
 +      { title: 'Data visualization', to: '/data-viz', body: 'When a chart says more than a table.' },
      ],
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index 1af30f8..85a6fc7 100644
+index 1af30f8..4dc3e5d 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
 @@ -829,2 +829,6 @@ const router = createRouter({
      },
 +    {
-+      path: '/guidelines/patterns/data-visualization', // Removed: the Data viz section covers it
-+      redirect: '/data-viz',
++      path: '/guidelines/patterns/data-visualization', // Removed: its advice is in the Data viz section
++      redirect: '/data-viz/charts',
 +    },
      {
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 36ee79f..4064dd6 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -95,2 +95,3 @@ export const PAGES = {
+   '/feedback': { title: 'Roadmap & feedback', description: 'View roadmap, submit feedback, and see what\'s new', category: 'Tools', icon: 'badge-alert', tags: ['roadmap', 'feedback', 'requests', 'whats-new'] },
++  '/data-viz/charts': { title: 'Choosing and designing charts', description: 'Which chart to use, and how to make it clear, honest and accessible', category: 'Tools', icon: 'chart-column', tags: ['chart', 'graph', 'data-visualization', 'bar', 'line', 'pie', 'accessibility'] },
+   '/data-viz/types-of-dashboards': { title: 'Types of dashboards', description: 'Curated and data-collection dashboards: static, magazine, infographic, mini, analytic and repository', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'data-visualization', 'types', 'analytic', 'infographic'] },

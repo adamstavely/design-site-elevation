@@ -59,7 +59,8 @@ cp -R ../design-site-elevation/patterns/frontend .
 This replaces the pattern pages that already exist, the blocks' plugin and
 styles, the docs README and one test. Everything else is new.
 
-**2. Remove the old Data visualization page.** The [Data viz section](../data-viz/README.md) covers it:
+**2. Remove the old Data visualization page.** Its advice moves to a new page in the
+[Data viz section](../data-viz/README.md), Choosing and designing charts, which step 1 added:
 
 ```bash
 git rm frontend/docs/patterns/data-visualization.md frontend/public/docs/patterns/data-visualization.md
@@ -72,7 +73,7 @@ git apply --3way ../design-site-elevation/patterns/wiring.patch
 ```
 
 This adds eight icons, puts the pages in the side menu, and sends the app's old
-Data visualization address to `/data-viz`.
+Data visualization address to `/data-viz/charts`, the new page in the Data viz section.
 
 **Already added the first six pages?** Do steps 1 and 2, then use this instead:
 
@@ -80,10 +81,23 @@ Data visualization address to `/data-viz`.
 git apply --3way ../design-site-elevation/patterns/wiring-update.patch
 ```
 
-**Already added the overview pages?** Copy these two again. They no longer link to the removed page:
+**Already added all the pattern pages, before the charts page?** Do step 1, then use this instead:
+
+```bash
+git apply --3way ../design-site-elevation/patterns/charts-page.patch
+```
+
+**Already added the overview pages?** Copy these two again. They link to the
+new charts page, and no longer link to the removed one:
 
 ```bash
 cp ../design-site-elevation/overview-pages/frontend/src/views/{DataViz,Patterns}.vue frontend/src/views/
+```
+
+**Haven't added them?** This puts a card for the charts page in the Data viz section:
+
+```bash
+git apply --3way ../design-site-elevation/patterns/charts-card.patch
 ```
 
 **4. Check:**
@@ -111,12 +125,12 @@ They don't repeat each other. Keep it that way:
 | Page | What it covers |
 | --- | --- |
 | Data display patterns | Records: tables, lists and cards |
-| The Data viz section | Dashboards, and the chart, map, timeline and table tools |
+| The Data viz section | Choosing and designing charts, dashboards, and the chart, map, timeline and table tools |
 
 Data display has a short section, "Showing a trend, not records?", that points to the Data viz section.
 
-**How to choose a chart isn't covered anywhere now.** The page that was removed had it. If you want
-to keep that advice, the Data viz section is the place for it.
+The advice from the page that was removed is now in the Data viz section, at `/data-viz/charts`: how to
+choose a chart, make it clear and honest, and make it work for everyone.
 
 ## What's new for writers
 

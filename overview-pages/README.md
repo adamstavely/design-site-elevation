@@ -25,6 +25,9 @@ design board for each one. They all follow
 | Tools | `/tools` | [Board](artboards/tools.png) | `Tools.vue` |
 | Artificial intelligence | `/ai` | [Board](artboards/artificial-intelligence.png) | `AI.vue` |
 
+Data visualization also lists a new page, Choosing and designing charts. The page is included here. Its menu
+link and search entry come with [the pattern pages](../patterns/README.md).
+
 Guidelines has [its own](../guidelines/README.md), in Markdown. Getting started
 keeps its own design.
 

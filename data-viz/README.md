@@ -28,6 +28,8 @@ If the file is there, the pages are already in, and you can skip [Steps](#steps)
 | Dashboard design process | `/data-viz/dashboard-design` | Guidelines and seven stages, replacing a page that repeated Types |
 | Dashboard design tradeoffs | `/data-viz/dashboard-tradeoffs` | New |
 
+A fifth guidance page, Choosing and designing charts, comes with [the pattern pages](../patterns/README.md).
+
 See them in [`screenshots/`](screenshots). The pictures show the pages with
 the style guide applied too.
 
