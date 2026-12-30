@@ -21,17 +21,16 @@ index 8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4..1efbf31674b670757301549b1f8d9951
        }
      ],
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 42954d04325a17d21470092cfa5502f968fd16b3..71d9463d30c5a5086b54011c0ce983d25af0a10d 100644
+index 42954d04325a17d21470092cfa5502f968fd16b3..96772fc5f4fb722afe7d783fb50ae9d4a841c28a 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -314,6 +314,10 @@
+@@ -314,6 +314,9 @@
      "src/views/TokenStudio.vue",
      "src/views/TokenSync.vue",
      "src/views/Tokens.vue",
 +    "src/views/PlainLanguageChecker.vue",
 +    "src/components/language-checker/CheckerEditor.vue",
-+    "src/components/language-checker/CheckerIssues.vue",
-+    "src/components/language-checker/ReadingLevel.vue",
++    "src/components/language-checker/CheckerPanel.vue",
      "src/views/Tools.vue",
      "src/views/USGSeals.vue",
      "src/views/Usability.vue",

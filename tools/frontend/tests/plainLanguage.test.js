@@ -83,39 +83,64 @@ describe('the page', () => {
     button(name).click();
     for (let i = 0; i < 4; i++) await nextTick();
   };
-  const heading = () => el.querySelector('.issues-title').textContent;
+  const title = () => el.querySelector('.panel h2[tabindex]').textContent;
+  const type = async (value) => {
+    const field = el.querySelector('textarea');
+    field.value = value;
+    field.dispatchEvent(new Event('input'));
+    await nextTick();
+  };
 
   it('uses the blue hero, and one h1', () => {
     expect(el.querySelector('.hero-panel h1').textContent).toBe('Plain-language checker');
     expect(el.querySelectorAll('h1')).toHaveLength(1);
   });
-  it('starts empty, then lists what to change', async () => {
-    expect(heading()).toBe('Add some text to check');
+  it('starts empty, then shows the grade and the first thing to change', async () => {
+    expect(title()).toBe('Add some text to check');
     await press('Load an example');
-    expect(heading()).toBe('13 things to change');
     expect(el.textContent).toContain('Grade 10');
+    expect(el.textContent).toContain('1 of 13 to change');
+    expect(title()).toBe('Talk to the reader');
   });
-  it('fixes, ignores and brings back, and keeps focus in the list', async () => {
+  it('goes to the next and previous, and round from the first to the last', async () => {
     await press('Load an example');
-    await press('Talk to the reader');
-    await press('Change to “Your”');
-    expect(el.querySelector('textarea').value).toContain('Your password will be');
-    expect(heading()).toBe('12 things to change');
-    expect(document.activeElement.closest('ol')).not.toBeNull();
-    await press('Spell out the short form');
-    await press('Ignore');
-    expect(heading()).toBe('11 things to change');
-    await press('Show 1 ignored');
-    expect(heading()).toBe('12 things to change');
+    await press('Next');
+    expect(el.textContent).toContain('2 of 13');
+    expect(el.querySelector('.mark-on').textContent).toBe('be deactivated');
+    await press('Previous');
+    await press('Previous');
+    expect(el.textContent).toContain('13 of 13');
   });
-  it('opens the issue at the caret, the word before the sentence around it', async () => {
+  it('carries on from the same place after a fix or an ignore, and brings ignored ones back', async () => {
+    await press('Load an example');
+    await press('Next');
+    await press('Next');
+    await press('Change to “on”');
+    expect(el.querySelector('textarea').value).toContain('deactivated on expiry');
+    expect(el.textContent).toContain('3 of 12');
+    expect(title()).toBe('Split this sentence');
+    await press('Ignore');
+    expect(el.textContent).toContain('3 of 11');
+    await press('Show 1 ignored');
+    expect(el.textContent).toContain('3 of 12');
+  });
+  it('moves focus to the title when the button that was pressed has gone', async () => {
+    await type('Obtain a form. Click here.');
+    button('Change to “Get”').focus();
+    await press('Change to “Get”');
+    expect(document.activeElement.textContent).toBe('Say where the link goes');
+    button('Ignore').focus();
+    await press('Ignore');
+    expect(document.activeElement.textContent).toBe('Nothing to change');
+  });
+  it('shows the issue at the caret, the word before the sentence around it', async () => {
     await press('Load an example');
     const field = el.querySelector('textarea');
     const at = field.value.indexOf('utilize') + 2;
     field.setSelectionRange(at, at);
     field.click();
     await nextTick();
-    expect(el.querySelector('.issue-on').textContent).toContain('“utilize”');
+    expect(el.querySelector('.panel').textContent).toContain('“utilize”');
   });
   it('says so when copying is blocked', async () => {
     vi.stubGlobal('navigator', { clipboard: { writeText: () => Promise.reject(new Error('no')) } });

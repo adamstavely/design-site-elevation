@@ -7,7 +7,7 @@
       </div>
       <!-- The marks are drawn on a copy of the text behind the field, which grows with it. The field's own text is see-through. -->
       <div class="editor">
-        <div class="editor-text editor-marks" aria-hidden="true"><span v-for="part in parts" :key="part.start" :class="markClass(part.issues)">{{ part.text }}</span>{{ '\u200b' }}</div>
+        <div ref="marks" class="editor-text editor-marks" aria-hidden="true"><span v-for="part in parts" :key="part.start" :class="markClass(part.issues)">{{ part.text }}</span>{{ '\u200b' }}</div>
         <textarea
           :id="id"
           class="editor-text editor-field"
@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { computed, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { AppIcon, UiPanel } from '../ui';
 import { markedParts } from '../../utils/plainLanguage.js';
 
@@ -32,7 +32,7 @@ import { markedParts } from '../../utils/plainLanguage.js';
 const props = defineProps({
   modelValue: { type: String, default: '' },
   issues: { type: Array, required: true },
-  /** The id of the open issue */
+  /** The id of the issue shown beside the text */
   selected: { type: String, default: null },
 });
 const emit = defineEmits(['update:modelValue', 'select']);
@@ -51,11 +51,15 @@ const selectAt = (caret) => {
   const [issue] = props.issues.filter(({ start, end }) => start <= caret && end >= caret).sort((a, b) => a.end - a.start - (b.end - b.start));
   if (issue) emit('select', issue.id);
 };
+
+const marks = ref(null);
+/** Scrolls to the marked words if they're out of sight */
+defineExpose({ reveal: () => marks.value?.querySelector('.mark-on')?.scrollIntoView?.({ block: 'nearest' }) });
 </script>
 
 <style scoped>
 .editor {
-  @apply grid min-h-96 rounded-field border border-line-control bg-surface-control hover:border-line-control-hover;
+  @apply grid flex-1 min-h-96 rounded-field border border-line-control bg-surface-control hover:border-line-control-hover;
 }
 /* Both layers share one cell and the same type, so every letter lines up */
 .editor-text {
@@ -71,6 +75,8 @@ const selectAt = (caret) => {
   caret-color: var(--tc-text-strong);
 }
 .mark {
+  /* Room for the app's top bar when scrolled to */
+  scroll-margin: 6rem;
   text-decoration: underline 2px;
   text-underline-offset: 5px;
 }
