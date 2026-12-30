@@ -47,6 +47,10 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
+**Fixes to make in the app.** These are notes, with no code yet:
+
+- **Loupe doesn't fully work without a mouse.** Component details and the layout list can't be reached from a keyboard. See [`components/LOUPE_KEYBOARD.md`](components/LOUPE_KEYBOARD.md).
+
 ## The Markdown blocks
 
 Writers keep writing Markdown. A markdown-it plugin turns a small set of new
@@ -85,6 +89,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`data-viz-guides/`](data-viz-guides) | The guidance layout for the five Data viz guides, and how to add it. |
 | [`dashboard-guides/`](dashboard-guides) | The four dashboard guides: a board for each, the code, and how to add it. |
 | [`not-found/`](not-found) | The page not found page: its board, the code, and how to add it. |
+| [`components/`](components) | The Components section. So far, [a keyboard fix for Loupe](components/LOUPE_KEYBOARD.md). |
 | [`removals/`](removals) | Twelve app pages and seven documentation pages to take out, and how. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |
 | [`tools/`](tools) | Five data tools, one folder each, with steps for each. Also the [new layout for the gradient generator](tools/gradient-generator) and [fixes for the photosensitivity tool](tools/photosensitivity). |
