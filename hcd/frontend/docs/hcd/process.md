@@ -83,7 +83,7 @@ Everyone watches sessions. Aim for two hours every six weeks.[^spool]
 ## Sources
 
 ::: related aside
-- [HCD principles](app:/hcd/principles) {research/hcd-principles}: Six habits behind the work.
+- /hcd/principles
 - /hcd/research-methods
 - [Journey maps](app:/research/journey-maps) {research/journey-maps}: See a whole service at once.
 - /hcd/research

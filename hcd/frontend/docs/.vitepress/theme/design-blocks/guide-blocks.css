@@ -610,7 +610,8 @@
     td .md-app-icon { float: left; margin-top: 3px; font-size: 15px; color: var(--tc-status-danger-fg); }
     td:last-child .md-app-icon { color: var(--tc-status-success-fg); }
     td > span { display: block; margin-left: 24px; }
-    @media (max-width: 640px) { :is(th, td) { padding-inline: 12px; } }
+    /* A long word breaks rather than pushing the table sideways */
+    @media (max-width: 640px) { :is(th, td) { padding-inline: 12px; overflow-wrap: anywhere; hyphens: auto; } }
   }
   .md-facts {
     overflow: hidden;
@@ -637,6 +638,10 @@
     li > .md-beliefs__fix > span:last-child { font-size: 14px; color: var(--tc-text-secondary); }
     .md-beliefs__fix .md-app-icon { margin-top: 3px; font-size: 15px; color: var(--tc-text-secondary); }
     @media (max-width: 640px) { li { grid-template-columns: minmax(0, 1fr); } li > .md-app-icon { transform: rotate(90deg); } }
+  }
+  .md-beliefs--pairs {
+    li > p:last-child > strong { font-weight: 400; }
+    @media (min-width: 641px) { li { align-items: start; } li > .md-app-icon { margin-top: 20px; } }
   }
 
   /* Steps from left to right, and parts that talk to each other */

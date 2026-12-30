@@ -1,6 +1,6 @@
 # Human-centered design section
 
-New layouts for six HCD guideline pages, the Laws of UX page and all 30 laws,
+New layouts for seven HCD guideline pages, the Laws of UX page and all 30 laws,
 as finished code, with the chosen design board for each layout.
 
 ## Do these first
@@ -23,6 +23,7 @@ put back older shared files.
 
 | Page | Address | Board | File in `frontend/docs/hcd/` |
 | --- | --- | --- | --- |
+| HCD principles | `/guidelines/hcd/principles` | [Board](artboards/principles.png) | `principles.md` |
 | HCD process | `/guidelines/hcd/process` | [Board](artboards/process.png) | `process.md` |
 | User research | `/guidelines/hcd/research` | [Board](artboards/research.png) | `research.md` |
 | Research methods | `/guidelines/hcd/research-methods` | [Board](artboards/research-methods.png) | `research-methods.md` |
@@ -37,8 +38,7 @@ put back older shared files.
 | Laws of UX | `/hcd/laws-of-ux` | [Board](artboards/laws-of-ux.png) | `LawsOfUX.vue` |
 | Each of the 30 laws | `/hcd/laws-of-ux/hick-law`, and so on | [Board, using Hick's Law](artboards/laws-of-ux-hicks-law.png) | `LawDetail.vue` |
 
-**Not here:** HCD principles has no chosen design yet, so leave that page as it
-is. The HCD council page and HCD's own Accessibility page are being removed: see
+**Not here:** The HCD council page and HCD's own Accessibility page are being removed: see
 [Pages to remove](../removals/README.md). The section's overview page is in
 [the overview pages](../overview-pages/README.md).
 
@@ -130,7 +130,7 @@ The new blocks are listed with the others in
 ## Before you publish
 
 - **Check the rules that change.** The research pages cover clearance, consent and
-  thank-you payments. The sources were read on December 30, 2026.
+  thank-you payments, and HCD principles lists federal policies. The sources were read on December 30, 2026.
 - **Clearance isn't on Recruiting users.** That was a design choice. It's still on
   User research, HCD process and Research methods.
 - **Read the examples.** The studies, services and numbers in the pictures are made up.
