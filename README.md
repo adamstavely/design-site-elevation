@@ -39,6 +39,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **After AI. The HCD section** | [`hcd/README.md`](hcd/README.md) | Seven Markdown pages and the 31 Laws of UX pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs the AI and Getting started sections. |
 | **After HCD. The page not found page** | [`not-found/README.md`](not-found/README.md) | **The only 404 page: use it for every missing address or broken link, in Vue and VitePress.** The chosen design board and the finished code. Copy one folder, apply one small patch. |
 | **After HCD. The Patterns section** | [`patterns/README.md`](patterns/README.md) | 13 pattern pages, in Markdown: the chosen design boards and the finished code. Copy one folder, remove one old page, apply one small patch. Needs the HCD section. |
+| **After Patterns. Make it work for everyone** | [`make-it-work-for-everyone/README.md`](make-it-work-for-everyone/README.md) | One accessibility section, the same on every page of guidance. Copy one folder, apply a one-line patch. Needs the Patterns section. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
@@ -75,6 +76,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`ai/`](ai) | The AI section: a board for each of the 11 pages, the code, and how to add it. |
 | [`hcd/`](hcd) | The HCD section: a board for each page, the code, and how to add it. Also [an icon to change](hcd/SUS_ICON.md). |
 | [`patterns/`](patterns) | The Patterns section: a board for each of the 13 pages, the code, and how to add it. |
+| [`make-it-work-for-everyone/`](make-it-work-for-everyone) | The accessibility section that every page of guidance shares, and how to add it. |
 | [`not-found/`](not-found) | The page not found page: its board, the code, and how to add it. |
 | [`removals/`](removals) | Twelve pages to take out, and how. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |

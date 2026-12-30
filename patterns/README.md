@@ -118,6 +118,8 @@ npm run docs:dev --prefix frontend
 
 There are no new packages.
 
+**Then do [Make it work for everyone](../make-it-work-for-everyone/README.md).** It gives every page the same accessibility section.
+
 ## Where Data display stops and Data viz starts
 
 They don't repeat each other. Keep it that way:
