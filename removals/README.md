@@ -1,6 +1,6 @@
 # Pages to remove
 
-Twelve app pages and three documentation pages to take out of the design system site, and how to do it without leaving broken links.
+Twelve app pages and four documentation pages to take out of the design system site, and how to do it without leaving broken links.
 
 **Do this after the style guide (job 1) and the new homepage (job 2).** The style guide patch edits several of these
 pages, so it won't apply once they're deleted.
@@ -22,7 +22,7 @@ pages, so it won't apply once they're deleted.
 | HCD | User persona generator | `/research/user-personas` | `UserPersonaGenerator.vue` |
 | Tokens | Design extractor | `/tokens/extract` | `DesignExtractor.vue` |
 
-### And three documentation pages
+### And four documentation pages
 
 These are on the guidelines site. They were left out of the redesign.
 
@@ -31,8 +31,11 @@ These are on the guidelines site. They were left out of the redesign.
 | Buttons | `/guidelines/components/buttons` | `components/buttons.md` |
 | Forms | `/guidelines/components/forms` | `components/forms.md` |
 | Cards | `/guidelines/components/cards` | `components/cards.md` |
+| Typography (the second, empty one) | `/guidelines/guidelines/typography` | `guidelines/typography.md` |
 
-Their steps are in [part 6](#6-the-three-documentation-pages).
+**Keep the main Typography page**, `/guidelines/typography`. Its file is `typography.md`, one folder up.
+
+Their steps are in [part 6](#6-the-four-documentation-pages).
 
 ## What the menus look like
 
@@ -139,20 +142,21 @@ Update the mentions in `COMPONENT_TEMPLATE_GUIDE.md` (it uses the Button page as
 `WORKSPACES.md`. Also change the Button page link in the README files of `loupe-tool-standalone/` and
 `vscode-design-system-extension/`, and in the extension's `package.json`.
 
-### 6. The three documentation pages
+### 6. The four documentation pages
 
 **Do this after every other section is in.** It edits pages those folders replace.
 
-**Save the advice first.** These pages have rules that aren't all written down elsewhere, such as how to label a button and
+**Save the advice first.** Buttons, Forms and Cards have rules that aren't all written down elsewhere, such as how to label a button and
 which control to use. Move what you want to keep into the new component pages.
+The second Typography page has nothing to save: it's a title and two general sentences.
 
-1. Delete `components/buttons.md`, `components/forms.md` and `components/cards.md` in both `frontend/docs/` and
-   `frontend/public/docs/`.
+1. Delete `components/buttons.md`, `components/forms.md`, `components/cards.md` and `guidelines/typography.md` in both
+   `frontend/docs/` and `frontend/public/docs/`.
 2. Change what links to them:
 
 | File | Change |
 | --- | --- |
-| `frontend/docs/.vitepress/config.js` | Remove Buttons, Forms and Cards from the Components menu. |
+| `frontend/docs/.vitepress/config.js` | Remove Buttons, Forms and Cards from the Components menu, and the Typography link to `/guidelines/typography` from the Guidelines menu. Keep the two links to `/typography`. |
 | `components.md`, in both folders | Remove the "Available Components" section. |
 | `frontend/docs/shadows.md` | Remove the Cards link from Related. |
 | `frontend/docs/guidelines/iconography.md`, `frontend/docs/guidelines/keyboard-gestures.md` | Remove the Buttons link from Related. |
@@ -160,7 +164,7 @@ which control to use. Move what you want to keep into the new component pages.
 | `frontend/src/components/Breadcrumbs.vue` | Remove the `/components/forms` and `/components/cards` lines. |
 | `frontend/src/services/componentMetadataService.js` | Change every `docs` link to `/components/forms` or `/components/cards` to `/components`. Loupe uses them. |
 | `frontend/src/views/ComponentColorPicker.vue` | Remove the `/components/forms` and `/components/cards` lines from `routeToIdMap`. |
-| `backend/src/ai-assistant/design-system-context.ts` | Remove the three files from `GUIDELINE_DOCS`. The AI assistant reads them for its answers today. |
+| `backend/src/ai-assistant/design-system-context.ts` | Remove the Buttons, Forms and Cards files from `GUIDELINE_DOCS`. The AI assistant reads them for its answers today. |
 
 3. Check that `npm run docs:build --prefix frontend` passes.
 
