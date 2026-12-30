@@ -1,5 +1,5 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index aca0e2ea96bf440179bf61cc058ab11ab6b31106..2b7b8f37a4b84c838ce6766d13ce336a840faec3 100644
+index aca0e2ea96bf440179bf61cc058ab11ab6b31106..b567034f4d1a3311d17dc9eefaf79db4c5327e0f 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
 @@ -85,7 +85,7 @@ export default defineConfig({
@@ -21,7 +21,7 @@ index aca0e2ea96bf440179bf61cc058ab11ab6b31106..2b7b8f37a4b84c838ce6766d13ce336a
          ]
        },
        {
-@@ -142,18 +143,21 @@ export default defineConfig({
+@@ -142,18 +143,26 @@ export default defineConfig({
        {
          text: 'Guidelines',
          items: [
@@ -30,9 +30,12 @@ index aca0e2ea96bf440179bf61cc058ab11ab6b31106..2b7b8f37a4b84c838ce6766d13ce336a
 -          { text: 'CSS Grid Layout', link: '/guidelines/css-grid-layout' },
 +          { text: 'Voice and tone', link: '/voice-and-tone' },
 +          { text: 'Terminal UI', link: '/tui-guidance' },
++          { text: 'Classification and CUI markings', link: '/guidelines/markings' },
++          { text: 'Cognitive accessibility', link: '/guidelines/cognitive-accessibility' },
 +          { text: 'Color contrast', link: '/guidelines/color-contrast' },
 +          { text: 'Content organization and navigation', link: '/guidelines/content-organization-navigation' },
 +          { text: 'CSS grid layout', link: '/guidelines/css-grid-layout' },
++          { text: 'Email', link: '/guidelines/email' },
            { text: 'Flashing', link: '/guidelines/flashing' },
            { text: 'Focus', link: '/guidelines/focus' },
            { text: 'Iconography', link: '/guidelines/iconography' },
@@ -46,44 +49,71 @@ index aca0e2ea96bf440179bf61cc058ab11ab6b31106..2b7b8f37a4b84c838ce6766d13ce336a
 +          { text: 'Keyboard and gestures', link: '/guidelines/keyboard-gestures' },
 +          { text: 'Metadata and SEO', link: '/guidelines/metadata-seo' },
 +          { text: 'Multimedia and animation', link: '/guidelines/multimedia-animation' },
++          { text: 'Print and PDF', link: '/guidelines/print' },
 +          { text: 'Privacy and sensitive data', link: '/guidelines/privacy' },
++          { text: 'Speed and loading', link: '/guidelines/performance' },
 +          { text: 'Text in graphics', link: '/guidelines/text-graphics' },
 +          { text: 'Time limits', link: '/guidelines/time' },
            { text: 'Typography', link: '/guidelines/typography' }
          ]
        },
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 37acb28e16b6b676c07a2da38f4885aedf902da1..2a9d4bf64871e2e18ba448e6080e90678847f6b6 100644
+index 37acb28e16b6b676c07a2da38f4885aedf902da1..9cbcfb0a2437ff68801b0b3e758223e8897e8832 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1074,6 +1074,7 @@ const guidelines = [
+@@ -1064,9 +1064,12 @@ const humanCenteredDesign = [
+ const guidelines = [
+   { text: 'Voice and Tone', link: '/guidelines/voice-and-tone', icon: 'mic' },
+   { text: 'Terminal UI (TUI) Guidance', link: '/guidelines/tui-guidance', icon: 'terminal' },
++  { text: 'Classification and CUI Markings', link: '/guidelines/markings', icon: 'shield' },
++  { text: 'Cognitive Accessibility', link: '/guidelines/cognitive-accessibility', icon: 'brain' },
+   { text: 'Color Contrast', link: '/guidelines/color-contrast', icon: 'contrast' },
+   { text: 'Content Organization Navigation', link: '/guidelines/content-organization-navigation', icon: 'navigation' },
+   { text: 'CSS Grid Layout', link: '/guidelines/css-grid-layout', icon: 'layout-grid' },
++  { text: 'Email', link: '/guidelines/email', icon: 'mail' },
+   { text: 'Flashing', link: '/guidelines/flashing', icon: 'zap' },
+   { text: 'Focus', link: '/guidelines/focus', icon: 'focus' },
+   { text: 'Iconography', link: '/guidelines/iconography', icon: 'image' },
+@@ -1074,6 +1077,9 @@ const guidelines = [
    { text: 'Keyboard Gestures', link: '/guidelines/keyboard-gestures', icon: 'keyboard' },
    { text: 'Metadata SEO', link: '/guidelines/metadata-seo', icon: 'search' },
    { text: 'Multimedia Animation', link: '/guidelines/multimedia-animation', icon: 'wand-sparkles' },
++  { text: 'Print and PDF', link: '/guidelines/print', icon: 'printer' },
 +  { text: 'Privacy and Sensitive Data', link: '/guidelines/privacy', icon: 'lock' },
++  { text: 'Speed and Loading', link: '/guidelines/performance', icon: 'gauge' },
    { text: 'Text Graphics', link: '/guidelines/text-graphics', icon: 'type' },
    { text: 'Time', link: '/guidelines/time', icon: 'clock' }
  ];
 diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
-index 0084823163ec6a1dfbf815604454553af47000c3..c56401118b8c6f8f0286402a68048920ce926494 100644
+index 0084823163ec6a1dfbf815604454553af47000c3..b63cf0e72926a4357e03e8cb9f36c69e77d8cc39 100644
 --- a/frontend/src/data/guidancePages.js
 +++ b/frontend/src/data/guidancePages.js
-@@ -3,6 +3,7 @@
+@@ -3,6 +3,12 @@
   * Each is the address the app's menus, search and cards use, and the page it opens there.
   */
  export const GUIDANCE_PAGES = {
 +  '/guidelines/privacy': '/guidelines/privacy',
++  '/guidelines/markings': '/guidelines/markings',
++  '/guidelines/cognitive-accessibility': '/guidelines/cognitive-accessibility',
++  '/guidelines/email': '/guidelines/email',
++  '/guidelines/print': '/guidelines/print',
++  '/guidelines/performance': '/guidelines/performance',
  };
  
  /** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..287641d173974ef36ff935600f079879b5eede8f 100644
+index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..4fd2860b849f72f81c3287d25710cdb570a957bd 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
-@@ -189,6 +189,7 @@ export const PAGES = {
+@@ -189,6 +189,12 @@ export const PAGES = {
    '/guidelines/keyboard-gestures': { title: 'Keyboard gestures', description: 'Guidelines for keyboard gestures and shortcuts', category: 'Guidelines', icon: 'keyboard', tags: ['guidelines', 'keyboard', 'gestures', 'shortcuts', 'accessibility', 'a11y'] },
    '/guidelines/metadata-seo': { title: 'Metadata SEO', description: 'Guidelines for metadata and SEO best practices', category: 'Guidelines', icon: 'search', tags: ['guidelines', 'metadata', 'seo', 'search', 'optimization'] },
    '/guidelines/multimedia-animation': { title: 'Multimedia animation', description: 'Guidelines for multimedia and animation in design', category: 'Guidelines', icon: 'wand-sparkles', tags: ['guidelines', 'multimedia', 'animation', 'video', 'motion'] },
++  '/guidelines/markings': { title: 'Classification and CUI markings', description: 'Banners, labels and colors for CUI and classified screens', category: 'Guidelines', icon: 'shield', tags: ['guidelines', 'cui', 'classification', 'classified', 'markings', 'banner', 'secret', 'unclassified', 'colors'] },
++  '/guidelines/cognitive-accessibility': { title: 'Cognitive accessibility', description: 'Make pages easier to remember, focus on, read, decide and finish', category: 'Guidelines', icon: 'brain', tags: ['guidelines', 'cognitive', 'accessibility', 'memory', 'dyslexia', 'adhd', 'plain language', 'time'] },
++  '/guidelines/email': { title: 'Email', description: 'Subjects, layout and wording for each kind of email', category: 'Guidelines', icon: 'mail', tags: ['guidelines', 'email', 'subject', 'newsletter', 'receipt', 'reminder', 'phishing'] },
++  '/guidelines/print': { title: 'Print and PDF', description: 'Make pages work on paper, and know when to use a PDF', category: 'Guidelines', icon: 'printer', tags: ['guidelines', 'print', 'pdf', 'paper', 'page break', 'css'] },
++  '/guidelines/performance': { title: 'Speed and loading', description: 'What to show for each length of wait, and what makes a page slow', category: 'Guidelines', icon: 'gauge', tags: ['guidelines', 'performance', 'speed', 'loading', 'skeleton', 'spinner', 'web vitals'] },
 +  '/guidelines/privacy': { title: 'Privacy and sensitive data', description: 'What to ask for, consent, hiding details on screen, and how long to keep them', category: 'Guidelines', icon: 'lock', tags: ['guidelines', 'privacy', 'pii', 'consent', 'masking', 'retention', 'sensitive'] },
    '/guidelines/text-graphics': { title: 'Text graphics', description: 'Guidelines for combining text and graphics in design', category: 'Guidelines', icon: 'type', tags: ['guidelines', 'text', 'graphics', 'typography', 'visual'] },
    '/guidelines/time': { title: 'Time', description: 'Guidelines for time-based interactions and displays', category: 'Guidelines', icon: 'clock', tags: ['guidelines', 'time', 'temporal', 'interactions', 'display'] },

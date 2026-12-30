@@ -130,6 +130,14 @@
     li { position: relative; margin: 0; padding: 4px 0 4px 16px; }
     li::before { content: ''; position: absolute; left: 0; top: 13px; width: 5px; height: 5px; border-radius: 50%; background: var(--app-action); }
   }
+  .md-tabs--checks .md-tabs__split {
+    @media (min-width: 641px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    > .md-demo { display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); min-height: 170px; box-sizing: border-box; padding: 18px; border: 1px solid var(--app-accent-border); border-radius: var(--app-radius-xl); background-color: var(--tc-accent-subtle); background-image: var(--md-grid); background-size: 24px 24px; }
+    .md-demo__inner { max-width: 100%; }
+    .md-checks li { padding: 0; }
+    .md-checks li::before { content: none; }
+    .md-checks + p { margin-top: 12px; font-size: 13px; }
+  }
   .md-tabs--side {
     @media (min-width: 640px) {
       display: grid;
@@ -431,6 +439,7 @@
   .md-pairs:focus-visible { outline: 2px solid var(--tc-focus-ring); outline-offset: 2px; }
 
   .md-verdict { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; line-height: 20px; font-weight: 600; .md-app-icon { font-size: 15px; } }
+  td .md-verdict { white-space: nowrap; }
   .md-verdict--pass { color: var(--tc-status-success-fg); }
   .md-verdict--fail { color: var(--tc-status-danger-fg); }
   .md-kbd { display: inline-block; min-width: 26px; padding: 3px 8px; border: 1px solid var(--tc-border-strong); border-bottom-width: 2px; border-radius: var(--app-radius-md); background: var(--md-card); font: 500 12px/16px var(--tc-font-mono); color: var(--tc-text-strong); text-align: center; white-space: nowrap; }
@@ -593,6 +602,13 @@
     .md-card { display: flex; }
     .md-card__body { flex: 1; }
     .md-card__body > p { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--md-line); font-size: 13px; }
+  }
+
+  /* A number first, then what it counts */
+  .md-cards--figures .md-card__body {
+    > .md-card__head + p { margin-top: 10px; }
+    > .md-card__head + p strong { font-size: 28px; line-height: 36px; letter-spacing: -0.02em; }
+    > .md-card__head + p + p { margin-top: 2px; font-size: 13px; }
   }
 
   /* Pictures as tall as what's in them, and an odd last card across the whole row */
@@ -800,11 +816,57 @@
     @media (max-width: 767px) { li { grid-template-columns: minmax(0, 1fr); } li > .md-demo { grid-column: 1; } }
   }
 
+  /* How long, what it feels like, what to do, and a picture of it */
+  .md-story--times {
+    li { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 220px); }
+    .md-story__time { width: auto; font-size: 16px; line-height: 24px; letter-spacing: 0; }
+    .md-story__text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; font-size: 14px; }
+    .md-story__text h3 { font-size: 14px; line-height: 22px; font-weight: 400; color: var(--tc-text-secondary); }
+    .md-story__text p { margin: 0; line-height: 22px; }
+    @media (max-width: 860px) { .md-story__text { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 767px) { li { grid-template-columns: minmax(0, 1fr); } li > .md-demo { grid-column: 1; } }
+  }
+
   .md-story--grid {
     li { grid-template-columns: auto minmax(0, 1fr) minmax(0, 270px); }
     .md-pin { width: 28px; height: 28px; font-size: 13px; }
     li > .md-demo { padding: 14px; border: 1px solid var(--app-accent-border); border-radius: var(--app-radius-xl); background-color: var(--tc-accent-subtle); background-image: var(--md-grid); background-size: 24px 24px; }
     @media (max-width: 767px) { li { grid-template-columns: auto minmax(0, 1fr); } }
+  }
+
+  /*
+   * Classification and CUI markings. The government sets these colors, not our theme, so they're the same in light and
+   * dark. If your agency has its own, change them here.
+   */
+  --md-mark-unclassified: #007a33;
+  --md-mark-cui: #502b85;
+  --md-mark-confidential: #0033a0;
+  --md-mark-secret: #c8102e;
+  --md-mark-top-secret: #ff8c00;
+  --md-mark-sci: #fce83a;
+  .md-marking.md-marking { margin: 0; padding: 7px 10px; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.03em; text-align: center; overflow-wrap: anywhere; color: #ffffff; }
+  .md-marking--unclassified { background: var(--md-mark-unclassified); }
+  .md-marking--cui { background: var(--md-mark-cui); }
+  .md-marking--confidential { background: var(--md-mark-confidential); }
+  .md-marking--secret { background: var(--md-mark-secret); }
+  .md-marking--top-secret.md-marking--top-secret { background: var(--md-mark-top-secret); color: #000000; }
+  .md-marking--sci.md-marking--sci { background: var(--md-mark-sci); color: #000000; }
+  /* Windows high contrast mode drops the color, so a line keeps the banner's edge */
+  @media (forced-colors: active) { .md-marking { border: 1px solid; } }
+  .md-markings {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--md-line);
+    border-radius: var(--app-radius-xl);
+    background: var(--md-card);
+    list-style: none;
+    li { display: grid; grid-template-columns: 230px minmax(0, 1fr) 170px; align-items: center; gap: 10px 18px; margin: 0; padding: 13px 18px; }
+    li + li { margin: 0; border-top: 1px solid var(--md-line); }
+    .md-marking { border-radius: var(--app-radius-md); }
+    li > p:not(.md-marking) { display: grid; justify-items: start; margin: 0; font-size: 13px; line-height: 20px; color: var(--tc-text-secondary); }
+    strong { font-size: 14px; }
+    code { font-size: 12px; }
+    @media (max-width: 767px) { li { grid-template-columns: minmax(0, 1fr); } }
   }
 
   /* Keyboard commands to search */

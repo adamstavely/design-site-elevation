@@ -4,8 +4,9 @@
     <div v-else class="card md-example" :class="{ wide }">
       <p v-if="band" class="band">{{ band }}</p>
       <IconLine v-if="status.length" :icon="status[0]" :tone="status[2]">{{ status[1] }}</IconLine>
+      <p v-if="over" class="over">{{ over }}</p>
       <p v-if="title" class="title"><AppIcon v-if="icon" :name="icon" />{{ title }}</p>
-      <p v-if="text">{{ text }} <span v-if="link" class="link">{{ link }}</span></p>
+      <p v-if="text || link">{{ text }} <span v-if="link" class="link">{{ link }}</span></p>
       <div v-if="facts.length" class="facts"><p v-for="fact in facts" :key="fact">{{ fact }}</p></div>
       <div v-if="ticks.length" class="ticks"><CheckLine v-for="[on, words, count] in ticks" :key="words" :on="on" :count="count">{{ words }}</CheckLine></div>
       <p v-if="code" class="code">{{ code }}</p>
@@ -36,6 +37,8 @@ import IconLine from './IconLine.vue';
  * cards. Its description for screen readers is its own words, in order.
  */
 const props = defineProps({
+  /** A quiet line over the title */
+  over: { type: String, default: '' },
   title: { type: String, default: '' },
   icon: { type: String, default: '' },
   /** One line in place of the title: [icon, words, tone] */
@@ -75,7 +78,7 @@ const props = defineProps({
 });
 const described = computed(() => {
   const p = props;
-  const parts = [p.toast, p.band, p.status[1], p.title, p.text, p.link && `Link: ${p.link}`, ...p.facts, ...p.ticks.map(([on, words, count]) => `Checkbox, ${on ? 'ticked' : 'empty'}: ${words}${count ? `, ${count}` : ''}`), p.code, ...p.log, ...p.lines.map((l) => l[1]), ...p.options,
+  const parts = [p.toast, p.band, p.status[1], p.over, p.title, p.text, p.link && `Link: ${p.link}`, ...p.facts, ...p.ticks.map(([on, words, count]) => `Checkbox, ${on ? 'ticked' : 'empty'}: ${words}${count ? `, ${count}` : ''}`), p.code, ...p.log, ...p.lines.map((l) => l[1]), ...p.options,
     p.field ? `${p.field}: ${p.value || 'empty'}` : p.value && `A text field with “${p.value}”`, p.chip, p.chips.join(', '), p.actions.length && `Buttons: ${p.actions.join(', ')}`, p.note];
   return `Example. ${parts.filter(Boolean).map((x) => (/[.?!…”]$/.test(x) ? x : `${x}.`)).join(' ')}`;
 });
@@ -87,6 +90,8 @@ const described = computed(() => {
 .wide > p:not(.title, .line) { color: var(--tc-text-secondary); }
 .title { display: flex; align-items: center; gap: 9px; font-weight: 600; color: var(--tc-text-strong); }
 .title .app-icon { font-size: 16px; }
+/* `over` sits close to its title */
+.over { margin-bottom: -8px; color: var(--tc-text-secondary); }
 .title + p, .title + .lines { margin-top: -4px; }
 .link { color: var(--app-link); text-decoration: underline; text-underline-offset: 3px; }
 .code { padding: 8px; border-radius: var(--app-radius-md); background: var(--tc-fill-default); font: 12px/1.5 var(--tc-font-mono); overflow-wrap: anywhere; }

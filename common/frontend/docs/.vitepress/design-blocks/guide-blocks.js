@@ -55,13 +55,14 @@ const meter = (name, value) =>
   `<div class="md-level"><p><strong>${esc(name)}</strong><span>${level(value)}</span></p><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="md-level__track" width="100" height="4" /><rect class="md-level__fill" width="${value}" height="4" /></svg></div>`;
 
 /** Tabs whose panels are ready in the page; enhance.js switches them */
-function tabs({ label, items, vertical, h }) {
+function tabs({ label, items, vertical, checks, h }) {
   const id = h.uid('md-tabs');
+  const first = Math.max(items.findIndex((it) => it.open), 0);
   const list = items
-    .map((it, i) => `<button type="button" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${it.icon ? icon(it.icon) : ''}<span>${esc(it.title)}</span></button>`)
+    .map((it, i) => `<button type="button" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === first}" tabindex="${i === first ? 0 : -1}">${it.icon ? icon(it.icon) : ''}<span>${esc(it.title)}</span></button>`)
     .join('');
-  const panels = items.map((it, i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"${i ? ' hidden' : ''}>${it.html}</div>`).join('\n');
-  return `<div class="md-block md-tabs${vertical ? ' md-tabs--side' : ''}" data-md-tabs><div role="tablist" aria-label="${esc(label)}"${vertical ? ' aria-orientation="vertical"' : ''}>${list}</div><div class="md-tabs__panels">${panels}</div></div>`;
+  const panels = items.map((it, i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"${i === first ? '' : ' hidden'}>${it.html}</div>`).join('\n');
+  return `<div class="md-block md-tabs${vertical ? ' md-tabs--side' : ''}${checks ? ' md-tabs--checks' : ''}" data-md-tabs><div role="tablist" aria-label="${esc(label)}"${vertical ? ' aria-orientation="vertical"' : ''}>${list}</div><div class="md-tabs__panels">${panels}</div></div>`;
 }
 
 /** Numbered rows: "1. Title {token}: text". Bulleted rows that start with a size ("- 8px: text") show it as a bar instead */
@@ -77,7 +78,7 @@ const numberedNotes = (body, h) =>
     .join('');
 
 /** "success: Nothing changes" → a badge in that color, with the words. '' if there's no tone */
-const TONES = { success: 'success', accent: 'accent', warning: 'warning', danger: 'danger' };
+const TONES = { neutral: 'neutral', success: 'success', accent: 'accent', warning: 'warning', danger: 'danger' };
 const tonedBadge = (value, before = '') => {
   const [, tone, text] = value.match(/^(\w+):\s*(.+)$/) ?? [];
   return TONES[tone] ? `<span class="md-badge md-badge--${tone}">${before}${esc(text)}</span>` : '';
@@ -106,19 +107,29 @@ export function guideContainers(options) {
       return `<section class="md-block md-annotated${side ? ' md-annotated--side' : ''}" aria-label="${esc(label || 'Labelled example')}"><div class="md-annotated__stage">${h.block(stage.trim())}</div><${list} class="md-notes">${at < 0 ? '' : numberedNotes(body.slice(at), h)}</${list}></section>`;
     },
 
-    tabs: (args, body, h) =>
-      tabs({
-        label: args || 'Views',
+    /** "### Title | open" is the tab to start on. "::: tabs checks Name" puts a check before each list item, and makes the picture as wide as the words */
+    tabs(args, body, h) {
+      const checks = /^checks\b/.test(args);
+      const words = (text) => {
+        const [, before = '', list = '', after = ''] = (checks && text.match(/^([\s\S]*?)((?:^[-*] .+(?:\n|$))+)([\s\S]*)$/m)) || [];
+        return list ? `${before.trim() ? h.block(before.trim()) : ''}${checkList(listItems(list), h)}${after.trim() ? h.block(after.trim()) : ''}` : h.block(text);
+      };
+      return tabs({
+        label: args.replace(/^checks\b\s*/, '') || 'Views',
+        checks,
         h,
-        items: sections(body).map((s) => {
+        items: sections(body).map((section) => {
+          const [name, mark] = cells(section.title);
+          const s = { ...section, title: name, open: mark === 'open' };
           if (/^\d+[.)]\s/.test(s.body)) return { ...s, html: `<ol class="md-notes">${numberedNotes(s.body, h)}</ol>` };
           // A picture first goes beside the text, and a line of bold text after it is the heading
           const [picture, text] = pictureFirst(s.body);
           if (!picture) return { ...s, html: h.block(s.body) };
           const [, title = '', rest = text] = text.match(/^\*\*([^*\n]+)\*\*\n+([\s\S]*)$/) ?? [];
-          return { ...s, html: `<div class="md-tabs__split">${picture}<div>${title ? `<h3>${h.inline(title)}</h3>` : ''}${h.block(rest)}</div></div>` };
+          return { ...s, html: `<div class="md-tabs__split">${picture}<div>${title ? `<h3>${h.inline(title)}</h3>` : ''}${words(rest)}</div></div>` };
         }),
-      }),
+      });
+    },
 
     /** Moments, each with an example message, how strongly to use each tone, and where it appears */
     'tone-picker': (args, body, h) =>
@@ -155,7 +166,7 @@ export function guideContainers(options) {
      * There, text after a line of --- goes across the bottom of the card, and an arrow in it is drawn as an icon.
      * "::: cards 3 badges" makes the title itself the badge: "### Remember {check} | success".
      * Add "checks" for a check before each list item, "fit" for pictures as tall as what's in them, and "wide" to give an odd
-     * last card the whole row.
+     * last card the whole row. "figures" makes a first line of bold text a large number.
      */
     cards(args, body, h) {
       const art = /\bart\b/.test(args);
@@ -190,7 +201,7 @@ export function guideContainers(options) {
         })
         .join('');
       const tag = numbered ? 'ol' : 'ul';
-      return `<${tag} class="md-block md-cards md-cards--${cols}${layout ? ` md-cards--${layout}` : ''}${['plain', 'fit', 'wide'].filter((name) => new RegExp(`\\b${name}\\b`).test(args)).map((name) => ` md-cards--${name}`).join('')}">${items}</${tag}>`;
+      return `<${tag} class="md-block md-cards md-cards--${cols}${layout ? ` md-cards--${layout}` : ''}${['plain', 'fit', 'wide', 'figures'].filter((name) => new RegExp(`\\b${name}\\b`).test(args)).map((name) => ` md-cards--${name}`).join('')}">${items}</${tag}>`;
     },
 
     /**
@@ -319,10 +330,11 @@ export function guideContainers(options) {
      * One thing followed from start to end: "### A note" sections, each with a picture of it at that point (<ExampleCard … />) and a line of text.
      * "### 10s | They drift off" shows that time in place of the step's number. "::: story when The clock" is for times
      * that are words ("### They leave | Keep it for them").
-     * "::: story grid" puts each picture on the blueprint grid.
+     * "::: story grid" puts each picture on the blueprint grid. "::: story times" is for lengths of time, with what people
+     * feel, what to do and a small picture in columns ("### 1 second | They notice").
      */
     story(args, body, h) {
-      const [, kind = '', label] = args.match(/^(when|grid)?\b\s*(.*)$/) ?? [null, '', args];
+      const [, kind = '', label] = args.match(/^(when|grid|times)?\b\s*(.*)$/) ?? [null, '', args];
       return `<ol class="md-block md-story${kind ? ` md-story--${kind}` : ''}"${label ? ` aria-label="${esc(label)}"` : ''}>${sections(body)
         .map((s, i) => {
           const [picture, text] = pictureFirst(s.body);
@@ -446,6 +458,15 @@ export function guideFences() {
     /** "xl | 24 / 32 | Token library | Page titles": each size as itself */
     'type-scale': (args, body) =>
       `<ul class="md-block md-typescale">${rowsOf(body).map(([name, size, sample, use]) => `<li><code>${esc(name)}</code><span class="md-typescale__sample md-type--${esc(name)}">${name === '2xs' ? `<span class="md-badge md-badge--success">${esc(sample)}</span>` : esc(sample)}</span><span class="md-typescale__size">${esc(size)}</span><span class="md-typescale__use">${esc(use)}</span></li>`).join('')}</ul>`,
+
+    /**
+     * "secret | SECRET | Red | The middle classified level": each classification or CUI marking as a banner. The colors are
+     * the --md-mark-… values in guide-blocks.css; enhance.js reads them to fill in the code and the contrast.
+     */
+    markings: (args, body) =>
+      `<ul class="md-block md-markings" aria-label="${esc(args || 'Markings')}">${rowsOf(body)
+        .map(([name, words, color, text = '']) => `<li data-md-marking><p class="md-marking md-marking--${esc(name)}">${esc(words)}</p><p><strong>${esc(color)}</strong><span>${esc(text)}</span></p><p class="md-markings__values"><code data-value></code><span data-contrast></span></p></li>`)
+        .join('')}</ul>`,
 
     /** "Regular | 400 | Body text" */
     'type-weights': (args, body) =>

@@ -301,6 +301,29 @@ The kind (Figma, PDF, ZIP, SVG…) and the action come from the link.
 
 ## Linking and citing
 
+### Classification and CUI markings
+
+Each marking as a banner, with its color and what it means. The color's code and contrast fill themselves in.
+
+````md
+```markings Colors for each marking
+cui | CUI | Purple | Not classified, but still protected
+secret | SECRET | Red | The middle classified level
+```
+````
+
+The names are `unclassified`, `cui`, `confidential`, `secret`, `top-secret` and `sci`. To use your agency's own colors, change
+the `--md-mark-…` values in `guide-blocks.css`.
+
+### Small additions to other blocks
+
+| Write | What it does |
+| --- | --- |
+| `### Please act \| open` in `::: tabs` | Starts on that tab |
+| `::: tabs checks Name` | A check before each list item |
+| `::: cards 2 heads figures` | A first line of bold text becomes a large number |
+| `::: story times Name` | Lengths of time, with what people feel, what to do and a small picture |
+
 ### Related pages
 
 ```md

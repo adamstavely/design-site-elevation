@@ -5,20 +5,21 @@ import { createMarkdownRenderer } from 'vitepress';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { designBlocks } from '../docs/.vitepress/design-blocks/plugin.js';
 import { pagesFrom } from '../docs/.vitepress/design-blocks/pages.js';
+import { contrast, toRgba } from '../docs/.vitepress/design-blocks/color.js';
 import { ICONS } from '../src/components/ui/icons.js';
 
 // The Markdown blocks behind the guideline pages (docs/README.md)
 const docs = path.resolve('docs');
 const TOP = ['index', 'voice-and-tone', 'colors', 'typography', 'spacing', 'shadows', 'accessibility', 'tui-guidance'];
 const GUIDES = ['color-contrast', 'content-organization-navigation', 'css-grid-layout', 'flashing', 'focus', 'iconography', 'information-architecture',
-  'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time', 'privacy'];
+  'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time', 'privacy', 'markings', 'cognitive-accessibility', 'email', 'print', 'performance'];
 const AI = ['designing-for-generative-ai', 'designing-for-agentic-experiences', 'designing-for-mcp-ui', 'human-machine-teaming', 'agent-roles-mental-models', 'identity-persona',
   'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states', 'ai-safety-quality'];
 const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'empty-loading-states', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration', 'search-filtering', 'file-upload', 'delete-undo'];
 const TOOLS = ['jaws-commands', 'penpot-for-beginners', 'units-of-measure'].map((name) => `tools/references/${name}`);
 const DATA_VIZ = ['charts', 'types-of-dashboards', 'dashboard-patterns', 'dashboard-design', 'dashboard-tradeoffs'].map((name) => `data-viz/${name}`);
 const PAGES = [...TOOLS, ...DATA_VIZ, ...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
-const HCD = ['principles', 'process', 'research', 'research-methods', 'recruiting-users', 'conducting-interviews', 'research-reports'];
+const HCD = ['principles', 'process', 'research', 'research-methods', 'recruiting-users', 'conducting-interviews', 'research-reports', 'measuring-success'];
 // Every page of guidance says how to make it work for everyone, except the overview and the pages that are all about that
 const ALL_ABOUT_IT = ['index', 'accessibility', 'guidelines/color-contrast', 'guidelines/flashing', 'guidelines/focus', 'guidelines/keyboard-gestures'];
 const GUIDANCE = [...PAGES, ...HCD.map((name) => `hcd/${name}`)].filter((name) => !ALL_ABOUT_IT.includes(name));
@@ -71,10 +72,10 @@ describe.each(GUIDANCE)('%s', (name) => {
 
 // Pages about something you can draw and point at name its parts, always as "Anatomy of" a numbered picture
 const ANATOMY = [...TOOLS, 'colors', 'spacing', 'typography', 'tui-guidance',
-  ...['content-organization-navigation', 'css-grid-layout', 'focus', 'iconography', 'metadata-seo', 'multimedia-animation', 'time', 'privacy'].map((name) => `guidelines/${name}`),
+  ...['content-organization-navigation', 'css-grid-layout', 'focus', 'iconography', 'metadata-seo', 'multimedia-animation', 'time', 'privacy', 'markings', 'cognitive-accessibility', 'email', 'print', 'performance'].map((name) => `guidelines/${name}`),
   ...AI.filter((name) => name !== 'human-machine-teaming').map((name) => `ai/${name}`),
   ...PATTERNS.map((name) => `patterns/${name}`),
-  ...['process', 'research', 'recruiting-users', 'conducting-interviews', 'research-reports'].map((name) => `hcd/${name}`)];
+  ...['process', 'research', 'recruiting-users', 'conducting-interviews', 'research-reports', 'measuring-success'].map((name) => `hcd/${name}`)];
 
 describe.each(ANATOMY)('%s', (name) => {
   it('has an "Anatomy of" section, with a picture and its parts', () => {
@@ -82,6 +83,31 @@ describe.each(ANATOMY)('%s', (name) => {
     const sections = src.split(/^(?=## )/m).filter((section) => section.startsWith('## Anatomy of '));
     expect(sections.length).toBeGreaterThan(0);
     sections.forEach((section) => expect(section).toMatch(/^::: annotated .+\n(?:<[A-Z]|```terminal)[\s\S]*?\n\n(?:(?:\d+\.|- \d+px:) .+\n){2,}/m));
+  });
+});
+
+describe('marking colors', () => {
+  const css = readFileSync(path.resolve('docs/.vitepress/theme/design-blocks/guide-blocks.css'), 'utf8');
+  it('says each marking in words, with a color and enough contrast', () => {
+    const { html } = render('```markings Colors\nsecret | SECRET | Red | The middle level\n```');
+    expect(html).toContain('<p class="md-marking md-marking--secret">SECRET</p>');
+    expect(html).toContain('<strong>Red</strong>');
+    for (const name of ['unclassified', 'cui', 'confidential', 'secret', 'top-secret', 'sci']) {
+      const back = css.match(new RegExp(`--md-mark-${name}: (#[0-9a-f]{6});`))[1];
+      const words = ['top-secret', 'sci'].includes(name) ? '#000000' : '#ffffff';
+      expect(contrast(toRgba(words), toRgba(back)), name).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+describe('tabs', () => {
+  it('can start on a tab other than the first, and put a check before each list item', () => {
+    const { html } = render('::: tabs checks Kinds\n### One\n<ExampleCard title="A" />\n\n**One**\n\n- First\n\nAfter\n\n### Two | open\nText\n:::');
+    expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
+    expect(html).toMatch(/-t1"[^>]* aria-selected="true" tabindex="0"><span>Two</);
+    expect(html).toMatch(/-p0"[^>]* hidden/);
+    expect(html).toContain('md-checks__yes');
+    expect(html).toContain('<p>After</p>');
   });
 });
 

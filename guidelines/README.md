@@ -1,6 +1,6 @@
 # Guidelines
 
-21 pages of the Guidelines section, in Markdown, on the guidance site.
+26 pages of the Guidelines section, in Markdown, on the guidance site.
 
 **Do [Getting started](../getting-started/README.md) first.** The [main guide](../README.md) has the full order.
 
@@ -17,9 +17,12 @@
 | Shadows | `/guidelines/shadows` | [Board](artboards/shadows.png) | `shadows.md` |
 | Accessibility | `/guidelines/accessibility` | [Board](artboards/accessibility.png) | `accessibility.md` |
 | Terminal UI | `/guidelines/tui-guidance` | [Board](artboards/terminal-ui.png) | `tui-guidance.md` |
+| Classification and CUI markings | `/guidelines/guidelines/markings` | [Board](artboards/markings.png) | `guidelines/markings.md` |
+| Cognitive accessibility | `/guidelines/guidelines/cognitive-accessibility` | [Board](artboards/cognitive-accessibility.png) | `guidelines/cognitive-accessibility.md` |
 | Color contrast | `/guidelines/guidelines/color-contrast` | [Board](artboards/color-contrast.png) | `guidelines/color-contrast.md` |
 | Content organization and navigation | `/guidelines/guidelines/content-organization-navigation` | [Board](artboards/content-organization-navigation.png) | `guidelines/content-organization-navigation.md` |
 | CSS grid layout | `/guidelines/guidelines/css-grid-layout` | [Board](artboards/css-grid-layout.png) | `guidelines/css-grid-layout.md` |
+| Email | `/guidelines/guidelines/email` | [Board](artboards/email.png) | `guidelines/email.md` |
 | Flashing | `/guidelines/guidelines/flashing` | [Board](artboards/flashing.png) | `guidelines/flashing.md` |
 | Focus | `/guidelines/guidelines/focus` | [Board](artboards/focus.png) | `guidelines/focus.md` |
 | Iconography | `/guidelines/guidelines/iconography` | [Board](artboards/iconography.png) | `guidelines/iconography.md` |
@@ -27,6 +30,8 @@
 | Keyboard and gestures | `/guidelines/guidelines/keyboard-gestures` | [Board](artboards/keyboard-gestures.png) | `guidelines/keyboard-gestures.md` |
 | Metadata and SEO | `/guidelines/guidelines/metadata-seo` | [Board](artboards/metadata-seo.png) | `guidelines/metadata-seo.md` |
 | Multimedia and animation | `/guidelines/guidelines/multimedia-animation` | [Board](artboards/multimedia-animation.png) | `guidelines/multimedia-animation.md` |
+| Print and PDF | `/guidelines/guidelines/print` | [Board](artboards/print.png) | `guidelines/print.md` |
+| Speed and loading | `/guidelines/guidelines/performance` | [Board](artboards/performance.png) | `guidelines/performance.md` |
 | Text in graphics | `/guidelines/guidelines/text-graphics` | [Board](artboards/text-graphics.png) | `guidelines/text-graphics.md` |
 | Time limits | `/guidelines/guidelines/time` | [Board](artboards/time-limits.png) | `guidelines/time.md` |
 
@@ -50,7 +55,7 @@ Run these from the root of `cautious-lamp`, on a new branch, with this repo clon
 cp -R ../design-site-elevation/guidelines/frontend .
 ```
 
-**2. Connect them.** This puts the pages in the side menu, and Privacy in the app's menu and search.
+**2. Connect them.** This puts the pages in the side menu, and the six newer guides in the app's menu and search. The app opens those six in VitePress.
 
 ```bash
 git apply --3way ../design-site-elevation/guidelines/changes.patch
@@ -79,6 +84,9 @@ Pages are Markdown only: no HTML layout, classes or styles. The blocks are in
 
 ## Before you publish
 
+- **Ask your security office to read Classification and CUI markings.** It's about showing markings clearly, not deciding them. The colors come from
+  the Space Force's Astro design system, and other sources give slightly different shades. If your agency has its own, change the `--md-mark-…` values in
+  `guide-blocks.css`. Every example is made up.
 - **Ask your privacy and records people to read Privacy and sensitive data.** It cites the Privacy Act and NIST, but the wording is ours.
 - **Decide how people get here.** The app's own Guidelines menu still opens its
   old pages, and nothing publishes this documentation site yet.

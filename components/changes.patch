@@ -263,10 +263,10 @@ index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..270c8e16daf922171073480faddbb65c
      '/components/forms': 'Forms',
      '/components/cards': 'Cards',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 40caa7fc6bb96b020d7c912ae41d2be448691404..02228e41bfeba428b7ceb1b98675ab29b5e2e444 100644
+index 7810a2fb26a21aa48ec17276ba4361616e12e593..8b6eedaf3c7da46fa28b11be857d1e309da5241a 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1211,6 +1211,7 @@ const componentUtilities = [
+@@ -1217,6 +1217,7 @@ const componentUtilities = [
  const componentItems = [
    { text: 'Component Scaffolding Wizard', link: '/components/scaffold', icon: 'wand-sparkles' },
    { text: 'Buttons', link: '/components/buttons', icon: 'rectangle-horizontal' },
@@ -303,7 +303,7 @@ index d66747968ac5b57fb698822ddbb45cd70a7d8a45..624b7ddb3cc882d9130129425ee38c49
        path: '/components/color-picker',
        component: () => import('./views/ComponentColorPicker.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 22565b9c9ebb3ebeace644c6e3d273ded506c44b..f0ff77e15016f4d0d86539eef7ecec79b75ce0e4 100644
+index 7b1f0cf9d4e0dc6c2183552f1063f226697971fa..1b3225a3a01ff63d4c3e213f0523678884f75832 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
 @@ -25,6 +25,7 @@ export const PAGES = {
