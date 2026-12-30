@@ -45,7 +45,8 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **After that. The code patterns and Pattern status** | [`patterns/code-and-status/README.md`](patterns/code-and-status/README.md) | Six code patterns in one layout, a read-only status page, and a fifth status, Sunsetting. Copy one folder, apply one patch. Release the server and the app together. Needs everything above. |
 | **After that. The dashboard guides** | [`dashboard-guides/README.md`](dashboard-guides/README.md) | New layouts for the four dashboard guides, and the Markdown blocks they need. Copy one folder, apply one patch. Needs everything above. |
 | **After that. Component pages, Component status and Loupe** | [`components/README.md`](components/README.md) | One template for every component page, with Text input as the example, a read-only status page, and a new Loupe page. Also renames the list on every overview page to "In this section". Copy one folder, apply one patch. Needs everything above. |
-| **Last. The tool references** | [`tools/references/README.md`](tools/references/README.md) | New layouts for JAWS commands, Penpot for beginners and Units of measure, in Markdown, with the blocks to put your content in. Copy one folder, apply one patch. Needs everything above. |
+| **After that. The tool references** | [`tools/references/README.md`](tools/references/README.md) | New layouts for JAWS commands, Penpot for beginners and Units of measure, in Markdown, with the blocks to put your content in. Copy one folder, apply one patch. Needs everything above. |
+| **Last. One size for every hero** | [`app/hero-size.patch`](app/hero-size.patch) | Makes every blue hero 296 pixels tall, in the app and on the guidance site. [Apply one patch](#one-size-for-every-hero). Needs everything above. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
@@ -58,6 +59,23 @@ git apply --3way ../design-site-elevation/app/hero-blue.patch
 ```
 
 The design boards still show the old blue. Follow the code.
+
+### One size for every hero
+
+Do this last, after every section is in:
+
+```bash
+git apply --3way ../design-site-elevation/app/hero-size.patch
+```
+
+- Every blue hero is 296 pixels tall, with the same spacing, type and illustration size. Its width follows the page's column.
+- A name of 20 letters or more is smaller in a page's column, so it takes fewer lines.
+- On a tablet's narrow column, the illustration is smaller. On phones the height fits the words.
+- The height is a minimum, so enlarged text is never cut off.
+
+The sizes are in `PageHeroPanel.vue` and `DocHero.vue`. Change both together: `tests/heroSize.test.js`
+fails if they differ. The design boards show the older heights, so follow the code. If you copy an
+earlier folder again later, apply this patch again.
 
 **Fixes to make in the app.** These are notes, with no code yet:
 
@@ -90,6 +108,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`app/frontend/src/`](app/frontend/src) and [`tests/`](app/frontend/tests) | The new homepage's code and tests, laid out exactly where they go in the app repo. |
 | [`app/style-guide-alignment.patch`](app/style-guide-alignment.patch) | The app's tokens, components, pages and docs, aligned with the style guide. |
 | [`app/hero-blue.patch`](app/hero-blue.patch) | Makes the heroes' blue match the other cards, for copies that already have the heroes. |
+| [`app/hero-size.patch`](app/hero-size.patch) | Makes every blue hero the same size. |
 | [`app/vitepress-wiring.patch`](app/vitepress-wiring.patch) | The edits to `config.js`, `theme/index.js` and `Layout.vue`. |
 | [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools, and [tables](data-viz/dashboard-patterns) for the dashboard patterns page. |
 | [`getting-started/`](getting-started) | The Getting started section: a board for each of the 19 pages, the code, and how to add it. |
