@@ -37,7 +37,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **After 11. The Guidelines section** | [`guidelines/README.md`](guidelines/README.md) | 20 Markdown pages: the chosen design boards and the finished code. Copy one folder. Needs job 1, and includes job 3. |
 | **After Guidelines. The AI section** | [`ai/README.md`](ai/README.md) | 11 Markdown pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs the Guidelines section. |
 | **After AI. The HCD section** | [`hcd/README.md`](hcd/README.md) | Seven Markdown pages and the 31 Laws of UX pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs the AI and Getting started sections. |
-| **After HCD. The page not found page** | [`not-found/README.md`](not-found/README.md) | One page for the app and the guidelines site: the chosen design board and the finished code. Copy one folder, apply one small patch. |
+| **After HCD. The page not found page** | [`not-found/README.md`](not-found/README.md) | **The only 404 page: use it for every missing address or broken link, in Vue and VitePress.** The chosen design board and the finished code. Copy one folder, apply one small patch. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 

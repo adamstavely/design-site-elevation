@@ -6,6 +6,30 @@ code, with [the chosen design board](artboards/not-found.png).
 It says which address doesn't exist, suggests up to three pages with a similar
 address, offers six places to start, and lets people report the broken link.
 
+## The rule: this is the only 404 page
+
+**Use this page for every address that doesn't exist, anywhere on the site.** That
+covers mistyped addresses, broken links, and pages that were moved or removed, in
+both the Vue app and the VitePress guidelines site.
+
+- **In the Vue app**, show `src/views/NotFound.vue`.
+- **In VitePress**, `DocNotFound.vue` shows automatically for any missing page.
+- **Don't design another "not found" page or message.** If a section has its own,
+  replace it with this one.
+
+In a Vue page that looks something up from its address, show it when there's no match:
+
+```vue
+<NotFound v-if="!item" />
+<PageShell v-else>…</PageShell>
+```
+
+`NotFound` is a whole page with its own `PageShell`, so don't put it inside another one.
+It reads the address itself and needs no props.
+
+This page is only for things that don't exist. If something failed to load, or the
+person isn't allowed to see it, say that instead.
+
 ## Do these first
 
 Apply it after [the HCD section](../hcd/README.md), and everything that one
@@ -75,8 +99,10 @@ with no close match, such as `/zzzzzz`.
   exist. The build makes that file.
 - **"Report a broken link" on the guidelines site opens the app's feedback page**, so
   people need to be signed in to the app.
-- **Some missing addresses keep their own message.** The app's `/patterns/…` and
-  `/guidelines/…` pages handle those themselves, and this doesn't change them.
+- **Some app sections still need switching to this page.** The code here covers
+  addresses no section claims. Sections that handle their own addresses, such as
+  `/patterns/…` and `/guidelines/…`, still show their own message or an error until
+  you apply the rule above to them.
 
 ## Verified
 
