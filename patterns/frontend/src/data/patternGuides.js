@@ -34,6 +34,15 @@ export const PATTERN_GUIDES = [
     related: ['sortable-data-table', 'layout', 'navigation'],
   },
   {
+    slug: 'search-filtering',
+    title: 'Search and filtering',
+    lead: 'Help people find one thing, or make a long list short. And never leave them at a dead end.',
+    spot: 'patterns/search-filtering',
+    icon: 'search',
+    to: '/patterns/search-filtering',
+    related: ['data-display', 'sortable-data-table', 'navigation'],
+  },
+  {
     slug: 'forms',
     title: 'Form patterns',
     lead: 'Inputs, layout and validation that make forms quick to fill in and hard to get wrong.',
@@ -43,6 +52,15 @@ export const PATTERN_GUIDES = [
     related: ['form-validation', 'login-form', 'feedback'],
   },
   {
+    slug: 'file-upload',
+    title: 'File upload',
+    lead: 'Say what you accept before people pick a file. Then show it’s working, and say when it’s in.',
+    spot: 'patterns/file-upload',
+    icon: 'upload',
+    to: '/patterns/file-upload',
+    related: ['forms', 'form-validation', 'feedback'],
+  },
+  {
     slug: 'feedback',
     title: 'Feedback patterns',
     lead: 'Toasts, alerts and loading states that tell people what the system is doing.',
@@ -50,6 +68,15 @@ export const PATTERN_GUIDES = [
     icon: 'message-square-warning',
     to: '/patterns/feedback',
     related: ['notifications', 'toast-notification', 'forms'],
+  },
+  {
+    slug: 'delete-undo',
+    title: 'Delete and undo',
+    lead: 'Let people change their minds. Ask first only when they can’t.',
+    spot: 'patterns/delete-undo',
+    icon: 'trash-2',
+    to: '/patterns/delete-undo',
+    related: ['feedback', 'accessible-modal', 'toast-notification'],
   },
   {
     slug: 'notifications',

@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4..1efbf31674b670757301549b1f8d9951be97f486 100644
+index 74bd34b2594bab10460fcb937d77ec5341ec4453..03de99d7a19ba772ceb8c23e8f89fc910fd68aaa 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -172,14 +172,9 @@ export default defineConfig({
+@@ -177,14 +177,9 @@ export default defineConfig({
        {
          text: 'Tools',
          items: [
@@ -21,10 +21,10 @@ index 8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4..1efbf31674b670757301549b1f8d9951
        }
      ],
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index da8f0eb9f9f671ed9d41ac68dea2be0d49e22fc5..e53df36169bfcd1fdd49d12fc5e72d4b89f4836a 100644
+index e335ea370013bed74b60e37b9feb7eebd79ac6d8..903653feeff4cfb04ba8120b9104bb540f35b8cf 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1170,9 +1170,9 @@ const toolGroups = computed(() => ({
+@@ -1175,9 +1175,9 @@ const toolGroups = computed(() => ({
      { text: 'CSS Animation Generator', link: '/tools/css-animation', icon: 'wand-sparkles' }
    ],
    references: [

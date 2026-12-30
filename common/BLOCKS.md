@@ -49,6 +49,8 @@ Text, in Markdown.
 `tip`, `note`, `caution`, `danger` and `accessibility`. VitePress's `info`
 and `warning` also work (as note and caution).
 
+Any callout can take one of the app’s icons in place of its own: `::: info {life-buoy} Not everyone can upload`.
+
 ### Do and don't
 
 ```md
@@ -72,6 +74,17 @@ shows beside the mark.
 ::: key-points
 - Pick a colour by its job, never its hue
 - Body text needs 4.5:1
+:::
+```
+
+### Questions to ask in order
+
+Numbered, with what to do for each answer beside it.
+
+```md
+::: questions Before you add a question
+1. Do we need it to do the job? | Yes: go on | No: don’t ask
+2. Do we already have it? | Yes: show it, and let them fix it | No: go on
 :::
 ```
 

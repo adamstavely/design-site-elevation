@@ -1,5 +1,5 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8049cdd65 100644
+index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..d75d1e576013f9bdb4c65eebb33819f38e527571 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
 @@ -79,7 +79,7 @@ export default defineConfig({
@@ -21,7 +21,7 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8
          ]
        },
        {
-@@ -136,18 +137,20 @@ export default defineConfig({
+@@ -136,18 +137,21 @@ export default defineConfig({
        {
          text: 'Guidelines',
          items: [
@@ -46,8 +46,45 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8
 +          { text: 'Keyboard and gestures', link: '/guidelines/keyboard-gestures' },
 +          { text: 'Metadata and SEO', link: '/guidelines/metadata-seo' },
 +          { text: 'Multimedia and animation', link: '/guidelines/multimedia-animation' },
++          { text: 'Privacy and sensitive data', link: '/guidelines/privacy' },
 +          { text: 'Text in graphics', link: '/guidelines/text-graphics' },
 +          { text: 'Time limits', link: '/guidelines/time' },
            { text: 'Typography', link: '/guidelines/typography' }
          ]
        },
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..7dbf41dfc29092fb5365cf88a082097735baaac2 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -84,6 +84,7 @@ const crumbs = computed(() => {
+     '/patterns/layout': 'Layout',
+     '/patterns/forms': 'Forms',
+     '/patterns/feedback': 'Feedback',
++    '/guidelines/privacy': 'Privacy and sensitive data',
+     '/guidelines/patterns/agent-oriented-onboarding': 'Agent-Oriented Onboarding',
+     '/guidelines/patterns/ai-disengagement-timeout-error': 'AI Disengagement Timeout Error',
+     '/guidelines/patterns/ai-thinking-states': 'AI Thinking States',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..9540a89001f4c984c2bcc10cd1972391e3396b1f 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1073,6 +1073,7 @@ const guidelines = [
+   { text: 'Keyboard Gestures', link: '/guidelines/keyboard-gestures', icon: 'keyboard' },
+   { text: 'Metadata SEO', link: '/guidelines/metadata-seo', icon: 'search' },
+   { text: 'Multimedia Animation', link: '/guidelines/multimedia-animation', icon: 'wand-sparkles' },
++  { text: 'Privacy and Sensitive Data', link: '/guidelines/privacy', icon: 'lock' },
+   { text: 'Text Graphics', link: '/guidelines/text-graphics', icon: 'type' },
+   { text: 'Time', link: '/guidelines/time', icon: 'clock' }
+ ];
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..287641d173974ef36ff935600f079879b5eede8f 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -189,6 +189,7 @@ export const PAGES = {
+   '/guidelines/keyboard-gestures': { title: 'Keyboard gestures', description: 'Guidelines for keyboard gestures and shortcuts', category: 'Guidelines', icon: 'keyboard', tags: ['guidelines', 'keyboard', 'gestures', 'shortcuts', 'accessibility', 'a11y'] },
+   '/guidelines/metadata-seo': { title: 'Metadata SEO', description: 'Guidelines for metadata and SEO best practices', category: 'Guidelines', icon: 'search', tags: ['guidelines', 'metadata', 'seo', 'search', 'optimization'] },
+   '/guidelines/multimedia-animation': { title: 'Multimedia animation', description: 'Guidelines for multimedia and animation in design', category: 'Guidelines', icon: 'wand-sparkles', tags: ['guidelines', 'multimedia', 'animation', 'video', 'motion'] },
++  '/guidelines/privacy': { title: 'Privacy and sensitive data', description: 'What to ask for, consent, hiding details on screen, and how long to keep them', category: 'Guidelines', icon: 'lock', tags: ['guidelines', 'privacy', 'pii', 'consent', 'masking', 'retention', 'sensitive'] },
+   '/guidelines/text-graphics': { title: 'Text graphics', description: 'Guidelines for combining text and graphics in design', category: 'Guidelines', icon: 'type', tags: ['guidelines', 'text', 'graphics', 'typography', 'visual'] },
+   '/guidelines/time': { title: 'Time', description: 'Guidelines for time-based interactions and displays', category: 'Guidelines', icon: 'clock', tags: ['guidelines', 'time', 'temporal', 'interactions', 'display'] },
+ };

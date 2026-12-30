@@ -1,9 +1,9 @@
 <template>
   <div class="field">
     <p class="label">{{ label }} <slot /></p>
-    <p v-if="help" class="help">{{ help }}</p>
+    <p v-if="help" class="help">{{ help }} <slot name="help" /></p>
     <p v-if="error" class="error"><AppIcon name="circle-alert" /><span>{{ error }}</span><slot name="error" /></p>
-    <p class="box" :class="[size, { focused, wrong: error }]">{{ value }}</p>
+    <p class="box" :class="[size, { focused, wrong: error }]">{{ value }}<slot name="end" /></p>
   </div>
 </template>
 

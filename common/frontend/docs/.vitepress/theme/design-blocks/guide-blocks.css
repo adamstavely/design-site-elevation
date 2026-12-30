@@ -441,7 +441,7 @@
   .md-cards .md-card__label { margin: 0 0 8px; line-height: normal; }
   .md-badge--neutral { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
   .md-cards .md-tile { margin-bottom: 12px; }
-  .md-cards h3 .md-verdict { margin-left: auto; }
+  .md-cards h3 .md-verdict, .md-cards:not(.md-cards--badges) h3 > .md-badge { margin-left: auto; }
 
   /* Rows in a box: steps and questions, a task by keyboard, swaps, icons by job */
   :is(.md-rows, .md-keysteps, .md-swaps:not(.md-swaps--cards), .md-iconset) { list-style: none; padding: 0; overflow: hidden; border: 1px solid var(--md-line); border-radius: var(--app-radius-xl); background: var(--md-card); > * + * { border-top: 1px solid var(--md-line); } }
@@ -451,6 +451,11 @@
     .md-rows__text { flex: 1 1 260px; display: flex; flex-direction: column; color: var(--tc-text-secondary); }
     .md-rows__answers { flex: 0 1 210px; font-size: 13px; text-align: right; color: var(--tc-text-secondary); }
     @media (max-width: 640px) { li { padding-left: 62px; position: relative; } li > .md-pin { position: absolute; left: 20px; } .md-rows__answers { flex-basis: 100%; text-align: left; } }
+  }
+  .md-rows--questions {
+    li { display: grid; grid-template-columns: 28px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 4px 14px; padding: 14px 18px; }
+    p { color: var(--tc-text-secondary); }
+    @media (max-width: 640px) { li { grid-template-columns: 28px minmax(0, 1fr); > .md-pin { position: static; } > p { grid-column: 2; } } }
   }
   .md-keysteps {
     li { display: grid; grid-template-columns: 22px 72px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4px 16px; margin: 0; padding: 12px 20px; color: var(--tc-text-secondary); }
@@ -559,7 +564,7 @@
   /* Cards with the icon beside the title, beside everything, or in a badge that is the title */
   .md-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; h3 { flex: 1 1 auto; } }
   .md-cards--heads {
-    .md-tile { margin: 0; }
+    .md-card__head:has(> .md-badge) { gap: 8px; }    .md-tile { margin: 0; }
     .md-card__body > .md-card__head + p { margin-top: 12px; strong { display: block; } }
     .md-card__body li { margin: 0; padding: 10px 0; border-top: 1px solid var(--md-line); font-size: 13px; }
     .md-card__body li::before { content: none; }
@@ -593,6 +598,10 @@
   /* Pictures as tall as what's in them, and an odd last card across the whole row */
   .md-cards--fit .md-card__picture, .md-cards--fit .md-card__picture .md-demo__inner { height: auto; min-height: 150px; }
   .md-cards--fit .md-card__picture .md-demo__inner { grid-template-columns: minmax(0, 1fr); }
+  /* A badge beside the title of a card with a picture: smaller, so both fit on one line */
+  .md-cards--fit .md-card__body:has(> h3 > .md-badge) { padding: 14px 16px; }
+  .md-cards--fit h3:has(> .md-badge) { gap: 8px; font-size: 14px; }
+  .md-cards .md-badge { white-space: nowrap; }
   .md-cards--wide > .md-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   /* A list of when to use something, and when not to */

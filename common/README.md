@@ -65,6 +65,7 @@ Then do [Getting started](../getting-started/README.md).
 | `src/components/ui/` | Shared components, such as the blue hero (`PageHeroPanel`), "On this page" (`PageAside`) and Sources (`PageSources`) |
 | `src/components/overview/` | The layout every overview page uses |
 | `src/data/`, `src/utils/`, `src/styles/` | Section names, sources and the hero's colors |
+| `src/components/data-viz/`, `src/components/getting-started/` | The parts `MarkdownViewer.vue` uses to show a guide in the app |
 | `docs/.vitepress/` | The Markdown blocks: how they're read, and how they look |
 | `tests/` | Tests for all of these |
 

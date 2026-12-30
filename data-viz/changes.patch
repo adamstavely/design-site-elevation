@@ -63,15 +63,13 @@ index 16e43b7317ddbb0b93ad2032674f66a0d1188b3a..00000000000000000000000000000000
 -- Keep 3:1 contrast between series and the background, and don't use colour as the only difference: add patterns, markers or labels.
 -- Make interactive charts usable with the keyboard, with tooltips that also appear on focus.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 20af907d7d01d293bac670d8f5e9bad425532242..07ba62d3aebec675bf84307ce560df56f73c1bb8 100644
+index e68cea99ccd141c86435fface9beeffca3bf1289..07ba62d3aebec675bf84307ce560df56f73c1bb8 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -323,7 +323,51 @@
-     "src/views/WorkspaceDetail.vue",
-     "src/views/WorkspaceManagement.vue",
+@@ -325,9 +325,49 @@
      "src/views/WritingContent.vue",
-+    "src/components/data-viz/CheckCards.vue",
-+    "src/components/data-viz/CheckLines.vue",
+     "src/components/data-viz/CheckCards.vue",
+     "src/components/data-viz/CheckLines.vue",
 +    "src/components/data-viz/DashboardChoices.vue",
 +    "src/components/data-viz/DashboardPlan.vue",
 +    "src/components/data-viz/DashboardSituations.vue",
@@ -80,8 +78,8 @@ index 20af907d7d01d293bac670d8f5e9bad425532242..07ba62d3aebec675bf84307ce560df56
 +    "src/components/data-viz/GiveUpTable.vue",
      "src/components/data-viz/GuideCite.vue",
 +    "src/components/data-viz/GuideFigure.vue",
-+    "src/components/data-viz/GuideText.vue",
-+    "src/components/data-viz/LinkRows.vue",
+     "src/components/data-viz/GuideText.vue",
+     "src/components/data-viz/LinkRows.vue",
 +    "src/components/data-viz/PatternCheatsheets.vue",
 +    "src/components/data-viz/PatternIcon.vue",
 +    "src/components/data-viz/PatternPairs.vue",
@@ -119,10 +117,10 @@ index 20af907d7d01d293bac670d8f5e9bad425532242..07ba62d3aebec675bf84307ce560df56
      "src/components/component-page/ComponentChanges.vue",
      "src/components/component-page/ComponentFiles.vue",
 diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index 270c8e16daf922171073480faddbb65c2fed6075..cd88888b17b009a58424a256bea19b24c8dc6906 100644
+index 1323e4766a1537e09c287aa3a5d1ad8a90bcfeb2..4e2aa18f5419baa9eacb1aa848b31274642b07ac 100644
 --- a/frontend/src/components/Breadcrumbs.vue
 +++ b/frontend/src/components/Breadcrumbs.vue
-@@ -102,6 +102,7 @@ const crumbs = computed(() => {
+@@ -107,6 +107,7 @@ const crumbs = computed(() => {
      '/hcd': 'HCD',
      '/hcd/session-replay': 'Session Replay',
      '/tools': 'Tools',
@@ -131,10 +129,10 @@ index 270c8e16daf922171073480faddbb65c2fed6075..cd88888b17b009a58424a256bea19b24
      '/data-viz/dashboard-tradeoffs': 'Dashboard Design Tradeoffs',
      '/tools/gradient-generator': 'Gradient Generator',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index d0c754a85cb4f091b43eeca0d856393e6648e4eb..da8f0eb9f9f671ed9d41ac68dea2be0d49e22fc5 100644
+index c252080d380b577e596ebe436527fd10bd75126c..e335ea370013bed74b60e37b9feb7eebd79ac6d8 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1299,6 +1299,7 @@ const dataVizUtilities = [
+@@ -1304,6 +1304,7 @@ const dataVizUtilities = [
  ];
  
  const dataVizGuidance = [
@@ -142,11 +140,100 @@ index d0c754a85cb4f091b43eeca0d856393e6648e4eb..da8f0eb9f9f671ed9d41ac68dea2be0d
    { text: 'Types of Dashboards', link: '/data-viz/types-of-dashboards', icon: 'layout-dashboard' },
    { text: 'Dashboard Patterns', link: '/data-viz/dashboard-patterns', icon: 'layout-template' },
    { text: 'Dashboard Design', link: '/data-viz/dashboard-design', icon: 'layout-panel-left' }
+diff --git a/frontend/src/components/MarkdownViewer.vue b/frontend/src/components/MarkdownViewer.vue
+index a5e544dccf766ded85e99f23b64e862f82d69db4..7be9be6996f7311e216311c1e0a08c1d95a45feb 100644
+--- a/frontend/src/components/MarkdownViewer.vue
++++ b/frontend/src/components/MarkdownViewer.vue
+@@ -80,9 +80,26 @@
+ <script setup>
+ import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, provide } from 'vue';
+ import { marked } from 'marked';
++import ChartAnatomy from './data-viz/ChartAnatomy.vue';
+ import CheckCards from './data-viz/CheckCards.vue';
++import DashboardAnatomy from './data-viz/DashboardAnatomy.vue';
++import DashboardChoices from './data-viz/DashboardChoices.vue';
++import DashboardPlan from './data-viz/DashboardPlan.vue';
++import DashboardSituations from './data-viz/DashboardSituations.vue';
++import FinishedDashboard from './data-viz/FinishedDashboard.vue';
++import GiveUpTable from './data-viz/GiveUpTable.vue';
++import GuideFigure from './data-viz/GuideFigure.vue';
+ import GuideText from './data-viz/GuideText.vue';
+ import LinkRows from './data-viz/LinkRows.vue';
++import PatternCheatsheets from './data-viz/PatternCheatsheets.vue';
++import PatternPairs from './data-viz/PatternPairs.vue';
++import PatternQuestions from './data-viz/PatternQuestions.vue';
++import RuleExample from './data-viz/RuleExample.vue';
++import SketchAndAsk from './data-viz/SketchAndAsk.vue';
++import TypeAnatomy from './data-viz/TypeAnatomy.vue';
++import TypeChooser from './data-viz/TypeChooser.vue';
++import TypeFamilies from './data-viz/TypeFamilies.vue';
++import TypeMatrix from './data-viz/TypeMatrix.vue';
+ import AnnotatedScreen from './getting-started/AnnotatedScreen.vue';
+ import ShipList from './patterns/ShipList.vue';
+ import { EveryoneRows, PageAside, PageHeroPanel, PageKeyPoints, PagePager, PageReadingTime, PageSources, UiCallout, UiDoDont, UiLink, UiLoading, UiSpinner } from './ui';
+@@ -208,20 +225,41 @@ const foundationHeroCards = {
+     description: 'Design standards for Terminal User Interfaces (TUIs) across command-line and console-based applications. Ensure consistency, accessibility, and scriptability in all terminal interfaces.',
+     spot: 'foundations/tui-guidance'
+   },
++  '/data-viz/charts': {
++    eyebrow: 'Data viz',
++    title: 'Choosing and designing charts',
++    description: 'Pick a chart that answers the question, make it clear and honest, and make it work for everyone.',
++    spot: 'patterns/data-visualization',
++    minutes: 3,
++    previous: { to: '/data-viz', label: 'Data viz overview' },
++    next: { to: '/data-viz/types-of-dashboards', label: 'Types of dashboards' },
++  },
+   '/data-viz/types-of-dashboards': {
+-    title: 'Types of Dashboards',
+-    description: 'Learn about different dashboard types and their characteristics. Understand the distinction between curated dashboards and data collection dashboards, and discover when to use each type.',
+-    spot: 'foundations/dashboard-types'
++    eyebrow: 'Data viz',
++    title: 'Types of dashboards',
++    description: 'Open each type up, and see what it’s made of.',
++    spot: 'foundations/dashboard-types',
++    minutes: 5,
++    previous: { to: '/data-viz/charts', label: 'Choosing and designing charts' },
++    next: { to: '/data-viz/dashboard-patterns', label: 'Dashboard patterns' },
+   },
+   '/data-viz/dashboard-design': {
+-    title: 'Dashboard Design Process',
+-    description: 'Guidelines for dashboard design, and a seven-stage process from clarifying the context to choosing interactions, linked to the dashboard patterns for each stage.',
++    eyebrow: 'Data viz',
++    title: 'Dashboard design process',
++    description: 'Plan it on one page, then follow one dashboard from start to finish.',
+     spot: 'foundations/dashboard-process',
++    minutes: 6,
++    previous: { to: '/data-viz/dashboard-patterns', label: 'Dashboard patterns' },
++    next: { to: '/data-viz/dashboard-tradeoffs', label: 'Dashboard design tradeoffs' },
+   },
+   '/data-viz/dashboard-tradeoffs': {
+-    title: 'Dashboard Design Tradeoffs',
+-    description: 'Balance screenspace, number of pages, abstraction and interaction: minimizing one means increasing one or more of the others.',
++    eyebrow: 'Data viz',
++    title: 'Dashboard design tradeoffs',
++    description: 'Find your situation, and see what to give up.',
+     spot: 'foundations/dashboard-tradeoffs',
++    minutes: 3,
++    previous: { to: '/data-viz/dashboard-design', label: 'Dashboard design process' },
++    next: { to: '/data-viz', label: 'Data viz overview' },
+   },
+   '/privacy': {
+     eyebrow: 'Guideline',
+@@ -471,7 +509,7 @@ const loadSvgFiles = async () => {
+ const BLOCK = /^::: (key-points|annotated|dont|do|rows|cards|everyone|checklist)[ \t]*(.*)\n([\s\S]*?)^:::[ \t]*$|^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>[ \t]*$/gm;
+ const BLOCK_SLOT = '<div data-block></div>';
+ /** What a guide can show, as `<ChartAnatomy />` */
+-const PICTURES = {};
++const PICTURES = { ChartAnatomy, DashboardAnatomy, DashboardChoices, DashboardPlan, DashboardSituations, FinishedDashboard, GiveUpTable, GuideFigure, PatternCheatsheets, PatternPairs, PatternQuestions, RuleExample, SketchAndAsk, TypeAnatomy, TypeChooser, TypeFamilies, TypeMatrix };
+ 
+ const PICTURE = /^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>$/m;
+ const readPicture = ([, picture, attributes]) => ({ picture, props: Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value])) });
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index b0489fbb6a2189c4df9e6f268f3c1d04749c3561..bf66e9fe3450177eb0dc915ac3717997874e7f59 100644
+index ed8bef088c7452c9b776380ac592edca951d36e7..b2e71ff913b6e3f749eaf904f88118844981186a 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -832,6 +832,10 @@ const router = createRouter({
+@@ -844,6 +844,10 @@ const router = createRouter({
        path: '/guidelines/tui-guidance',
        component: () => import('./views/Guidelines.vue'),
      },
@@ -158,10 +245,10 @@ index b0489fbb6a2189c4df9e6f268f3c1d04749c3561..bf66e9fe3450177eb0dc915ac3717997
        path: '/guidelines/patterns/:pathMatch(.*)*', // Catch-all for pattern pages under guidelines
        component: () => import('./views/Patterns.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 8b51c8371703761601f12f57e0927b702739fc60..0215bf230ae8cc6cb9ed0c5215b5d159307889cd 100644
+index f0ff77e15016f4d0d86539eef7ecec79b75ce0e4..02f898b9e83e8c77681888e8f5df8e509161864a 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
-@@ -94,10 +94,11 @@ export const PAGES = {
+@@ -97,10 +97,11 @@ export const PAGES = {
    '/ai/components': { title: 'AI components', description: 'AI-generated component suggestions and recommendations', category: 'AI', icon: 'blocks', tags: ['ai', 'components', 'suggestions', 'recommendations'] },
    '/review/management': { title: 'Review management', description: 'Manage review workflows, teams, and review links', category: 'Review', icon: 'folder-kanban', tags: ['review', 'management', 'workflow', 'teams', 'kanban'] },
    '/feedback': { title: 'Roadmap & feedback', description: 'View roadmap, submit feedback, and see what\'s new', category: 'Tools', icon: 'badge-alert', tags: ['roadmap', 'feedback', 'requests', 'whats-new'] },
@@ -177,3 +264,16 @@ index 8b51c8371703761601f12f57e0927b702739fc60..0215bf230ae8cc6cb9ed0c5215b5d159
    '/tools/chart-builder': { title: 'Chart builder', description: 'Create interactive charts and data visualizations with customizable options', category: 'Tools', icon: 'chart-column', tags: ['chart', 'data-visualization', 'graph', 'chartjs', 'tool'] },
    '/tools/timeline-generator': { title: 'Timeline generator', description: 'Create interactive timelines with events, dates, and custom styling', category: 'Tools', icon: 'chart-gantt', tags: ['timeline', 'events', 'history', 'visualization', 'tool'] },
    '/tools/table-generator': { title: 'Table generator', description: 'Generate data tables with sorting, filtering, and pagination', category: 'Tools', icon: 'table-2', tags: ['table', 'datatable', 'data', 'sorting', 'filtering', 'tool'] },
+diff --git a/frontend/tests/announcementsTools.test.js b/frontend/tests/announcementsTools.test.js
+index 4053ebdaf34a1c41c79fedc08b2c08c4eecb87d4..ef6f7e27a0d7073749388e319cd7f84b96e46a8d 100644
+--- a/frontend/tests/announcementsTools.test.js
++++ b/frontend/tests/announcementsTools.test.js
+@@ -121,7 +121,7 @@ describe('MarkdownViewer', () => {
+     page = await mountView(viewer('/data-viz/dashboard-design'));
+     await flush();
+     const h1s = [...document.querySelectorAll('h1')];
+-    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard Design Process']);
++    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard design process']);
+     expect(document.querySelector('.md-prose h1')).toBeNull();
+     const tocLinks = [...document.querySelectorAll('.page-aside-link')].map((a) => a.textContent.trim());
+     expect(tocLinks).toEqual(['Choosing a type', 'Layout']);

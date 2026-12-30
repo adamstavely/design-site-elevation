@@ -1,7 +1,7 @@
 <template>
   <DocDemo :label="described">
     <div class="message md-example">
-      <ToastBox v-if="kind === 'toast'" :text="title" :action="action" />
+      <ToastBox v-if="kind === 'toast'" :text="title" :action="action" :icon="icon" />
       <DialogBox v-else-if="kind === 'dialog'" :title="title" :text="text" :confirm="action" :cancel="cancel" :danger="danger" />
       <AlertBox v-else :tone="kind" :title="title" :text="text" :action="action" />
     </div>
@@ -23,6 +23,8 @@ const props = defineProps({
   action: { type: String, default: '' },
   cancel: { type: String, default: '' },
   danger: { type: Boolean, default: false },
+  /** A toast's icon */
+  icon: { type: String, default: 'circle-check' },
 });
 const names = { toast: 'A toast', dialog: 'A box in front of the page', info: 'An information alert', success: 'A success alert', warning: 'A warning', danger: 'An error' };
 const described = computed(() => {

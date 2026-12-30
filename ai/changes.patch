@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 34279ef3c00477b0e8a5e447a46da7a8049cdd65..470452a0945622de5081d2eee4a4e18737cd719c 100644
+index d75d1e576013f9bdb4c65eebb33819f38e527571..74b3f2211db54c4cd65532924c58a284460f3d65 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -103,19 +103,19 @@ export default defineConfig({
+@@ -103,19 +103,20 @@ export default defineConfig({
          ]
        },
        {
@@ -29,10 +29,47 @@ index 34279ef3c00477b0e8a5e447a46da7a8049cdd65..470452a0945622de5081d2eee4a4e187
 +          { text: 'Memory and personalization', link: '/ai/memory-personalization' },
 +          { text: 'Feedback and observability', link: '/ai/feedback-observability' },
 +          { text: 'Safe exploration', link: '/ai/safe-exploration' },
++          { text: 'AI safety and quality', link: '/ai/ai-safety-quality' },
 +          { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
          ]
        },
        {
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 7dbf41dfc29092fb5365cf88a082097735baaac2..dc1277e7bc09f5e74198a3f49307d0d908d79007 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -85,6 +85,7 @@ const crumbs = computed(() => {
+     '/patterns/forms': 'Forms',
+     '/patterns/feedback': 'Feedback',
+     '/guidelines/privacy': 'Privacy and sensitive data',
++    '/guidelines/ai/ai-safety-quality': 'AI safety and quality',
+     '/guidelines/patterns/agent-oriented-onboarding': 'Agent-Oriented Onboarding',
+     '/guidelines/patterns/ai-disengagement-timeout-error': 'AI Disengagement Timeout Error',
+     '/guidelines/patterns/ai-thinking-states': 'AI Thinking States',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index 9540a89001f4c984c2bcc10cd1972391e3396b1f..01c371c8391ea17d440bf385337e316b6f105702 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1037,6 +1037,7 @@ const foundations = [
+ const artificialIntelligence = [
+   { text: 'AI Patterns', link: '/ai/patterns', icon: 'sparkles' },
+   { text: 'AI Components', link: '/ai/components', icon: 'bot' },
++  { text: 'AI Safety and Quality', link: '/guidelines/ai/ai-safety-quality', icon: 'shield-check' },
+   { text: 'Agent Roles Mental Models', link: '/guidelines/ai/agent-roles-mental-models', icon: 'brain' },
+   { text: 'Content Microcopy', link: '/guidelines/ai/content-microcopy', icon: 'type' },
+   { text: 'Designing for Agentic Experiences', link: '/guidelines/ai/designing-for-agentic-experiences', icon: 'sparkles' },
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 287641d173974ef36ff935600f079879b5eede8f..290dbf002ef115d706a1d502547fe26faa106f95 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -190,6 +190,7 @@ export const PAGES = {
+   '/guidelines/metadata-seo': { title: 'Metadata SEO', description: 'Guidelines for metadata and SEO best practices', category: 'Guidelines', icon: 'search', tags: ['guidelines', 'metadata', 'seo', 'search', 'optimization'] },
+   '/guidelines/multimedia-animation': { title: 'Multimedia animation', description: 'Guidelines for multimedia and animation in design', category: 'Guidelines', icon: 'wand-sparkles', tags: ['guidelines', 'multimedia', 'animation', 'video', 'motion'] },
+   '/guidelines/privacy': { title: 'Privacy and sensitive data', description: 'What to ask for, consent, hiding details on screen, and how long to keep them', category: 'Guidelines', icon: 'lock', tags: ['guidelines', 'privacy', 'pii', 'consent', 'masking', 'retention', 'sensitive'] },
++  '/guidelines/ai/ai-safety-quality': { title: 'AI safety and quality', description: 'Prompt injection, what not to paste into AI, and testing answers before launch', category: 'AI', icon: 'shield-check', tags: ['ai', 'safety', 'quality', 'prompt-injection', 'testing', 'red-team'] },
+   '/guidelines/text-graphics': { title: 'Text graphics', description: 'Guidelines for combining text and graphics in design', category: 'Guidelines', icon: 'type', tags: ['guidelines', 'text', 'graphics', 'typography', 'visual'] },
+   '/guidelines/time': { title: 'Time', description: 'Guidelines for time-based interactions and displays', category: 'Guidelines', icon: 'clock', tags: ['guidelines', 'time', 'temporal', 'interactions', 'display'] },
+ };
 diff --git a/frontend/tests/researchLanding.test.js b/frontend/tests/researchLanding.test.js
 index 1a099e890a5704a9b0a079e46997b7f11be4b14a..5bd3ab381e4c18cf889612f485bf4469472fa588 100644
 --- a/frontend/tests/researchLanding.test.js

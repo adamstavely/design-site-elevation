@@ -27,13 +27,13 @@ The chart, map, timeline and table tools are in [Tools](../tools/README.md).
 
 Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces the overview and the four dashboard guides, and adds the charts guide. It also replaces `MarkdownViewer.vue`, which draws them.
+**1. Copy the files.** This replaces the overview and the four dashboard guides, and adds the charts guide.
 
 ```bash
 cp -R ../design-site-elevation/data-viz/frontend .
 ```
 
-**2. Connect them.** This adds the charts guide to the menu and search. It also removes the old Data visualization pattern page, and sends its address to the charts guide.
+**2. Connect them.** This adds the charts guide to the menu and search, and teaches `MarkdownViewer.vue` to draw the guides' pictures. It also removes the old Data visualization pattern page, and sends its address to the charts guide.
 
 ```bash
 git apply --3way ../design-site-elevation/data-viz/changes.patch

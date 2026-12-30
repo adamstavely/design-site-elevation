@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index f0a4c98c0504e999cea837a12a1ba85dcb0ae954..8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4 100644
+index 79a06dd4b0ec21ed34fd406537dd55846336bf17..74bd34b2594bab10460fcb937d77ec5341ec4453 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -133,17 +133,20 @@ export default defineConfig({
+@@ -134,17 +134,23 @@ export default defineConfig({
        {
          text: 'Patterns',
          items: [
@@ -21,8 +21,11 @@ index f0a4c98c0504e999cea837a12a1ba85dcb0ae954..8f4033bbeda2a7b7a5d9b4d6e53c36f5
 +          { text: 'Layout patterns', link: '/patterns/layout' },
 +          { text: 'Navigation patterns', link: '/patterns/navigation' },
 +          { text: 'Data display patterns', link: '/patterns/data-display' },
++          { text: 'Search and filtering', link: '/patterns/search-filtering' },
 +          { text: 'Form patterns', link: '/patterns/forms' },
++          { text: 'File upload', link: '/patterns/file-upload' },
 +          { text: 'Feedback patterns', link: '/patterns/feedback' },
++          { text: 'Delete and undo', link: '/patterns/delete-undo' },
 +          { text: 'Notification patterns', link: '/patterns/notifications' },
 +          { text: 'Empty and loading states', link: '/patterns/empty-loading-states' },
 +          { text: 'Error handling', link: '/patterns/error-handling' },
@@ -34,6 +37,73 @@ index f0a4c98c0504e999cea837a12a1ba85dcb0ae954..8f4033bbeda2a7b7a5d9b4d6e53c36f5
          ]
        },
        {
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index dc1277e7bc09f5e74198a3f49307d0d908d79007..099965ba7bef0844402f158f8ac04680ecb75bdd 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -84,6 +84,9 @@ const crumbs = computed(() => {
+     '/patterns/layout': 'Layout',
+     '/patterns/forms': 'Forms',
+     '/patterns/feedback': 'Feedback',
++    '/patterns/search-filtering': 'Search and filtering',
++    '/patterns/file-upload': 'File upload',
++    '/patterns/delete-undo': 'Delete and undo',
+     '/guidelines/privacy': 'Privacy and sensitive data',
+     '/guidelines/ai/ai-safety-quality': 'AI safety and quality',
+     '/guidelines/patterns/agent-oriented-onboarding': 'Agent-Oriented Onboarding',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index 01c371c8391ea17d440bf385337e316b6f105702..ce2407f62407bce97b10e7f5e38bcc5c7fda4eaf 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1084,8 +1084,11 @@ const designPatterns = [
+   { text: 'Layout Patterns', link: '/patterns/layout', icon: 'layout-dashboard' },
+   { text: 'Navigation', link: '/patterns/navigation', icon: 'navigation' },
+   { text: 'Data Display', link: '/patterns/data-display', icon: 'table-2' },
++  { text: 'Search and Filtering', link: '/patterns/search-filtering', icon: 'search' },
+   { text: 'Forms', link: '/patterns/forms', icon: 'file-text' },
++  { text: 'File Upload', link: '/patterns/file-upload', icon: 'upload' },
+   { text: 'Feedback', link: '/patterns/feedback', icon: 'message-square-warning' },
++  { text: 'Delete and Undo', link: '/patterns/delete-undo', icon: 'trash-2' },
+   { text: 'Empty Loading States', link: '/guidelines/patterns/empty-loading-states', icon: 'hourglass' },
+   { text: 'Error Handling', link: '/guidelines/patterns/error-handling', icon: 'circle-alert' },
+   { text: 'New Features Experiences', link: '/guidelines/patterns/new-features-experiences', icon: 'badge-alert' }
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index 296824a423ecafb675e2262c931fcf8a30ef5e18..9e3569e23253ab070344996ea49cecf81b506552 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -435,6 +435,18 @@ const router = createRouter({
+       path: '/patterns/feedback',
+       component: () => import('./views/PatternDetail.vue'),
+     },
++    {
++      path: '/patterns/search-filtering',
++      component: () => import('./views/PatternDetail.vue'),
++    },
++    {
++      path: '/patterns/file-upload',
++      component: () => import('./views/PatternDetail.vue'),
++    },
++    {
++      path: '/patterns/delete-undo',
++      component: () => import('./views/PatternDetail.vue'),
++    },
+     {
+       path: '/patterns/form-validation',
+       component: () => import('./views/PatternCodeSnippet.vue'),
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 290dbf002ef115d706a1d502547fe26faa106f95..22565b9c9ebb3ebeace644c6e3d273ded506c44b 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -33,6 +33,9 @@ export const PAGES = {
+   '/patterns/layout': { title: 'Layout pattern', description: 'Grid systems, containers, and responsive layouts', category: 'Patterns', icon: 'layout-dashboard', tags: ['pattern', 'layout'] },
+   '/patterns/forms': { title: 'Form pattern', description: 'Form patterns and validation guidelines', category: 'Patterns', icon: 'file-text', tags: ['pattern', 'form'] },
+   '/patterns/feedback': { title: 'Feedback pattern', description: 'User feedback patterns and notifications', category: 'Patterns', icon: 'message-square-warning', tags: ['pattern', 'feedback'] },
++  '/patterns/search-filtering': { title: 'Search and filtering', description: 'Search boxes, filters, sorting, and what to show when nothing matches', category: 'Patterns', icon: 'search', tags: ['pattern', 'search', 'filter', 'sort', 'no-results'] },
++  '/patterns/file-upload': { title: 'File upload', description: 'Asking for files, showing progress, and fixing uploads that fail', category: 'Patterns', icon: 'upload', tags: ['pattern', 'file', 'upload', 'attachment', 'drag-and-drop'] },
++  '/patterns/delete-undo': { title: 'Delete and undo', description: 'Undo, trash, and when to ask before deleting', category: 'Patterns', icon: 'trash-2', tags: ['pattern', 'delete', 'undo', 'trash', 'confirm', 'archive'] },
+   '/patterns/status': { title: 'Pattern status', description: 'Track pattern development status and availability', category: 'Patterns', icon: 'circle-check', tags: ['pattern', 'status', 'tracking'] },
+   '/patterns/form-validation': { title: 'Form validation pattern', description: 'Code pattern for accessible form validation', category: 'Patterns', icon: 'file-text', tags: ['pattern', 'form', 'validation', 'code'] },
+   '/patterns/accessible-modal': { title: 'Accessible modal pattern', description: 'Code pattern for accessible modal dialogs', category: 'Patterns', icon: 'maximize', tags: ['pattern', 'modal', 'accessibility', 'code'] },
 diff --git a/frontend/tests/componentPatternStatus.test.js b/frontend/tests/componentPatternStatus.test.js
 index c58092ee0d7942005a36e2bfe62ff5e9c78bc600..e3ebd973805149e5251ebeff880df699605c7f01 100644
 --- a/frontend/tests/componentPatternStatus.test.js

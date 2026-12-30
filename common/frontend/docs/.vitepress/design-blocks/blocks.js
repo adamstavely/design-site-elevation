@@ -213,8 +213,11 @@ ${html}${ask}</section>`;
 
   for (const [name, c] of Object.entries(CALLOUTS)) {
     const tone = c.tone ?? name;
-    blocks[name] = (args, body, h) =>
-      `<aside class="md-block md-callout md-callout--${tone}" aria-label="${esc(c.title)}"><p class="md-callout__title">${icon(c.icon)}<span>${esc(args || c.title)}</span></p><div class="md-callout__body">${h.block(body)}</div></aside>`;
+    blocks[name] = (args, body, h) => {
+      // "::: info {landmark} Title" shows an icon of the app's in place of the usual one
+      const [, own, title] = args.match(/^(?:\{([\w-]+)\}\s*)?(.*)$/);
+      return `<aside class="md-block md-callout md-callout--${tone}" aria-label="${esc(c.title)}"><p class="md-callout__title">${own ? `<AppIcon name="${esc(own)}" class="md-icon" />` : icon(c.icon)}<span>${esc(title || c.title)}</span></p><div class="md-callout__body">${h.block(body)}</div></aside>`;
+    };
   }
   return blocks;
 }
