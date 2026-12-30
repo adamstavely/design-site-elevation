@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Component status, pattern status and lifecycle management read the real
 // components (GET /api/v1/components) and patterns (GET /patterns-library/patterns),
 // save status changes and new items to the server, and keep nothing in localStorage.
@@ -5,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ComponentStatus from '../src/views/ComponentStatus.vue';
 import ContentManagement from '../src/views/ContentManagement.vue';
 import PatternStatus from '../src/views/PatternStatus.vue';
+import { STATUSES } from '../src/composables/useComponentPatternStatus.js';
 import { fail, flush, stubApi } from './helpers/stubApi.js';
 import { mountView } from './helpers/mountView.js';
 
@@ -131,6 +133,15 @@ describe('Pattern status', () => {
     expect(rows()).toEqual(['Button with Icon', 'Form Validation', 'Lazy Loading Images', 'Tabs']);
     expect(section('avoid')).toContain('Inline Styles');
     expect([...document.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/patterns/form-validation');
+  });
+
+  it('has a color for every stage’s bar and icon', () => {
+    const style = (name) => readFileSync(`src/components/patterns/${name}.vue`, 'utf8');
+    for (const { tone } of STATUSES) {
+      expect(style('StageButton')).toContain(`.stage-bar-${tone} {`);
+      expect(style('StageButton')).toContain(`.stage-icon-${tone} {`);
+      expect(style('PatternRow')).toContain(`-${tone} {`);
+    }
   });
 
   it('shows the last three to change, and what is being sunset', async () => {

@@ -43,7 +43,7 @@ const share = computed(() => props.count || 0.8);
 .stage-bar-accent {
   @apply bg-accent;
 }
-.stage-bar-info {
+.stage-bar-neutral {
   @apply bg-ink-muted;
 }
 .stage-bar-warning {
@@ -67,7 +67,7 @@ const share = computed(() => props.count || 0.8);
 .stage-icon-accent {
   @apply text-accent-text;
 }
-.stage-icon-info {
+.stage-icon-neutral {
   @apply text-ink-muted;
 }
 .stage-icon-warning {

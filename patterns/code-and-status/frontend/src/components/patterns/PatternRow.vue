@@ -12,7 +12,7 @@ import { AppIcon } from '../ui';
 /** One pattern in a short bordered list (a UiPanel or a card with divided rows): an icon, a line about it, and a date at the end */
 defineProps({
   icon: { type: String, required: true },
-  tone: { type: String, required: true, validator: (v) => ['success', 'accent', 'info', 'warning', 'danger'].includes(v) },
+  tone: { type: String, required: true, validator: (v) => ['success', 'accent', 'neutral', 'warning', 'danger'].includes(v) },
   note: { type: String, default: '' },
 });
 </script>
@@ -33,7 +33,7 @@ defineProps({
 .pattern-row-accent {
   @apply text-accent-text;
 }
-.pattern-row-info {
+.pattern-row-neutral {
   @apply text-ink-muted;
 }
 .pattern-row-warning {
