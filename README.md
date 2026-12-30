@@ -49,6 +49,16 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
+**If you added the heroes before December 30, 2026,** their blue was slightly more purple
+than the other cards. This makes them match, in the app and on the guidance site. The folders
+here already have the fix, so if you copy them now you can skip it:
+
+```bash
+git apply --3way ../design-site-elevation/app/hero-blue.patch
+```
+
+The design boards still show the old blue. Follow the code.
+
 **Fixes to make in the app.** These are notes, with no code yet:
 
 - **Loupe doesn't fully work without a mouse.** Component details and the layout list can't be reached from a keyboard. See [`components/LOUPE_KEYBOARD.md`](components/LOUPE_KEYBOARD.md).
@@ -79,6 +89,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`app/frontend/docs/`](app/frontend/docs) | The Markdown blocks' code, laid out exactly where it goes in the app repo. |
 | [`app/frontend/src/`](app/frontend/src) and [`tests/`](app/frontend/tests) | The new homepage's code and tests, laid out exactly where they go in the app repo. |
 | [`app/style-guide-alignment.patch`](app/style-guide-alignment.patch) | The app's tokens, components, pages and docs, aligned with the style guide. |
+| [`app/hero-blue.patch`](app/hero-blue.patch) | Makes the heroes' blue match the other cards, for copies that already have the heroes. |
 | [`app/vitepress-wiring.patch`](app/vitepress-wiring.patch) | The edits to `config.js`, `theme/index.js` and `Layout.vue`. |
 | [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools, and [tables](data-viz/dashboard-patterns) for the dashboard patterns page. |
 | [`getting-started/`](getting-started) | The Getting started section: a board for each of the 19 pages, the code, and how to add it. |

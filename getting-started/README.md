@@ -82,7 +82,7 @@ There are no new packages, routes or menu changes.
 | `src/views/` | The 19 pages. They only arrange components: no inline styles and no `<style>` blocks. |
 | `src/components/ui/` | 17 new shared components, for any page. The patch adds them to the table in `RESKIN_GUIDE.md`. |
 | `src/components/getting-started/` | 25 components for this section: annotated screens, device frames, the contribution form. |
-| `src/styles/hero-panel.css` | The hero's approved colors. |
+| `src/styles/hero-panel.css` | The hero's text and grid colors. Its background and border are the same tokens as other blue cards. |
 | `src/data/` | Contacts, sources and the list of foundations, each kept in one place. |
 
 ### The hero

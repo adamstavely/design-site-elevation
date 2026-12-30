@@ -59,7 +59,9 @@ These were decided. Don't change them to match the style guide.
   colors, type, grid and illustration. **Their buttons are the standard ones.**
   In the app this is
   `.hero-look` (`src/style.css` and `src/styles/tokens.css`). In the guidance
-  site the values are set inside `DocHero.vue`.
+  site the values are set inside `DocHero.vue`. **One exception:** the blue
+  heroes' background and border are the same tokens as every other blue card
+  (`--tc-accent-subtle` and `--app-accent-border`), so the blues always match.
 - **The page background is white.** The guide's blue-gray is only for panels.
 
 ## The rules

@@ -51,12 +51,10 @@ const hasMeta = computed(() => {
 </script>
 
 <style scoped>
-/* The hero keeps its approved colors. They are set here, so changes to the
-   site's tokens don't change it. */
+/* The hero's text and grid keep their approved colors, set here. Its background
+   and border are the same tokens as every other blue card. */
 .doc-hero {
-  --tc-accent-subtle: light-dark(#f2f6fd, rgba(38, 58, 92, 0.4));
   --tc-accent-text: light-dark(#2f5ea8, #9dbcf0);
-  --app-accent-border: light-dark(#8fb0e8, #6f93d1);
   --app-hero-grid-minor: light-dark(rgba(47, 94, 168, 0.07), rgba(157, 188, 240, 0.06));
   --app-hero-grid-major: light-dark(rgba(47, 94, 168, 0.14), rgba(157, 188, 240, 0.12));
   --tc-text-strong: light-dark(#000000, #ffffff);
