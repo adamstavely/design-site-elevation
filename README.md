@@ -85,7 +85,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`data-viz-guides/`](data-viz-guides) | The guidance layout for the five Data viz guides, and how to add it. |
 | [`dashboard-guides/`](dashboard-guides) | The four dashboard guides: a board for each, the code, and how to add it. |
 | [`not-found/`](not-found) | The page not found page: its board, the code, and how to add it. |
-| [`removals/`](removals) | Twelve app pages and six documentation pages to take out, and how. |
+| [`removals/`](removals) | Twelve app pages and seven documentation pages to take out, and how. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |
 | [`tools/`](tools) | Five data tools, one folder each, with steps for each. Also the [new layout for the gradient generator](tools/gradient-generator) and [fixes for the photosensitivity tool](tools/photosensitivity). |
 | [`tools/toolcraft/`](tools/toolcraft) | The Toolcraft section of the Tools page: its layout, code, build and hosting. |

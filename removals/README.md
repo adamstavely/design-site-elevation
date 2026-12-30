@@ -1,6 +1,6 @@
 # Pages to remove
 
-Twelve app pages and six documentation pages to take out of the design system site, and how to do it without leaving broken links.
+Twelve app pages and seven documentation pages to take out of the design system site, and how to do it without leaving broken links.
 
 **Do this after the style guide (job 1) and the new homepage (job 2).** The style guide patch edits several of these
 pages, so it won't apply once they're deleted.
@@ -22,7 +22,7 @@ pages, so it won't apply once they're deleted.
 | HCD | User persona generator | `/research/user-personas` | `UserPersonaGenerator.vue` |
 | Tokens | Design extractor | `/tokens/extract` | `DesignExtractor.vue` |
 
-### And six documentation pages
+### And seven documentation pages
 
 These are on the guidelines site. They were left out of the redesign.
 
@@ -34,12 +34,14 @@ These are on the guidelines site. They were left out of the redesign.
 | Typography (the second, empty one) | `/guidelines/guidelines/typography` | `guidelines/typography.md` |
 | Components (the old intro) | `/guidelines/components` | `components.md` |
 | Patterns (the old intro) | `/guidelines/patterns` | `patterns.md` |
+| Design Principles (the old one) | `/guidelines/principles` | `principles.md` |
 
 **Keep the main Typography page**, `/guidelines/typography`. Its file is `typography.md`, one folder up.
 **Keep every page in the `patterns/` folder** too. Only the intro goes. The app's Components and Patterns overview pages
 replace the two intros.
+**Keep Design principles in Getting started**, `/getting-started/principles`, and HCD principles. The first replaces the old page.
 
-Their steps are in [part 6](#6-the-six-documentation-pages).
+Their steps are in [part 6](#6-the-seven-documentation-pages).
 
 ## What the menus look like
 
@@ -146,25 +148,25 @@ Update the mentions in `COMPONENT_TEMPLATE_GUIDE.md` (it uses the Button page as
 `WORKSPACES.md`. Also change the Button page link in the README files of `loupe-tool-standalone/` and
 `vscode-design-system-extension/`, and in the extension's `package.json`.
 
-### 6. The six documentation pages
+### 6. The seven documentation pages
 
 **Do this after every other section is in.** It edits pages those folders replace.
 
 **Save the advice first.** Buttons, Forms and Cards have rules that aren't all written down elsewhere, such as how to label a button and
 which control to use. Move what you want to keep into the new component pages.
-The other three have nothing to save. The second Typography page is a title and two general sentences, and the two intros
-are general advice.
+The other four have nothing to save. The second Typography page is a title and two general sentences, and the two intros
+and the old principles are general advice.
 
 1. Delete `components/buttons.md`, `components/forms.md`, `components/cards.md`, `guidelines/typography.md`,
-   `components.md` and `patterns.md` in both `frontend/docs/` and `frontend/public/docs/`.
+   `components.md`, `patterns.md` and `principles.md` in both `frontend/docs/` and `frontend/public/docs/`.
 2. Change what links to them:
 
 | File | Change |
 | --- | --- |
-| `frontend/docs/.vitepress/config.js` | In the side menu, remove the whole Components group, "Patterns overview", and the Typography link to `/guidelines/typography`. In the top menu, remove Components and Patterns. Keep the two links to `/typography`. |
-| `frontend/docs/index.md` | Change the links to `app:/components` and `app:/patterns`. |
+| `frontend/docs/.vitepress/config.js` | In the side menu, remove "Design Principles", the whole Components group, "Patterns overview", and the Typography link to `/guidelines/typography`. In the top menu, remove Components and Patterns. Keep the two links to `/typography`. |
+| `frontend/docs/index.md` | Change the links to `app:/components`, `app:/patterns` and `app:/getting-started/principles`. |
 | `frontend/docs/accessibility.md` | Change the components link to `app:/components`. |
-| `frontend/public/docs/index.md` | Change `./components.md` to `/components` and `./patterns.md` to `/patterns`, two of each. |
+| `frontend/public/docs/index.md` | Change `./components.md` to `/components` and `./patterns.md` to `/patterns`, two of each, and `./principles.md` to `/getting-started/principles`. |
 | `frontend/docs/.vitepress/theme/DocNotFound.vue` | In `popular`, point Components and Patterns at the app: ``href: `${theme.value.appUrl || ''}/components`, target: '_self'``, and the same for `/patterns`. |
 | `frontend/src/components/not-found/PageTile.vue` | Pass the target on: `{ href: page.href, target: page.target }`. |
 | `frontend/src/components/MarkdownViewer.vue` | Remove the `'/patterns'` line from `pathMap`. |
@@ -175,12 +177,13 @@ are general advice.
 | `frontend/src/components/Breadcrumbs.vue` | Remove the `/components/forms` and `/components/cards` lines. |
 | `frontend/src/services/componentMetadataService.js` | Change every `docs` link to `/components/forms` or `/components/cards` to `/components`. Loupe uses them. |
 | `frontend/src/views/ComponentColorPicker.vue` | Remove the `/components/forms` and `/components/cards` lines from `routeToIdMap`. |
-| `backend/src/ai-assistant/design-system-context.ts` | Remove `components.md`, `patterns.md` and the Buttons, Forms and Cards files from `GUIDELINE_DOCS`. The AI assistant reads them for its answers today. |
+| `backend/src/ai-assistant/design-system-context.ts` | Remove `components.md`, `patterns.md`, `principles.md` and the Buttons, Forms and Cards files from `GUIDELINE_DOCS`. The AI assistant reads them for its answers today. |
 
 3. Check that `npm run docs:build --prefix frontend` passes.
 
 We tried this part on a copy with every other section in. The frontend tests, the checks, the AI assistant's tests and the
-guidelines build passed, and the Components and Patterns links opened the app's pages.
+guidelines build passed, and the Components and Patterns links opened the app's pages. We tried the Principles steps
+separately, with the same checks.
 
 ## Good to know
 
