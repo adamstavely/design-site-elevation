@@ -9,7 +9,7 @@ gradient generator.
 
 ## Developers: start here
 
-There are ten pieces of work, each in its own folder or guide.
+There are eleven pieces of work, each in its own folder or guide.
 
 **First, check your version.** The style guide, the homepage and the Markdown
 blocks are built for `cautious-lamp` `main` at commit `758416f`:
@@ -18,7 +18,7 @@ blocks are built for `cautious-lamp` `main` at commit `758416f`:
 git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || echo "Older than 758416f"
 ```
 
-- **Up to date:** jobs 4 and 5, and the page code for job 6, are already in your copy. Apply [the chart colors fix](data-viz/README.md#fix-the-default-chart-colors), a two-color patch. Do jobs 1 to 3, with **the style guide first**, then build the tools in job 6. Jobs 7 and 8 can follow any time after job 1, and job 9 after job 7's shared parts. Job 10 can be done at any time.
+- **Up to date:** jobs 4 and 5, and the page code for job 6, are already in your copy. Apply [the chart colors fix](data-viz/README.md#fix-the-default-chart-colors), a two-color patch. Do jobs 1 to 3, with **the style guide first**, then build the tools in job 6. Jobs 7 and 8 can follow any time after job 1, and job 9 after job 7's shared parts. Job 10 can be done at any time, and job 11 any time after job 1.
 - **Older:** update to `main` if you can. That gives you the same head start. If you can't yet, start with jobs 4 to 6, then update before job 1.
 
 | Job | Guide | What it touches |
@@ -33,6 +33,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **8. Tables for the dashboard patterns page** | [`data-viz/dashboard-patterns/README.md`](data-viz/dashboard-patterns/README.md) | A screenshot of each section, with the finished tables and styles to paste in. One pull request. |
 | **9. A new layout for the gradient generator** | [`tools/gradient-generator/README.md`](tools/gradient-generator/README.md) | Design boards and a step-by-step guide, not finished code. One pull request, after job 7's shared parts. |
 | **10. The photosensitivity tool** | [`tools/photosensitivity/README.md`](tools/photosensitivity/README.md) | Apply one patch, then deploy the backend and frontend together. The server needs FFmpeg, which the Docker image includes. |
+| **11. The Getting started section** | [`getting-started/README.md`](getting-started/README.md) | All 19 pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs job 1. |
 
 ## The Markdown blocks
 
@@ -61,6 +62,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`app/style-guide-alignment.patch`](app/style-guide-alignment.patch) | The app's tokens, components, pages and docs, aligned with the style guide. |
 | [`app/vitepress-wiring.patch`](app/vitepress-wiring.patch) | The edits to `config.js`, `theme/index.js` and `Layout.vue`. |
 | [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools, and [tables](data-viz/dashboard-patterns) for the dashboard patterns page. |
+| [`getting-started/`](getting-started) | The Getting started section: a board for each of the 19 pages, the code, and how to add it. |
 | [`tools/`](tools) | Five data tools, one folder each, with steps for each. Also the [new layout for the gradient generator](tools/gradient-generator) and [fixes for the photosensitivity tool](tools/photosensitivity). |
 | [`tools/toolcraft/`](tools/toolcraft) | The Toolcraft section of the Tools page: its layout, code, build and hosting. |
 | [`test/`](test) | Tests for the Markdown plugin. |
