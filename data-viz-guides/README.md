@@ -3,6 +3,9 @@
 The five Data viz guides now have the same layout as the rest of the guidance:
 the blue hero, "On this page", and Related in a light gray box.
 
+**The four dashboard guides have new pages since then.** Do these steps first, then
+[The dashboard guides](../dashboard-guides/README.md).
+
 ![The Dashboard design tradeoffs page](screenshots/dashboard-design-tradeoffs.png)
 
 ## Do these first

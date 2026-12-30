@@ -42,7 +42,8 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **After Patterns. Make it work for everyone** | [`make-it-work-for-everyone/README.md`](make-it-work-for-everyone/README.md) | One accessibility section, the same on every page of guidance. Copy one folder, apply two small patches. Needs the Patterns section. |
 | **After that. Anatomy of** | [`anatomy-of/README.md`](anatomy-of/README.md) | One name and one design for the section that names the parts of something. Copy one folder, apply one small patch. Needs Make it work for everyone. |
 | **After that. The Data viz guides' new layout** | [`data-viz-guides/README.md`](data-viz-guides/README.md) | The blue hero, "On this page" and the gray Related box on all five guides, with one Sources section. Apply one patch, copy two tests. Needs Anatomy of and the page not found page. |
-| **Last. The code patterns and Pattern status** | [`patterns/code-and-status/README.md`](patterns/code-and-status/README.md) | Six code patterns in one layout, a read-only status page, and a fifth status, Sunsetting. Copy one folder, apply one patch. Release the server and the app together. Needs everything above. |
+| **After that. The code patterns and Pattern status** | [`patterns/code-and-status/README.md`](patterns/code-and-status/README.md) | Six code patterns in one layout, a read-only status page, and a fifth status, Sunsetting. Copy one folder, apply one patch. Release the server and the app together. Needs everything above. |
+| **Last. The dashboard guides** | [`dashboard-guides/README.md`](dashboard-guides/README.md) | New layouts for the four dashboard guides, and the Markdown blocks they need. Copy one folder, apply one patch. Needs everything above. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
@@ -82,6 +83,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`make-it-work-for-everyone/`](make-it-work-for-everyone) | The accessibility section that every page of guidance shares, and how to add it. |
 | [`anatomy-of/`](anatomy-of) | The "Anatomy of" section, on every page where it fits, and how to add it. |
 | [`data-viz-guides/`](data-viz-guides) | The guidance layout for the five Data viz guides, and how to add it. |
+| [`dashboard-guides/`](dashboard-guides) | The four dashboard guides: a board for each, the code, and how to add it. |
 | [`not-found/`](not-found) | The page not found page: its board, the code, and how to add it. |
 | [`removals/`](removals) | Twelve pages to take out, and how. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |
