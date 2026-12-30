@@ -9,7 +9,7 @@ gradient generator.
 
 ## Developers: start here
 
-There are eleven numbered pieces of work, then three more that follow them. Each has its own folder or guide.
+There are eleven numbered pieces of work, then four more that follow them. Each has its own folder or guide.
 
 **First, check your version.** The style guide, the homepage and the Markdown
 blocks are built for `cautious-lamp` `main` at commit `758416f`:
@@ -35,6 +35,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **10. The photosensitivity tool** | [`tools/photosensitivity/README.md`](tools/photosensitivity/README.md) | Apply one patch, then deploy the backend and frontend together. The server needs FFmpeg, which the Docker image includes. |
 | **11. The Getting started section** | [`getting-started/README.md`](getting-started/README.md) | All 19 pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs job 1. |
 | **After 11. The Guidelines section** | [`guidelines/README.md`](guidelines/README.md) | 20 Markdown pages: the chosen design boards and the finished code. Copy one folder. Needs job 1, and includes job 3. |
+| **After Guidelines. The AI section** | [`ai/README.md`](ai/README.md) | 11 Markdown pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs the Guidelines section. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
@@ -68,6 +69,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`data-viz/`](data-viz) | The data viz section: guidance pages, illustrations and how to add them. Also a fix for the default chart colors, and [the new layout](data-viz/generator-layout) for four data tools, and [tables](data-viz/dashboard-patterns) for the dashboard patterns page. |
 | [`getting-started/`](getting-started) | The Getting started section: a board for each of the 19 pages, the code, and how to add it. |
 | [`guidelines/`](guidelines) | The Guidelines section: a board for each of 20 pages, the code, and how to add it. |
+| [`ai/`](ai) | The AI section: a board for each of the 11 pages, the code, and how to add it. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |
 | [`tools/`](tools) | Five data tools, one folder each, with steps for each. Also the [new layout for the gradient generator](tools/gradient-generator) and [fixes for the photosensitivity tool](tools/photosensitivity). |
 | [`tools/toolcraft/`](tools/toolcraft) | The Toolcraft section of the Tools page: its layout, code, build and hosting. |

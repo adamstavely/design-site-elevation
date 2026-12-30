@@ -1,0 +1,123 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index 34279ef..470452a 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -105,15 +105,15 @@ export default defineConfig({
+       {
+-        text: 'Artificial Intelligence',
++        text: 'Artificial intelligence',
+         items: [
+-          { text: 'Agent Roles Mental Models', link: '/ai/agent-roles-mental-models' },
+-          { text: 'Content Microcopy', link: '/ai/content-microcopy' },
+-          { text: 'Designing for Agentic Experiences', link: '/ai/designing-for-agentic-experiences' },
+-          { text: 'Designing for Generative AI', link: '/ai/designing-for-generative-ai' },
++          { text: 'Designing for generative AI', link: '/ai/designing-for-generative-ai' },
++          { text: 'Designing for agentic experiences', link: '/ai/designing-for-agentic-experiences' },
+           { text: 'Designing for MCP UI', link: '/ai/designing-for-mcp-ui' },
+-          { text: 'Fallback Error States', link: '/ai/fallback-error-states' },
+-          { text: 'Feedback Observability', link: '/ai/feedback-observability' },
+-          { text: 'Human Machine Teaming', link: '/ai/human-machine-teaming' },
+-          { text: 'Identity Persona', link: '/ai/identity-persona' },
+-          { text: 'Memory Personalization', link: '/ai/memory-personalization' },
+-          { text: 'Safe Exploration', link: '/ai/safe-exploration' }
++          { text: 'Human-machine teaming', link: '/ai/human-machine-teaming' },
++          { text: 'Agent roles and mental models', link: '/ai/agent-roles-mental-models' },
++          { text: 'Identity and persona', link: '/ai/identity-persona' },
++          { text: 'Content and microcopy', link: '/ai/content-microcopy' },
++          { text: 'Memory and personalization', link: '/ai/memory-personalization' },
++          { text: 'Feedback and observability', link: '/ai/feedback-observability' },
++          { text: 'Safe exploration', link: '/ai/safe-exploration' },
++          { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
+         ]
+diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
+index 243e009..e31ca53 100644
+--- a/frontend/src/components/ui/icons.js
++++ b/frontend/src/components/ui/icons.js
+@@ -66,2 +66,3 @@ import {
+   ChevronsLeft,
++  CloudOff,
+   Columns2,
+@@ -87,2 +88,3 @@ import {
+   Copy,
++  CornerDownRight,
+   Cpu,
+@@ -138,2 +140,3 @@ import {
+   Images,
++  Inbox,
+   Info,
+@@ -176,2 +179,3 @@ import {
+   MoveRight,
++  MoveVertical,
+   Navigation,
+@@ -193,2 +197,3 @@ import {
+   PersonStanding,
++  Phone,
+   PiggyBank,
+@@ -220,2 +225,3 @@ import {
+   Send,
++  Server,
+   Settings,
+@@ -224,2 +230,3 @@ import {
+   Shield,
++  ShieldCheck,
+   ShieldUser,
+@@ -240,2 +247,3 @@ import {
+   Sun,
++  SunMoon,
+   SwatchBook,
+@@ -247,2 +255,3 @@ import {
+   TextCursorInput,
++  ThumbsDown,
+   ThumbsUp,
+@@ -251,2 +260,3 @@ import {
+   ToggleRight,
++  TrainFront,
+   Trash2,
+@@ -262,2 +272,3 @@ import {
+   Users,
++  UserSearch,
+   UsersRound,
+@@ -345,2 +356,3 @@ export const ICONS = {
+   'chevrons-left': ChevronsLeft,
++  'cloud-off': CloudOff,
+   'columns-2': Columns2,
+@@ -366,2 +378,3 @@ export const ICONS = {
+   'copy': Copy,
++  'corner-down-right': CornerDownRight,
+   'cpu': Cpu,
+@@ -418,2 +431,3 @@ export const ICONS = {
+   'images': Images,
++  'inbox': Inbox,
+   'info': Info,
+@@ -456,2 +470,3 @@ export const ICONS = {
+   'move-right': MoveRight,
++  'move-vertical': MoveVertical,
+   'navigation': Navigation,
+@@ -473,2 +488,3 @@ export const ICONS = {
+   'person-standing': PersonStanding,
++  'phone': Phone,
+   'piggy-bank': PiggyBank,
+@@ -500,2 +516,3 @@ export const ICONS = {
+   'send': Send,
++  'server': Server,
+   'settings': Settings,
+@@ -504,2 +521,3 @@ export const ICONS = {
+   'shield': Shield,
++  'shield-check': ShieldCheck,
+   'shield-user': ShieldUser,
+@@ -520,2 +538,3 @@ export const ICONS = {
+   'sun': Sun,
++  'sun-moon': SunMoon,
+   'swatch-book': SwatchBook,
+@@ -527,2 +546,3 @@ export const ICONS = {
+   'text-cursor-input': TextCursorInput,
++  'thumbs-down': ThumbsDown,
+   'thumbs-up': ThumbsUp,
+@@ -531,2 +551,3 @@ export const ICONS = {
+   'toggle-right': ToggleRight,
++  'train-front': TrainFront,
+   'trash-2': Trash2,
+@@ -541,2 +562,3 @@ export const ICONS = {
+   'user-plus': UserPlus,
++  'user-search': UserSearch,
+   'users': Users,
