@@ -74,6 +74,9 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with 
 | `::: compare` | `### Title \| pass` sections side by side: a picture, then `- {icon} text` |
 | `::: try [Label](/page) {icon}` | A picture of a tool, with a button that opens it |
 | ```` ```icon-set ```` | `Group \| icon-name Label, icon-name Label` |
+| ```` ```contrast-pairs Name ```` | `On \| White surface-raised \| Navy app-action`, then `Link \| app-link` for each row. Ratios are measured in the browser, in the light theme |
+| ```` ```tool contrast-checker ```` | `text: accent-text, app-link` and `background: accent-subtle, app-action` as menus. With one color each, people type their own |
+| `::: faq plain Name` | `### Question? {Topic}` sections with no title bar or feedback buttons, and the first one open |
 | `:key[Ctrl K]`, `:check[Yes]`, `:cross[No]` | In a sentence or a table: keys, and a result with its icon |
 
 In `::: related`, an item is a path (`- /colors`: title, text and picture come from that page) or `[Title](/path) {spot/name}: text`.

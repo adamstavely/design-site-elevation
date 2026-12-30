@@ -403,6 +403,27 @@
   }
 
   /* Verdicts, keys and icon tiles */
+  /* Text colors against backgrounds, always in the light theme */
+  .md-pairs {
+    overflow-x: auto;
+    padding: 20px;
+    border: 1px solid var(--md-line);
+    border-radius: var(--app-radius-xl);
+    background: var(--md-card);
+    table { display: table; width: 100%; min-width: 560px; margin: 0; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+    tr { border: 0; background: none; }
+    :is(th, td) { padding: 0 0 14px 12px; border: 0; background: none; font-size: 12px; line-height: 18px; text-align: left; vertical-align: middle; font-weight: 600; color: var(--tc-text-strong); }
+    :is(th, td):first-child { width: 92px; padding-left: 0; }
+    tbody th { font-size: 13px; }
+    tbody tr:last-child > * { padding-bottom: 0; }
+    .md-pairs__sample { display: block; padding: 12px; border: 1px solid var(--tc-border-default, var(--md-line)); border-radius: var(--app-radius-lg); background: var(--md-bg); color: var(--md-fg); color-scheme: light; font-size: 17px; line-height: 26px; }
+    .md-pairs__result { display: flex; flex-wrap: wrap; gap: 0 5px; min-height: 18px; margin-top: 5px; }
+    .md-pairs__result span { font-weight: 500; }
+    .md-pairs__pass { color: var(--tc-status-success-fg); }
+    .md-pairs__fail { color: var(--tc-status-danger-fg); }
+  }
+  .md-pairs:focus-visible { outline: 2px solid var(--tc-focus-ring); outline-offset: 2px; }
+
   .md-verdict { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; line-height: 20px; font-weight: 600; .md-app-icon { font-size: 15px; } }
   .md-verdict--pass { color: var(--tc-status-success-fg); }
   .md-verdict--fail { color: var(--tc-status-danger-fg); }

@@ -8,7 +8,7 @@
  * reads correctly: tabs show their first panel, details open and close,
  * token values are simply blank.
  */
-import { toRgba, contrast, hex, ratioText } from '../../design-blocks/color.js';
+import { toRgba, contrast, hex, ratioLabel, ratioText, verdict } from '../../design-blocks/color.js';
 import { tokenVar } from '../../design-blocks/util.js';
 
 const CODE_LANG_KEY = 'md-code-lang';
@@ -311,6 +311,15 @@ export function enhanceBlocks(root) {
       p.remove();
       if (color) el.textContent = `${offsets.replace(/\b0px/g, '0').replace(/ 0$/, '')} ${color}`;
     }
+    // Text colors against backgrounds
+    for (const el of root.querySelectorAll('[data-md-pair]')) {
+      el.style.setProperty('--md-fg', el.dataset.mdPair);
+      el.style.setProperty('--md-bg', el.dataset.against);
+      const sample = el.querySelector('.md-pairs__sample');
+      const r = contrast(colorOf(sample, 'color'), colorOf(sample));
+      const kind = verdict(r);
+      el.querySelector('[data-result]').innerHTML = `<strong>${ratioLabel(r)}</strong> <span class="md-pairs__${kind}">${{ pass: 'Text', large: 'Large only', fail: 'Fail' }[kind]}</span>`;
+    }
     for (const kind of ['radius', 'shadow']) {
       for (const el of root.querySelectorAll(`[data-md-${kind}]`)) {
         const ref = el.dataset[`md${kind[0].toUpperCase()}${kind.slice(1)}`];
@@ -346,25 +355,48 @@ export function enhanceBlocks(root) {
       inputs.bg.toggleAttribute('aria-invalid', !bg);
       if (!fg || !bg) {
         tool.querySelector('[data-ratio]').textContent = '–';
-        tool.querySelector('[data-badges]').textContent = 'Unknown token or colour';
+        tool.querySelector('[data-badges]').textContent = 'Unknown token or color';
         return;
       }
       tool.style.setProperty('--md-fg', fg);
       tool.style.setProperty('--md-bg', bg);
+      tool.querySelectorAll('.md-contrast__chip').forEach((chip) => (chip.dataset.scheme = stage.dataset.scheme));
       const sample = tool.querySelector('.md-contrast__sample');
       const r = contrast(colorOf(sample, 'color'), colorOf(stage));
-      tool.querySelector('[data-ratio]').textContent = `${ratioText(r)} : 1`;
-      const badge = (label, pass) => `<span class="md-badge md-badge--${pass ? 'success' : 'danger'}"><span aria-hidden="true">${pass ? '✓' : '✕'}</span> ${label}<span class="md-sr-only"> ${pass ? 'passes' : 'fails'}</span></span>`;
-      tool.querySelector('[data-badges]').innerHTML = badge('AA', r >= 4.5) + badge('AA large', r >= 3) + badge('AAA', r >= 7);
+      tool.querySelector('[data-ratio]').textContent = ratioLabel(r);
+      const badge = (label, pass) => `<span class="md-verdict md-verdict--${pass ? 'pass' : 'fail'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${pass ? 'M20 6 9 17l-5-5' : 'M18 6 6 18M6 6l12 12'}"/></svg><span>${label}<span class="md-sr-only"> ${pass ? 'passes' : 'fails'}</span></span></span>`;
+      tool.querySelector('[data-badges]').innerHTML = badge('Text', r >= 4.5) + badge('Large', r >= 3);
+      // The answer sits on the color itself, in whichever theme reads best there. A mid-tone gets a plain panel behind it
+      const score = tool.querySelector('.md-contrast__score');
+      const ground = colorOf(stage);
+      const reads = () => [score, ...score.querySelectorAll('.md-verdict')].every((x) => contrast(colorOf(x, 'color'), ground) >= 4.5);
+      score.removeAttribute('data-panel');
+      score.dataset.scheme = 'light';
+      if (!reads()) score.dataset.scheme = 'dark';
+      if (!reads()) {
+        score.dataset.scheme = stage.dataset.scheme;
+        score.dataset.panel = '';
+      }
     };
     tool.mdUpdate = update;
     on(tool, 'input', update);
     on(tool, 'click', (e) => {
       const b = e.target.closest('[data-scheme]');
       if (!b || b.getAttribute('role') !== 'radio') return;
-      tool.querySelectorAll('[role=radio]').forEach((x) => x.setAttribute('aria-checked', x === b));
+      tool.querySelectorAll('[role=radio]').forEach((x) => {
+        x.setAttribute('aria-checked', x === b);
+        x.tabIndex = x === b ? 0 : -1;
+      });
       stage.dataset.scheme = b.dataset.scheme;
       update();
+    });
+    // Two choices, so any arrow key moves to the other one
+    on(tool, 'keydown', (e) => {
+      if (e.target.getAttribute('role') !== 'radio' || !e.key.startsWith('Arrow')) return;
+      e.preventDefault();
+      const other = tool.querySelector('[role=radio][aria-checked=false]');
+      other.click();
+      other.focus();
     });
     stage.dataset.scheme = 'light';
     update();

@@ -9,7 +9,7 @@ import { pagesFrom } from '../docs/.vitepress/design-blocks/pages.js';
 // The Markdown blocks behind the guideline pages (docs/README.md)
 const docs = path.resolve('docs');
 const TOP = ['index', 'voice-and-tone', 'colors', 'typography', 'spacing', 'shadows', 'accessibility', 'tui-guidance'];
-const GUIDES = ['content-organization-navigation', 'css-grid-layout', 'flashing', 'focus', 'iconography', 'information-architecture',
+const GUIDES = ['color-contrast', 'content-organization-navigation', 'css-grid-layout', 'flashing', 'focus', 'iconography', 'information-architecture',
   'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time'];
 const PAGES = [...TOP, ...GUIDES.map((name) => `guidelines/${name}`)];
 const onWarning = vi.fn();
@@ -37,6 +37,29 @@ describe.each(PAGES)('%s', (name) => {
   it('is Markdown, with no HTML styles or classes of its own', () => {
     const prose = src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '');
     expect(prose).not.toMatch(/\sstyle=|\sclass=|<div|<span|<script/);
+  });
+});
+
+describe('contrast blocks', () => {
+  it('offers a menu of colors, or a field to type in', () => {
+    const menu = render('```tool contrast-checker\ntext: accent-text, app-link\nbackground: accent-subtle, app-action\n```').html;
+    expect(menu.match(/<select/g)).toHaveLength(2);
+    expect(menu).not.toContain('Type a token name');
+    const typed = render('```tool contrast-checker\ntext: accent-text\n```').html;
+    expect(typed.match(/<input/g)).toHaveLength(2);
+    expect(typed).toContain('Type a token name');
+  });
+  it('is a real table, with a header for every row and column', () => {
+    const { html } = render('```contrast-pairs Pairs\nOn | White surface-raised | Accent tint accent-subtle\nLink | app-link\n```');
+    expect(html.match(/<th scope="col">/g)).toHaveLength(2);
+    expect(html).toContain('<th scope="col">Accent tint</th>');
+    expect(html).toContain('<th scope="row">Link</th>');
+    expect(html).toContain('data-md-pair="var(--app-link)" data-against="var(--tc-accent-subtle)"');
+  });
+  it('can show questions without the title bar, with the first one open', () => {
+    const { html } = render('::: faq plain Questions\n### One?\nYes.\n\n### Two?\nNo.\n:::');
+    expect(html.match(/<details[^>]* open/g)).toHaveLength(1);
+    expect(html).not.toMatch(/data-expand|data-vote/);
   });
 });
 

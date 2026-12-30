@@ -286,6 +286,20 @@ export function guideFences() {
       return `<div class="md-block md-shadows"><div class="md-shadows__stages">${stage('light')}${stage('dark')}</div><ul class="md-shadows__notes">${rows.map(([name, token, use]) => `<li><strong>${esc(name)}</strong><span>${esc(use)}</span><code>--${esc(token)}</code><span class="md-shadows__value" data-md-shadow-value="${esc(tokenVar(token))}"></span></li>`).join('')}</ul></div>`;
     },
 
+    /**
+     * Text colors against backgrounds: "On | White surface-raised | Navy app-action", then "Link | app-link" for each row.
+     * Always the light theme, so the names stay true. The browser measures every ratio. The sample is only a picture:
+     * some are meant to be unreadable, and the ratio and result under each one say so in words.
+     */
+    'contrast-pairs'(args, body) {
+      const [[, ...backgrounds], ...texts] = rowsOf(body);
+      const grounds = backgrounds.map((b) => b.match(/^(.*)\s+(\S+)$/)?.slice(1) ?? [b, b]);
+      const head = grounds.map(([name]) => `<th scope="col">${esc(name)}</th>`).join('');
+      const cell = (token, [, ground]) => `<td data-md-pair="${esc(tokenVar(token))}" data-against="${esc(tokenVar(ground))}"><span class="md-pairs__sample" aria-hidden="true" inert>Aa</span><span class="md-pairs__result" data-result></span></td>`;
+      const rows = texts.map(([name, token]) => `<tr><th scope="row">${esc(name)}</th>${grounds.map((g) => cell(token, g)).join('')}</tr>`).join('');
+      return `<div class="md-block md-pairs" tabindex="0" role="group" aria-label="${esc(args || 'Color pairs')}"><table><caption class="md-sr-only">${esc(args || 'Color pairs')}</caption><thead><tr><td></td>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    },
+
     /** Names from back to front, one per line */
     layers: (args, body) =>
       `<div class="md-block md-layers"><span class="md-layers__end">Back</span><ol>${rowsOf(body).map(([name]) => `<li><span aria-hidden="true"></span>${esc(name)}</li>`).join('')}</ol><span class="md-layers__end md-layers__end--front">Front</span></div>`,

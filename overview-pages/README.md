@@ -113,5 +113,5 @@ that isn't in `pages` stops the page from rendering, so a typo can't go unnotice
 ## Verified
 
 Applied with the steps above to a clean copy of `main` (`758416f`) with the
-style guide, Getting started and Guidelines: all 724 tests, the style, icon and
+style guide, Getting started and Guidelines: all 729 tests, the style, icon and
 component checks, and both builds pass.

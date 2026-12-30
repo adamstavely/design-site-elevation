@@ -61,5 +61,8 @@ export const hex = ([r, g, b]) => '#' + [r, g, b].map((n) => n.toString(16).padS
 /** "6.4" — rounded down, so a pair shown as 4.5 really passes */
 export const ratioText = (r) => (Math.floor(r * 10) / 10).toFixed(1);
 
+/** "6.4:1" */
+export const ratioLabel = (r) => `${ratioText(r).replace(/\.0$/, '')}:1`;
+
 /** AA verdict for text: pass at 4.5, large text only at 3 */
 export const verdict = (r) => (r >= 4.5 ? 'pass' : r >= 3 ? 'large' : 'fail');

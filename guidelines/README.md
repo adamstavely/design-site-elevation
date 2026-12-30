@@ -1,6 +1,6 @@
 # Guidelines section
 
-New layouts for 19 Guidelines pages, as finished Markdown, with the
+New layouts for 20 Guidelines pages, as finished Markdown, with the
 chosen design board for each one.
 
 ## Do these first
@@ -26,6 +26,7 @@ Addresses are on the documentation site (VitePress).
 | Shadows | `/guidelines/shadows` | [Board](artboards/shadows.png) | `shadows.md` |
 | Accessibility | `/guidelines/accessibility` | [Board](artboards/accessibility.png) | `accessibility.md` |
 | Terminal UI | `/guidelines/tui-guidance` | [Board](artboards/terminal-ui.png) | `tui-guidance.md` |
+| Color contrast | `/guidelines/guidelines/color-contrast` | [Board](artboards/color-contrast.png) | `guidelines/color-contrast.md` |
 | Content organization and navigation | `/guidelines/guidelines/content-organization-navigation` | [Board](artboards/content-organization-navigation.png) | `guidelines/content-organization-navigation.md` |
 | CSS grid layout | `/guidelines/guidelines/css-grid-layout` | [Board](artboards/css-grid-layout.png) | `guidelines/css-grid-layout.md` |
 | Flashing | `/guidelines/guidelines/flashing` | [Board](artboards/flashing.png) | `guidelines/flashing.md` |
@@ -37,8 +38,6 @@ Addresses are on the documentation site (VitePress).
 | Multimedia and animation | `/guidelines/guidelines/multimedia-animation` | [Board](artboards/multimedia-animation.png) | `guidelines/multimedia-animation.md` |
 | Text in graphics | `/guidelines/guidelines/text-graphics` | [Board](artboards/text-graphics.png) | `guidelines/text-graphics.md` |
 | Time limits | `/guidelines/guidelines/time` | [Board](artboards/time-limits.png) | `guidelines/time.md` |
-
-Color contrast isn't here yet: its layout hasn't been chosen.
 
 **Accessibility is moving** to Getting started → Foundations. Add it here first,
 then follow [Move Accessibility](../getting-started/MOVE_ACCESSIBILITY.md).
@@ -73,7 +72,7 @@ What's different from those layouts, on purpose:
 Run these from the root of `cautious-lamp`, on a new branch, with this repo
 cloned next to it.
 
-**1. Copy the files.** This replaces 16 pages, the docs README and four of the
+**1. Copy the files.** This replaces 17 pages, the docs README and four of the
 site's own files (`config.js`, `Layout.vue`, `index.js`, `custom.css`), and adds
 the rest. If you've changed any of those since `758416f`, look at `git diff`
 afterwards and put your changes back:
@@ -123,11 +122,14 @@ Pages are Markdown only: no HTML layout, classes or styles. The new blocks
 - An automated scan (axe, WCAG 2.2 AA) finds no problems in the pages, in light
   and dark, at desktop and phone widths and at 320px. It didn't cover the site's
   own top bar and menus.
+- Color contrast shows some pairs that fail, on purpose. Their "Aa" samples are
+  marked as pictures, so the scan skips them. The ratio and "Fail" under each one
+  are text.
 - Tabs and pickers work with the arrow keys, Home and End.
 - It hasn't been tested with a screen reader yet.
 
 ## Verified
 
 Applied with the steps above to a clean copy of `main` (`758416f`) with the
-style guide: all 694 tests, the style, icon and component checks, and the docs
+style guide: all 699 tests, the style, icon and component checks, and the docs
 build pass.

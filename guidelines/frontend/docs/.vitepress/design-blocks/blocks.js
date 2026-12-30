@@ -90,22 +90,25 @@ export function containerBlocks(options) {
 <p class="md-checklist__foot">Saved on this browser · <button type="button" data-reset>Reset</button></p></section>`;
     },
 
+    /** "::: faq plain Name" leaves out the title bar and the feedback buttons, and starts with the first answer open */
     faq(args, body, h) {
-      const title = args || 'Common questions';
+      const plain = /^plain\b/.test(args);
+      const title = args.replace(/^plain\b\s*/, '') || 'Common questions';
       const items = body.split(/^###\s+/m).slice(1).map((part) => {
         const [first, ...rest] = part.split('\n');
         const m = first.match(/^(.*?)\s*\{([\w-]+)\}\s*$/);
         return { question: (m ? m[1] : first).trim(), topic: m ? m[2] : '', answer: rest.join('\n') };
       });
       const html = items
-        .map((it) => {
+        .map((it, i) => {
           const id = `q-${slug(it.question)}`;
           const topic = it.topic ? `<span class="md-faq__topic">${esc(it.topic.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()))}</span>` : '';
-          return `<details class="md-faq__item" id="${id}"><summary><span class="md-faq__q" aria-hidden="true">Q</span><span class="md-faq__question">${h.inline(it.question)}</span>${topic}${icon('chevron', 'md-icon md-faq__chevron')}</summary>
-<div class="md-faq__answer">${h.block(it.answer)}
-<p class="md-faq__meta"><span data-vote-area>Did this answer it? <button type="button" data-vote="yes">Yes</button> <button type="button" data-vote="no">No</button></span><a href="#${id}" data-copy-link>Copy link</a></p></div></details>`;
+          return `<details class="md-faq__item" id="${id}"${plain && !i ? ' open' : ''}><summary><span class="md-faq__q" aria-hidden="true">Q</span><span class="md-faq__question">${h.inline(it.question)}</span>${topic}${icon('chevron', 'md-icon md-faq__chevron')}</summary>
+<div class="md-faq__answer">${h.block(it.answer)}${plain ? '' : `
+<p class="md-faq__meta"><span data-vote-area>Did this answer it? <button type="button" data-vote="yes">Yes</button> <button type="button" data-vote="no">No</button></span><a href="#${id}" data-copy-link>Copy link</a></p>`}</div></details>`;
         })
         .join('\n');
+      if (plain) return `<section class="md-block md-faq md-faq--plain" aria-label="${esc(title)}">${html}</section>`;
       const ask = options.askLink ? `<p class="md-faq__foot"><span>Question not here?</span><a href="${esc(link(options.askLink.href))}">${esc(options.askLink.label)} →</a></p>` : '';
       return `<section class="md-block md-faq" aria-label="${esc(title)}" data-md-faq>
 <div class="md-faq__head"><p class="md-faq__title">${esc(title)} <span class="md-faq__count">${items.length}</span></p><button type="button" data-expand aria-expanded="false">Expand all</button></div>
@@ -280,15 +283,26 @@ export function fenceBlocks(options) {
       const s = settings(body);
       if (name !== 'contrast-checker') return `<p class="md-block md-error">Unknown tool “${esc(name)}”.</p>`;
       const link = options.toolLinks?.['contrast-checker'] && siteLink(options.toolLinks['contrast-checker'], options.base);
+      // "text: accent-text, app-link" is a menu of colors; a single one is a field to type in
+      const field = (label, key, value) => {
+        const names = value.split(/\s*,\s*/).filter(Boolean);
+        const input = names.length > 1
+          ? `<select data-input="${key}">${names.map((n) => `<option>${esc(n)}</option>`).join('')}</select>`
+          : `<input type="text" value="${esc(value)}" data-input="${key}" spellcheck="false" autocomplete="off">`;
+        return `<label><span>${label}</span><span class="md-contrast__chip" data-chip="${key === 'text' ? 'fg' : 'bg'}" aria-hidden="true"></span>${input}</label>`;
+      };
+      const [text, background] = [s.text || 'text-primary', s.background || 'surface-base'];
+      const typed = ![text, background].every((v) => v.includes(','));
+      const hint = [typed ? 'Type a token name (accent-text) or a color (#2f5ea8).' : '', link ? `<a href="${esc(link)}">Open the full contrast checker →</a>` : ''].filter(Boolean).join(' ');
       return `<section class="md-block md-tool md-contrast" data-md-contrast aria-label="Contrast checker">
 <div class="md-contrast__controls">
-<label><span>Text</span><span class="md-contrast__chip" data-chip="fg" aria-hidden="true"></span><input type="text" value="${esc(s.text || 'text-primary')}" data-input="text" spellcheck="false" autocomplete="off"></label>
-<label><span>Background</span><span class="md-contrast__chip" data-chip="bg" aria-hidden="true"></span><input type="text" value="${esc(s.background || 'surface-base')}" data-input="bg" spellcheck="false" autocomplete="off"></label>
-<div class="md-contrast__scheme" role="radiogroup" aria-label="Theme"><button type="button" role="radio" aria-checked="true" data-scheme="light">Light</button><button type="button" role="radio" aria-checked="false" data-scheme="dark">Dark</button></div>
+${field('Text', 'text', text)}
+${field('Background', 'bg', background)}
+<div class="md-contrast__scheme" role="radiogroup" aria-label="Theme"><button type="button" role="radio" aria-checked="true" tabindex="0" data-scheme="light">Light</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-scheme="dark">Dark</button></div>
 </div>
 <div class="md-contrast__result" data-stage data-scheme="light"><div class="md-contrast__sample"><p class="md-contrast__body">Body text at 16px</p><p class="md-contrast__large">Large text at 24px</p></div>
-<div class="md-contrast__score" aria-live="polite"><span class="md-contrast__ratio" data-ratio>–</span><span class="md-contrast__badges" data-badges></span></div></div>
-<p class="md-contrast__hint">Type a token name (accent-text) or a colour (#2f5ea8).${link ? ` <a href="${esc(link)}">Open the full contrast checker →</a>` : ''}</p></section>`;
+<div class="md-contrast__score" aria-live="polite"><span class="md-contrast__ratio" data-ratio>–</span><span class="md-contrast__badges" data-badges></span></div></div>${hint ? `
+<p class="md-contrast__hint">${hint}</p>` : ''}</section>`;
     },
 
     motion(args, body) {
