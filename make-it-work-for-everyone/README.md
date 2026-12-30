@@ -35,10 +35,20 @@ cp -R ../design-site-elevation/make-it-work-for-everyone/frontend .
 **2. Connect them.** This adds one line, for the app's new part:
 
 ```bash
-git apply --3way ../design-site-elevation/make-it-work-for-everyone/wiring.patch
+git apply ../design-site-elevation/make-it-work-for-everyone/wiring.patch
 ```
 
-**3. Check:**
+**3. Update the Data viz guides.** This adds the section to the five guides, and
+teaches the app's Markdown pages the `everyone` block:
+
+```bash
+git apply ../design-site-elevation/make-it-work-for-everyone/data-viz.patch
+```
+
+If you did steps 1 and 2 before December 31, 2026, do step 1 again, skip step 2,
+and do step 3.
+
+**4. Check:**
 
 ```bash
 npm test --prefix frontend
@@ -58,9 +68,8 @@ There are no new packages.
 | AI | All 11 |
 | HCD | All 7 |
 | Patterns | All 13 |
+| Data viz | All 5 guides: charts, types of dashboards, dashboard patterns, design process and tradeoffs |
 | Getting started → Foundations | 5: Atomic design, Building trust, Responsiveness, Usability, Writing and content |
-
-The Data viz section's charts page has the section too, in plain Markdown.
 
 **Pages without it, on purpose:** Accessibility, Color contrast, Focus, Flashing,
 and Keyboard and gestures. Each one is all about this already. Overview pages
@@ -71,7 +80,14 @@ Cards. Add it when they are.
 
 ## How to write one
 
-On the guidelines site, use the `everyone` block, just before the checklist (or
+There's one design, built two ways:
+
+| Where | Use |
+| --- | --- |
+| Any Markdown page | The `everyone` block |
+| Vue pages in the app | The `EveryoneSection` component |
+
+In Markdown, use the `everyone` block, just before the checklist (or
 before Sources if there isn't one):
 
 ```markdown
@@ -84,7 +100,7 @@ before Sources if there isn't one):
 :::
 ```
 
-In the app, use `EveryoneSection`. It has the title built in:
+In Vue, use `EveryoneSection`. It has the title built in:
 
 ```vue
 <EveryoneSection :items="everyone" />
@@ -94,7 +110,7 @@ In the app, use `EveryoneSection`. It has the title built in:
 - Say what's special about this page, not rules that belong on every page
 - Code or a table can go under the block
 
-A test in `frontend/tests/guideBlocks.test.js` fails if a guidance page leaves
-the section out, renames it or builds it another way.
+Tests in `frontend/tests/guideBlocks.test.js` and `everyoneBlock.test.js` fail if a
+Markdown guide leaves the section out, renames it or builds it another way.
 
 **The design boards are older than this section.** Where they differ, follow the code.
