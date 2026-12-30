@@ -1,6 +1,6 @@
 # Guidelines section
 
-New layouts for the first eight Guidelines pages, as finished Markdown, with the
+New layouts for 19 Guidelines pages, as finished Markdown, with the
 chosen design board for each one.
 
 ## Do these first
@@ -26,6 +26,19 @@ Addresses are on the documentation site (VitePress).
 | Shadows | `/guidelines/shadows` | [Board](artboards/shadows.png) | `shadows.md` |
 | Accessibility | `/guidelines/accessibility` | [Board](artboards/accessibility.png) | `accessibility.md` |
 | Terminal UI | `/guidelines/tui-guidance` | [Board](artboards/terminal-ui.png) | `tui-guidance.md` |
+| Content organization and navigation | `/guidelines/guidelines/content-organization-navigation` | [Board](artboards/content-organization-navigation.png) | `guidelines/content-organization-navigation.md` |
+| CSS grid layout | `/guidelines/guidelines/css-grid-layout` | [Board](artboards/css-grid-layout.png) | `guidelines/css-grid-layout.md` |
+| Flashing | `/guidelines/guidelines/flashing` | [Board](artboards/flashing.png) | `guidelines/flashing.md` |
+| Focus | `/guidelines/guidelines/focus` | [Board](artboards/focus.png) | `guidelines/focus.md` |
+| Iconography | `/guidelines/guidelines/iconography` | [Board](artboards/iconography.png) | `guidelines/iconography.md` |
+| Information architecture | `/guidelines/guidelines/information-architecture` | [Board](artboards/information-architecture.png) | `guidelines/information-architecture.md` |
+| Keyboard and gestures | `/guidelines/guidelines/keyboard-gestures` | [Board](artboards/keyboard-gestures.png) | `guidelines/keyboard-gestures.md` |
+| Metadata and SEO | `/guidelines/guidelines/metadata-seo` | [Board](artboards/metadata-seo.png) | `guidelines/metadata-seo.md` |
+| Multimedia and animation | `/guidelines/guidelines/multimedia-animation` | [Board](artboards/multimedia-animation.png) | `guidelines/multimedia-animation.md` |
+| Text in graphics | `/guidelines/guidelines/text-graphics` | [Board](artboards/text-graphics.png) | `guidelines/text-graphics.md` |
+| Time limits | `/guidelines/guidelines/time` | [Board](artboards/time-limits.png) | `guidelines/time.md` |
+
+Color contrast isn't here yet: its layout hasn't been chosen.
 
 **Accessibility is moving** to Getting started → Foundations. Add it here first,
 then follow [Move Accessibility](../getting-started/MOVE_ACCESSIBILITY.md).
@@ -60,7 +73,7 @@ What's different from those layouts, on purpose:
 Run these from the root of `cautious-lamp`, on a new branch, with this repo
 cloned next to it.
 
-**1. Copy the files.** This replaces five pages, the docs README and four of the
+**1. Copy the files.** This replaces 16 pages, the docs README and four of the
 site's own files (`config.js`, `Layout.vue`, `index.js`, `custom.css`), and adds
 the rest. If you've changed any of those since `758416f`, look at `git diff`
 afterwards and put your changes back:
@@ -90,13 +103,16 @@ There are no new packages.
 ## Writing pages
 
 Pages are Markdown only: no HTML layout, classes or styles. The new blocks
-(annotated pictures, tabs, terminals, type and space scales) are listed in
+(annotated pictures, tabs, comparisons, keyboard steps, icon sets, terminals) are listed in
 [`frontend/docs/README.md`](frontend/docs/README.md).
 
 ## Before you publish
 
 - **Decide how people get here.** The app's own Guidelines menu still opens its
   old pages, and nothing publishes this documentation site yet.
+- **Fix the top bar on tablets.** Between 768px and about 945px wide, the
+  documentation site's own top bar is too wide, so pages scroll sideways. It did
+  this before these pages, and we left it as it is.
 - **Connect the feedback buttons.** Yes and No send an `md-feedback` event.
   Nothing records the answers yet.
 - **Read the example messages** on Voice and tone, and the page descriptions on
@@ -113,5 +129,5 @@ Pages are Markdown only: no HTML layout, classes or styles. The new blocks
 ## Verified
 
 Applied with the steps above to a clean copy of `main` (`758416f`) with the
-style guide: all 670 tests, the style, icon and component checks, and the docs
+style guide: all 694 tests, the style, icon and component checks, and the docs
 build pass.

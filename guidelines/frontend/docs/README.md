@@ -54,9 +54,9 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with 
 | --- | --- |
 | `::: related aside` | Related pages in the side nav, under "On this page". Screens under 1280px have no side nav, so they get cards at the end. Without `aside`: a row of cards |
 | `::: annotated` | A picture or a `terminal`, then `1. Title: text` for each numbered pin. `1. Title {token}: text` adds the token's light and dark values. `- 8px: text` shows a bar that wide. `::: annotated side` puts the list beside the picture |
-| `::: tabs` | `### Title {icon}` sections as tabs. A numbered list becomes numbered rows |
+| `::: tabs` | `### Title {icon}` sections as tabs. A numbered list becomes numbered rows. A picture first goes beside the text, and a line of bold text after it is the heading |
 | `::: tone-picker` | `### Moment {icon}` sections: a line of text, `> example`, `- Tone: 0 to 100`, `- Where it appears: a, b` |
-| `::: cards 3` | `### Title {icon}` sections as cards, in 2, 3 or 4 columns. `::: cards art` gives the icon a picture area |
+| `::: cards 3` | `### Title {icon}` sections as cards, in 2, 3 or 4 columns. `::: cards art` gives the icon a picture area. `::: cards tiles` puts it on a tile. A section can start with a picture, `<ACard />`. `### Title \| Label` adds a label above the title (`\| *Label*` in blue), and `\| pass` or `\| fail` a result beside it |
 | `::: fold` | `### Title` sections that open and close |
 | `::: stat 1 in 4 \| caption` | One large figure beside its text |
 | `::: numbers` | `- 4.5:1 \| Title \| text` |
@@ -67,6 +67,14 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with 
 | ```` ```typeface ````, ```` ```type-scale ````, ```` ```type-weights ```` | Type at its real size |
 | ```` ```shadow-levels ````, ```` ```layers ```` | Shadows in both themes, and what sits in front of what |
 | ```` ```space-scale ````, ```` ```corners ```` | Spacing steps and corner sizes |
+| `::: rows Name` | `1. Title \| text \| Yes: go to 2 \| No: it’s safe`. The answers are optional |
+| `::: swaps` | `- {icon} Old way \| Better way`. `::: swaps cards` shows them as cards |
+| `::: key-steps Name` | `1. Tab \| What to do \| What happens` |
+| `::: groups Name \| fail Why` | `- Group: Item, Item`. Use `pass` or `fail`, with a reason |
+| `::: compare` | `### Title \| pass` sections side by side: a picture, then `- {icon} text` |
+| `::: try [Label](/page) {icon}` | A picture of a tool, with a button that opens it |
+| ```` ```icon-set ```` | `Group \| icon-name Label, icon-name Label` |
+| `:key[Ctrl K]`, `:check[Yes]`, `:cross[No]` | In a sentence or a table: keys, and a result with its icon |
 
 In `::: related`, an item is a path (`- /colors`: title, text and picture come from that page) or `[Title](/path) {spot/name}: text`.
 
@@ -74,7 +82,7 @@ In `::: related`, an item is a path (`- /colors`: title, text and picture come f
 
 **Links to the app.** Write `app:/tokens` for a page of the app outside this site. It uses this site's address when built and `http://localhost:5174` in development. Set `DOCS_APP_URL` if the app is somewhere else.
 
-**Pictures.** A `.vue` file in `.vitepress/theme/design-blocks/demos/` can be used in a page by its name: `<SpaceCard />`. Wrap it in `DocDemo` with a `label` that says what it shows. It's read as one image, and the keyboard skips it. Use tokens only.
+**Pictures.** A `.vue` file in `.vitepress/theme/design-blocks/demos/` can be used in a page by its name: `<SpaceCard />`. Wrap it in `DocDemo` with a `label` that says what it shows. It's read as one image, and the keyboard skips it. Add `plain` to leave out the grid panel behind it. Number its parts with `<DocPin n="1" />`. Use tokens only.
 
 **Sources.** Cite with `[^id]`, and define `[^id]: Publisher, Title. URL {accessed YYYY-MM-DD}` at the end of the file. Put `## Sources` where the list should go.
 

@@ -8,7 +8,10 @@ import { pagesFrom } from '../docs/.vitepress/design-blocks/pages.js';
 
 // The Markdown blocks behind the guideline pages (docs/README.md)
 const docs = path.resolve('docs');
-const PAGES = ['index', 'voice-and-tone', 'colors', 'typography', 'spacing', 'shadows', 'accessibility', 'tui-guidance'];
+const TOP = ['index', 'voice-and-tone', 'colors', 'typography', 'spacing', 'shadows', 'accessibility', 'tui-guidance'];
+const GUIDES = ['content-organization-navigation', 'css-grid-layout', 'flashing', 'focus', 'iconography', 'information-architecture',
+  'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time'];
+const PAGES = [...TOP, ...GUIDES.map((name) => `guidelines/${name}`)];
 const onWarning = vi.fn();
 let md;
 
@@ -88,5 +91,69 @@ describe('terminal', () => {
   it('escapes output and colors only known marks', () => {
     const { html } = render('```terminal\n{ok|done} <b> {nope|x}\n```');
     expect(html).toContain('<span class="md-term-ok">done</span> &lt;b&gt; {nope|x}');
+  });
+});
+
+describe('cards', () => {
+  it('shows a picture, a label and a result in words', () => {
+    const { html } = render('::: cards 2\n### A logo | Picture\n<GraphicKind kind="logo" />\n\nExempt.\n\n### On a photo | fail\nHard to read.\n:::');
+    expect(html).toContain('<GraphicKind kind="logo" />');
+    expect(html).toContain('md-badge--neutral">Picture</span>');
+    expect(html).toContain('md-verdict');
+    expect(html).toContain('Fail');
+  });
+});
+
+describe('rows and steps', () => {
+  it('keeps a numbered list, with answers only where there are some', () => {
+    const { html } = render('::: rows Safe?\n1. Does it flash? | Look. | Yes: go to 2 | No: it’s safe\n2. Slow it | Then check.\n:::');
+    expect(html).toMatch(/<ol[^>]*md-rows/);
+    expect(html.match(/<li/g)).toHaveLength(2);
+    expect(html.match(/md-rows__answers/g)).toHaveLength(1);
+  });
+  it('names keys as keys', () => {
+    const { html } = render('::: key-steps By keyboard\n1. Tab | Jump | Skip to content\n:::');
+    expect(html).toMatch(/<kbd[^>]*>Tab<\/kbd>/);
+  });
+});
+
+describe('comparisons', () => {
+  it('says in words which way is old and which is better', () => {
+    const { html } = render('::: swaps\n- {bell} Blinking | A color\n:::');
+    expect(html).toContain('Instead of: ');
+    expect(html).toContain('Use: ');
+  });
+  it('labels each group and its result', () => {
+    const { html } = render('::: groups By task | pass Easy to find\n- Visit: Badge, Room\n:::');
+    expect(html).toContain('Easy to find');
+    expect(html).toContain('Badge');
+    expect(html).toContain('Room');
+  });
+  it('puts two versions side by side', () => {
+    const { html } = render('::: compare\n### One | fail\n<OpenHouse />\n\n- {search-x} Not found\n\n### Two | pass\n<OpenHouse />\n\n- {search} Found\n:::');
+    expect(html.match(/<OpenHouse \/>/g)).toHaveLength(2);
+    expect(html).toContain('Not found');
+  });
+});
+
+describe('try', () => {
+  it('opens the tool from a real link', () => {
+    const { html } = render('::: try [Check a video](app:/tools/photosensitivity) {scan-search}\n<VideoCheck />\n:::');
+    expect(html).toMatch(/<a[^>]*href="http:\/\/app\.test\/tools\/photosensitivity"/);
+    expect(html).toContain('<VideoCheck />');
+  });
+});
+
+describe('icons and keys', () => {
+  it('gives every icon a word', () => {
+    const { html } = render('```icon-set\nDo | plus Add, pencil Edit\n```');
+    expect(html).toContain('Add');
+    expect(html).toContain('Edit');
+  });
+  it('works inside a table and leaves code alone', () => {
+    const { html } = render('| Move |\n| --- |\n| :key[Tab] :check[Yes] |\n\n`:key[Tab]`');
+    expect(html.match(/<kbd/g)).toHaveLength(1);
+    expect(html).toContain('md-verdict');
+    expect(html).toContain(':key[Tab]</code>');
   });
 });

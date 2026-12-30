@@ -53,7 +53,8 @@ pages, so it won't apply once they're deleted.
 
 ### 2. Menus, cards and search
 
-All paths are in `frontend/src/`.
+All paths are in `frontend/src/`. If you've added [the overview pages](../overview-pages/README.md), skip the changes to
+`views/Components.vue`, `views/HcdHub.vue` and `views/Tokens.vue`: they're already made.
 
 | File | Change |
 | --- | --- |

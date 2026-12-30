@@ -2,7 +2,7 @@
   <section v-if="hero" aria-labelledby="doc-hero-title" class="doc-hero" :class="{ 'doc-hero--grid': hero.grid !== false }">
     <div class="doc-hero__text">
       <p v-if="hero.eyebrow" class="doc-hero__eyebrow">{{ hero.eyebrow }}</p>
-      <h1 id="doc-hero-title" class="doc-hero__title">{{ hero.title || frontmatter.title || page.title }}</h1>
+      <h1 id="doc-hero-title" class="doc-hero__title" :class="{ 'doc-hero__title--long': title.length > 22 }">{{ title }}</h1>
       <p v-if="hero.description" class="doc-hero__lead">{{ hero.description }}</p>
       <ul v-if="hasMeta" class="doc-hero__meta" aria-label="About this page">
         <li v-if="hero.status" class="doc-hero__chip" :class="`doc-hero__chip--${statusTone}`">{{ hero.status }}</li>
@@ -33,6 +33,7 @@ import DocSpot from './DocSpot.vue';
  */
 const { frontmatter, page } = useData();
 const hero = computed(() => frontmatter.value.hero ?? null);
+const title = computed(() => hero.value?.title || frontmatter.value.title || page.value.title || '');
 
 const TONES = { stable: 'success', beta: 'violet', experimental: 'violet', deprecated: 'warning', draft: 'neutral' };
 const statusTone = computed(() => TONES[hero.value?.status?.toLowerCase()] ?? 'neutral');
@@ -103,6 +104,7 @@ const hasMeta = computed(() => {
   text-transform: uppercase;
   color: var(--tc-accent-text);
 }
+.doc-hero__title--long.doc-hero__title--long { font-size: clamp(32px, 4vw, 40px); }
 .doc-hero__title {
   margin: 10px 0 10px;
   padding: 0;

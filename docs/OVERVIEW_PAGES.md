@@ -4,8 +4,8 @@ Every section's overview page follows the layout of the
 [Guidelines overview](../guidelines/artboards/guidelines-overview.png). The
 finished version is [`guidelines/frontend/docs/index.md`](../guidelines/frontend/docs/index.md).
 
-This is the pattern only. Boards and code for the other sections will be added
-as each one is chosen. **Getting started keeps its own design.**
+The other nine are in [`overview-pages/`](../overview-pages/README.md), with
+boards and finished code. **Getting started keeps its own design.**
 
 ![The Guidelines overview page](../guidelines/artboards/guidelines-overview.png)
 
@@ -42,10 +42,11 @@ as each one is chosen. **Getting started keeps its own design.**
 
 | Part | Markdown pages | Vue pages |
 | --- | --- | --- |
-| Hero | `::: hero` | `PageHero` |
-| Picture and numbered list | `::: annotated` | `UiGridPanel` for the panel. The markers and list need a new shared component. |
-| A to Z | `::: page-list` | Needs a new shared component. |
+| The whole page | | `OverviewPage`, which puts these together |
+| Hero | `::: hero` | `PageHeroPanel` |
+| Picture and numbered list | `::: annotated` | `PictureWindow` and `PictureMark` for the picture, `OverviewParts` for the list |
+| A to Z | `::: page-list` | `OverviewIndex`, or `OverviewCard` with six pages or fewer |
 | Related sections | `::: related` | `UiCard` in a `PageSection` |
 
 Guidelines is a Markdown page. The other section overviews are Vue pages in
-`frontend/src/views/`, so build the two new components once and share them.
+`frontend/src/views/`, and share the components in `components/overview/`.

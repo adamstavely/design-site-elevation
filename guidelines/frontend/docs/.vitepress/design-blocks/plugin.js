@@ -10,7 +10,7 @@
  * What it adds to every page:
  *   ::: name … :::        container blocks (callouts, do/don't, faq, anatomy…)   blocks.js
  *   ```name … ```         fenced blocks (swatches, tokens, preview, tool…)       blocks.js
- *   [[term]] :badge[Beta] [^source]                                              inline
+ *   [[term]] :badge[Beta] :key[Esc] :check[Yes] [^source]                        inline
  *   ![alt](src "caption") a captioned image becomes a figure
  *   ::: annotated, tabs, cards…  blocks for guideline pages                 guide-blocks.js
  *   ::: hero … :::        the page hero, read into frontmatter.hero               hero.js
@@ -21,7 +21,7 @@
  * this site's callouts, so old and new pages look the same.
  */
 import { containerBlocks, fenceBlocks, renderRules, RULE_NAMES, INLINE, renderTerm, renderBadge, renderFootnote, renderFigure, unwrapFigures, newState } from './blocks.js';
-import { guideContainers, guideFences } from './guide-blocks.js';
+import { guideContainers, guideFences, GUIDE_INLINE, renderGuideInline } from './guide-blocks.js';
 import { parseHero } from './hero.js';
 import { parseSources, renderSources, PLACEHOLDER } from './sources.js';
 
@@ -164,6 +164,7 @@ export function designBlocks(md, options = {}) {
   };
   md.inline.ruler.before('link', 'design_term', inlineRule('term', INLINE.term, (m, env) => renderTerm(m[1].trim(), (m[2] ?? m[1]).trim(), options, env.designBlocks, helpers(env).uid)));
   md.inline.ruler.before('link', 'design_badge', inlineRule('badge', INLINE.badge, (m) => renderBadge(m[1], m[2].trim())));
+  md.inline.ruler.before('link', 'design_guide', inlineRule('guide', GUIDE_INLINE, (m) => renderGuideInline(m[1], m[2].trim())));
   md.inline.ruler.before('link', 'design_footnote', inlineRule('footnote', INLINE.footnote, (m, env) => renderFootnote(m[1], env.designBlocks), (m, env) => env.designBlocks?.sources.has(m[1])));
 
   // Headings: badges stay out of the outline and the heading's anchor

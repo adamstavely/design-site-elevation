@@ -28,6 +28,18 @@ export function pageItem(text) {
   return m ? { title: m[1], href: m[2], spot: m[3] ?? '', description: m[4] ?? '' } : null;
 }
 
+/** "pass Text" or "fail Text": a check or a cross, and the words */
+export const verdict = (value, inlineHtml = esc) => {
+  const [, kind, text] = value.match(/^(pass|fail)\b\s*(.*)$/) ?? [];
+  if (!kind) return '';
+  return `<span class="md-verdict md-verdict--${kind}">${icon(kind === 'pass' ? 'check' : 'x')}<span>${inlineHtml(text || (kind === 'pass' ? 'Pass' : 'Fail'))}</span></span>`;
+};
+const KEY_NAMES = { '↑': 'Up arrow', '↓': 'Down arrow', '←': 'Left arrow', '→': 'Right arrow', '/': 'Slash', '?': 'Question mark' };
+export const keyCap = (k) => `<kbd class="md-kbd">${KEY_NAMES[k] ? `<span aria-hidden="true">${k}</span><span class="md-sr-only">${KEY_NAMES[k]}</span>` : esc(k)}</kbd>`;
+/** A section that starts with a picture (<ACard />) → [picture, the rest] */
+const pictureFirst = (body) => body.match(/^(<[A-Z]\w*[^\n]*\/>)\s*([\s\S]*)$/)?.slice(1) ?? ['', body];
+const quiet = (text) => `<span class="md-sr-only">${text}</span>`;
+
 const pin = (n) => `<span class="md-pin" aria-hidden="true">${n}</span>`;
 
 /** A color in both themes: a split chip, and values the browser fills in */
@@ -79,7 +91,14 @@ export function guideContainers(options) {
       tabs({
         label: args || 'Views',
         h,
-        items: sections(body).map((s) => ({ ...s, html: /^\d+[.)]\s/.test(s.body) ? `<ol class="md-notes">${numberedNotes(s.body, h)}</ol>` : h.block(s.body) })),
+        items: sections(body).map((s) => {
+          if (/^\d+[.)]\s/.test(s.body)) return { ...s, html: `<ol class="md-notes">${numberedNotes(s.body, h)}</ol>` };
+          // A picture first goes beside the text, and a line of bold text after it is the heading
+          const [picture, text] = pictureFirst(s.body);
+          if (!picture) return { ...s, html: h.block(s.body) };
+          const [, title = '', rest = text] = text.match(/^\*\*([^*\n]+)\*\*\n+([\s\S]*)$/) ?? [];
+          return { ...s, html: `<div class="md-tabs__split">${picture}<div>${title ? `<h3>${h.inline(title)}</h3>` : ''}${h.block(rest)}</div></div>` };
+        }),
       }),
 
     /** Moments, each with an example message, how strongly to use each tone, and where it appears */
@@ -106,14 +125,90 @@ export function guideContainers(options) {
         }),
       }),
 
-    /** Cards from "### Title {icon}" sections. "::: cards 3" sets the columns; "::: cards art" gives the icon a picture area */
+    /**
+     * Cards from "### Title {icon}" sections. "::: cards 3" sets the columns; "::: cards art" gives the icon a picture area,
+     * and "::: cards tiles" puts it on a tile above the title.
+     * A section that starts with a picture (<ACard />) shows it at the top. "### Title | Both" adds a label above the
+     * title ("| *Real text*" in blue), and "### Title | pass" or "| fail" a verdict beside it.
+     */
     cards(args, body, h) {
       const art = /\bart\b/.test(args);
+      const tiles = /\btiles\b/.test(args);
       const cols = args.match(/[2-4]/)?.[0] ?? '2';
       const items = sections(body)
-        .map((s) => `<li class="md-card">${art && s.icon ? `<div class="md-card__art"><span>${icon(s.icon)}</span></div>` : ''}<div class="md-card__body"><h3>${!art && s.icon ? icon(s.icon) : ''}${h.inline(s.title)}</h3>${h.block(s.body)}</div></li>`)
+        .map((s) => {
+          const [title, note = ''] = cells(s.title);
+          const [picture, text] = pictureFirst(s.body);
+          const strong = /^\*.*\*$/.test(note);
+          const mark = verdict(note, h.inline);
+          const label = note && !mark ? `<p class="md-card__label"><span class="md-badge md-badge--${strong ? 'accent' : 'neutral'}">${esc(strong ? note.slice(1, -1) : note)}</span></p>` : '';
+          const tile = tiles && s.icon ? `<span class="md-tile">${icon(s.icon)}</span>` : '';
+          const top = picture ? `<div class="md-card__picture">${picture}</div>` : art && s.icon ? `<div class="md-card__art"><span>${icon(s.icon)}</span></div>` : '';
+          return `<li class="md-card">${top}<div class="md-card__body">${label}${tile}<h3>${!art && !tiles && s.icon ? icon(s.icon) : ''}${h.inline(title)}${mark}</h3>${h.block(text)}</div></li>`;
+        })
         .join('');
       return `<ul class="md-block md-cards md-cards--${cols}">${items}</ul>`;
+    },
+
+    /** Numbered rows: "1. Title | text", then a label ("| Card sort") or answers ("| Yes: go to 2 | No: it’s safe") */
+    rows: (args, body, h) =>
+      `<ol class="md-block md-rows"${args ? ` aria-label="${esc(args)}"` : ''}>${listItems(body)
+        .map(cells)
+        .map(([title, text = '', ...ends], i) => {
+          const answers = ends.filter((e) => /^(Yes|No):/.test(e)).map((e) => `<p>${h.inline(e.replace(/^(Yes|No):/, '**$1:**'))}</p>`);
+          const labels = ends.filter((e) => e && !/^(Yes|No):/.test(e)).map((e) => `<span class="md-badge md-badge--accent">${esc(e)}</span>`);
+          return `<li>${pin(i + 1)}<div class="md-rows__text"><strong>${h.inline(title)}</strong><span>${h.inline(text)}</span></div>${answers.length ? `<div class="md-rows__answers">${answers.join('')}</div>` : labels.join('')}</li>`;
+        })
+        .join('')}</ol>`,
+
+    /** "- {bell} A blinking alert | A color, an icon and a sentence": what to stop, and what to do instead. "::: swaps cards" for a grid */
+    swaps(args, body, h) {
+      const grid = /\bcards\b/.test(args);
+      return `<ul class="md-block md-swaps${grid ? ' md-swaps--cards' : ''}">${listItems(body)
+        .map((t) => {
+          const [, name = 'arrow-right', rest] = t.match(/^\{([\w-]+)\}\s*(.*)$/) ?? [null, undefined, t];
+          const [from, to = ''] = cells(rest);
+          const tile = `<span class="md-swaps__icon">${icon(name)}</span>`;
+          return `<li>${grid ? tile : ''}<span class="md-swaps__from">${grid ? '' : icon('x')}<span>${quiet('Instead of: ')}${h.inline(from)}</span></span><span class="md-swaps__to">${icon('arrow-right')}${grid ? '' : tile}<span>${quiet('Use: ')}${h.inline(to)}</span></span></li>`;
+        })
+        .join('')}</ul>`;
+    },
+
+    /** A walk through a task by keyboard: "1. Tab | Get to the title field | Type: Site visit 12" */
+    'key-steps': (args, body, h) =>
+      `<ol class="md-block md-keysteps"${args ? ` aria-label="${esc(args)}"` : ''}>${listItems(body)
+        .map(cells)
+        .map(([key, what, result = ''], i) => `<li>${pin(i + 1)}<span class="md-keysteps__key">${keyCap(key)}</span><strong>${h.inline(what)}</strong><span>${h.inline(result)}</span></li>`)
+        .join('')}</ol>`,
+
+    /** Things sorted into groups: "::: groups By task | pass People find it by what they need", then "- Take a trip: Request travel, Daily rates" */
+    groups(args, body, h) {
+      const [title, note = ''] = cells(args);
+      const lists = listItems(body)
+        .map((t) => t.match(/^([^:]+):\s*(.*)$/) ?? [t, t, ''])
+        .map(([, name, items]) => `<li><p>${icon('folder')}<strong>${esc(name)}</strong></p><ul>${items.split(/\s*,\s*/).map((x) => `<li>${h.inline(x)}</li>`).join('')}</ul></li>`)
+        .join('');
+      return `<section class="md-block md-groups${/^pass\b/.test(note) ? ' md-groups--pass' : ''}" aria-label="${esc(title)}"><div class="md-groups__head"><h3>${esc(title)}</h3>${verdict(note, h.inline)}</div><ul class="md-groups__list">${lists}</ul></section>`;
+    },
+
+    /** Two versions side by side: "### Title | fail" or "| pass", a picture, then "- {icon} what happens" */
+    compare: (args, body, h) =>
+      `<div class="md-block md-compare">${sections(body)
+        .map((s) => {
+          const [title, result = 'pass'] = cells(s.title);
+          const at = s.body.search(/^[-*]\s/m);
+          const picture = at < 0 ? s.body : s.body.slice(0, at);
+          const items = at < 0 ? [] : listItems(s.body.slice(at));
+          const lis = items.map((t) => { const [, name = '', text = t] = t.match(/^\{([\w-]+)\}\s*(.*)$/) ?? []; return `<li>${icon(name || (result === 'fail' ? 'x' : 'check'))}<span>${h.inline(text)}</span></li>`; }).join('');
+          return `<section class="md-compare__side md-compare__side--${esc(result)}" aria-label="${esc(title)}"><h3>${h.inline(title)}</h3>${h.block(picture.trim())}<ul>${lis}</ul></section>`;
+        })
+        .join('')}</div>`,
+
+    /** A picture with the button that opens the real thing: "::: try [Check a video](app:/tools/photosensitivity) {scan-search}" */
+    try(args, body, h) {
+      const m = args.match(/^\[([^\]]+)\]\(([^)\s]+)\)\s*(?:\{([\w-]+)\})?/);
+      const link = m ? `<p class="md-try__action"><a class="md-try__button" href="${esc(siteLink(m[2], options.base))}">${m[3] ? icon(m[3]) : ''}<span>${esc(m[1])}</span></a></p>` : '';
+      return `<div class="md-block md-try">${h.block(body)}${link}</div>`;
     },
 
     /** Rows that open: "### Title" and its answer */
@@ -136,9 +231,7 @@ export function guideContainers(options) {
 
     /** Keys as cards: "q | Quit | Always exits safely" */
     'key-cards': (args, body, h) => {
-      const names = { '↑': 'Up arrow', '↓': 'Down arrow', '←': 'Left arrow', '→': 'Right arrow', '/': 'Slash', '?': 'Question mark' };
-      const kbd = (k) => `<kbd>${names[k] ? `<span aria-hidden="true">${k}</span><span class="md-sr-only">${names[k]}</span>` : esc(k)}</kbd>`;
-      return `<ul class="md-block md-keycards" aria-label="${esc(args || 'Keys')}">${rowsOf(body).map(([keys, name, text = '']) => `<li><p class="md-keycards__keys">${keys.split(/\s+/).map(kbd).join(' ')}</p><strong>${esc(name)}</strong><span>${h.inline(text)}</span></li>`).join('')}</ul>`;
+      return `<ul class="md-block md-keycards" aria-label="${esc(args || 'Keys')}">${rowsOf(body).map(([keys, name, text = '']) => `<li><p class="md-keycards__keys">${keys.split(/\s+/).map(keyCap).join(' ')}</p><strong>${esc(name)}</strong><span>${h.inline(text)}</span></li>`).join('')}</ul>`;
     },
 
     /** A compact index of pages, in columns */
@@ -150,6 +243,10 @@ export function guideContainers(options) {
         .join('')}</ul>`,
   };
 }
+
+/** Inline: :key[Esc] is a key, and :check[Yes] or :cross[No] an icon with its word */
+export const GUIDE_INLINE = /^:(key|check|cross)\[([^\]\n]+)\]/;
+export const renderGuideInline = (kind, text) => (kind === 'key' ? text.trim().split(/\s+/).map(keyCap).join(' ') : verdict(`${kind === 'check' ? 'pass' : 'fail'} ${text}`));
 
 const TERM = { ok: 'ok', err: 'err', warn: 'warn', dim: 'dim', path: 'path', sel: 'sel' };
 
@@ -163,6 +260,12 @@ export function guideFences() {
       const title = args || 'Terminal';
       return `<figure class="md-block md-terminal"><figcaption><span class="md-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(title)}</figcaption><pre v-pre tabindex="0" role="group" aria-label="${esc(title)}">${html}</pre></figure>`;
     },
+
+    /** "Find | search Search, funnel Filter": each job's icons, with their meanings */
+    'icon-set': (args, body) =>
+      `<dl class="md-block md-iconset">${rowsOf(body)
+        .map(([job, items = '']) => `<div><dt>${esc(job)}</dt><dd><ul>${items.split(/\s*,\s*/).map((x) => x.match(/^([\w-]+)\s+(.*)$/)).filter(Boolean).map(([, name, text]) => `<li><span class="md-tile">${icon(name)}</span>${esc(text)}</li>`).join('')}</ul></dd></div>`)
+        .join('')}</dl>`,
 
     /** "xl | 24 / 32 | Token library | Page titles": each size as itself */
     'type-scale': (args, body) =>

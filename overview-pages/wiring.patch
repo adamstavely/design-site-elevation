@@ -1,0 +1,46 @@
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 08b8cbf..02a94da 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -86,6 +86,24 @@
+     "src/components/maps/MapRowEditor.vue",
+     "src/components/maps/mapLegend.js",
+     "src/components/maps/mapMarks.js",
++    "src/components/overview/OverviewCard.vue",
++    "src/components/overview/OverviewIndex.vue",
++    "src/components/overview/OverviewLink.vue",
++    "src/components/overview/OverviewPage.vue",
++    "src/components/overview/OverviewParts.vue",
++    "src/components/overview/PictureMark.vue",
++    "src/components/overview/PictureWindow.vue",
++    "src/components/overview/pictures/AiConversation.vue",
++    "src/components/overview/pictures/AiPill.vue",
++    "src/components/overview/pictures/ComponentSheet.vue",
++    "src/components/overview/pictures/DesignReview.vue",
++    "src/components/overview/pictures/ParkPasses.vue",
++    "src/components/overview/pictures/PermitsApp.vue",
++    "src/components/overview/pictures/PictureField.vue",
++    "src/components/overview/pictures/ResearchStudy.vue",
++    "src/components/overview/pictures/TokenCard.vue",
++    "src/components/overview/pictures/TradePage.vue",
++    "src/components/overview/pictures/VisitsDashboard.vue",
+     "src/components/palettes/HarmonyPaletteGrid.vue",
+     "src/components/review-ui/AlertModal.vue",
+     "src/components/review-ui/ApprovedPeopleEditor.vue",
+@@ -109,6 +127,7 @@
+     "src/components/tokens/TokenList.vue",
+     "src/components/tokens/TokenPreviewCard.vue",
+     "src/components/tokens/TokenSpacingBar.vue",
++    "src/components/toolcraft/ToolcraftCredit.vue",
+     "src/components/ui/UiAnnounce.vue",
+     "src/components/visual-regression/VrNotificationSettings.vue",
+     "src/components/workspaces/ConfirmDialog.vue",
+@@ -280,7 +299,6 @@
+     "src/views/Wizard.vue",
+     "src/views/WorkspaceDetail.vue",
+     "src/views/WorkspaceManagement.vue",
+-    "src/views/WritingContent.vue",
+-    "src/components/toolcraft/ToolcraftCredit.vue"
++    "src/views/WritingContent.vue"
+   ]
+ }
