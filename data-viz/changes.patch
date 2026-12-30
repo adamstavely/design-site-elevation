@@ -63,10 +63,10 @@ index 16e43b7317ddbb0b93ad2032674f66a0d1188b3a..00000000000000000000000000000000
 -- Keep 3:1 contrast between series and the background, and don't use colour as the only difference: add patterns, markers or labels.
 -- Make interactive charts usable with the keyboard, with tooltips that also appear on focus.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 20af907d7d01d293bac670d8f5e9bad425532242..07ba62d3aebec675bf84307ce560df56f73c1bb8 100644
+index a19018419a7045feed992b9474bc7cab68245075..42954d04325a17d21470092cfa5502f968fd16b3 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -323,7 +323,51 @@
+@@ -329,7 +329,51 @@
      "src/views/WorkspaceDetail.vue",
      "src/views/WorkspaceManagement.vue",
      "src/views/WritingContent.vue",
@@ -119,11 +119,11 @@ index 20af907d7d01d293bac670d8f5e9bad425532242..07ba62d3aebec675bf84307ce560df56
      "src/components/component-page/ComponentChanges.vue",
      "src/components/component-page/ComponentFiles.vue",
 diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index 270c8e16daf922171073480faddbb65c2fed6075..cd88888b17b009a58424a256bea19b24c8dc6906 100644
+index fcf890b6aa507527de0b3b9ba4c93a13b7f58c90..0e455f941c9bf0adedb7e2b389dc9c4b8a2823fb 100644
 --- a/frontend/src/components/Breadcrumbs.vue
 +++ b/frontend/src/components/Breadcrumbs.vue
-@@ -102,6 +102,7 @@ const crumbs = computed(() => {
-     '/hcd': 'HCD',
+@@ -104,6 +104,7 @@ const crumbs = computed(() => {
+     '/hcd/task-success': 'Task success and ease',
      '/hcd/session-replay': 'Session Replay',
      '/tools': 'Tools',
 +    '/data-viz/charts': 'Choosing and Designing Charts',
@@ -131,10 +131,10 @@ index 270c8e16daf922171073480faddbb65c2fed6075..cd88888b17b009a58424a256bea19b24
      '/data-viz/dashboard-tradeoffs': 'Dashboard Design Tradeoffs',
      '/tools/gradient-generator': 'Gradient Generator',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index d0c754a85cb4f091b43eeca0d856393e6648e4eb..da8f0eb9f9f671ed9d41ac68dea2be0d49e22fc5 100644
+index 4e53aa80f9416eff6d620f7da69a6a5ca5de40a8..b7d8b0b08070905bda369e497579c3b218214a84 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1299,6 +1299,7 @@ const dataVizUtilities = [
+@@ -1301,6 +1301,7 @@ const dataVizUtilities = [
  ];
  
  const dataVizGuidance = [
@@ -143,10 +143,10 @@ index d0c754a85cb4f091b43eeca0d856393e6648e4eb..da8f0eb9f9f671ed9d41ac68dea2be0d
    { text: 'Dashboard Patterns', link: '/data-viz/dashboard-patterns', icon: 'layout-template' },
    { text: 'Dashboard Design', link: '/data-viz/dashboard-design', icon: 'layout-panel-left' }
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index b0489fbb6a2189c4df9e6f268f3c1d04749c3561..bf66e9fe3450177eb0dc915ac3717997874e7f59 100644
+index 095d52a7811f5bac620b8e465704acf58452e359..93c6d1ee2a866730da203847c1062c83863b9715 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -832,6 +832,10 @@ const router = createRouter({
+@@ -840,6 +840,10 @@ const router = createRouter({
        path: '/guidelines/tui-guidance',
        component: () => import('./views/Guidelines.vue'),
      },
@@ -158,10 +158,10 @@ index b0489fbb6a2189c4df9e6f268f3c1d04749c3561..bf66e9fe3450177eb0dc915ac3717997
        path: '/guidelines/patterns/:pathMatch(.*)*', // Catch-all for pattern pages under guidelines
        component: () => import('./views/Patterns.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 8b51c8371703761601f12f57e0927b702739fc60..0215bf230ae8cc6cb9ed0c5215b5d159307889cd 100644
+index dca3ae0083902ef58756afaa328351c41fb658fd..37fda0b436b19ff8816c18ee60146de6bc399653 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
-@@ -94,10 +94,11 @@ export const PAGES = {
+@@ -96,10 +96,11 @@ export const PAGES = {
    '/ai/components': { title: 'AI components', description: 'AI-generated component suggestions and recommendations', category: 'AI', icon: 'blocks', tags: ['ai', 'components', 'suggestions', 'recommendations'] },
    '/review/management': { title: 'Review management', description: 'Manage review workflows, teams, and review links', category: 'Review', icon: 'folder-kanban', tags: ['review', 'management', 'workflow', 'teams', 'kanban'] },
    '/feedback': { title: 'Roadmap & feedback', description: 'View roadmap, submit feedback, and see what\'s new', category: 'Tools', icon: 'badge-alert', tags: ['roadmap', 'feedback', 'requests', 'whats-new'] },

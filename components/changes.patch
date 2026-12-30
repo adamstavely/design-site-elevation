@@ -227,10 +227,10 @@ index 7cbd415d50f859dbc57f74e28473e92d4c755635..88d31577600728c66749a00fd76b2e41
 -- [ ] Checks pass
 +Then look at the page in light and dark and on a small screen, and use it with only the keyboard.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 120eaf5d94e984762785eb2b1b153d2a4e7e7b10..20af907d7d01d293bac670d8f5e9bad425532242 100644
+index 24a3ef3832719d61021b62d5780f76e96af1a57f..a19018419a7045feed992b9474bc7cab68245075 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -324,6 +324,19 @@
+@@ -330,6 +330,19 @@
      "src/views/WorkspaceManagement.vue",
      "src/views/WritingContent.vue",
      "src/components/data-viz/GuideCite.vue",
@@ -251,7 +251,7 @@ index 120eaf5d94e984762785eb2b1b153d2a4e7e7b10..20af907d7d01d293bac670d8f5e9bad4
    ]
  }
 diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
-index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..270c8e16daf922171073480faddbb65c2fed6075 100644
+index f190a4e43f0dafece389b47283e79f8fc5ead34c..fcf890b6aa507527de0b3b9ba4c93a13b7f58c90 100644
 --- a/frontend/src/components/Breadcrumbs.vue
 +++ b/frontend/src/components/Breadcrumbs.vue
 @@ -71,6 +71,7 @@ const crumbs = computed(() => {
@@ -263,7 +263,7 @@ index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..270c8e16daf922171073480faddbb65c
      '/components/forms': 'Forms',
      '/components/cards': 'Cards',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..d0c754a85cb4f091b43eeca0d856393e6648e4eb 100644
+index f56b2969aa241412ba18d69dc4ead347b6aafe15..4e53aa80f9416eff6d620f7da69a6a5ca5de40a8 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
 @@ -1205,6 +1205,7 @@ const componentUtilities = [
@@ -288,7 +288,7 @@ index 930f922356c222aed66fdc364b953285b33aa3fa..fc058a354a07bb7ffeae659e065e0455
    'navigation',
    'notifications',
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index 296824a423ecafb675e2262c931fcf8a30ef5e18..b0489fbb6a2189c4df9e6f268f3c1d04749c3561 100644
+index 48acd2615636018802f7c76ebcc6e95635fd3418..095d52a7811f5bac620b8e465704acf58452e359 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
 @@ -189,6 +189,10 @@ const router = createRouter({
@@ -303,7 +303,7 @@ index 296824a423ecafb675e2262c931fcf8a30ef5e18..b0489fbb6a2189c4df9e6f268f3c1d04
        path: '/components/color-picker',
        component: () => import('./views/ComponentColorPicker.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..8b51c8371703761601f12f57e0927b702739fc60 100644
+index e98289024dba530d27c44babe329be01f585466a..dca3ae0083902ef58756afaa328351c41fb658fd 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
 @@ -25,6 +25,7 @@ export const PAGES = {
