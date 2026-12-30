@@ -41,6 +41,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **After HCD. The Patterns section** | [`patterns/README.md`](patterns/README.md) | 13 pattern pages, in Markdown: the chosen design boards and the finished code. Copy one folder, remove one old page, apply one small patch. Needs the HCD section. |
 | **After Patterns. Make it work for everyone** | [`make-it-work-for-everyone/README.md`](make-it-work-for-everyone/README.md) | One accessibility section, the same on every page of guidance. Copy one folder, apply two small patches. Needs the Patterns section. |
 | **After that. Anatomy of** | [`anatomy-of/README.md`](anatomy-of/README.md) | One name and one design for the section that names the parts of something. Copy one folder, apply one small patch. Needs Make it work for everyone. |
+| **After that. The Data viz guides' new layout** | [`data-viz-guides/README.md`](data-viz-guides/README.md) | The blue hero, "On this page" and the gray Related box on all five guides, with one Sources section. Apply one patch, copy two tests. Needs Anatomy of and the page not found page. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
@@ -79,6 +80,7 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`patterns/`](patterns) | The Patterns section: a board for each of the 13 pages, the code, and how to add it. |
 | [`make-it-work-for-everyone/`](make-it-work-for-everyone) | The accessibility section that every page of guidance shares, and how to add it. |
 | [`anatomy-of/`](anatomy-of) | The "Anatomy of" section, on every page where it fits, and how to add it. |
+| [`data-viz-guides/`](data-viz-guides) | The guidance layout for the five Data viz guides, and how to add it. |
 | [`not-found/`](not-found) | The page not found page: its board, the code, and how to add it. |
 | [`removals/`](removals) | Twelve pages to take out, and how. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |

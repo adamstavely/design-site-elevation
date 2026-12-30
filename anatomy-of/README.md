@@ -109,3 +109,5 @@ Tests in `guideBlocks.test.js` and `everyoneBlock.test.js` fail if one of these
 Markdown pages loses its section.
 
 **The design boards are older than these names.** Where they differ, follow the code.
+
+**Then do [the Data viz guides' new layout](../data-viz-guides/README.md).**
