@@ -114,3 +114,5 @@ Tests in `frontend/tests/guideBlocks.test.js` and `everyoneBlock.test.js` fail i
 Markdown guide leaves the section out, renames it or builds it another way.
 
 **The design boards are older than this section.** Where they differ, follow the code.
+
+**Then do [Anatomy of](../anatomy-of/README.md).** It names the parts of things the same way on every page.
