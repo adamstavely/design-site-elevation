@@ -105,7 +105,7 @@ The most annoying change is the one nobody mentioned.
 
 ## Make it work for everyone
 
-::: rows Make it work for everyone
+::: everyone
 - {keyboard} Reach it and close it by keyboard | Escape closes it. Focus stays where it was[^hover]
 - {volume-2} Say “new” in words | “Reports, new”, so it isn’t only a colored shape
 - {circle-pause} Don’t grab focus | Nothing should move them away from their work

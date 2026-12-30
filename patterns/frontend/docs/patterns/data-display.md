@@ -146,6 +146,15 @@ This page is about records: permits, people, orders. Charts and dashboards have 
 - {table-2} [Table generator](app:/tools/table-generator) | Build a table and copy the code
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Name the table | A caption says what it is before the first row[^tables]
+- {volume-2} Say which way it’s sorted | Put `aria-sort` on the heading, not only an arrow[^name]
+- {keyboard} Scroll it without a mouse | People need to be able to Tab to a box that scrolls[^keyboard]
+- {hand} Say which row a button is for | “Edit Harbor market”, not ten buttons called “Edit”[^heads]
+:::
+
 ## Before you ship
 
 ::: checklist Data display checklist
@@ -180,4 +189,13 @@ This page is about records: permits, people, orders. Charts and dashboards have 
   {accessed 2026-12-30}
 [^tables]: W3C, "Tables Tutorial".
   https://www.w3.org/WAI/tutorials/tables/
+  {accessed 2026-12-30}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^heads]: W3C, "Understanding SC 2.4.6: Headings and Labels".
+  https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
   {accessed 2026-12-30}

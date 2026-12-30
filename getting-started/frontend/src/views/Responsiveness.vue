@@ -27,6 +27,8 @@
       <BreakpointTable />
     </PageSection>
 
+    <EveryoneSection :items="everyone" />
+
     <MoreFoundations />
     <PageSources :sources="sources" />
   </PageShell>
@@ -36,11 +38,11 @@
 import BreakpointTable from '../components/getting-started/BreakpointTable.vue';
 import DeviceFrame from '../components/getting-started/DeviceFrame.vue';
 import MoreFoundations from '../components/getting-started/MoreFoundations.vue';
-import { PageHeroPanel, PageSection, PageShell, PageSources, UiCite, UiFeature, UiGridPanel } from '../components/ui';
+import { EveryoneSection, PageHeroPanel, PageSection, PageShell, PageSources, UiCite, UiFeature, UiGridPanel } from '../components/ui';
 import { SOURCES } from '../data/sources.js';
 
 // In the order the page cites them
-const sources = [SOURCES.responsive, SOURCES.breakpoints];
+const sources = [SOURCES.responsive, SOURCES.breakpoints, SOURCES.reflow, SOURCES.targetSize, SOURCES.orientation, SOURCES.keyboard];
 
 const devices = [
   { title: 'Phone', body: 'One column, menu collapsed', columns: 1 },
@@ -69,5 +71,12 @@ const principles = [
     icon: 'hand',
     body: 'Design interactions that work well on touch devices. Size and space buttons and interactive elements for touch targets.',
   },
+];
+
+const everyone = [
+  { icon: 'zoom-in', title: 'Zoom in to 400%', body: 'A computer at 400% is about as wide as a phone. Nothing should be lost, or need scrolling sideways.', cite: 3 },
+  { icon: 'hand', title: 'Make things big enough to press', body: 'At least 24 by 24px, or with enough space around them.', cite: 4 },
+  { icon: 'smartphone', title: 'Work both ways round', body: 'Don’t lock the page upright. Some people’s tablets are fixed to a wheelchair.', cite: 5 },
+  { icon: 'keyboard', title: 'Keep the keyboard working on phones', body: 'People plug in keyboards and switches. Everything should still be in reach.', cite: 6 },
 ];
 </script>

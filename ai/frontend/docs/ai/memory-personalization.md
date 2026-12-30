@@ -107,6 +107,15 @@ Use what they told you, and say so.
 Use what you noticed, and act casual.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {zoom-in} Remember how people like to read | Bigger text, less motion, captions on. Don’t ask why
+- {volume-2} Name each button for its line | “Forget home airport”, not ten buttons called “Forget”[^heads]
+- {focus} Keep their place when a line goes | Move to the next line, not the top of the page[^order]
+- {volume-2} Say that it’s gone | “Home airport forgotten”[^status]
+:::
+
 ## Before you ship
 
 ::: checklist Memory and personalization checklist
@@ -133,3 +142,12 @@ Use what you noticed, and act casual.
 [^redund]: W3C, WCAG 2.2, "Understanding 3.3.7: Redundant Entry".
   https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry
   {accessed 2026-12-29}
+[^heads]: W3C, "Understanding SC 2.4.6: Headings and Labels".
+  https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
+  {accessed 2026-12-30}
+[^order]: W3C, "Understanding SC 2.4.3: Focus Order".
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+  {accessed 2026-12-30}
+[^status]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}

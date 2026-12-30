@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 56" width="132" height="56">
-  <title>A line chart with only the last 14 days picked out</title>
-  <path d="M1 53H131" style="fill:none;stroke:light-dark(#d7dbe2,#4a4c54);stroke-width:1;stroke-linejoin:round;stroke-linecap:round"/><rect x="66.0" y="2" width="65.0" height="51" rx="4" style="fill:light-dark(#e6edf8,#26344d)"/><polyline points="3.0,46.0 7.7,48.5 12.3,32.4 17.0,28.2 21.7,29.1 26.3,24.9 31.0,25.9 35.7,43.1 40.3,46.4 45.0,27.4 49.7,24.7 54.3,23.0 59.0,23.4 63.7,21.3 68.3,40.1" style="fill:none;stroke:light-dark(#b9cbe8,#4a6288);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><polyline points="68.3,40.1 73.0,42.2 77.7,22.5 82.3,19.0 87.0,19.6 91.7,16.5 96.3,15.4 101.0,35.7 105.7,37.8 110.3,17.7 115.0,14.0 119.7,12.7 124.3,11.5 129.0,8.7" style="fill:none;stroke:light-dark(#2f5ea8,#8fb3ee);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/>
-</svg>

@@ -60,6 +60,19 @@ Real services are used by all kinds of people. Your study should be too.[^gfind]
 - {headset} Staff | They know where it breaks
 :::
 
+## Anatomy of an invitation
+
+::: annotated An invitation to a research session
+<InvitationAnatomy />
+
+1. The ask, and how long: Before they even open it
+2. Why: What their help will change
+3. What happens: Where, when and what they’ll do
+4. It’s up to them: Saying no won’t cost them anything
+5. What they need: Ask everyone, so nobody has to bring it up
+6. A person: A name and a way to reach them
+:::
+
 ## Write an invitation people trust
 
 ::: do
@@ -80,6 +93,15 @@ Sound like a test, or a summons.
 - Times | Offer evenings and weekends, by phone, video or in person
 - Consent | Send the form early, in plain words. They can stop at any time[^gcon]
 - Spares | Recruit one or two more than you need
+:::
+
+## Make it work for everyone
+
+::: everyone
+- {message-circle} Ask what people need, in the invitation | An interpreter, captions, or a way in without stairs
+- {keyboard} Try your sign-up form without a mouse | Then with a screen reader. It’s the first thing people use[^keyboard]
+- {phone} Offer another way to reply | By phone, by email, or through someone who helps them
+- {timer} Leave room in the schedule | Some sessions need longer, or a break in the middle
 :::
 
 ## Before you send invitations
@@ -107,4 +129,7 @@ Sound like a test, or a summons.
   {accessed 2026-12-30}
 [^gcon]: GOV.UK Service Manual, "Getting informed consent for user research".
   https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
   {accessed 2026-12-30}

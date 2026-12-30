@@ -1,0 +1,1326 @@
+diff --git a/backend/src/component-scaffolding/component-scaffolding.dto.ts b/backend/src/component-scaffolding/component-scaffolding.dto.ts
+index 838e5046c6356ae70019d2c3cd69b014d9310a7d..4cd67afd5c505d94af824f6a7942184343baef54 100644
+--- a/backend/src/component-scaffolding/component-scaffolding.dto.ts
++++ b/backend/src/component-scaffolding/component-scaffolding.dto.ts
+@@ -12,7 +12,7 @@ const TEXT = 2000;
+ const CSS = 200;
+ 
+ export const PROP_TYPES: ReadonlyArray<ComponentProp['type']> = ['string', 'number', 'boolean', 'object', 'array', 'function', 'date', 'enum'];
+-export const SCAFFOLD_STATUSES: ReadonlyArray<NonNullable<ComponentScaffoldInput['status']>> = ['production', 'in-progress', 'planned', 'deprecated', 'experimental'];
++export const SCAFFOLD_STATUSES: ReadonlyArray<NonNullable<ComponentScaffoldInput['status']>> = ['production', 'in-progress', 'planned', 'sunsetting', 'deprecated', 'experimental'];
+ 
+ export class ScaffoldPropDto {
+   @IsString() @MaxLength(NAME) name: string;
+diff --git a/backend/src/component-scaffolding/component-scaffolding.service.ts b/backend/src/component-scaffolding/component-scaffolding.service.ts
+index 2029373107c64fa9c4d622b1b9d398b7154ea06d..b68b069c42c0d69eddaf724301d6996c90bb7e33 100644
+--- a/backend/src/component-scaffolding/component-scaffolding.service.ts
++++ b/backend/src/component-scaffolding/component-scaffolding.service.ts
+@@ -79,7 +79,7 @@ export interface ComponentScaffoldInput {
+     ariaDescribedBy?: string;
+     role?: string;
+   };
+-  status?: 'production' | 'in-progress' | 'planned' | 'deprecated' | 'experimental';
++  status?: 'production' | 'in-progress' | 'planned' | 'sunsetting' | 'deprecated' | 'experimental';
+ }
+ 
+ export interface GeneratedComponent {
+@@ -107,7 +107,7 @@ export interface CreatedComponentResult {
+ 
+ const COMPONENT_NAME_PATTERN = /^[A-Za-z][A-Za-z0-9 _-]*$/;
+ const IDENTIFIER_PATTERN = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+-const DESIGN_SYSTEM_STATUSES = ['production', 'in-progress', 'planned', 'deprecated'] as const;
++const DESIGN_SYSTEM_STATUSES = ['production', 'in-progress', 'planned', 'sunsetting', 'deprecated'] as const;
+ 
+ @Injectable()
+ export class ComponentScaffoldingService {
+diff --git a/backend/src/design-system/design-system.service.ts b/backend/src/design-system/design-system.service.ts
+index 5bc6d0a7af0f1019ab0a1f26c4c1cf0697e880b3..3c6bb30bf9501651ccdb8984d6d95d28447cd64a 100644
+--- a/backend/src/design-system/design-system.service.ts
++++ b/backend/src/design-system/design-system.service.ts
+@@ -82,8 +82,8 @@ export interface ComponentVariant {
+   };
+ }
+ 
+-/** A component's lifecycle stage, from planned to deprecated */
+-export const COMPONENT_STATUSES = ['production', 'in-progress', 'planned', 'deprecated'] as const;
++/** A component's lifecycle stage, from planned to deprecated. Sunsetting: it still works, but it's going away */
++export const COMPONENT_STATUSES = ['production', 'in-progress', 'planned', 'sunsetting', 'deprecated'] as const;
+ export type ComponentStatus = (typeof COMPONENT_STATUSES)[number];
+ 
+ /** Why and how a deprecated component goes away; kept on the component while its status is 'deprecated' */
+diff --git a/backend/src/patterns-library/patterns-library.service.spec.ts b/backend/src/patterns-library/patterns-library.service.spec.ts
+index f04cae8aef83e507b2d5892c59606064904f08e9..798fc4a1c2f45aebb14fd4bb306d02f649276f53 100644
+--- a/backend/src/patterns-library/patterns-library.service.spec.ts
++++ b/backend/src/patterns-library/patterns-library.service.spec.ts
+@@ -1,7 +1,7 @@
+ import { SeedMarker } from '../common/elasticsearch/seed-defaults';
+ import { InMemoryStore } from '../reviews/testing/in-memory-store';
+ import { DEFAULT_PATTERNS } from './default-patterns';
+-import { ComponentPattern, PatternsLibraryService } from './patterns-library.service';
++import { ComponentPattern, PatternsLibraryService, PATTERN_STATUSES } from './patterns-library.service';
+ 
+ /** One Elasticsearch "cluster": a new service on the same stores is a restart */
+ function cluster() {
+@@ -36,6 +36,13 @@ describe('PatternsLibraryService', () => {
+     expect((await after.getAllPatterns({ tags: ['wizard'] })).map((p) => p.id)).toEqual([created.id]);
+   });
+ 
++  it('keeps a pattern that is sunsetting, a stage of its own before deprecated', async () => {
++    const { start } = cluster();
++    expect(PATTERN_STATUSES).toEqual(['production', 'in-progress', 'planned', 'sunsetting', 'deprecated']);
++    await start().updatePattern('pattern-inline-styles', { status: 'sunsetting' });
++    expect(await start().getPattern('pattern-inline-styles')).toMatchObject({ status: 'sunsetting' });
++  });
++
+   it('does not bring back a deleted default after a restart', async () => {
+     const { start } = cluster();
+     expect(await start().deletePattern('pattern-lazy-loading-images')).toBe(true);
+diff --git a/backend/src/patterns-library/patterns-library.service.ts b/backend/src/patterns-library/patterns-library.service.ts
+index 95fd4765d7693ad084ea726276ae3ce67b429bde..fe07c01e5b6920d534bf0288e01280ea005b4edf 100644
+--- a/backend/src/patterns-library/patterns-library.service.ts
++++ b/backend/src/patterns-library/patterns-library.service.ts
+@@ -6,7 +6,7 @@ import { isSafeId } from '../workspaces/workspace-access.service';
+ import { DEFAULT_PATTERNS } from './default-patterns';
+ 
+ /** A pattern's lifecycle stage; the same stages as components */
+-export const PATTERN_STATUSES = ['production', 'in-progress', 'planned', 'deprecated'] as const;
++export const PATTERN_STATUSES = ['production', 'in-progress', 'planned', 'sunsetting', 'deprecated'] as const;
+ export type PatternStatus = (typeof PATTERN_STATUSES)[number];
+ 
+ export const PATTERNS_INDEX = 'design-system-patterns';
+diff --git a/backend/src/system-health/system-health.service.ts b/backend/src/system-health/system-health.service.ts
+index 35f32026ba790d0fbc8df3b88fd80892bd183173..0d5dd1547ba4f4d506a6fedb5ccbe33dcdce2a31 100644
+--- a/backend/src/system-health/system-health.service.ts
++++ b/backend/src/system-health/system-health.service.ts
+@@ -476,6 +476,7 @@ export class SystemHealthService {
+         production: status('production'),
+         inProgress: status('in-progress'),
+         planned: status('planned'),
++        sunsetting: status('sunsetting'),
+         deprecated: status('deprecated'),
+       },
+       tokens: {
+@@ -493,6 +494,7 @@ export class SystemHealthService {
+     const production = components.filter(c => c.status === 'production').length;
+     const inProgress = components.filter(c => c.status === 'in-progress').length;
+     const planned = components.filter(c => c.status === 'planned').length;
++    const sunsetting = components.filter(c => c.status === 'sunsetting').length;
+     const deprecated = components.filter(c => c.status === 'deprecated').length;
+ 
+     return {
+@@ -500,6 +502,7 @@ export class SystemHealthService {
+       production,
+       inProgress,
+       planned,
++      sunsetting,
+       deprecated,
+       productionPercentage: total > 0 ? (production / total) * 100 : 0,
+       healthScore: total > 0 ? ((production / total) * 100) - (deprecated / total * 20) : 0,
+@@ -597,6 +600,7 @@ export class SystemHealthService {
+       production: components.filter(c => c.status === 'production'),
+       inProgress: components.filter(c => c.status === 'in-progress'),
+       planned: components.filter(c => c.status === 'planned'),
++      sunsetting: components.filter(c => c.status === 'sunsetting'),
+       deprecated: components.filter(c => c.status === 'deprecated'),
+     };
+   }
+diff --git a/docs/API_REFERENCE.md b/docs/API_REFERENCE.md
+index 46b590b6e1a4573c4d0b97c9d2c8aab3561b70b7..44c93f6d268413968f3e325e6904d2efce7d2abe 100644
+--- a/docs/API_REFERENCE.md
++++ b/docs/API_REFERENCE.md
+@@ -112,7 +112,7 @@ Components are created with `POST /components` (below); a `workspaceId` puts one
+ 
+ | Method and path | Notes |
+ | --- | --- |
+-| `GET /workspaces/:id/components` | `?status=` (`production`, `in-progress`, `planned`, `deprecated`). Returns `{ components, count }`: the workspace's own components, ones shared with it, and global ones. |
++| `GET /workspaces/:id/components` | `?status=` (`production`, `in-progress`, `planned`, `sunsetting`, `deprecated`). Returns `{ components, count }`: the workspace's own components, ones shared with it, and global ones. |
+ | `PUT /workspaces/:id/components/:componentId/sharing` | `{ workspaceIds, isGlobal? }`. Only for the workspace's own components. |
+ 
+ ### Workspace items (tokens, fonts, guidelines, …)
+diff --git a/docs/GETTING_STARTED_COMPONENTS.md b/docs/GETTING_STARTED_COMPONENTS.md
+index c9dc20046a9a0b8a8f50975c514752bcdc833d31..9c390ab508d1493a9fe4793aa113e87755121db5 100644
+--- a/docs/GETTING_STARTED_COMPONENTS.md
++++ b/docs/GETTING_STARTED_COMPONENTS.md
+@@ -37,7 +37,7 @@ curl -X POST http://localhost:3000/api/v1/components \
+   }'
+ ```
+ 
+-`status` is `production`, `in-progress`, `planned` or `deprecated`; `code` takes `vue`, `react` and `html`.
++`status` is `production`, `in-progress`, `planned`, `sunsetting` or `deprecated`; `code` takes `vue`, `react` and `html`.
+ 
+ ### Via UI
+ 
+diff --git a/frontend/RESKIN_GUIDE.md b/frontend/RESKIN_GUIDE.md
+index f07c8cb113d63042ba4e89e11a3ddee791987d8b..d7fd122a43fe672286e9fdcd5c803f9cb52eb703 100644
+--- a/frontend/RESKIN_GUIDE.md
++++ b/frontend/RESKIN_GUIDE.md
+@@ -44,6 +44,17 @@ In `<style scoped>`, use `@apply` with the same names, or `var(--tc-…)` / `var
+ | `PageShell` | Every page's frame: docs drawer, breadcrumbs, scrolling body. `width="default \| wide \| full"`. Replaces the `DocumentationDrawer` + `margin-left` + `Breadcrumbs` + `MarkdownViewer` scaffolding (index pages that drive the reference doc from the route use `v-model:doc-link`, see `Tools.vue`). |
+ | `PageHero` | Title block: `eyebrow` (or `back="{ to, label }"` on tool and detail pages), `title`, `lead`, `spot`, `size="page \| tool"`, `#actions` slot |
+ | `PageSection` | A section with `title`, `description`, `#actions`; `divided` on every section after the first |
++| `PageHeroPanel` | The top of a guide: the guidance site's blue panel with the blueprint grid. Same props as `PageHero` (no `size`) |
++| `PageStatement`, `PageLead` | The one sentence a page rests on, and an opening paragraph |
++| `UiCite`, `PageSources` | A numbered citation, and the Sources section it links to. Anything taken from published work needs both; sources are in `src/data/sources.js` |
++| `PageCta`, `PagePager` | A page's closing panel with its buttons, and previous and next links |
++| `UiGridPanel` | The blue graph-paper panel behind a drawing |
++| `UiRoute`, `UiStep` | Four or five stops along a line, and one numbered step of instructions (`#aside` for its code) |
++| `UiFeature` | One point in a set: a spot or icon, a title and a sentence. Not a link (that's `UiCard`) |
++| `UiDoDont` | An example to follow or avoid, with the reason |
++| `UiDisclosure` | A question or topic that opens in place |
++| `UiBullets`, `UiLinkList`, `UiNumber`, `UiIconTile` | Plain bullets, a short list of pages, a number in a disc, an icon on a tile |
++| `UiKeys` | Keys to press together, such as Ctrl, Shift and L |
+ | `SpotArt` | An illustration: `name="folder/name"`, `size="xs \| sm \| md \| lg \| xl \| hero"` |
+ | `UiCard`, `UiLinkRow` | Link cards with a spot (grids), and compact link rows (shortlists) |
+ | `UiPanel` | A bordered container with `title`, `description`, `#actions`, `#footer`; `flush` for tables |
+@@ -72,6 +83,8 @@ In `<style scoped>`, use `@apply` with the same names, or `var(--tc-…)` / `var
+ | `UiFileDropZone` | Drop area and file picker, with the chosen file's name and size |
+ | `UiRadioChoices`, `UiChoiceCards` | Radio groups for longer options: plain rows, or cards with an icon and a description |
+ 
++Drawn examples for the Getting started pages (annotated screens, device frames) are in `src/components/getting-started`. Example controls are real ones inside `DemoScreen`, which keeps them out of the tab order and describes the picture for screen readers.
++
+ If a page needs something the kit doesn't have and it will recur, add a component to `src/components/ui` (tokens only, documented at the top, exported from `index.js`). Don't hand-build it in the page.
+ 
+ ## Colours and sizes from data
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c69e3be8b 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -1,5 +1,14 @@
+ import { fileURLToPath } from 'node:url'
+ import { defineConfig } from 'vitepress'
++import codeTheme from './design-blocks/code-theme.js'
++import { designBlocks } from './design-blocks/plugin.js'
++import { pagesFrom } from './design-blocks/pages.js'
++import glossary from './glossary.js'
++
++const base = '/guidelines/'
++// The app that app:/ links open: the same address when deployed, its own port in development
++const appUrl = process.env.DOCS_APP_URL ?? (process.argv.includes('dev') ? 'http://localhost:5174' : '')
++const docsDir = fileURLToPath(new URL('..', import.meta.url))
+ 
+ // The pages' illustrations live in the app's public/svgs, which the app serves too
+ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+@@ -7,7 +16,21 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+ export default defineConfig({
+   title: 'Design System Guidelines',
+   description: 'Design guidelines, best practices, and usage documentation',
+-  base: '/guidelines/',
++  base,
++
++  // Markdown blocks (::: hero, ::: do, ```tokens…): see design-blocks/plugin.js
++  markdown: {
++    theme: codeTheme,
++    config: (md) => {
++      md.use(designBlocks, {
++        base,
++        appUrl,
++        glossary,
++        resolvePage: pagesFrom(docsDir, { base }),
++      })
++    },
++  },
++
+   // The folder's own README is for contributors, not a page of the site
+   srcExclude: ['README.md'],
+   
+@@ -35,6 +58,11 @@ export default defineConfig({
+   },
+   
+   themeConfig: {
++    // For DocBreadcrumbs and DocFeedback
++    appUrl,
++    editUrl: 'https://github.com/adamstavely/cautious-lamp/edit/main/frontend/docs/',
++    docFooter: { prev: '<span aria-hidden="true">←</span> Previous', next: 'Next <span aria-hidden="true">→</span>' },
++
+     // Disable VitePress default appearance toggle - we'll handle it ourselves
+     appearance: false,
+     
+diff --git a/frontend/docs/.vitepress/theme/Layout.vue b/frontend/docs/.vitepress/theme/Layout.vue
+index fc79bd00641550afeee6ac240276a20bf4aea5b0..82a7071637c3b5182b8d8c3eb8877c7b3d4877b1 100644
+--- a/frontend/docs/.vitepress/theme/Layout.vue
++++ b/frontend/docs/.vitepress/theme/Layout.vue
+@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
+ import { onMounted, onBeforeUnmount, ref } from 'vue'
+ 
+ const { Layout: DefaultLayout } = DefaultTheme
++useDesignBlocks()
+ const { frontmatter } = useData()
+ 
+ // Use ref for embedded check to ensure reactivity
+diff --git a/frontend/docs/.vitepress/theme/custom.css b/frontend/docs/.vitepress/theme/custom.css
+index 78b6fbf069709448f64456b1cc49619d826a2e16..5a019f5f355df9455bc399466949a08066a0b0c0 100644
+--- a/frontend/docs/.vitepress/theme/custom.css
++++ b/frontend/docs/.vitepress/theme/custom.css
+@@ -72,3 +72,10 @@ html:has(iframe) body aside,
+ html:has(iframe) body nav[class*="VP"] {
+   display: none !important;
+ }
++
++/* The site title and menu button fit side by side at 320px, so the page never scrolls sideways */
++@media (max-width: 359px) {
++  .VPNavBarTitle .title {
++    font-size: 14px;
++  }
++}
+diff --git a/frontend/docs/.vitepress/theme/index.js b/frontend/docs/.vitepress/theme/index.js
+index 042d3ae1b8866802b8779eebf019ae9827c9bb2f..0c16873a0b542cd52fbbebf716ce6d683342120b 100644
+--- a/frontend/docs/.vitepress/theme/index.js
++++ b/frontend/docs/.vitepress/theme/index.js
+@@ -1,11 +1,18 @@
+ import DefaultTheme from 'vitepress/theme'
+ import Layout from './Layout.vue'
++import '../../../src/styles/tokens.css'
+ import './custom.css'
++import { installDesignBlocks } from './design-blocks/install.js'
++// Kit components that pages' previews may use. AppIcon is global in the app, and the kit relies on it
++import AppIcon from '../../../src/components/ui/AppIcon.vue'
++import UiButton from '../../../src/components/ui/UiButton.vue'
+ 
+ export default {
+   extends: DefaultTheme,
+   Layout,
+   enhanceApp({ app, router }) {
++    // Before the browser-only code below: pages are also rendered at build time
++    installDesignBlocks(app, { AppIcon, UiButton })
+     if (typeof window === 'undefined') return;
+     
+     // Check if embedded
+diff --git a/frontend/docs/README.md b/frontend/docs/README.md
+index e847dc730f6694a98182573d9d90bc07925d440e..02076d32829a3739c55f8043c354a4f9f85c25b4 100644
+--- a/frontend/docs/README.md
++++ b/frontend/docs/README.md
+@@ -32,19 +32,96 @@ npm run docs:preview
+ 
+ ## Structure
+ 
+-- `index.md` - Homepage
++- `index.md` - Guidelines overview
+ - `colors.md` - Color guidelines
+-- `typography.md` - Typography guidelines
++- `typography.md`, `spacing.md`, `shadows.md`, `accessibility.md` - The other foundations
++- `voice-and-tone.md`, `tui-guidance.md` - Content and terminal guidelines
+ - `components/` - Component documentation
+ - `patterns/` - Design patterns
+ - `.vitepress/config.js` - VitePress configuration
++- `.vitepress/design-blocks/` - The Markdown blocks (`::: hero`, `::: do`…)
++- `.vitepress/theme/design-blocks/` - How the blocks look and behave, and the pictures (`demos/`)
+ 
+ ## Adding Content
+ 
+ Add or edit markdown files in this directory, then add each new page to `sidebar` (and `nav` if it belongs there) in `.vitepress/config.js`: VitePress doesn't list pages on its own. Routing and local search pick new pages up automatically.
+ 
++## Guideline page blocks
++
++Pages are Markdown. No page needs HTML, a class or a style. Start each one with `::: hero`, and end it with `::: related aside`. Blocks for whole pages, guidance, tokens and code (`::: do`, `::: checklist`, ```` ```tokens ````…) are listed at the top of `design-blocks/plugin.js`. These are the ones for guideline pages, from `design-blocks/guide-blocks.js`:
++
++| Block | What it makes |
++| --- | --- |
++| `::: related aside` | Related pages in the side nav, under "On this page". Screens under 1280px have no side nav, so they get cards at the end. Without `aside`: a row of cards |
++| `::: annotated` | A picture or a `terminal`, then `1. Title: text` for each numbered pin. `1. Title {token}: text` adds the token's light and dark values. `- 8px: text` shows a bar that wide. `::: annotated side` puts the list beside the picture |
++| `::: tabs` | `### Title {icon}` sections as tabs. A numbered list becomes numbered rows. A picture first goes beside the text, and a line of bold text after it is the heading |
++| `::: tone-picker` | `### Moment {icon}` sections: a line of text, `> example`, `- Tone: 0 to 100`, `- Where it appears: a, b` |
++| `::: cards 3` | `### Title {icon}` sections as cards, in 2, 3 or 4 columns. `::: cards art` gives the icon a picture area. `::: cards tiles` puts it on a tile. A section can start with a picture, `<ACard />`. `### Title \| Label` adds a label above the title (`\| *Label*` in blue), and `\| pass` or `\| fail` a result beside it |
++| `::: cards 2 heads` | The icon beside the title, `### Title {icon} \| success: Text` for a badge at the end (`accent`, `success`, `warning`, `danger`), and lines between list items. `::: cards 2 heads plain` has dots before list items instead, and shows `*a last line*` as quiet text. A picture first in a section goes under its title |
++| `::: cards 2 beside` | The icon, or the card's number, to the left of its title and text. Good with a picture first |
++| `::: cards 2 heads checks` | A check before each list item. `- {x} text` gets a cross |
++| `::: cards 2 fit wide` | `fit`: pictures as tall as what’s in them. `wide`: an odd last card fills the row |
++| `::: points` | Short points in a box: `- a point` |
++| `::: beside` | A picture first, then `**Use it when**`, `- when to use it` and `- {x} when not to` beside it |
++| `::: cards 3 badges` | The title as a colored badge: `### Remember {check} \| success`, a list, then a line of text |
++| `::: fold` | `### Title` sections that open and close |
++| `::: stat 1 in 4 \| caption` | One large figure beside its text |
++| `::: numbers` | `- 4.5:1 \| Title \| text` |
++| `::: statuses` | `- success \| Example \| Use it for`: also `warning`, `danger`, `info` |
++| `::: key-cards` | `Ctrl+C \| Interrupt \| text`. Spaces separate alternative keys |
++| `::: page-list` | `- [Title](/page)` as an index in columns |
++| ```` ```terminal Title ```` | Terminal output. `{ok\|…}`, `{err\|…}`, `{warn\|…}`, `{dim\|…}` and `{path\|…}` color it, `{sel\|…}` is the selected row, `{#1}` is a pin |
++| ```` ```typeface ````, ```` ```type-scale ````, ```` ```type-weights ```` | Type at its real size |
++| ```` ```shadow-levels ````, ```` ```layers ```` | Shadows in both themes, and what sits in front of what |
++| ```` ```space-scale ````, ```` ```corners ```` | Spacing steps and corner sizes |
++| `::: rows Name` | `1. Title \| text \| Yes: go to 2 \| No: it’s safe`. The answers are optional |
++| `::: rows Name` with bullets | `- {icon} Title \| text \| when to use it` |
++| `::: everyone` | The accessibility section. `- {icon} What to do \| text`, three to five times |
++| `::: facts` | `- Name \| What it means` |
++| `::: beliefs` | `- What people think \| What’s true \| How to close the gap` |
++| `::: flow Name` | `1. {icon} Title \| text` as steps from left to right. With bullets, parts that talk to each other. With no icons, `1. Title \| text` as numbered steps on the grid, and `*Title*` marks one |
++| `::: depths` | `### Title \| When \| Who` sections from a little to a lot: a picture, then a line of text |
++| `::: message` | `- danger \| Words \| What this part is \| why`: one message in colored parts. Also `success`, `info` |
++| ```` ```lanes Name ```` | `\| Step \| Step`, then `Person {user} \| what they do \| …` for each row. `*Research* {search}` is the row to look at: with one, the other rows are quieter and the columns have no numbers |
++| `::: swaps words` | `- Old wording \| Better wording`, under "Instead of" and "Write". `::: swaps words Ask` renames "Write". `- Old wording \| Why \| Better wording` adds a "Why" column |
++| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number. `::: story when Name` is for times that are words, like `### They leave \| Title`. `::: story grid Name` puts the pictures on the blueprint grid |
++| `::: commands Find a command \| Desktop \| Laptop` | Keyboard commands people can search, in `### Group` sections: `- What it does \| Insert T \| Caps Lock T`. Leave out the last part when both layouts use the same keys |
++| `::: pairs First \| Then` | `- This \| That`: what leads to what, with a name over each side |
++| `::: phrases Name` | `- “Tell me more.”`: short things to say, side by side |
++| `::: swaps` | `- {icon} Old way \| Better way`. `::: swaps cards` shows them as cards |
++| `::: key-steps Name` | `1. Tab \| What to do \| What happens` |
++| `::: groups Name \| fail Why` | `- Group: Item, Item`. Use `pass` or `fail`, with a reason |
++| `::: compare` | `### Title \| pass` sections side by side: a picture, then `- {icon} text`. `::: compare lists` is for two plain lists |
++| `::: try [Label](/page) {icon}` | A picture of a tool, with a button that opens it |
++| ```` ```icon-set ```` | `Group \| icon-name Label, icon-name Label` |
++| ```` ```contrast-pairs Name ```` | `On \| White surface-raised \| Navy app-action`, then `Link \| app-link` for each row. Ratios are measured in the browser, in the light theme |
++| ```` ```tool contrast-checker ```` | `text: accent-text, app-link` and `background: accent-subtle, app-action` as menus. With one color each, people type their own |
++| `::: faq plain Name` | `### Question? {Topic}` sections with no title bar or feedback buttons, and the first one open |
++| `:badge[success: Easy]` | A badge in a color: `accent`, `success`, `warning` or `danger` |
++| `:key[Ctrl K]`, `:check[Yes]`, `:cross[No]` | In a sentence or a table: keys, and a result with its icon. Caps Lock and Num Pad + are one key, and `then`, `to` and `or` between keys are plain text |
++
++**Make it work for everyone.** Every page of guidance has this section. Write `## Make it work for everyone`, then `::: everyone`, just before the checklist (or before Sources if there isn't one). Don't give it another name. Say what's special about this page, not rules that belong on every page. More detail, like code or a table of what gets read out, goes under the block. The app's own pages use `EveryoneSection` from `src/components/ui`. Pages that are all about accessibility don't need it: Accessibility, Color contrast, Focus, Flashing, and Keyboard and gestures. A test checks the rest.
++
++**Anatomy of.** If a page is about something you can draw and point at, like a form, a finding or a focus ring, give it a section that names the parts. Write `## Anatomy of a …`, then `::: annotated` with a picture and a numbered line for each part. Put it near the top, unless people have to choose a kind first. The app's Markdown guides use the same block, and its Vue pages use `AnnotatedScreen`. Pages about a choice or a process don't need one.
++
++In `::: related`, an item is a path (`- /colors`: title, text and picture come from that page) or `[Title](/path) {spot/name}: text`.
++
++**The page frame.** Breadcrumbs, "On this page", Related, "Keep going" and "Was this page helpful?" come with the hero: any page with `::: hero` gets them. Sizes are in `theme/design-blocks/page-frame.css` and follow the `ExContrast`, `ExEmpty` and `ExTabs` layouts in the design-site-elevation repo. Yes and No send an `md-feedback` event for analytics to pick up; nothing stores the answers yet.
++
++**Links to the app.** Write `app:/tokens` for a page of the app outside this site. It uses this site's address when built and `http://localhost:5174` in development. Set `DOCS_APP_URL` if the app is somewhere else.
++
++**A line across the bottom of a card.** In `::: cards 2 beside`, text after a line of `---` goes across the bottom. An arrow (`→`) in it is drawn as an icon.
++
++**Pictures.** A `.vue` file in `.vitepress/theme/design-blocks/demos/` can be used in a page by its name: `<SpaceCard />`. Wrap it in `DocDemo` with a `label` that says what it shows. It's read as one image, and the keyboard skips it. Add `plain` to leave out the grid panel behind it. Number its parts with `<DocPin n="1" />`. Use tokens only.
++
++**AI examples.** `<ExampleCard title="Send this?" text="You can’t unsend it." :actions="['Send', 'No']" />` draws a small message, question or field, and describes itself to screen readers from its own words. The props are listed in `demos/ExampleCard.vue`. Bigger screens are built from `AppPicture`, `PictureFrame`, `ChatField`, `ChatBubble`, `ScreenCard`, `IconLine` and `AiLabel`.
++
++**Interface examples.** `<MessageExample kind="toast" title="Permit saved" action="Undo" />` draws a toast, a dialog (`kind="dialog"`) or an alert (`info`, `success`, `warning`, `danger`), and describes itself. Pictures with pins are built from the same parts: `AlertBox`, `ToastBox`, `DialogBox` and `FieldBox`.
++
++**Sources.** Cite with `[^id]`, and define `[^id]: Publisher, Title. URL {accessed YYYY-MM-DD}` at the end of the file. Put `## Sources` where the list should go.
++
+ ## Integration
+ 
+-This site is standalone: the main app doesn't embed it. The app's Guidelines pages render their own copies of these topics from `public/docs` with `MarkdownViewer`. The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
++This site is standalone: the main app doesn't embed it, and `MarkdownViewer` doesn't render the blocks. The app's Guidelines pages render their own copies of these topics from `public/docs` with `MarkdownViewer`. It does know some of them: `::: key-points`, `::: annotated`, `::: do`, `::: dont`, `::: rows` (with a link at the end of each), `::: cards 2 checks`, `::: everyone`, `::: checklist` and `::: related aside`, and `[^id]` for sources. The list is above `BLOCK` in `MarkdownViewer.vue`. Its pages with a hero (the Data viz guides) have this site's layout: the blue hero, "On this page" and the gray Related box. Bigger parts, like the eight questions, are components in `src/components/data-viz`, written as `<PatternQuestions />`. Sourcing goes in one Sources section at the end, made from the `[^id]:` lines. The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
+ 
+ CI runs `npm run docs:build`, which fails on dead links and missing images.
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 802d5d50646a0879a530b1f684144027c7286f4d..0a66695f363a805fd19a3a33eefb33d3b762cdae 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -49,6 +49,9 @@
+     "src/components/font-previewer/FontPreviewer.vue",
+     "src/components/font-previewer/FontSample.vue",
+     "src/components/gradient/GradientPreview.vue",
++    "src/components/ui/GuideSection.vue",
++    "src/components/ui/UiPageList.vue",
++    "src/components/ui/PageAside.vue",
+     "src/components/loupe/LoupeBox.vue",
+     "src/components/maps/BubbleMap.js",
+     "src/components/maps/ChoroplethMap.js",
+@@ -61,6 +64,24 @@
+     "src/components/maps/MapRowEditor.vue",
+     "src/components/maps/mapLegend.js",
+     "src/components/maps/mapMarks.js",
++    "src/components/overview/OverviewCard.vue",
++    "src/components/overview/OverviewIndex.vue",
++    "src/components/overview/OverviewLink.vue",
++    "src/components/overview/OverviewPage.vue",
++    "src/components/overview/OverviewParts.vue",
++    "src/components/overview/PictureMark.vue",
++    "src/components/overview/PictureWindow.vue",
++    "src/components/overview/pictures/AiConversation.vue",
++    "src/components/overview/pictures/AiPill.vue",
++    "src/components/overview/pictures/ComponentSheet.vue",
++    "src/components/overview/pictures/DesignReview.vue",
++    "src/components/overview/pictures/ParkPasses.vue",
++    "src/components/overview/pictures/PermitsApp.vue",
++    "src/components/overview/pictures/PictureField.vue",
++    "src/components/overview/pictures/ResearchStudy.vue",
++    "src/components/overview/pictures/TokenCard.vue",
++    "src/components/overview/pictures/TradePage.vue",
++    "src/components/overview/pictures/VisitsDashboard.vue",
+     "src/components/palettes/HarmonyPaletteGrid.vue",
+     "src/components/review-ui/AlertModal.vue",
+     "src/components/review-ui/ApprovedPeopleEditor.vue",
+@@ -84,6 +105,7 @@
+     "src/components/tokens/TokenList.vue",
+     "src/components/tokens/TokenPreviewCard.vue",
+     "src/components/tokens/TokenSpacingBar.vue",
++    "src/components/toolcraft/ToolcraftCredit.vue",
+     "src/components/ui/UiAnnounce.vue",
+     "src/components/visual-regression/VrNotificationSettings.vue",
+     "src/components/workspaces/ConfirmDialog.vue",
+@@ -197,6 +219,18 @@
+     "src/views/NASA-TLX.vue",
+     "src/views/NotFound.vue",
+     "src/views/PNGToICO.vue",
++    "src/components/patterns/CodeAnatomy.vue",
++    "src/components/patterns/PartPin.vue",
++    "src/components/patterns/PatternChoices.vue",
++    "src/components/patterns/PatternMoments.vue",
++    "src/components/patterns/PatternName.vue",
++    "src/components/patterns/PatternPart.vue",
++    "src/components/patterns/PatternPicture.vue",
++    "src/components/patterns/PatternRow.vue",
++    "src/components/patterns/PatternText.vue",
++    "src/components/patterns/ShipList.vue",
++    "src/components/patterns/StageBar.vue",
++    "src/components/patterns/StageButton.vue",
+     "src/views/PatternCodeSnippet.vue",
+     "src/views/PatternDetail.vue",
+     "src/views/PatternNavigation.vue",
+@@ -256,6 +290,6 @@
+     "src/views/WorkspaceDetail.vue",
+     "src/views/WorkspaceManagement.vue",
+     "src/views/WritingContent.vue",
+-    "src/components/toolcraft/ToolcraftCredit.vue"
++    "src/components/patterns/AnatomyNotes.vue"
+   ]
+ }
+diff --git a/frontend/src/components/ComponentDependencyGraphCard.vue b/frontend/src/components/ComponentDependencyGraphCard.vue
+index 007648706b3bd7e549c7fbc53275d6c4b38942d3..6339b16405446894f0f7ab10a055750c55ee0756 100644
+--- a/frontend/src/components/ComponentDependencyGraphCard.vue
++++ b/frontend/src/components/ComponentDependencyGraphCard.vue
+@@ -214,9 +214,10 @@ const STATUS = {
+   production: { label: 'Production', fill: 'fill-success-solid', bg: 'bg-success-solid' },
+   'in-progress': { label: 'In progress', fill: 'fill-warning-solid', bg: 'bg-warning-solid' },
+   planned: { label: 'Planned', fill: 'fill-info-solid', bg: 'bg-info-solid' },
++  sunsetting: { label: 'Sunsetting', fill: 'fill-chart-neutral', bg: 'bg-chart-neutral' },
+   deprecated: { label: 'Deprecated', fill: 'fill-danger-solid', bg: 'bg-danger-solid' },
+ };
+-const legend = ['production', 'in-progress', 'planned'].map((status) => ({ status, label: STATUS[status].label }));
++const legend = ['production', 'in-progress', 'planned', 'sunsetting'].map((status) => ({ status, label: STATUS[status].label }));
+ 
+ const statusFill = (status) => STATUS[status]?.fill || 'fill-chart-neutral';
+ const statusBg = (status) => STATUS[status]?.bg || 'bg-chart-neutral';
+diff --git a/frontend/src/components/ui/PageShell.vue b/frontend/src/components/ui/PageShell.vue
+index fa72dc15b43bfad78b9ac45d417f65aff8867ce6..a7a68a29f53d74dfe0778e86918231ca70b893ac 100644
+--- a/frontend/src/components/ui/PageShell.vue
++++ b/frontend/src/components/ui/PageShell.vue
+@@ -6,7 +6,7 @@
+     <div class="page-main" :class="drawerOpen ? 'sm:ml-drawer-open' : 'sm:ml-drawer-closed'" :inert="isPhone && drawerOpen">
+       <!-- A reference document opened from the drawer replaces the page -->
+       <div v-if="activeDoc" class="flex flex-col h-full">
+-        <Breadcrumbs :custom-path="docTrail || activeDoc" :on-navigate="leaveDoc" />
++        <div class="page-doc-trail"><Breadcrumbs :custom-path="docTrail || activeDoc" :on-navigate="leaveDoc" inline /></div>
+         <div class="flex-1 overflow-hidden">
+           <MarkdownViewer :doc-path="activeDoc" />
+         </div>
+@@ -138,6 +138,13 @@ const widthClass = computed(
+ .page-top-plain {
+   @apply sm:hidden mb-6;
+ }
++.page-doc-trail {
++  @apply px-8 pt-6 pb-2;
++}
++/* Over a guide, breadcrumbs line up with its column, as they do on other pages */
++.page-doc-trail:has(+ * .md-viewer-guide) {
++  @apply w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-6 md:pt-8 pb-0;
++}
+ .page-guide-button {
+   @apply sm:hidden;
+ }
+diff --git a/frontend/src/components/ui/UiCodeBlock.vue b/frontend/src/components/ui/UiCodeBlock.vue
+index 05b6e6f3a6bb15a655abdaba73bcd5475dcbbf57..3d0c68131c0b51ec1f224f5c5bf8d1610ed7ee7c 100644
+--- a/frontend/src/components/ui/UiCodeBlock.vue
++++ b/frontend/src/components/ui/UiCodeBlock.vue
+@@ -1,10 +1,10 @@
+ <template>
+   <div class="ui-codeblock">
+     <div class="ui-codeblock-head">
+-      <span class="ui-codeblock-label">{{ label }}</span>
++      <slot name="label"><span class="ui-codeblock-label">{{ label }}</span></slot>
+       <UiButton size="sm" variant="ghost" :icon="status === 'copied' ? 'check' : status === 'failed' ? 'circle-alert' : 'copy'" :label="buttonLabel" @click="copy" />
+     </div>
+-    <pre class="ui-codeblock-pre" tabindex="0" :aria-label="label"><code>{{ code }}</code></pre>
++    <pre v-bind="panel" class="ui-codeblock-pre" :class="{ 'ui-codeblock-full': full }" tabindex="0" :aria-label="panel ? undefined : label"><UiCodeText v-if="full" :code="code" /><code v-else>{{ code }}</code></pre>
+     <p class="sr-only" aria-live="polite">{{ announcement }}</p>
+   </div>
+ </template>
+@@ -12,11 +12,16 @@
+ <script setup>
+ import { computed, onBeforeUnmount, ref } from 'vue';
+ import UiButton from './UiButton.vue';
++import UiCodeText from './UiCodeText.vue';
+ 
+-/** Generated code or markup with a copy button, on a dark panel in both themes; `label` names it ("CSS", "Vue component") */
++/** Generated code or markup with a copy button, on a dark panel in both themes; `label` names it ("CSS", "Vue component"). For the same code in several languages, use UiCodeTabs. */
+ const props = defineProps({
+   code: { type: String, required: true },
+   label: { type: String, default: 'Code' },
++  /** Shows all of the code, wrapped and in color, for code people came to read. Otherwise it scrolls in a short box */
++  full: { type: Boolean, default: false },
++  /** UiCodeTabs' attributes for the code: its tab panel role, id and name */
++  panel: { type: Object, default: undefined },
+ });
+ 
+ const emit = defineEmits(['copied', 'copy-failed']);
+@@ -63,4 +68,8 @@ onBeforeUnmount(() => clearTimeout(timer));
+   @apply m-0 p-4 overflow-auto max-h-96 font-code text-xs leading-relaxed text-codeblock-ink focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 outline-focus;
+   color-scheme: dark;
+ }
++.ui-codeblock-full {
++  @apply max-h-none whitespace-pre-wrap;
++  overflow-wrap: anywhere;
++}
+ </style>
+diff --git a/frontend/src/components/ui/UiTabs.vue b/frontend/src/components/ui/UiTabs.vue
+index cafe82514f713359f43023508a5372874b877348..0541e0313512f6973a934399da96e6752f1267bd 100644
+--- a/frontend/src/components/ui/UiTabs.vue
++++ b/frontend/src/components/ui/UiTabs.vue
+@@ -1,5 +1,5 @@
+ <template>
+-  <div>
++  <div :class="{ 'ui-tabs-attached': attached }">
+     <div class="ui-tabs" role="tablist" :aria-label="label">
+       <button
+         v-for="(tab, index) in tabs"
+@@ -41,6 +41,8 @@ const props = defineProps({
+   tabs: { type: Array, required: true },
+   /** Accessible name for the tab list */
+   label: { type: String, required: true },
++  /** A row of tabs along the top edge of a card, with the panel filling the rest of it */
++  attached: { type: Boolean, default: false },
+ });
+ 
+ const emit = defineEmits(['update:modelValue']);
+@@ -80,4 +82,17 @@ const onKey = async (event, index) => {
+ .ui-tab-panel {
+   @apply pt-6 focus-visible:outline-none;
+ }
++.ui-tabs-attached .ui-tabs {
++  @apply flex w-full gap-0 rounded-none border-b border-line bg-surface-sunken px-2 py-0;
++}
++.ui-tabs-attached .ui-tab {
++  @apply h-10 -mb-px rounded-none border-b-2 border-solid border-transparent focus-visible:-outline-offset-2;
++}
++.ui-tabs-attached .ui-tab-on,
++.ui-tabs-attached .ui-tab-on:hover {
++  @apply bg-transparent border-accent shadow-none ring-0;
++}
++.ui-tabs-attached .ui-tab-panel {
++  @apply pt-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 outline-focus;
++}
+ </style>
+diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
+index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e105ad0c7e3 100644
+--- a/frontend/src/components/ui/icons.js
++++ b/frontend/src/components/ui/icons.js
+@@ -21,6 +21,7 @@ import {
+   ArrowUpDown,
+   AudioLines,
+   Award,
++  Baby,
+   BadgeAlert,
+   BadgeCheck,
+   Ban,
+@@ -39,12 +40,14 @@ import {
+   Brush,
+   Bug,
+   Building2,
++  Bus,
+   Calculator,
+   Calendar,
+   CalendarCheck,
+   CalendarDays,
+   Camera,
+   Captions,
++  Car,
+   ChartArea,
+   ChartBarStacked,
+   ChartCandlestick,
+@@ -64,6 +67,8 @@ import {
+   ChevronRight,
+   ChevronUp,
+   ChevronsLeft,
++  CloudOff,
++  Coffee,
+   Columns2,
+   ChevronsUpDown,
+   Circle,
+@@ -73,6 +78,7 @@ import {
+   CircleHelp,
+   CircleMinus,
+   CirclePlay,
++  CirclePause,
+   CirclePlus,
+   CircleX,
+   Clapperboard,
+@@ -85,7 +91,10 @@ import {
+   Compass,
+   Contrast,
+   Copy,
++  CornerDownRight,
+   Cpu,
++  CreditCard,
++  Crosshair,
+   Database,
+   Dices,
+   Diff,
+@@ -95,18 +104,22 @@ import {
+   ExternalLink,
+   Eye,
+   EyeOff,
++  FileCheck,
+   FileCode,
+   FileCode2,
+   FileJson,
+   FileOutput,
+   FilePen,
+   FilePenLine,
++  Files,
++  FileSearch,
+   FileText,
+   FileUp,
+   Figma,
+   Flag,
+   FlaskConical,
+   Focus,
++  FolderLock,
+   FoldVertical,
+   Folder,
+   FolderKanban,
+@@ -115,6 +128,7 @@ import {
+   Funnel,
+   Gauge,
+   Gavel,
++  Gift,
+   GitCommitHorizontal,
+   GitCompare,
+   GitPullRequest,
+@@ -131,14 +145,17 @@ import {
+   Headset,
+   Heart,
+   History,
++  Hospital,
+   Hourglass,
+   House,
+   IdCard,
+   Image,
+   Images,
++  Inbox,
+   Info,
+   Key,
+   Keyboard,
++  Landmark,
+   Layers,
+   LayoutDashboard,
+   LayoutGrid,
+@@ -151,6 +168,7 @@ import {
+   ListChecks,
+   ListChevronsUpDown,
+   ListFilter,
++  ListOrdered,
+   LoaderCircle,
+   Lock,
+   LockOpen,
+@@ -170,10 +188,13 @@ import {
+   MessagesSquare,
+   Mic,
+   Minimize,
++  Minimize2,
+   Minus,
+   MonitorSmartphone,
+   Moon,
++  MoveHorizontal,
+   MoveRight,
++  MoveVertical,
+   Navigation,
+   Network,
+   Newspaper,
+@@ -187,10 +208,12 @@ import {
+   PanelLeftClose,
+   PanelLeftOpen,
+   Pause,
++  PencilRuler,
+   PenTool,
+   Pencil,
+   PencilLine,
+   PersonStanding,
++  Phone,
+   PiggyBank,
+   Pipette,
+   Play,
+@@ -213,46 +236,60 @@ import {
+   Rows2,
+   Ruler,
+   Save,
++  Scale,
+   ScanEye,
+   Scissors,
+   Search,
+   SearchX,
+   Send,
++  Server,
+   Settings,
+   Shapes,
+   Share2,
+   Shield,
++  ShieldCheck,
+   ShieldUser,
+   Shrink,
++  Sigma,
+   SlidersHorizontal,
+   Smartphone,
+   SmilePlus,
+   Space,
+   Sparkles,
+   Speech,
++  Square,
+   SquareCheck,
+   SquareCode,
+   SquareDashed,
+   SquareRoundCorner,
+   Stamp,
+   Star,
++  Store,
+   Subtitles,
+   Sun,
++  SunMoon,
+   SwatchBook,
+   Table,
+   Table2,
+   Tag,
+   Target,
+   Terminal,
++  TestTube,
+   TextCursorInput,
++  ThumbsDown,
+   ThumbsUp,
++  Ticket,
++  Timer,
+   TimerOff,
+   ToggleLeft,
+   ToggleRight,
++  TrainFront,
+   Trash2,
++  Trees,
+   TrendingDown,
+   TrendingUp,
+   TriangleAlert,
++  Truck,
+   Type,
+   Undo2,
+   Upload,
+@@ -260,8 +297,10 @@ import {
+   UserCog,
+   UserPlus,
+   Users,
++  UserSearch,
+   UsersRound,
+   Video,
++  Volume2,
+   WandSparkles,
+   Waypoints,
+   Webhook,
+@@ -280,6 +319,19 @@ import {
+   CalendarClock,
+   ScanSearch,
+   CircleGauge,
++  GitMerge,
++  Hammer,
++  Languages,
++  DoorOpen,
++  KeyRound,
++  MonitorCheck,
++  FilePlus,
++  Monitor,
++  Rows3,
++  Frame,
++  Component,
++  Mountain,
++  MousePointer2,
+ } from 'lucide-vue-next';
+ 
+ export const ICONS = {
+@@ -300,6 +352,7 @@ export const ICONS = {
+   'arrow-up-down': ArrowUpDown,
+   'audio-lines': AudioLines,
+   'award': Award,
++  'baby': Baby,
+   'badge-alert': BadgeAlert,
+   'badge-check': BadgeCheck,
+   'ban': Ban,
+@@ -318,12 +371,14 @@ export const ICONS = {
+   'brush': Brush,
+   'bug': Bug,
+   'building-2': Building2,
++  'bus': Bus,
+   'calculator': Calculator,
+   'calendar': Calendar,
+   'calendar-check': CalendarCheck,
+   'calendar-days': CalendarDays,
+   'camera': Camera,
+   'captions': Captions,
++  'car': Car,
+   'chart-area': ChartArea,
+   'chart-bar-stacked': ChartBarStacked,
+   'chart-candlestick': ChartCandlestick,
+@@ -343,6 +398,8 @@ export const ICONS = {
+   'chevron-right': ChevronRight,
+   'chevron-up': ChevronUp,
+   'chevrons-left': ChevronsLeft,
++  'cloud-off': CloudOff,
++  'coffee': Coffee,
+   'columns-2': Columns2,
+   'chevrons-up-down': ChevronsUpDown,
+   'circle': Circle,
+@@ -352,6 +409,7 @@ export const ICONS = {
+   'circle-help': CircleHelp,
+   'circle-minus': CircleMinus,
+   'circle-play': CirclePlay,
++  'circle-pause': CirclePause,
+   'circle-plus': CirclePlus,
+   'circle-x': CircleX,
+   'clapperboard': Clapperboard,
+@@ -362,9 +420,13 @@ export const ICONS = {
+   'code-xml': CodeXml,
+   'coins': Coins,
+   'compass': Compass,
++  'component': Component,
+   'contrast': Contrast,
+   'copy': Copy,
++  'corner-down-right': CornerDownRight,
+   'cpu': Cpu,
++  'credit-card': CreditCard,
++  'crosshair': Crosshair,
+   'database': Database,
+   'dices': Dices,
+   'diff': Diff,
+@@ -374,27 +436,34 @@ export const ICONS = {
+   'external-link': ExternalLink,
+   'eye': Eye,
+   'eye-off': EyeOff,
++  'file-check': FileCheck,
+   'file-code': FileCode,
+   'file-code-2': FileCode2,
+   'file-json': FileJson,
+   'file-output': FileOutput,
+   'file-pen': FilePen,
+   'file-pen-line': FilePenLine,
++  'file-plus': FilePlus,
++  'file-search': FileSearch,
+   'file-text': FileText,
+   'file-up': FileUp,
+   // Brand marks for links to those tools
+   'figma': Figma,
++  'files': Files,
+   'flag': Flag,
+   'flask-conical': FlaskConical,
+   'focus': Focus,
+   'fold-vertical': FoldVertical,
+   'folder': Folder,
+   'folder-kanban': FolderKanban,
++  'folder-lock': FolderLock,
+   'folder-open': FolderOpen,
+   'footprints': Footprints,
++  'frame': Frame,
+   'funnel': Funnel,
+   'gauge': Gauge,
+   'gavel': Gavel,
++  'gift': Gift,
+   'git-commit-horizontal': GitCommitHorizontal,
+   'git-compare': GitCompare,
+   'git-pull-request': GitPullRequest,
+@@ -411,14 +480,18 @@ export const ICONS = {
+   'headset': Headset,
+   'heart': Heart,
+   'history': History,
++  'hospital': Hospital,
+   'hourglass': Hourglass,
+   'house': House,
+   'id-card': IdCard,
+   'image': Image,
+   'images': Images,
++  'inbox': Inbox,
+   'info': Info,
+   'key': Key,
++  'key-round': KeyRound,
+   'keyboard': Keyboard,
++  'landmark': Landmark,
+   'layers': Layers,
+   'layout-dashboard': LayoutDashboard,
+   'layout-grid': LayoutGrid,
+@@ -431,6 +504,7 @@ export const ICONS = {
+   'list-checks': ListChecks,
+   'list-chevrons-up-down': ListChevronsUpDown,
+   'list-filter': ListFilter,
++  'list-ordered': ListOrdered,
+   'loader-circle': LoaderCircle,
+   'lock': Lock,
+   'lock-open': LockOpen,
+@@ -450,10 +524,17 @@ export const ICONS = {
+   'messages-square': MessagesSquare,
+   'mic': Mic,
+   'minimize': Minimize,
++  'minimize-2': Minimize2,
+   'minus': Minus,
++  'monitor': Monitor,
++  'monitor-check': MonitorCheck,
+   'monitor-smartphone': MonitorSmartphone,
+   'moon': Moon,
++  'mountain': Mountain,
++  'mouse-pointer-2': MousePointer2,
++  'move-horizontal': MoveHorizontal,
+   'move-right': MoveRight,
++  'move-vertical': MoveVertical,
+   'navigation': Navigation,
+   'network': Network,
+   'newspaper': Newspaper,
+@@ -470,7 +551,9 @@ export const ICONS = {
+   'pen-tool': PenTool,
+   'pencil': Pencil,
+   'pencil-line': PencilLine,
++  'pencil-ruler': PencilRuler,
+   'person-standing': PersonStanding,
++  'phone': Phone,
+   'piggy-bank': PiggyBank,
+   'pipette': Pipette,
+   'play': Play,
+@@ -491,57 +574,75 @@ export const ICONS = {
+   'rotate-ccw-key': RotateCcwKey,
+   'route': Route,
+   'rows-2': Rows2,
++  'rows-3': Rows3,
+   'ruler': Ruler,
+   'save': Save,
++  'scale': Scale,
+   'scan-eye': ScanEye,
+   'scissors': Scissors,
+   'search': Search,
+   'search-x': SearchX,
+   'send': Send,
++  'server': Server,
+   'settings': Settings,
+   'shapes': Shapes,
+   'share-2': Share2,
+   'shield': Shield,
++  'shield-check': ShieldCheck,
+   'shield-user': ShieldUser,
+   'shrink': Shrink,
++  'sigma': Sigma,
+   'sliders-horizontal': SlidersHorizontal,
+   'smartphone': Smartphone,
+   'smile-plus': SmilePlus,
+   'space': Space,
+   'sparkles': Sparkles,
+   'speech': Speech,
++  'door-open': DoorOpen,
++  'square': Square,
+   'square-check': SquareCheck,
+   'square-code': SquareCode,
+   'square-dashed': SquareDashed,
+   'square-round-corner': SquareRoundCorner,
+   'stamp': Stamp,
+   'star': Star,
++  'store': Store,
+   'subtitles': Subtitles,
+   'sun': Sun,
++  'sun-moon': SunMoon,
+   'swatch-book': SwatchBook,
+   'table': Table,
+   'table-2': Table2,
+   'tag': Tag,
+   'target': Target,
+   'terminal': Terminal,
++  'test-tube': TestTube,
+   'text-cursor-input': TextCursorInput,
++  'thumbs-down': ThumbsDown,
+   'thumbs-up': ThumbsUp,
++  'ticket': Ticket,
++  'timer': Timer,
+   'timer-off': TimerOff,
+   'toggle-left': ToggleLeft,
+   'toggle-right': ToggleRight,
++  'train-front': TrainFront,
+   'trash-2': Trash2,
++  'trees': Trees,
+   'trending-down': TrendingDown,
+   'trending-up': TrendingUp,
+   'triangle-alert': TriangleAlert,
++  'truck': Truck,
+   'type': Type,
+   'undo-2': Undo2,
+   'upload': Upload,
+   'user': User,
+   'user-cog': UserCog,
+   'user-plus': UserPlus,
++  'user-search': UserSearch,
+   'users': Users,
+   'users-round': UsersRound,
+   'video': Video,
++  'volume-2': Volume2,
+   'wand-sparkles': WandSparkles,
+   'waypoints': Waypoints,
+   'webhook': Webhook,
+@@ -560,6 +661,9 @@ export const ICONS = {
+   'calendar-clock': CalendarClock,
+   'scan-search': ScanSearch,
+   'circle-gauge': CircleGauge,
++  'git-merge': GitMerge,
++  'hammer': Hammer,
++  'languages': Languages,
+ };
+ 
+ /**
+diff --git a/frontend/src/components/ui/index.js b/frontend/src/components/ui/index.js
+index 6c968297a4ba11d3b6030fca21373608373d5e09..e732c4525e50a0a2d1a2069023ccd0ad93b64ee4 100644
+--- a/frontend/src/components/ui/index.js
++++ b/frontend/src/components/ui/index.js
+@@ -1,35 +1,62 @@
+ export { default as AppIcon } from './AppIcon.vue';
++export { default as EveryoneRows } from './EveryoneRows.vue';
++export { default as EveryoneSection } from './EveryoneSection.vue';
++export { default as GuideSection } from './GuideSection.vue';
++export { default as PageAside } from './PageAside.vue';
++export { default as PageCta } from './PageCta.vue';
+ export { default as PageHero } from './PageHero.vue';
++export { default as PageHeroPanel } from './PageHeroPanel.vue';
++export { default as PageKeyPoints } from './PageKeyPoints.vue';
++export { default as PageLead } from './PageLead.vue';
++export { default as PagePager } from './PagePager.vue';
++export { default as PageReadingTime } from './PageReadingTime.vue';
+ export { default as PageSection } from './PageSection.vue';
+ export { default as PageShell } from './PageShell.vue';
++export { default as PageSources } from './PageSources.vue';
++export { default as PageStatement } from './PageStatement.vue';
+ export { default as SpotArt } from './SpotArt.vue';
+ export { default as UiAnnounce } from './UiAnnounce.vue';
++export { default as UiBullets } from './UiBullets.vue';
+ export { default as UiButton } from './UiButton.vue';
+ export { default as UiCallout } from './UiCallout.vue';
+ export { default as UiCard } from './UiCard.vue';
+ export { default as UiCheckbox } from './UiCheckbox.vue';
+ export { default as UiChoiceCards } from './UiChoiceCards.vue';
++export { default as UiCite } from './UiCite.vue';
+ export { default as UiCode } from './UiCode.vue';
+ export { default as UiCodeBlock } from './UiCodeBlock.vue';
++export { default as UiCodeTabs } from './UiCodeTabs.vue';
++export { default as UiCodeText } from './UiCodeText.vue';
+ export { default as UiColorSample } from './UiColorSample.vue';
+ export { default as UiDesignedButton } from './UiDesignedButton.vue';
+ export { default as UiDialog } from './UiDialog.vue';
++export { default as UiDisclosure } from './UiDisclosure.vue';
++export { default as UiDoDont } from './UiDoDont.vue';
+ export { default as UiEmptyState } from './UiEmptyState.vue';
++export { default as UiFeature } from './UiFeature.vue';
+ export { default as UiField } from './UiField.vue';
+ export { default as UiFileDropZone } from './UiFileDropZone.vue';
++export { default as UiGridPanel } from './UiGridPanel.vue';
++export { default as UiIconTile } from './UiIconTile.vue';
+ export { default as UiInput } from './UiInput.vue';
++export { default as UiKeys } from './UiKeys.vue';
+ export { default as UiLink } from './UiLink.vue';
++export { default as UiLinkList } from './UiLinkList.vue';
+ export { default as UiLinkRow } from './UiLinkRow.vue';
+ export { default as UiLoading } from './UiLoading.vue';
+ export { default as UiMeter } from './UiMeter.vue';
++export { default as UiNumber } from './UiNumber.vue';
++export { default as UiPageList } from './UiPageList.vue';
+ export { default as UiPanel } from './UiPanel.vue';
+ export { default as UiPill } from './UiPill.vue';
+ export { default as UiRadioChoices } from './UiRadioChoices.vue';
+ export { default as UiRange } from './UiRange.vue';
++export { default as UiRoute } from './UiRoute.vue';
+ export { default as UiSegmented } from './UiSegmented.vue';
+ export { default as UiSelect } from './UiSelect.vue';
+ export { default as UiSpinner } from './UiSpinner.vue';
+ export { default as UiStat } from './UiStat.vue';
++export { default as UiStep } from './UiStep.vue';
+ export { default as UiSwatch } from './UiSwatch.vue';
+ export { default as UiSwitch } from './UiSwitch.vue';
+ export { default as UiTable } from './UiTable.vue';
+diff --git a/frontend/src/composables/useComponentPatternStatus.js b/frontend/src/composables/useComponentPatternStatus.js
+index 15c9564d70f9fea1e553b62ad638b01ad1c23870..930f922356c222aed66fdc364b953285b33aa3fa 100644
+--- a/frontend/src/composables/useComponentPatternStatus.js
++++ b/frontend/src/composables/useComponentPatternStatus.js
+@@ -8,12 +8,14 @@ import apiClient from '../services/api.js';
+  * there too (component:edit, pattern:edit; docs/AUTH.md).
+  */
+ 
+-/** Lifecycle stages, the same for components and patterns (COMPONENT_STATUSES on the server) */
++/** Lifecycle stages, the same for components and patterns (COMPONENT_STATUSES on the server), and what each one means for someone choosing */
+ export const STATUSES = [
+-  { value: 'production', label: 'Production ready', icon: 'circle-check', tone: 'success' },
+-  { value: 'in-progress', label: 'In progress', icon: 'loader-circle', tone: 'accent' },
+-  { value: 'planned', label: 'Planned', icon: 'calendar-check', tone: 'info' },
+-  { value: 'deprecated', label: 'Deprecated', icon: 'triangle-alert', tone: 'danger' },
++  { value: 'production', label: 'Production ready', icon: 'circle-check', tone: 'success', meaning: 'Use it. It’s finished and tested' },
++  { value: 'in-progress', label: 'In progress', icon: 'loader-circle', tone: 'accent', meaning: 'Try it, but expect changes' },
++  { value: 'planned', label: 'Planned', icon: 'calendar-check', tone: 'neutral', meaning: 'Not built yet' },
++  // Still works, but it's going away. Deprecated comes after
++  { value: 'sunsetting', label: 'Sunsetting', icon: 'timer', tone: 'warning', meaning: 'It still works. Don’t start using it, and plan your move' },
++  { value: 'deprecated', label: 'Deprecated', icon: 'triangle-alert', tone: 'danger', meaning: 'Don’t use it. Switch to something else' },
+ ];
+ 
+ export const STATUS_OPTIONS = STATUSES.map(({ value, label }) => ({ value, label }));
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..296824a423ecafb675e2262c931fcf8a30ef5e18 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -68,7 +68,8 @@ const router = createRouter({
+   // A new page starts at the top; back/forward restores where you were; #links go to their heading
+   scrollBehavior(to, from, savedPosition) {
+     if (savedPosition) return savedPosition;
+-    if (to.hash) return { el: to.hash };
++    // Clear of the top bar
++    if (to.hash) return { el: to.hash, top: 72 };
+     if (to.path !== from.path) return { top: 0 };
+     return false;
+   },
+diff --git a/frontend/src/views/ComponentDependencyGraph.vue b/frontend/src/views/ComponentDependencyGraph.vue
+index 8b94e46776ee20ffd39d22c4edf3dca290a37aa4..78a641403d0f8a7736d59f4d9611765f1b51414d 100644
+--- a/frontend/src/views/ComponentDependencyGraph.vue
++++ b/frontend/src/views/ComponentDependencyGraph.vue
+@@ -205,6 +205,7 @@ const STATUS_CLASSES = {
+   production: { fill: 'fill-success-solid', ring: 'status-ring-solid' },
+   'in-progress': { fill: 'fill-warning-solid', ring: 'status-ring-dashed' },
+   planned: { fill: 'fill-info-solid', ring: 'status-ring-dotted' },
++  sunsetting: { fill: 'fill-chart-neutral', ring: 'status-ring-long' },
+   deprecated: { fill: 'fill-danger-solid', ring: '' },
+ };
+ const statusFill = (status) => STATUS_CLASSES[status]?.fill ?? 'fill-chart-neutral';
+@@ -315,6 +316,9 @@ loadComponents();
+ .status-ring-dashed {
+   stroke-dasharray: 6 4;
+ }
++.status-ring-long {
++  stroke-dasharray: 14 4;
++}
+ .status-ring-dotted {
+   stroke-dasharray: 0 5;
+   stroke-linecap: round;
+diff --git a/frontend/src/views/ComponentScaffoldingWizard.vue b/frontend/src/views/ComponentScaffoldingWizard.vue
+index 9289bdd63306168f0f9c992ad841718bcebf9071..89fec15bb33765e9d23331af1aafa541385e1cea 100644
+--- a/frontend/src/views/ComponentScaffoldingWizard.vue
++++ b/frontend/src/views/ComponentScaffoldingWizard.vue
+@@ -447,6 +447,7 @@ const statusOptions = [
+   { value: 'production', label: 'Production Ready' },
+   { value: 'in-progress', label: 'In Progress' },
+   { value: 'planned', label: 'Planned' },
++  { value: 'sunsetting', label: 'Sunsetting' },
+   { value: 'deprecated', label: 'Deprecated' },
+   { value: 'experimental', label: 'Experimental' },
+ ];
+diff --git a/frontend/src/views/SystemHealth.vue b/frontend/src/views/SystemHealth.vue
+index 261163f2fab0d57efaaef7f04e83c7621649172e..e266313b0f8cde40e0b2236829076ce723f1aecf 100644
+--- a/frontend/src/views/SystemHealth.vue
++++ b/frontend/src/views/SystemHealth.vue
+@@ -508,6 +508,7 @@ const metrics = computed(() => {
+       productionReady: inventory?.components.production ?? null,
+       inProgress: inventory?.components.inProgress ?? null,
+       planned: inventory?.components.planned ?? null,
++      sunsetting: inventory?.components.sunsetting ?? null,
+       deprecated: inventory?.components.deprecated ?? null,
+     },
+     tokens: {
+@@ -527,6 +528,7 @@ const componentStatuses = computed(() => {
+     { type: 'production', label: 'Production ready', count: metrics.value.components.productionReady, tone: 'success' },
+     { type: 'progress', label: 'In progress', count: metrics.value.components.inProgress, tone: 'warning' },
+     { type: 'planned', label: 'Planned', count: metrics.value.components.planned, tone: 'info' },
++    { type: 'sunsetting', label: 'Sunsetting', count: metrics.value.components.sunsetting, tone: 'warning' },
+     { type: 'deprecated', label: 'Deprecated', count: metrics.value.components.deprecated, tone: 'danger' },
+   ].map((status) => ({ ...status, percentage: ((status.count ?? 0) / total) * 100 }));
+ });
+@@ -722,9 +724,9 @@ watch(adoptionTimeframe, () => {
+   loadAnalytics();
+ });
+ 
+-const statusTone = (status) => ({ production: 'success', 'in-progress': 'warning', planned: 'info', deprecated: 'danger' })[status] || 'neutral';
++const statusTone = (status) => ({ production: 'success', 'in-progress': 'warning', planned: 'info', sunsetting: 'warning', deprecated: 'danger' })[status] || 'neutral';
+ const statusLabel = (status) =>
+-  ({ production: 'Production ready', 'in-progress': 'In progress', planned: 'Planned', deprecated: 'Deprecated' })[status] || status;
++  ({ production: 'Production ready', 'in-progress': 'In progress', planned: 'Planned', sunsetting: 'Sunsetting', deprecated: 'Deprecated' })[status] || status;
+ 
+ const handleAlertAction = (alert) => {
+   if (alert.actionPath) {
+@@ -760,6 +762,7 @@ const componentMetricRows = computed(() => {
+   return [
+     { label: 'Production ready', value: c.production },
+     { label: 'In progress', value: c.inProgress },
++    { label: 'Sunsetting', value: c.sunsetting ?? 0 },
+     { label: 'Deprecated', value: c.deprecated },
+   ];
+ });
+@@ -799,6 +802,7 @@ const exportReport = (format) => {
+       ['Total Components', auditReport.value.components.total],
+       ['Production Ready', auditReport.value.components.byStatus.production.length],
+       ['In Progress', auditReport.value.components.byStatus.inProgress.length],
++      ['Sunsetting', auditReport.value.components.byStatus.sunsetting?.length ?? 0],
+       ['Deprecated', auditReport.value.components.byStatus.deprecated.length],
+       ['Accessibility Score', formatPercent(auditReport.value.detailedMetrics.accessibility.score)],
+       ['Weakest verified WCAG level (automated)', auditReport.value.detailedMetrics.accessibility.wcagLevel ?? 'No reports yet'],
+diff --git a/frontend/tailwind.config.js b/frontend/tailwind.config.js
+index 933d427faa6e620c6e570fa0d6c36723e5d85e34..44e560597c35497bcd263d64d885925b780ea09f 100644
+--- a/frontend/tailwind.config.js
++++ b/frontend/tailwind.config.js
+@@ -114,6 +114,8 @@ export default {
+           line: app('code-line'),
+           ink: app('code-text'),
+           muted: app('code-muted'),
++          tag: app('code-tag'),
++          string: app('code-string'),
+         },
+         // Active, selected and focused only: never a button's fill
+         accent: {
+diff --git a/frontend/tests/componentPatternStatus.test.js b/frontend/tests/componentPatternStatus.test.js
+index 1bb0a0b9ee82f6021f52782e7bbff4f504c28c49..c58092ee0d7942005a36e2bfe62ff5e9c78bc600 100644
+--- a/frontend/tests/componentPatternStatus.test.js
++++ b/frontend/tests/componentPatternStatus.test.js
+@@ -61,7 +61,7 @@ describe('Component status', () => {
+     expect(body).toContain('Old card');
+     expect(body).toContain('Modal');
+     expect(body).not.toContain('Data Table'); // the old hard-coded inventory
+-    expect(page.state.counts).toEqual({ production: 1, 'in-progress': 1, planned: 0, deprecated: 1 });
++    expect(page.state.counts).toEqual({ production: 1, 'in-progress': 1, planned: 0, sunsetting: 0, deprecated: 1 });
+     expect(page.state.dependencyNames(COMPONENTS[1])).toBe('Button');
+     // Read-only: chips, not selects
+     expect(document.querySelectorAll('select')).toHaveLength(0);
+@@ -109,7 +109,7 @@ describe('Pattern status', () => {
+     await open(PatternStatus);
+     expect(text()).toContain('Form Validation');
+     expect(text()).toContain('Anti-pattern');
+-    expect(page.state.counts).toEqual({ production: 1, 'in-progress': 0, planned: 1, deprecated: 0 });
++    expect(page.state.counts).toEqual({ production: 1, 'in-progress': 0, planned: 1, sunsetting: 0, deprecated: 0 });
+     expect([...document.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/patterns/form-validation');
+     page.unmount();
+ 
+diff --git a/mcp-server/src/tools/components.tool.ts b/mcp-server/src/tools/components.tool.ts
+index 17935619162ac60e1d0fcfa3fcf5b5a84160e845..d675b22b34adbf22f6b4c435751e17576a13c7c2 100644
+--- a/mcp-server/src/tools/components.tool.ts
++++ b/mcp-server/src/tools/components.tool.ts
+@@ -2,7 +2,7 @@ import { Tool } from '@modelcontextprotocol/sdk/types.js';
+ import { z } from 'zod';
+ import { apiClient } from '../api-client';
+ 
+-const componentStatusSchema = z.enum(['production', 'in-progress', 'planned', 'deprecated']);
++const componentStatusSchema = z.enum(['production', 'in-progress', 'planned', 'sunsetting', 'deprecated']);
+ 
+ export interface ComponentProp {
+   name: string;
+@@ -16,7 +16,7 @@ export interface Component {
+   id: string;
+   name: string;
+   description: string;
+-  status: 'production' | 'in-progress' | 'planned' | 'deprecated';
++  status: 'production' | 'in-progress' | 'planned' | 'sunsetting' | 'deprecated';
+   props: ComponentProp[];
+   code: {
+     vue: string;
+@@ -55,7 +55,7 @@ export const getComponentsTool: Tool = {
+     properties: {
+       status: {
+         type: 'string',
+-        enum: ['production', 'in-progress', 'planned', 'deprecated'],
++        enum: ['production', 'in-progress', 'planned', 'sunsetting', 'deprecated'],
+         description: 'Filter components by status',
+       },
+     },
+@@ -148,7 +148,7 @@ export const searchComponentsTool: Tool = {
+       },
+       status: {
+         type: 'string',
+-        enum: ['production', 'in-progress', 'planned', 'deprecated'],
++        enum: ['production', 'in-progress', 'planned', 'sunsetting', 'deprecated'],
+         description: 'Optional status filter',
+       },
+     },
+diff --git a/sdk/src/index.ts b/sdk/src/index.ts
+index 65b80f2fe4e83d234eb448d012534d4d9a60ad52..94ee0bc8bbe1b544f6692e833dad374e34d9f91e 100644
+--- a/sdk/src/index.ts
++++ b/sdk/src/index.ts
+@@ -19,7 +19,7 @@ export interface Component {
+   id: string;
+   name: string;
+   description: string;
+-  status: 'production' | 'in-progress' | 'planned' | 'deprecated';
++  status: 'production' | 'in-progress' | 'planned' | 'sunsetting' | 'deprecated';
+   props: ComponentProp[];
+   code: {
+     vue: string;

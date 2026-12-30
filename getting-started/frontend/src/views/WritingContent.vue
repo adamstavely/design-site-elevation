@@ -19,6 +19,8 @@
       </div>
     </PageSection>
 
+    <EveryoneSection :items="everyone" />
+
     <MoreFoundations />
     <PageSources :sources="sources" />
   </PageShell>
@@ -28,11 +30,11 @@
 import EditedMessage from '../components/getting-started/EditedMessage.vue';
 import MoreFoundations from '../components/getting-started/MoreFoundations.vue';
 import NumberedNotes from '../components/getting-started/NumberedNotes.vue';
-import { PageHeroPanel, PageSection, PageShell, PageSources, UiGridPanel } from '../components/ui';
+import { EveryoneSection, PageHeroPanel, PageSection, PageShell, PageSources, UiGridPanel } from '../components/ui';
 import { SOURCES } from '../data/sources.js';
 
 // In the order the page cites them
-const sources = [SOURCES.plainLanguage, SOURCES.linkPurpose];
+const sources = [SOURCES.plainLanguage, SOURCES.linkPurpose, SOURCES.nonText, SOURCES.abbreviations, SOURCES.languageOfParts];
 
 // Each edit carries the number of the guideline behind it
 const lines = [
@@ -72,5 +74,12 @@ const guidelines = [
     cite: 2,
     body: 'Write content that’s accessible to all users. Use descriptive link text, provide alt text for images, and ensure content is readable by screen readers.',
   },
+];
+
+const everyone = [
+  { icon: 'volume-2', title: 'Listen to it', body: 'If it’s hard to follow out loud, it’s hard to follow on a screen reader.' },
+  { icon: 'eye', title: 'Put pictures into words', body: 'Say what the picture is for, not everything that’s in it.', cite: 3 },
+  { icon: 'languages', title: 'Spell out short forms the first time', body: '“Request for proposal (RFP)”.', cite: 4 },
+  { icon: 'message-circle', title: 'Mark words in another language', body: 'Then a screen reader says them the right way.', cite: 5 },
 ];
 </script>

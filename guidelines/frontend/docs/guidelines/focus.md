@@ -29,7 +29,7 @@ Press :key[Tab] seven times. Focus moves the way you’d read it.
 7. Cancel: Then the footer
 :::
 
-## The ring, up close
+## Anatomy of a focus ring
 
 One ring for every control, in both themes. It appears for the keyboard, not for a mouse click.
 

@@ -1,0 +1,39 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index 8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4..1efbf31674b670757301549b1f8d9951be97f486 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -172,14 +172,9 @@ export default defineConfig({
+       {
+         text: 'Tools',
+         items: [
+-          {
+-            text: 'References',
+-            items: [
+-              { text: 'JAWS Commands', link: '/tools/references/jaws-commands' },
+-              { text: 'Penpot for Beginners', link: '/tools/references/penpot-for-beginners' },
+-              { text: 'Units of Measure', link: '/tools/references/units-of-measure' }
+-            ]
+-          }
++          { text: 'JAWS commands', link: '/tools/references/jaws-commands' },
++          { text: 'Penpot for beginners', link: '/tools/references/penpot-for-beginners' },
++          { text: 'Units of measure', link: '/tools/references/units-of-measure' }
+         ]
+       }
+     ],
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index da8f0eb9f9f671ed9d41ac68dea2be0d49e22fc5..e53df36169bfcd1fdd49d12fc5e72d4b89f4836a 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1170,9 +1170,9 @@ const toolGroups = computed(() => ({
+     { text: 'CSS Animation Generator', link: '/tools/css-animation', icon: 'wand-sparkles' }
+   ],
+   references: [
+-    { text: 'JAWS Commands', link: '/tools/references/jaws-commands', icon: 'keyboard' },
+-    { text: 'Penpot for Beginners', link: '/tools/references/penpot-for-beginners', icon: 'brush' },
+-    { text: 'Units of Measure', link: '/tools/references/units-of-measure', icon: 'ruler' }
++    { text: 'JAWS commands', link: '/tools/references/jaws-commands', icon: 'keyboard' },
++    { text: 'Penpot for beginners', link: '/tools/references/penpot-for-beginners', icon: 'brush' },
++    { text: 'Units of measure', link: '/tools/references/units-of-measure', icon: 'ruler' }
+   ]
+ }));
+ 

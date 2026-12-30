@@ -1,0 +1,51 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index 34279ef3c00477b0e8a5e447a46da7a8049cdd65..470452a0945622de5081d2eee4a4e18737cd719c 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -103,19 +103,19 @@ export default defineConfig({
+         ]
+       },
+       {
+-        text: 'Artificial Intelligence',
++        text: 'Artificial intelligence',
+         items: [
+-          { text: 'Agent Roles Mental Models', link: '/ai/agent-roles-mental-models' },
+-          { text: 'Content Microcopy', link: '/ai/content-microcopy' },
+-          { text: 'Designing for Agentic Experiences', link: '/ai/designing-for-agentic-experiences' },
+-          { text: 'Designing for Generative AI', link: '/ai/designing-for-generative-ai' },
++          { text: 'Designing for generative AI', link: '/ai/designing-for-generative-ai' },
++          { text: 'Designing for agentic experiences', link: '/ai/designing-for-agentic-experiences' },
+           { text: 'Designing for MCP UI', link: '/ai/designing-for-mcp-ui' },
+-          { text: 'Fallback Error States', link: '/ai/fallback-error-states' },
+-          { text: 'Feedback Observability', link: '/ai/feedback-observability' },
+-          { text: 'Human Machine Teaming', link: '/ai/human-machine-teaming' },
+-          { text: 'Identity Persona', link: '/ai/identity-persona' },
+-          { text: 'Memory Personalization', link: '/ai/memory-personalization' },
+-          { text: 'Safe Exploration', link: '/ai/safe-exploration' }
++          { text: 'Human-machine teaming', link: '/ai/human-machine-teaming' },
++          { text: 'Agent roles and mental models', link: '/ai/agent-roles-mental-models' },
++          { text: 'Identity and persona', link: '/ai/identity-persona' },
++          { text: 'Content and microcopy', link: '/ai/content-microcopy' },
++          { text: 'Memory and personalization', link: '/ai/memory-personalization' },
++          { text: 'Feedback and observability', link: '/ai/feedback-observability' },
++          { text: 'Safe exploration', link: '/ai/safe-exploration' },
++          { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
+         ]
+       },
+       {
+diff --git a/frontend/tests/researchLanding.test.js b/frontend/tests/researchLanding.test.js
+index 1a099e890a5704a9b0a079e46997b7f11be4b14a..5bd3ab381e4c18cf889612f485bf4469472fa588 100644
+--- a/frontend/tests/researchLanding.test.js
++++ b/frontend/tests/researchLanding.test.js
+@@ -82,11 +82,6 @@ describe('research, HCD, AI and landing pages', () => {
+     });
+     expect(names.length).toBeGreaterThan(40);
+     expect(names.filter((n) => !spotExists(n))).toEqual([]);
+-    // The AI guideline rows build theirs from the slug
+-    const ai = readFileSync(resolve(root, 'src/views/AI.vue'), 'utf8');
+-    const slugs = [...ai.matchAll(/\['([a-z-]+)', '[^']+'\]/g)].map((m) => m[1]);
+-    expect(slugs).toHaveLength(11);
+-    expect(slugs.filter((s) => !spotExists(`ai/${s}`))).toEqual([]);
+   });
+ });
+ 

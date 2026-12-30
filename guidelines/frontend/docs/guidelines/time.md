@@ -13,7 +13,7 @@ reading-time: auto
 - Always show the time zone
 :::
 
-## Every time on a real card
+## Anatomy of a card’s dates and times
 
 Four kinds of time, each written for its job.
 
@@ -86,6 +86,15 @@ A warning, 20 seconds or more, one simple action, at least ten times.
 Live events such as an auction, limits the task can’t work without, and limits over 20 hours.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Don’t read out every second | Say how long is left when the warning opens, and once near the end[^status]
+- {eye} Put words beside a shrinking bar | “4 minutes left.” A shape alone doesn’t tell everyone[^nontx]
+- {keyboard} Make it easy to stay | One button, reached first, that works with Enter[^timing2]
+- {timer} Allow for slower typing | People who use a switch or their voice need longer for every step
+:::
+
 ## Before you ship
 
 ::: checklist Time limits checklist
@@ -115,3 +124,12 @@ Live events such as an auction, limits the task can’t work without, and limits
 [^pause]: W3C, WCAG 2.2, "Understanding 2.2.2: Pause, Stop, Hide".
   https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
   {accessed 2026-12-29}
+[^status]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^nontx]: W3C, "Understanding SC 1.1.1: Non-text Content".
+  https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+  {accessed 2026-12-30}
+[^timing2]: W3C, "Understanding SC 2.2.1: Timing Adjustable".
+  https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+  {accessed 2026-12-30}

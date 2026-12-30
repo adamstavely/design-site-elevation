@@ -1,53 +1,42 @@
-# Data viz section
+# Data visualization
 
-Everything needed to improve the data viz section of the app: four guidance
-pages, 66 illustrations and the small edits that connect them. It doesn't
-depend on the other work in this repo, so it can go in before or after the
-style guide.
+The Data viz overview, and the five guides to charts and dashboards. All are in the app.
 
-## Do you need this?
+The chart, map, timeline and table tools are in [Tools](../tools/README.md).
 
-**Everyone needs [the chart colors fix](#fix-the-default-chart-colors).** It's new, and isn't in `main` yet.
+**Do [Components](../components/README.md) first.** The [main guide](../README.md) has the full order.
 
-For the guidance pages, check whether your copy of `cautious-lamp` already has the tradeoffs page:
+## The pages
 
-```bash
-ls frontend/public/docs/data-viz/dashboard-tradeoffs.md
-```
-
-If the file is there, the pages are already in, and you can skip [Steps](#steps). They were merged to `cautious-lamp`
-`main` in commit `758416f`, and these are the same files.
-
-## What it adds
-
-| Page | Address | What changes |
+| Page | Address | Board |
 | --- | --- | --- |
-| Data visualization | `/data-viz` | Cards for all four guidance pages |
-| Types of dashboards | `/data-viz/types-of-dashboards` | A picture of each type |
-| Dashboard patterns | `/data-viz/dashboard-patterns` | An icon for each of the 44 patterns, a figure for each group, two cheatsheets |
-| Dashboard design process | `/data-viz/dashboard-design` | Guidelines and seven stages, replacing a page that repeated Types |
-| Dashboard design tradeoffs | `/data-viz/dashboard-tradeoffs` | New |
+| Data viz overview | `/data-viz` | [Board](artboards/overview.png) |
+| Choosing and designing charts | `/data-viz/charts` | No board. It follows the other guides |
+| Types of dashboards | `/data-viz/types-of-dashboards` | [Board](artboards/types-of-dashboards.png) |
+| Dashboard patterns | `/data-viz/dashboard-patterns` | [Board](artboards/dashboard-patterns.png) |
+| Dashboard design process | `/data-viz/dashboard-design` | [Board](artboards/dashboard-design-process.png) |
+| Dashboard design tradeoffs | `/data-viz/dashboard-tradeoffs` | [Board](artboards/dashboard-design-tradeoffs.png) |
 
-A fifth guidance page, Choosing and designing charts, comes with [the pattern pages](../patterns/README.md).
+**Where a board and the code differ, follow the code.** Differences you'll see:
 
-See them in [`screenshots/`](screenshots). The pictures show the pages with
-the style guide applied too.
+- Charts use the design system's chart blue, which is a little brighter.
+- The plan has real fields. People can type over it, then copy it. Nothing is saved.
+- The board shows one type's anatomy. The code has all six.
 
 ## Steps
 
-Run these from the root of `cautious-lamp`, on a new branch, with this repo
-cloned next to it.
+Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces three guidance pages and `DataViz.vue`, and adds the rest:
+**1. Copy the files.** This replaces the overview and the four dashboard guides, and adds the charts guide. It also replaces `MarkdownViewer.vue`, which draws them.
 
 ```bash
 cp -R ../design-site-elevation/data-viz/frontend .
 ```
 
-**2. Connect them.** This makes small edits to four shared files:
+**2. Connect them.** This adds the charts guide to the menu and search. It also removes the old Data visualization pattern page, and sends its address to the charts guide.
 
 ```bash
-git apply --3way ../design-site-elevation/data-viz/wiring.patch
+git apply --3way ../design-site-elevation/data-viz/changes.patch
 ```
 
 **3. Check:**
@@ -57,82 +46,65 @@ npm test --prefix frontend
 ```
 
 ```bash
-npm run check:styles --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend
+npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
 ```
 
-**4. Look at it**, then open `/data-viz`:
+**4. Look at it.** Then open `/data-viz`:
 
 ```bash
 VITE_USE_MOCKS=true npm run dev --prefix frontend
 ```
 
-There are no new packages.
+## The cheatsheets
 
-## Fix the default chart colors
+"Take it with you" on Dashboard patterns has two sheets to download:
 
-Two of the chart builder's six default colors are too faint on white. They fail the tool's own
-contrast check, so a new chart starts with an accessibility issue. This patch darkens them and adds a test.
+| Sheet | File in `public/svgs/data-viz/figures` | Prints on |
+| --- | --- | --- |
+| [Wide](frontend/public/svgs/data-viz/figures/cheatsheet-compact.svg) | `cheatsheet-compact.svg` | One landscape page |
+| [Tall](frontend/public/svgs/data-viz/figures/cheatsheet-vertical.svg) | `cheatsheet-vertical.svg` | One portrait page |
 
-| Color | Before | After | On white | On dark |
-| --- | --- | --- | --- | --- |
-| 4, amber | `#f59e0b` | `#d97706` | 2.15:1 → 3.19:1 | 5.34:1 |
-| 5, green | `#10b981` | `#059669` | 2.54:1 → 3.77:1 | 4.52:1 |
-
-Charts need at least 3:1. The other four colors already pass in light and dark mode, and don't change.
-
-Run this from the root of `cautious-lamp`. It works before or after the style guide:
+**Don't edit the SVGs.** Their groups, questions and names come from
+`src/data/dashboardPatterns.js`, the same list the page uses. After you change it, draw them again:
 
 ```bash
-git apply ../design-site-elevation/data-viz/chart-colors.patch
+node frontend/scripts/build-dashboard-illustrations.mjs
 ```
 
-```bash
-(cd frontend && npx vitest run tests/chartBuilderFunctional.test.js)
-```
+`tests/cheatsheets.test.js` fails if a sheet and the page don't match.
 
-If the patch doesn't apply, change the two values in `colorSchemes.default`, in
-`frontend/src/views/ChartBuilder.vue`.
+## How to change a guide
 
-Only the **Default** scheme changes. The single-color schemes (indigo, blue, green, red, purple
-and orange) run to very pale shades, so they still show a contrast issue.
+The guides are Markdown, in `frontend/public/docs/data-viz`. They now use more of the
+guidelines site's blocks, written the same way:
 
-## New layout for the generators
-
-[`generator-layout/`](generator-layout/README.md) has the design boards and a step-by-step guide for moving the
-chart builder, map maker, timeline generator and table generator to a full-window layout.
-It's a separate piece of work, not part of the steps above.
-
-## Tables for the dashboard patterns page
-
-[`dashboard-patterns/`](dashboard-patterns/README.md) has a screenshot of each section and a step-by-step guide
-for replacing the page's long paragraphs with short tables. It's a separate piece of work: do it once the
-guidance pages and the style guide are in.
-
-## What's in here
-
-| Path | What it is |
+| Block | What it's for |
 | --- | --- |
-| `frontend/public/docs/data-viz/` | The four guidance pages, in Markdown |
-| `frontend/public/svgs/data-viz/` | 64 figures and icons. They follow light and dark mode. |
-| `frontend/src/assets/illustrations/spot/foundations/` | The section's five spot illustrations. Two are new; three are included so the set is complete. |
-| `frontend/src/views/DataViz.vue` | The section's landing page |
-| `frontend/scripts/build-dashboard-illustrations.mjs` | Draws every figure. Change a picture here, then run `node scripts/build-dashboard-illustrations.mjs` in `frontend/`. |
-| `wiring.patch` | The edits below |
-| `chart-colors.patch` | [The chart colors fix](#fix-the-default-chart-colors) |
-| [`generator-layout/`](generator-layout) | [The new layout](#new-layout-for-the-generators) for four data tools |
-| [`dashboard-patterns/`](dashboard-patterns) | [Tables](#tables-for-the-dashboard-patterns-page) for the eight sections of the dashboard patterns page |
+| `::: key-points` | The box under the hero |
+| `::: do` then `::: dont` | A pair, each with a picture and a line of text |
+| `::: rows` | `- Title \| text \| [Link](/page)` |
+| `::: cards 2 checks` | `### Title` sections of things to do |
+| `::: checklist` | `- [ ] Thing to check` |
+| `[^name]` | The number of a source. List the sources at the end, in the order they appear |
 
-If the patch doesn't apply, make its edits by hand:
+The bigger parts are components in `src/components/data-viz`, written on a line of
+their own, like `<PatternQuestions />`. Their words are in `src/data`:
 
-| File | Edit |
+| File | Has |
 | --- | --- |
-| `src/components/MarkdownViewer.vue` | The hero and file path for the process and tradeoffs pages, and the `dv-` figure styles |
-| `src/components/Breadcrumbs.vue` | Two page names |
-| `src/router/searchIndex.js` | Four search entries |
-| `tests/announcementsTools.test.js` | The process page's new title |
+| `dashboardTypes.js` | The six types, and what each is made of |
+| `dashboardPatterns.js` | The 44 patterns, by question. Two guides use it |
+| `dashboardProcess.js` | The plan, and the six choices |
+| `dashboardTradeoffs.js` | The three situations, and what to give up |
+
+The hero, reading time and next page are in `foundationHeroCards` in
+`MarkdownViewer.vue`.
+
+Links to a pattern group still work, like `/data-viz/dashboard-patterns#structure`. They
+open that question. Links to a type work too, like `/data-viz/types-of-dashboards#magazine`.
 
 ## Credit
 
 The guidance is adapted from
 [Dashboard Design Patterns](https://github.com/dashboarddesignpatterns/dashboarddesignpatterns.github.io)
-by Bach et al. Each page credits it; keep that when you edit them.
+by Bach et al. Each page credits it. Keep that when you edit them.

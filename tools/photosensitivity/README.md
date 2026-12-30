@@ -44,7 +44,7 @@ It's one place that changes, not a longer page.
 ## Add it
 
 It needs `cautious-lamp` `main` at `758416f` or later, and works before or
-after [the style guide](../../docs/STYLE_GUIDE.md). Work on a new branch, from
+after [Shared parts](../../common/README.md). Work on a new branch, from
 the root of `cautious-lamp`, with this repo cloned next to it.
 
 **1. Apply the patch:**

@@ -1,32 +1,26 @@
 <template>
-  <PageShell v-model:doc-link="docLink">
-    <PageHero
-      eyebrow="Charts, maps, timelines, tables"
-      title="Data visualization"
-      lead="Create interactive charts, timelines, tables, and data visualizations to effectively communicate insights and information."
-      spot="foundations/data-viz"
-    />
-
-    <PageSection title="Data visualization tools" description="Build a chart, map, timeline or table and copy the code.">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <UiCard v-for="tool in tools" :key="tool.to" :to="tool.to" :title="tool.title" :spot="tool.art" compact>{{ tool.body }}</UiCard>
-      </div>
-    </PageSection>
-
-    <PageSection title="Dashboard guidance" description="How to plan, lay out and design dashboards." divided>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <UiCard v-for="guide in guidanceLinks" :key="guide.link" :to="guide.link" :title="guide.text" :spot="guide.art" compact>
-          {{ guide.description }}
-        </UiCard>
-      </div>
-    </PageSection>
-  </PageShell>
+  <OverviewPage
+    v-model:doc-link="docLink"
+    eyebrow="Design and build"
+    title="Data visualization"
+    lead="Tools for making charts, maps, timelines and tables, and guidance for choosing charts and planning dashboards."
+    spot="foundations/data-viz"
+    :find="{ title: 'Find a tool from the dashboard', description: 'Start from the part you’re making.' }"
+    :parts="parts"
+    :pages="pages"
+    :related="related"
+    related-text="The patterns and rules behind a good chart."
+  >
+    <template #picture><VisitsDashboard /></template>
+  </OverviewPage>
 </template>
 
 <script setup>
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { PageHero, PageSection, PageShell, UiCard } from '../components/ui';
+import OverviewPage from '../components/overview/OverviewPage.vue';
+import VisitsDashboard from '../components/overview/pictures/VisitsDashboard.vue';
+import { SECTIONS } from '../data/sections.js';
 
 const route = useRoute();
 
@@ -41,38 +35,33 @@ watch(
   { immediate: true },
 );
 
-const tools = [
-  { title: 'Chart builder', to: '/tools/chart-builder', art: 'tools/chart-builder', body: 'Create interactive charts and graphs including line, bar, pie, doughnut, scatter plots, treemaps, and more.' },
-  { title: 'Map maker', to: '/tools/map-maker', art: 'tools/map-maker', body: 'Create interactive choropleth and flow maps with accurate geographic boundaries using TopoJSON data.' },
-  { title: 'Timeline generator', to: '/tools/timeline-generator', art: 'tools/timeline-generator', body: 'Create interactive timelines with events, dates, and custom styling for historical or project visualization.' },
-  { title: 'Table generator', to: '/tools/table-generator', art: 'tools/table-generator', body: 'Generate data tables with sorting, filtering, pagination, and customizable styling options.' },
-  { title: 'Color scale generator', to: '/tools/color-scale', art: 'tools/color-scale-generator', body: "Generate accessible color scales using Adobe's Leonardo Color for data visualization." },
+// Each part of the picture, then the pages about it
+const parts = [
+  ['The whole dashboard', 'Types of dashboards', 'Dashboard patterns', 'Dashboard design process', 'Dashboard design tradeoffs'],
+  ['Charts', 'Choosing and designing charts', 'Chart builder'],
+  ['Maps', 'Map maker'],
+  ['Dates and events', 'Timeline generator'],
+  ['Rows and columns', 'Table generator'],
+  ['Color', 'Color scale generator'],
 ];
 
-const guidanceLinks = [
-  {
-    text: 'Types of dashboards',
-    link: '/data-viz/types-of-dashboards',
-    art: 'foundations/dashboard-types',
-    description: 'Curated versus data-collection dashboards: what each type is for and the patterns it uses.',
-  },
-  {
-    text: 'Dashboard patterns',
-    link: '/data-viz/dashboard-patterns',
-    art: 'foundations/dashboard-patterns',
-    description: 'Patterns for data, meta information, visual representations, interaction, screenspace, structure, layout and color, with printable cheatsheets.',
-  },
-  {
-    text: 'Dashboard design process',
-    link: '/data-viz/dashboard-design',
-    art: 'foundations/dashboard-process',
-    description: 'Guidelines and a seven-stage process, from clarifying the context to choosing interactions.',
-  },
-  {
-    text: 'Dashboard design tradeoffs',
-    link: '/data-viz/dashboard-tradeoffs',
-    art: 'foundations/dashboard-tradeoffs',
-    description: 'Balance screenspace, number of pages, abstraction and interaction.',
-  },
+const pages = [
+  { title: 'Chart builder', to: '/tools/chart-builder' },
+  { title: 'Map maker', to: '/tools/map-maker' },
+  { title: 'Timeline generator', to: '/tools/timeline-generator' },
+  { title: 'Table generator', to: '/tools/table-generator' },
+  { title: 'Color scale generator', to: '/tools/color-scale' },
+  { title: 'Choosing and designing charts', to: '/data-viz/charts' },
+  { title: 'Types of dashboards', to: '/data-viz/types-of-dashboards' },
+  { title: 'Dashboard patterns', to: '/data-viz/dashboard-patterns' },
+  { title: 'Dashboard design process', to: '/data-viz/dashboard-design' },
+  { title: 'Dashboard design tradeoffs', to: '/data-viz/dashboard-tradeoffs' },
+];
+
+const related = [
+  { title: 'Data display patterns', to: '/patterns/data-display', body: 'Tables, lists and cards for records.', spot: 'patterns/pattern-overview' },
+  { title: 'Empty and loading states', to: '/guidelines/patterns/empty-loading-states', body: 'What to show before the data arrives.', spot: 'patterns/empty-loading-states' },
+  { title: 'Color contrast', to: '/guidelines/color-contrast', body: 'Colors people can tell apart.', spot: 'guidelines/color-contrast' },
+  SECTIONS.tools,
 ];
 </script>

@@ -6,7 +6,7 @@ spot: foundations/spacing
 reading-time: auto
 :::
 
-## Spacing on a real card
+## Anatomy of a card's spacing
 
 The blue areas are space. Every one is a step on the scale.
 
@@ -88,9 +88,33 @@ Put `gap` on the container, so children need no margins.
 }
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {hand} Leave room to press | Make things at least 24 by 24px, or leave enough space around them[^target]
+- {zoom-in} Let text push the box | Use `min-height`, not `height`, so bigger text isn't cut off[^resize]
+- {eye} Allow for wider spacing | Some people spread out lines and letters to read. Nothing should overlap[^textspace]
+- {volume-2} Group things in the code too | Space shows a group. A heading or a list says it[^relations]
+:::
+
+## Sources
+
 ::: related aside
 - [CSS grid layout](/guidelines/css-grid-layout) {guidelines/css-grid-layout}: Line up pages and panels.
 - [Typography](/typography)
 - [Shadows](/shadows)
 - [Responsiveness](app:/getting-started/foundations/responsiveness) {site/responsiveness}: Layouts that work at every size.
 :::
+
+[^target]: W3C, "Understanding SC 2.5.8: Target Size (Minimum)".
+  https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+  {accessed 2026-12-30}
+[^resize]: W3C, "Understanding SC 1.4.4: Resize Text".
+  https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+  {accessed 2026-12-30}
+[^textspace]: W3C, "Understanding SC 1.4.12: Text Spacing".
+  https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+  {accessed 2026-12-30}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}

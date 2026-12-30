@@ -94,6 +94,15 @@ The rules are strict: no passwords or card numbers in a chat form.[^melic]
 Every form needs a “No thanks” as easy to find as “Send”, and the chat carries on without it.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Name the card | Screen readers say what it is: “Seat picker, from Travel desk”[^name]
+- {focus} Don’t pull people into it | The card appears. They go to it when they’re ready
+- {zoom-in} Let it grow with the text | At double the text size, nothing is cut off[^resize]
+- {palette} Check its colors in both themes | Text in the card needs 4.5:1 contrast, in light and dark[^contrast]
+:::
+
 ## Before you ship
 
 ::: checklist Designing for MCP UI checklist
@@ -126,3 +135,12 @@ Every form needs a “No thanks” as easy to find as “Send”, and the chat c
 [^melic]: Model Context Protocol, "Specification: Elicitation".
   https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
   {accessed 2026-12-29}
+[^name]: W3C, "Understanding SC 4.1.2: Name, Role, Value".
+  https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+  {accessed 2026-12-30}
+[^resize]: W3C, "Understanding SC 1.4.4: Resize Text".
+  https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+  {accessed 2026-12-30}
+[^contrast]: W3C, "Understanding SC 1.4.3: Contrast (Minimum)".
+  https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+  {accessed 2026-12-30}

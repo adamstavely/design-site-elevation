@@ -1,0 +1,179 @@
+diff --git a/frontend/docs/patterns/data-visualization.md b/frontend/docs/patterns/data-visualization.md
+deleted file mode 100644
+index 677ceff751091dfcb57db55d040ca5d0baf409f1..0000000000000000000000000000000000000000
+--- a/frontend/docs/patterns/data-visualization.md
++++ /dev/null
+@@ -1,21 +0,0 @@
+-<div class="mb-12 -mx-4">
+-  <div class="rounded-3xl p-12 md:p-16 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-600 dark:from-slate-900 dark:via-slate-800 dark:to-slate-700 relative overflow-hidden">
+-    <div class="absolute inset-0 opacity-10 texture-pattern"></div>
+-    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-8">
+-      <div class="flex-1">
+-        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">Data Visualization</h1>
+-        <p class="text-lg md:text-xl text-white/90 leading-relaxed max-w-2xl">Patterns and best practices for creating effective data visualizations in user interfaces.</p>
+-      </div>
+-      <div class="hidden md:block flex-shrink-0">
+-        <div class="w-64 h-64 relative">
+-          <img src="/svgs/patterns/data-visualization.svg" alt="Data Visualization" class="w-full h-full" />
+-        </div>
+-      </div>
+-    </div>
+-  </div>
+-</div>
+-
+-## Overview
+-
+-Explore design patterns for presenting data in clear, accessible, and meaningful visual formats.
+-
+diff --git a/frontend/public/docs/patterns/data-visualization.md b/frontend/public/docs/patterns/data-visualization.md
+deleted file mode 100644
+index 16e43b7317ddbb0b93ad2032674f66a0d1188b3a..0000000000000000000000000000000000000000
+--- a/frontend/public/docs/patterns/data-visualization.md
++++ /dev/null
+@@ -1,31 +0,0 @@
+-## Choosing a chart
+-
+-Start from the question the chart answers, then pick the simplest form that answers it.
+-
+-- **Compare values**: a bar chart, sorted, starting at zero.
+-- **Show change over time**: a line chart, with time on the horizontal axis.
+-- **Show parts of a whole**: a stacked bar; use a pie only for two or three parts.
+-- **Show a distribution**: a histogram or box plot.
+-- **Show one number**: a large figure with its label and its change, not a gauge.
+-
+-If a table answers the question as well, use the table.
+-
+-## Making it clear
+-
+-- Title each chart with what it shows ("Sign-ups per week, last 12 weeks").
+-- Label axes and units, and label lines directly instead of relying on a legend.
+-- Limit colours to the series that matter; grey out the rest.
+-- Use the chart colours from the design system so series look the same everywhere.
+-- Don't truncate bar axes, add 3D effects, or smooth lines that hide real data.
+-
+-## Being honest about the data
+-
+-- Show when data is missing, partial or still loading; don't draw zeros for gaps.
+-- Say where the numbers come from and when they were last updated.
+-- Show uncertainty (ranges, sample sizes) when it changes what someone would conclude.
+-
+-## Accessibility
+-
+-- Give every chart a text alternative that states the main finding, and offer the data as a table.
+-- Keep 3:1 contrast between series and the background, and don't use colour as the only difference: add patterns, markers or labels.
+-- Make interactive charts usable with the keyboard, with tooltips that also appear on focus.
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 20af907d7d01d293bac670d8f5e9bad425532242..07ba62d3aebec675bf84307ce560df56f73c1bb8 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -323,7 +323,51 @@
+     "src/views/WorkspaceDetail.vue",
+     "src/views/WorkspaceManagement.vue",
+     "src/views/WritingContent.vue",
++    "src/components/data-viz/CheckCards.vue",
++    "src/components/data-viz/CheckLines.vue",
++    "src/components/data-viz/DashboardChoices.vue",
++    "src/components/data-viz/DashboardPlan.vue",
++    "src/components/data-viz/DashboardSituations.vue",
++    "src/components/data-viz/DataVizArt.vue",
++    "src/components/data-viz/FinishedDashboard.vue",
++    "src/components/data-viz/GiveUpTable.vue",
+     "src/components/data-viz/GuideCite.vue",
++    "src/components/data-viz/GuideFigure.vue",
++    "src/components/data-viz/GuideText.vue",
++    "src/components/data-viz/LinkRows.vue",
++    "src/components/data-viz/PatternCheatsheets.vue",
++    "src/components/data-viz/PatternIcon.vue",
++    "src/components/data-viz/PatternPairs.vue",
++    "src/components/data-viz/PatternQuestions.vue",
++    "src/components/data-viz/RuleExample.vue",
++    "src/components/data-viz/SituationPicture.vue",
++    "src/components/data-viz/SketchAndAsk.vue",
++    "src/components/data-viz/ThreeFacts.vue",
++    "src/components/data-viz/TypeAnatomy.vue",
++    "src/components/data-viz/TypeChooser.vue",
++    "src/components/data-viz/TypeFamilies.vue",
++    "src/components/data-viz/TypeMatrix.vue",
++    "src/components/data-viz/process/ChoicePicture.vue",
++    "src/components/data-viz/screens/DashBars.vue",
++    "src/components/data-viz/screens/DashBox.vue",
++    "src/components/data-viz/screens/DashDevice.vue",
++    "src/components/data-viz/screens/DashLine.vue",
++    "src/components/data-viz/screens/DashLines.vue",
++    "src/components/data-viz/screens/DashLink.vue",
++    "src/components/data-viz/screens/DashList.vue",
++    "src/components/data-viz/screens/DashMenu.vue",
++    "src/components/data-viz/screens/DashMore.vue",
++    "src/components/data-viz/screens/DashNumber.vue",
++    "src/components/data-viz/screens/DashPart.vue",
++    "src/components/data-viz/screens/DashScreen.vue",
++    "src/components/data-viz/screens/DashTabs.vue",
++    "src/components/data-viz/screens/DashTip.vue",
++    "src/components/data-viz/types/AnalyticScreen.vue",
++    "src/components/data-viz/types/InfographicScreen.vue",
++    "src/components/data-viz/types/MagazineScreen.vue",
++    "src/components/data-viz/types/MiniScreen.vue",
++    "src/components/data-viz/types/RepositoryScreen.vue",
++    "src/components/data-viz/types/StaticScreen.vue",
+     "src/views/ComponentDetail.vue",
+     "src/components/component-page/ComponentChanges.vue",
+     "src/components/component-page/ComponentFiles.vue",
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 270c8e16daf922171073480faddbb65c2fed6075..cd88888b17b009a58424a256bea19b24c8dc6906 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -102,6 +102,7 @@ const crumbs = computed(() => {
+     '/hcd': 'HCD',
+     '/hcd/session-replay': 'Session Replay',
+     '/tools': 'Tools',
++    '/data-viz/charts': 'Choosing and Designing Charts',
+     '/data-viz/dashboard-design': 'Dashboard Design Process',
+     '/data-viz/dashboard-tradeoffs': 'Dashboard Design Tradeoffs',
+     '/tools/gradient-generator': 'Gradient Generator',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index d0c754a85cb4f091b43eeca0d856393e6648e4eb..da8f0eb9f9f671ed9d41ac68dea2be0d49e22fc5 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1299,6 +1299,7 @@ const dataVizUtilities = [
+ ];
+ 
+ const dataVizGuidance = [
++  { text: 'Choosing and Designing Charts', link: '/data-viz/charts', icon: 'chart-column' },
+   { text: 'Types of Dashboards', link: '/data-viz/types-of-dashboards', icon: 'layout-dashboard' },
+   { text: 'Dashboard Patterns', link: '/data-viz/dashboard-patterns', icon: 'layout-template' },
+   { text: 'Dashboard Design', link: '/data-viz/dashboard-design', icon: 'layout-panel-left' }
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index b0489fbb6a2189c4df9e6f268f3c1d04749c3561..bf66e9fe3450177eb0dc915ac3717997874e7f59 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -832,6 +832,10 @@ const router = createRouter({
+       path: '/guidelines/tui-guidance',
+       component: () => import('./views/Guidelines.vue'),
+     },
++    {
++      path: '/guidelines/patterns/data-visualization', // Removed: its advice is in the Data viz section
++      redirect: '/data-viz/charts',
++    },
+     {
+       path: '/guidelines/patterns/:pathMatch(.*)*', // Catch-all for pattern pages under guidelines
+       component: () => import('./views/Patterns.vue'),
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 8b51c8371703761601f12f57e0927b702739fc60..0215bf230ae8cc6cb9ed0c5215b5d159307889cd 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -94,10 +94,11 @@ export const PAGES = {
+   '/ai/components': { title: 'AI components', description: 'AI-generated component suggestions and recommendations', category: 'AI', icon: 'blocks', tags: ['ai', 'components', 'suggestions', 'recommendations'] },
+   '/review/management': { title: 'Review management', description: 'Manage review workflows, teams, and review links', category: 'Review', icon: 'folder-kanban', tags: ['review', 'management', 'workflow', 'teams', 'kanban'] },
+   '/feedback': { title: 'Roadmap & feedback', description: 'View roadmap, submit feedback, and see what\'s new', category: 'Tools', icon: 'badge-alert', tags: ['roadmap', 'feedback', 'requests', 'whats-new'] },
+-  '/data-viz/types-of-dashboards': { title: 'Types of dashboards', description: 'Curated and data-collection dashboards: static, magazine, infographic, mini, analytic and repository', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'data-visualization', 'types', 'analytic', 'infographic'] },
+-  '/data-viz/dashboard-patterns': { title: 'Dashboard patterns', description: 'Patterns for data, meta information, visual representations, interaction, screenspace, structure, layout and color, with cheatsheets', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'patterns', 'cheatsheet', 'layout', 'kpi'] },
+-  '/data-viz/dashboard-design': { title: 'Dashboard design process', description: 'Dashboard guidelines and a seven-stage design process from context to interaction', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'process', 'guidelines', 'design'] },
+-  '/data-viz/dashboard-tradeoffs': { title: 'Dashboard design tradeoffs', description: 'Balance screenspace, pages, abstraction and interaction in a dashboard', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'tradeoffs', 'screenspace', 'abstraction', 'interaction'] },
++  '/data-viz/charts': { title: 'Choosing and designing charts', description: 'Which chart to use, and how to make it clear, honest and accessible', category: 'Tools', icon: 'chart-column', tags: ['chart', 'graph', 'data-visualization', 'bar', 'line', 'pie', 'accessibility'] },
++  '/data-viz/types-of-dashboards': { title: 'Types of dashboards', description: 'Six types of dashboard, what each is made of, and which one to use', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'data-visualization', 'types', 'static', 'magazine', 'infographic', 'mini', 'analytic', 'repository'] },
++  '/data-viz/dashboard-patterns': { title: 'Dashboard patterns', description: 'Eight questions that lead you to the right patterns, with cheatsheets to download', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'patterns', 'cheatsheet', 'layout', 'kpi'] },
++  '/data-viz/dashboard-design': { title: 'Dashboard design process', description: 'Plan a dashboard on one page, then follow one from start to finish', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'process', 'plan', 'sketch', 'tips', 'design'] },
++  '/data-viz/dashboard-tradeoffs': { title: 'Dashboard design tradeoffs', description: 'Balance space, pages, summarizing and interaction, wherever people see the dashboard', category: 'Tools', icon: 'chart-column', tags: ['dashboard', 'tradeoffs', 'space', 'screenspace', 'pages', 'tablet', 'interaction'] },
+   '/tools/chart-builder': { title: 'Chart builder', description: 'Create interactive charts and data visualizations with customizable options', category: 'Tools', icon: 'chart-column', tags: ['chart', 'data-visualization', 'graph', 'chartjs', 'tool'] },
+   '/tools/timeline-generator': { title: 'Timeline generator', description: 'Create interactive timelines with events, dates, and custom styling', category: 'Tools', icon: 'chart-gantt', tags: ['timeline', 'events', 'history', 'visualization', 'tool'] },
+   '/tools/table-generator': { title: 'Table generator', description: 'Generate data tables with sorting, filtering, and pagination', category: 'Tools', icon: 'table-2', tags: ['table', 'datatable', 'data', 'sorting', 'filtering', 'tool'] },

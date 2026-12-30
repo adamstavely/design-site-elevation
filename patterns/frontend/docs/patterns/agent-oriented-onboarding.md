@@ -12,7 +12,7 @@ reading-time: auto
 - Keep it to one screen
 :::
 
-## The first screen
+## Anatomy of a helper’s first screen
 
 Everything they need, and nothing to click through.
 
@@ -68,6 +68,15 @@ Answer these before they have to ask.
 - Make forgetting one press
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {focus} Don’t jump to the chat box | People using a screen reader would miss everything above it
+- {volume-2} Put it in reading order | What it does, what it can’t do, then the box to type in[^seq]
+- {keyboard} Make suggestions real buttons | Tab to one, press Enter, and it starts[^keyboard]
+- {languages} Say which languages it knows | Before someone starts typing in theirs
+:::
+
 ## Before you ship
 
 ::: checklist Onboarding checklist
@@ -93,4 +102,10 @@ Answer these before they have to ask.
   {accessed 2026-12-30}
 [^prev]: W3C, "Understanding SC 3.3.4: Error Prevention (Legal, Financial, Data)".
   https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html
+  {accessed 2026-12-30}
+[^seq]: W3C, "Understanding SC 1.3.2: Meaningful Sequence".
+  https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
   {accessed 2026-12-30}

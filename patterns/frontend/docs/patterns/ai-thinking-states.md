@@ -124,7 +124,7 @@ If something moves for more than five seconds beside other content, people need 
 
 ## Make it work for everyone
 
-::: rows Make it work for everyone
+::: everyone
 - {volume-2} Read out the start and the end | A screen reader shouldn’t say every word as it lands[^status]
 - {circle-pause} Hold still when asked | Use words, with no moving dots[^anim]
 - {keyboard} Reach Stop by keyboard | And don’t move focus when the answer comes

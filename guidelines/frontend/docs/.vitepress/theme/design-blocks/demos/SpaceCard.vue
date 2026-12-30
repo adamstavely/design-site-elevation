@@ -43,7 +43,7 @@ i[data-px]::after { content: attr(data-px); position: absolute; right: 8px; top:
 .hint { font-size: 13px; line-height: 18px; color: var(--tc-text-secondary); }
 .field { display: flex; align-items: center; height: 38px; overflow: hidden; border: 1px solid var(--tc-border-control); border-radius: var(--app-radius-field); }
 .h12 { width: 12px; height: 100%; }
-.actions { display: flex; }
+.actions { display: flex; flex-wrap: wrap; }
 .actions .h8 { width: 8px; }
 .actions .h8::after { right: auto; left: 0; }
 /* A 4px strip is thinner than its label, which sits past its end */

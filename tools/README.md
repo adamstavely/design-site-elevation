@@ -1,74 +1,140 @@
-# Data tools
+# Tools
 
-Fixes and updates for five tools. Each folder stands on its own: take them one
-at a time, in any order, one pull request each.
+The Tools overview in the app, three reference pages on the guidance site, and work on some of the tools.
 
-| Tool | What gets better | Size of change |
+**Do [Data visualization](../data-viz/README.md) first.** The [main guide](../README.md) has the full order.
+
+## The pages
+
+| Page | Address | Board |
 | --- | --- | --- |
-| [**Chart builder**](chart-builder/README.md) | Data survives a chart type change, layouts are drawn correctly, exports match the screen | Copy one folder, apply one small patch |
-| [**Map maker**](map-maker/README.md) | Import data, four map types, any country's regions, and one US region, division or state | Copy one folder |
-| [**Timeline generator**](timeline-generator/README.md) | Six layouts, a preview screen readers can read, and exports that need nothing else installed | Copy one folder |
-| [**Table generator**](table-generator/README.md) | The exported React table shows and sorts data the same way as the preview | Copy one folder |
-| [**Color scale generator**](color-scale-generator/README.md) | Scales meet the contrast they promise and keep your colors, with a Power BI export | Copy one folder |
+| Tools overview, in the app | `/tools` | [Board](artboards/overview.png) |
+| JAWS commands | `/guidelines/tools/references/jaws-commands` | [Board](artboards/jaws-commands.png) |
+| Penpot for beginners | `/guidelines/tools/references/penpot-for-beginners` | [Board](artboards/penpot-for-beginners.png) |
+| Units of measure | `/guidelines/tools/references/units-of-measure` | [Board](artboards/units-of-measure.png) |
 
-See them in [`screenshots/`](screenshots).
+**Where a board and the code differ, follow the code.**
 
-A new layout for the first four comes later, once these are in: see [its guide](../data-viz/generator-layout/README.md).
+**The app has its own copies of the three references**, at `/tools/references/…`. They keep the old layout, because
+the app's Markdown viewer doesn't know these blocks. To show the new pages from the app, link to the addresses above.
 
-**Also in this folder,** each with its own guide. The steps below don't apply to them:
+## Steps
 
-- [Tool references](references/README.md): new layouts for JAWS commands, Penpot for beginners and Units of measure.
-- [Toolcraft](toolcraft/README.md): 27 creative tools for the Tools page.
-- [Gradient generator](gradient-generator/README.md): the same new layout, as design boards and a guide.
-- [Photosensitivity analysis](photosensitivity/README.md): catches flashing the tool misses today, and shows when it happens. One patch.
+Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-## Which route?
+**1. Copy the files.** This replaces the four pages and adds the pictures.
 
-The default chart colors have a newer fix, which isn't in `main` or in these folders: [apply it too](../data-viz/README.md#fix-the-default-chart-colors).
+```bash
+cp -R ../design-site-elevation/tools/frontend .
+```
 
-Everything else here is already in `cautious-lamp` `main`, at commit `758416f`. So there are two ways to get it:
+**2. Connect them.** This changes the pages' names in the menus.
 
-| Your copy | Do this |
+```bash
+git apply --3way ../design-site-elevation/tools/changes.patch
+```
+
+**3. Check:**
+
+```bash
+npm test --prefix frontend
+```
+
+```bash
+npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
+```
+
+**4. Look at it.** It's at `http://localhost:5175/guidelines/tools/references/jaws-commands`:
+
+```bash
+npm run docs:dev --prefix frontend
+```
+
+The overview is in the app, at `/tools`.
+
+## Work on the tools themselves
+
+Each is a pull request of its own, after the steps above:
+
+| Work | What it is | Guide |
+| --- | --- | --- |
+| Chart colors | Two default colors are too faint. One small patch | [Below](#fix-the-default-chart-colors) |
+| Photosensitivity analysis | It misses some flashing today. One patch | [Guide](photosensitivity/README.md) |
+| Chart, map, timeline and table tools | A new full-window layout. Boards and a guide, no code yet | [Guide](data-tools-layout/README.md) |
+| Gradient generator | The same new layout. Boards and a guide, no code yet | [Guide](gradient-generator/README.md) |
+| Toolcraft tools | The page is already in the app. The tools still need building and hosting | [Guide](toolcraft/README.md) |
+
+## Fix the default chart colors
+
+Two of the chart builder's six default colors are too faint on white. They fail the tool's own
+contrast check, so a new chart starts with an accessibility issue. This patch darkens them and adds a test.
+
+| Color | Before | After | On white | On dark |
+| --- | --- | --- | --- | --- |
+| 4, amber | `#f59e0b` | `#d97706` | 2.15:1 → 3.19:1 | 5.34:1 |
+| 5, green | `#10b981` | `#059669` | 2.54:1 → 3.77:1 | 4.52:1 |
+
+Charts need at least 3:1. The other four colors already pass in light and dark mode, and don't change.
+
+```bash
+git apply --3way ../design-site-elevation/tools/chart-colors.patch
+```
+
+```bash
+(cd frontend && npx vitest run tests/chartBuilderFunctional.test.js)
+```
+
+## Put your content in the references
+
+The words on the three pages are a starting point. The pages are in `frontend/docs/tools/references`. Edit the text between the `:::` lines, and
+keep the sections in the same order.
+
+| Page | Section | What to edit |
+| --- | --- | --- |
+| **JAWS** | Find a command | The `::: commands` list, below |
+| | Reading and typing | `::: cards 2 beside`. Text after `---` goes across the bottom of the card |
+| | Before you start | `::: rows` |
+| **Penpot** | Anatomy of the workspace | The numbered list under the picture. Keep the numbers in the picture's order |
+| | Make your first card | `::: story grid`. Each step is a title, a picture and a line of text |
+| | Use it with this site | `::: rows`, with links |
+| **Units** | The unit tables | Ordinary Markdown tables |
+| | Turn px into rem | Nothing to edit. The text inside `<PxToRem>` is the note under it |
+| **All three** | Make it work for everyone | `::: everyone`, three to five things to do |
+| | Sources | `[^name]` in the text, and the source at the end of the file |
+
+### The list of commands
+
+```markdown
+::: commands Find a command, such as “heading” | Desktop | Laptop
+### Read
+- Read the page title | Insert T | Caps Lock T
+- Stop | Ctrl
+:::
+```
+
+- The first line is the hint in the search box, then the two layouts.
+- Each `###` is a group.
+- Each line is what it does, then the keys for each layout. Give the keys once if both layouts use the same ones.
+- Put a space between keys. `Caps Lock` and `Num Pad +` count as one key. `then`, `to` and `or` show as plain words.
+
+Search, the layout switch and the count for screen readers work by themselves.
+
+### The pictures
+
+Each is a component, on a line of its own. Their words are inside the file.
+
+| Component | What it draws |
 | --- | --- |
-| **You can update to `main`** (best) | Merge or rebase onto `main`. You get all five tools and the [data viz section](../data-viz/README.md), and there is nothing to do in this folder. |
-| **You can't update to `main` yet** | Use the folders here, one tool at a time. |
+| `<KeysOnPage />` | A page, with the key that jumps to each part |
+| `<CommandAnatomy />` | A JAWS command and what it opens |
+| `<PenpotWorkspace />` | The Penpot screen, with its six parts numbered |
+| `<PenpotStep step="board" />` | One step of the first card: `board`, `shapes`, `layout`, `component` or `link` |
+| `<SizeAnatomy />` | A CSS size, with its number and unit |
+| `<PxToRem>` | A converter that works both ways |
 
-The [style guide patch](../docs/STYLE_GUIDE.md) needs `main` at `758416f`, so an
-older copy has to be updated before that step whichever route you take.
+They're in `frontend/docs/.vitepress/theme/design-blocks/demos`.
 
-**Don't copy these folders after the style guide is in.** They hold the pages
-as they were before it, so copying them would undo its styling and break the build.
+**To use an icon that isn't there yet,** add it to `frontend/src/components/ui/icons.js`. A
+name that isn't in that file shows as an empty square. A test checks these three pages, and the other new ones.
 
-## How old can your copy be?
-
-| Tool | Your copy needs | Oldest version tested |
-| --- | --- | --- |
-| Map maker, timeline generator, color scale generator | `frontend/src/router/searchIndex.js` | `8ec18e5` |
-| Chart builder, table generator | `frontend/src/components/ui/UiAnnounce.vue` | `ba54629` |
-
-If the file in the middle column is missing, these pages use shared components
-your copy doesn't have. Update from `main` instead of adding them by hand.
-
-On a copy between those versions and `main`, some of a tool's changes may already
-be there. Copying the folder is still safe, and `git diff` shows what is new.
-
-## Working through it
-
-- [ ] Choose a route above
-- [ ] Table generator (smallest, a good first one)
-- [ ] Color scale generator
-- [ ] Timeline generator
-- [ ] Map maker
-- [ ] Chart builder (the only one with a patch)
-
-## Verified
-
-Each tool was added on its own to a clean copy of the oldest version in the
-table. The full test suite, the style, component and icon checks and the build
-passed each time. The same is true with all five added together to `ba54629`, where each tool
-was also opened in a browser and its main changes tried.
-
-## Related fixes not in here
-
-The same work also corrected the contrast checker, APCA calculator, spacing
-scale and other small tools. Those are in `main` only.
+Every block is listed in `frontend/docs/README.md`.

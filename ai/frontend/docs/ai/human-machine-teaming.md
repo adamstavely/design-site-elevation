@@ -71,6 +71,15 @@ For decisions with a big effect on people, federal agencies need human oversight
 - Give people a way back | A real person, a phone number and a deadline
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {eye} Point in more than one way | What needs checking gets words, not only a highlight color[^color]
+- {volume-2} Put what needs checking first | Nobody should have to listen to the whole file to find it
+- {keyboard} Make fixing it quick by keyboard | Accept, change and reject all work without a mouse[^keyboard]
+- {timer} Allow for different speeds | Never score people on how fast they check
+:::
+
 ## Before you ship
 
 ::: checklist Human-machine teaming checklist
@@ -100,3 +109,9 @@ For decisions with a big effect on people, federal agencies need human oversight
 [^omb]: Office of Management and Budget, "M-25-21: Accelerating Federal Use of AI through Innovation, Governance, and Public Trust".
   https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf
   {accessed 2026-12-29}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}

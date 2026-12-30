@@ -104,6 +104,15 @@ SVG can hold real text, so it stays sharp and searchable.
 </svg>
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Skip “picture of” | Screen readers already say that it’s an image[^alt]
+- {languages} Write it in the page’s language | When you translate the page, translate the picture’s words too
+- {zoom-in} Let the banner grow | People can make text bigger. The picture behind it should stretch[^resize]
+- {eye} Zoom in on every picture | Use SVG, or an image twice the size, so it stays sharp
+:::
+
 ## Before you ship
 
 ::: checklist Text in graphics checklist
@@ -136,3 +145,6 @@ SVG can hold real text, so it stays sharp and searchable.
 [^alt]: W3C, "Images Tutorial".
   https://www.w3.org/WAI/tutorials/images/
   {accessed 2026-12-29}
+[^resize]: W3C, "Understanding SC 1.4.4: Resize Text".
+  https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+  {accessed 2026-12-30}

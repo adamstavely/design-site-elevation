@@ -63,7 +63,7 @@ Or wait, if you need their answer.
 Start with the answer, not an apology.
 :::
 
-## When the AI runs out of time
+## Anatomy of an answer that ran out of time
 
 ::: annotated An answer that ran out of time
 <TimedOutAnswer />
@@ -106,6 +106,15 @@ Give at least 20 seconds to say “I’m still here”.[^timing]
 - Keep the chat, so nothing’s lost[^timeouts]
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Say that it stopped | “Stopped. 28 forms checked.” Silence sounds like it’s still working[^status]
+- {timer} Don’t mistake slow for gone | Someone may still be typing, or using a switch or their voice[^timing]
+- {focus} Move to the warning, then back again | When they press “I’m still here”, they’re where they left off[^order]
+- {bell} Tell them in more than one way | A sound alone, or a color alone, leaves people out[^color]
+:::
+
 ## Before you ship
 
 ::: checklist Timeout checklist
@@ -137,4 +146,13 @@ Give at least 20 seconds to say “I’m still here”.[^timing]
   {accessed 2026-12-30}
 [^timeouts]: W3C, "Understanding SC 2.2.6: Timeouts".
   https://www.w3.org/WAI/WCAG22/Understanding/timeouts.html
+  {accessed 2026-12-30}
+[^status]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^order]: W3C, "Understanding SC 2.4.3: Focus Order".
+  https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+  {accessed 2026-12-30}
+[^color]: W3C, "Understanding SC 1.4.1: Use of Color".
+  https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
   {accessed 2026-12-30}

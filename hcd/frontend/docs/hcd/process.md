@@ -36,14 +36,16 @@ reading-time: auto
 - Leave with: a live service and what you learned
 :::
 
-## Write a problem people can solve
+## Anatomy of a problem statement
 
-Who, what gets in the way, and how you know.
+Write a problem people can solve. Leave the answer out of it.
 
-::: message
-- info | People renewing a benefit online | Who | A real group, doing a real thing
-- danger | leave at the income step because it asks for figures they don’t have | What gets in the way | The cause, not a missing feature
-- success | (12 of 15 people we watched). | How you know | What you saw, and how many
+::: annotated A problem statement
+<ProblemAnatomy />
+
+1. Who: A real group, doing a real thing
+2. What gets in the way: The cause, not a missing feature
+3. How you know: What you saw, and how many
 :::
 
 ## Stay one sprint ahead
@@ -69,6 +71,15 @@ Everyone watches sessions. Aim for two hours every six weeks.[^spool]
 | Accessibility specialist | Reviews early, and tests with assistive technology |
 | Policy and program staff | What the rules say, and what can change |
 
+## Make it work for everyone
+
+::: everyone
+- {accessibility} Include people with disabilities in every phase | Not in one test at the end
+- {keyboard} Try early versions with a keyboard | As soon as there’s something to click[^keyboard]
+- {palette} Check contrast in the drawing | It’s cheaper to fix there than in code[^contrast]
+- {eye} Share the team’s work in words too | A map on the wall leaves out anyone who can’t see it, or isn’t in the room
+:::
+
 ## Before you move on
 
 ::: checklist HCD process checklist
@@ -91,4 +102,10 @@ Everyone watches sessions. Aim for two hours every six weeks.[^spool]
 
 [^spool]: Center Centre, "Fast Path to a Great UX: Increased Exposure Hours".
   https://articles.centercentre.com/user_exposure_hours/
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^contrast]: W3C, "Understanding SC 1.4.3: Contrast (Minimum)".
+  https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
   {accessed 2026-12-30}

@@ -8,7 +8,7 @@
     />
 
     <PageSection
-      title="Trust, on one screen"
+      title="Anatomy of a form people trust"
       description="Trust is earned through consistent, reliable, and transparent interactions. Here are four principles at work in an ordinary request form."
     >
       <AnnotatedScreen
@@ -38,7 +38,10 @@
       </AnnotatedScreen>
     </PageSection>
 
+    <EveryoneSection :items="everyone" />
+
     <MoreFoundations />
+    <PageSources :sources="sources" />
   </PageShell>
 </template>
 
@@ -46,7 +49,11 @@
 import AnnotatedScreen from '../components/getting-started/AnnotatedScreen.vue';
 import DemoPart from '../components/getting-started/DemoPart.vue';
 import MoreFoundations from '../components/getting-started/MoreFoundations.vue';
-import { PageHeroPanel, PageSection, PageShell, UiButton, UiCallout, UiInput } from '../components/ui';
+import { EveryoneSection, PageHeroPanel, PageSection, PageShell, PageSources, UiButton, UiCallout, UiInput } from '../components/ui';
+import { SOURCES } from '../data/sources.js';
+
+// In the order the page cites them
+const sources = [SOURCES.statusMessages, SOURCES.timing, SOURCES.consistentId];
 
 const principles = [
   {
@@ -69,5 +76,12 @@ const principles = [
     body: 'Visual indicators of security and clear privacy policies help users feel safe. Trust is built when users know their data and interactions are protected.',
     here: 'the reason for asking sits beside the question.',
   },
+];
+
+const everyone = [
+  { icon: 'volume-2', title: 'Say it out loud too', body: '“Draft saved” should reach people who can’t see it appear.', cite: 1 },
+  { icon: 'timer', title: 'Don’t rush anyone', body: 'If a form times out, warn people first, and let them ask for longer.', cite: 2 },
+  { icon: 'eye', title: 'Be the same everywhere', body: 'The same icon and the same words mean the same thing on every page.', cite: 3 },
+  { icon: 'languages', title: 'Explain in plain words', body: 'People can’t trust what they don’t understand.' },
 ];
 </script>

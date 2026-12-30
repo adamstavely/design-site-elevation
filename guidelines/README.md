@@ -1,20 +1,10 @@
-# Guidelines section
+# Guidelines
 
-New layouts for 20 Guidelines pages, as finished Markdown, with the
-chosen design board for each one.
+20 pages of the Guidelines section, in Markdown, on the guidance site.
 
-## Do these first
-
-It needs `cautious-lamp` `main` at `758416f` or later, with
-[the style guide](../docs/STYLE_GUIDE.md) applied. The order matters: the style
-guide edits Colors, Typography, Spacing and Shadows, and this replaces them.
-
-**It includes the Markdown blocks** (job 3), with changes. If you haven't added
-those yet, skip that job. If you have, this updates them.
+**Do [Getting started](../getting-started/README.md) first.** The [main guide](../README.md) has the full order.
 
 ## The pages
-
-Addresses are on the documentation site (VitePress).
 
 | Page | Address | Board | File in `frontend/docs/` |
 | --- | --- | --- | --- |
@@ -39,71 +29,52 @@ Addresses are on the documentation site (VitePress).
 | Text in graphics | `/guidelines/guidelines/text-graphics` | [Board](artboards/text-graphics.png) | `guidelines/text-graphics.md` |
 | Time limits | `/guidelines/guidelines/time` | [Board](artboards/time-limits.png) | `guidelines/time.md` |
 
-**Accessibility is moving** to Getting started → Foundations. Add it here first,
-then follow [Move Accessibility](../getting-started/MOVE_ACCESSIBILITY.md).
-
-**Where a board and the code differ, follow the code.** The boards show each
-page's content across the full width. The code puts it in the page frame below,
-so some side-by-side parts stack.
+**Where a board and the code differ, follow the code.** The boards show each page across the full width. The code puts it in the page frame below, so some parts stack.
 
 ## The page frame
 
-Every page with a `::: hero` gets the same frame, with the sizes measured from
-the [Contrast](../artboards/png/ExContrast.png),
-[Empty states](../artboards/png/ExEmpty.png) and
-[Tabs](../artboards/png/ExTabs.png) layouts:
+Every page with a `::: hero` gets the same frame:
 
 - Breadcrumbs above the hero, and a 760px column.
-- "On this page" with a blue line at the current section, and Related in a gray
-  box under it. Below 1280px there's no side nav, so Related becomes cards at
-  the end.
-- "Keep going", from the [Colors](../artboards/png/Main.png) layout, then "Was
-  this page helpful?" and a link to edit the page.
-
-What's different from those layouts, on purpose:
-
-- **The menus.** The documentation site keeps its own top bar and side menu,
-  which list its pages. The layouts draw the app's.
-- **The hero's colors** come from `DocHero.vue`, not the boards.
-- **Links inside a sentence are underlined,** so they don't rely on color alone.
+- "On this page", and Related in a gray box under it. Below 1280px there's no side nav, so Related becomes cards at the end.
+- "Keep going", then "Was this page helpful?" and a link to edit the page.
 
 ## Steps
 
-Run these from the root of `cautious-lamp`, on a new branch, with this repo
-cloned next to it.
+Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces 17 pages, the docs README and four of the
-site's own files (`config.js`, `Layout.vue`, `index.js`, `custom.css`), and adds
-the rest. If you've changed any of those since `758416f`, look at `git diff`
-afterwards and put your changes back:
+**1. Copy the files.** This replaces 17 pages and adds the rest, with their pictures.
 
 ```bash
 cp -R ../design-site-elevation/guidelines/frontend .
 ```
 
-**2. Check:**
+**2. Connect them.** This puts the pages in the side menu.
+
+```bash
+git apply --3way ../design-site-elevation/guidelines/changes.patch
+```
+
+**3. Check:**
 
 ```bash
 npm test --prefix frontend
 ```
 
 ```bash
-npm run docs:build --prefix frontend
+npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
 ```
 
-**3. Look at it**, at `http://localhost:5175/guidelines/`:
+**4. Look at it.** It's at `http://localhost:5175/guidelines/`:
 
 ```bash
 npm run docs:dev --prefix frontend
 ```
 
-There are no new packages.
+## Write or change a page
 
-## Writing pages
-
-Pages are Markdown only: no HTML layout, classes or styles. The new blocks
-(annotated pictures, tabs, comparisons, keyboard steps, icon sets, terminals) are listed in
-[`frontend/docs/README.md`](frontend/docs/README.md).
+Pages are Markdown only: no HTML layout, classes or styles. The blocks are in
+[the writer's guide](../common/BLOCKS.md), and in `frontend/docs/README.md` in the app.
 
 ## Before you publish
 
@@ -119,17 +90,6 @@ Pages are Markdown only: no HTML layout, classes or styles. The new blocks
 
 ## Accessibility
 
-- An automated scan (axe, WCAG 2.2 AA) finds no problems in the pages, in light
-  and dark, at desktop and phone widths and at 320px. It didn't cover the site's
-  own top bar and menus.
-- Color contrast shows some pairs that fail, on purpose. Their "Aa" samples are
-  marked as pictures, so the scan skips them. The ratio and "Fail" under each one
-  are text.
+- Color contrast shows some pairs that fail, on purpose. Their "Aa" samples are marked as pictures, so a scan skips them.
 - Tabs and pickers work with the arrow keys, Home and End.
-- It hasn't been tested with a screen reader yet.
-
-## Verified
-
-Applied with the steps above to a clean copy of `main` (`758416f`) with the
-style guide: all 699 tests, the style, icon and component checks, and the docs
-build pass.
+- [Tested with an automated scan](../README.md#accessibility), but not with a screen reader yet.

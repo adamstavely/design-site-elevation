@@ -12,9 +12,10 @@
  * inlines them. MarkdownViewer replaces the <svg> class, so the styles hang off
  * dv-* classes on the shapes, never off the <svg> element.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PATTERN_GROUPS } from '../src/data/dashboardPatterns.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'public/svgs/data-viz');
@@ -351,88 +352,183 @@ for (const [group, { items }] of Object.entries(GROUPS)) {
 }
 
 /* ------------------------------------------------------------- cheatsheets
- * Eight numbered cards in the order of the design process, as in the original
- * cheatsheets: compact (two columns) and vertical (one column).
+ * Every pattern on one page, to download: wide (landscape) and tall (portrait).
+ * The groups, questions, names and numbers come from src/data/dashboardPatterns.js,
+ * so they always match the Dashboard patterns page. Run this script after changing it.
  */
 {
-  const ORDER = ['data-information', 'structure', 'visual-representations', 'page-layout', 'screenspace', 'interactions', 'meta-information', 'color'];
-  const NOTES = {
-    'int-exploration': 'Detail on demand, tooltips, brushing and linking',
-    'int-navigation': 'Links, tabs, buttons, scrolling, pan and zoom',
-    'int-personalization': 'Resize, add or remove widgets, set parameters',
-    'int-filter': 'Filter parameters, search, full screen',
+  const SOURCE = 'Adapted from “Dashboard Design Patterns”, Bach et al., IEEE VIS 2022';
+  // The same steps as the page's key points
+  const HOW_TO = ['Answer the questions in order', 'Pick a few patterns. You don’t need them all', 'Go back and check. Your answers affect each other'];
+  const LEAD = 'Eight questions that lead you to the right ones.';
+  const M = 28; // the margin around the page
+  const TOTAL = PATTERN_GROUPS.reduce((n, group) => n + group.patterns.length, 0);
+
+  /*
+   * Downloads open in design tools, which may not know light-dark() and would draw
+   * everything black. So the plain light colours come first, and light-dark() only
+   * applies where it works.
+   */
+  const SHEET = `
+.dvs-page{fill:light-dark(#ffffff,#19191b)}
+.dvs-hero{fill:light-dark(#ebf4ff,#14283f);stroke:light-dark(#8fbdf0,#6f93d1)}
+.dvs-fade{stop-color:light-dark(#ebf4ff,#14283f)}
+.dvs-grid{stroke:light-dark(#d9e6f6,#1d334e)}
+.dvs-grid-strong{stroke:light-dark(#c9daf0,#243d5c)}
+.dvs-title{fill:light-dark(#000000,#ffffff);font-family:${FONT};font-size:38px;font-weight:700;letter-spacing:-0.03em}
+.dvs-eyebrow{fill:light-dark(#2f5ea8,#9dbcf0);font-family:${FONT};font-size:13px;font-weight:600;letter-spacing:0.04em}
+.dvs-lead{fill:light-dark(#4b5160,#b9c0cc);font-family:${FONT};font-size:17px}
+.dvs-name{fill:light-dark(#1f2430,#eef0f3);font-family:${FONT};font-size:18px;font-weight:600}
+.dvs-question{fill:light-dark(#4b5160,#b9c0cc);font-family:${FONT};font-size:14px;font-weight:400}
+.dvs-label{fill:light-dark(#1f2430,#eef0f3);font-family:${FONT};font-size:14px;font-weight:500}
+.dvs-note{fill:light-dark(#4b5160,#b9c0cc);font-family:${FONT};font-size:12px}
+.dvs-end{fill:light-dark(#4b5160,#b9c0cc);font-family:${FONT};font-size:13px;font-weight:500}
+.dvs-on-ink{fill:light-dark(#ffffff,#1f2430);font-family:${FONT};font-size:14px;font-weight:600}
+.dvs-axis{stroke:light-dark(#8fb0e8,#6f93d1)}
+`;
+  const rules = STYLE.replace(/<\/?style>/g, '') + SHEET;
+  const plain = rules.replace(/light-dark\((#[0-9a-f]+),(?:[^()]|\([^)]*\))*\)/g, '$1');
+  const themed = [...rules.matchAll(/^(\.[\w-]+)\{(.*)\}$/gm)]
+    .map(([, name, body]) => [name, body.split(';').filter((rule) => rule.includes('light-dark(')).join(';')])
+    .filter(([, body]) => body)
+    .map(([name, body]) => `${name}{${body}}`)
+    .join('\n');
+  const sheet = (w, h, body, title, desc) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="sheet-title sheet-desc">\n` +
+    `  <title id="sheet-title">${esc(title)}</title>\n  <desc id="sheet-desc">${esc(desc)}</desc>\n` +
+    `  <defs><style>${plain}@supports (color:light-dark(#000,#fff)){\n${themed}\n}\n</style></defs>\n` +
+    `  <rect class="dvs-page" width="${w}" height="${h}"/>\n  ${body}\n</svg>\n`;
+
+  const text = (cls, x, y, words, anchor = '') => `<text class="${cls}" x="${x}" y="${y}"${anchor && ` text-anchor="${anchor}"`}>${esc(words)}</text>`;
+  const badge = (x, y, n) => `<circle class="dv-ink-fill" cx="${x}" cy="${y}" r="14"/>${text('dvs-on-ink', x, y + 5, String(n), 'middle')}`;
+  const panel = (x, y, w, h) => `<rect class="dv-panel" x="${x}" y="${y}" width="${w}" height="${h}" rx="16" stroke-width="1.5"/>`;
+  /** Splits words into as few lines as fit a width, at about this many pixels a letter, then evens them out so no word is left alone */
+  const lines = (words, width, letter) => {
+    const wrap = (max) => {
+      const rows = [''];
+      for (const word of words.split(' ')) {
+        const next = rows.at(-1) ? `${rows.at(-1)} ${word}` : word;
+        if (rows.at(-1) && next.length > max) rows.push(word);
+        else rows[rows.length - 1] = next;
+      }
+      return rows;
+    };
+    let max = Math.floor(width / letter);
+    let best = wrap(max);
+    while (max > 6 && wrap(max - 1).length === best.length) best = wrap((max -= 1));
+    return best;
   };
-  const CARD_W = 600;
-  const hasNotesFor = (items) => items.some(([g]) => NOTES[g]);
-  const wrap = (text, max) => {
-    const lines = []; let line = '';
-    for (const word of text.split(' ')) {
-      if (line && (line + ' ' + word).length > max) { lines.push(line); line = word; } else line = line ? `${line} ${word}` : word;
+  const nameLines = (name, cell) => lines(name, cell - 3, 6.6);
+
+  /** The blue panel with the blueprint grid, like the page's own hero, with its illustration */
+  const hero = (w, h) => {
+    const line = (d, cls) => `<path class="${cls}" d="${d}" fill="none" stroke-width="1"/>`;
+    const steps = (to) => Array.from({ length: Math.ceil(to / 24) }, (_, i) => i * 24).slice(1);
+    const grid = (strong) =>
+      steps(w).filter((v) => (v % 120 === 0) === strong).map((v) => `M${M + v} ${M} V${M + h}`).join(' ') +
+      ' ' + steps(h).filter((v) => (v % 120 === 0) === strong).map((v) => `M${M} ${M + v} H${M + w}`).join(' ');
+    const box = `x="${M}" y="${M}" width="${w}" height="${h}" rx="20"`;
+    const spot = readFileSync(join(spotDir, 'dashboard-patterns.svg'), 'utf8')
+      .replace(/[\s\S]*<\/defs>|<ellipse[^>]*>|<\/svg>/g, '')
+      .replace(/class="(tile|line|sub|sub-box|mark|ink)"/g, 'class="dv-$1"')
+      .replace(/\s*\n\s*/g, '');
+    return (
+      `<defs><clipPath id="sheet-hero"><rect ${box}/></clipPath>` +
+      `<linearGradient id="sheet-fade"><stop class="dvs-fade" offset="0.35"/><stop class="dvs-fade" offset="0.8" stop-opacity="0"/></linearGradient></defs>` +
+      `<rect class="dvs-hero" ${box} stroke-width="1.5"/>` +
+      // The grid fades out toward the words, as it does on the site
+      `<g clip-path="url(#sheet-hero)">${line(grid(false), 'dvs-grid')}${line(grid(true), 'dvs-grid-strong')}<rect ${box} fill="url(#sheet-fade)"/></g>` +
+      `<rect class="dvs-hero" ${box} style="fill:none" stroke-width="1.5"/>` +
+      `<g transform="translate(${M + w - 196} ${M + h / 2 - 82}) scale(0.85)">${spot}</g>` +
+      text('dvs-eyebrow', M + 32, M + 42, 'CHEATSHEET') +
+      text('dvs-title', M + 32, M + 84, 'Dashboard patterns') +
+      text('dvs-lead', M + 32, M + 115, LEAD)
+    );
+  };
+
+  /** A pattern: its drawing in the middle of a tile, with its name under it */
+  const pattern = ({ drawing, name, body }, cx, y, { tile, width, note, id }) => {
+    const size = tile * 0.7;
+    const names = nameLines(name, width);
+    let b = `<rect class="dv-tile" x="${cx - tile / 2}" y="${y}" width="${tile}" height="${tile}" rx="14" stroke-width="1.5"/>`;
+    b += place(drawing, cx - size / 2, y + (tile - size) / 2, size, `${id}-${drawing}`);
+    names.forEach((words, k) => (b += text('dvs-label', cx, y + tile + 20 + k * 17, words, 'middle')));
+    if (note) lines(body, Math.min(width - 12, 138), 6).forEach((words, k) => (b += text('dvs-note', cx, y + tile + 38 + k * 15, words, 'middle')));
+    return b;
+  };
+
+  /** The two ends of a scale, with an arrow each way */
+  const scale = (x1, x2, y, { more, less }) => {
+    const a = x1 + more.length * 7 + 14; const z = x2 - less.length * 7 - 14;
+    return text('dvs-end', x1, y + 4.5, more) + text('dvs-end', x2, y + 4.5, less, 'end') +
+      `<path class="dvs-axis" d="M${a} ${y} H${z} M${a + 6} ${y - 5} l-6 5 l6 5 M${z - 6} ${y - 5} l6 5 l-6 5" stroke-width="2" ${R}/>`;
+  };
+
+  const DESC = PATTERN_GROUPS.map(({ name, question, patterns }, i) => `${i + 1}. ${name}. ${question} ${patterns.map((p) => p.name).join(', ')}.`).join(' ');
+
+  // Wide: two columns, read across. The nine visuals have a row of their own
+  {
+    const W = 1520; const GAP = 16; const half = (W - M * 2 - GAP) / 2; const HERO = 146;
+    const rows = [[0, 1], [2], [3, 4], [5, 6], [7, 'how-to']];
+    let y = M + HERO + GAP;
+    let body = hero(W - M * 2, HERO);
+    for (const row of rows) {
+      const groups = row.map((n) => PATTERN_GROUPS[n]);
+      const noted = groups.some((group) => group?.id === 'interactions');
+      const h = groups.some((group) => group?.scale) ? 188 : noted ? 198 : row.length === 1 ? 182 : 166;
+      row.forEach((n, col) => {
+        const x = M + col * (half + GAP);
+        if (n === 'how-to') {
+          body += `<rect class="dvs-hero" x="${x}" y="${y}" width="${half}" height="${h}" rx="16" stroke-width="1.5"/>` + text('dvs-name', x + 24, y + 38, 'How to use it');
+          HOW_TO.forEach((words, k) => {
+            body += `<circle class="dv-ink-fill" cx="${x + 28}" cy="${y + 66 + k * 30}" r="3.5"/>` + text('dvs-label', x + 44, y + 71 + k * 30, words);
+          });
+          return;
+        }
+        const { id, name, question, scale: ends, patterns } = PATTERN_GROUPS[n];
+        const w = row.length === 1 ? W - M * 2 : half;
+        body += panel(x, y, w, h) + badge(x + 30, y + 28, n + 1);
+        body += `<text class="dvs-name" x="${x + 54}" y="${y + 34}">${esc(name)}<tspan class="dvs-question" dx="12">${esc(question)}</tspan></text>`;
+        const cell = (w - 32) / patterns.length;
+        patterns.forEach((p, i) => (body += pattern(p, x + 16 + cell * (i + 0.5), y + 54, { tile: 72, width: cell, note: id === 'interactions', id: `wide-${n}` })));
+        if (ends) body += scale(x + 24, x + w - 24, y + h - 20, ends);
+      });
+      y += h + GAP;
     }
-    return [...lines, line];
-  };
-
-  /** One numbered card; returns its markup and height. */
-  const card = (n, key, x0, y0) => {
-    const { title, items, axis } = GROUPS[key];
-    const perRow = items.length > 6 ? 5 : items.length;
-    const rows = Math.ceil(items.length / perRow);
-    const cell = Math.min(hasNotesFor(items) ? 140 : 104, (CARD_W - 32) / perRow);
-    const hasNotes = items.some(([g]) => NOTES[g]);
-    const rowH = 118 + (hasNotes ? 50 : 0);
-    const h = 52 + rows * rowH + (axis ? 34 : 0) + 8;
-    let b = `<rect class="dv-panel" x="${x0}" y="${y0}" width="${CARD_W}" height="${h}" rx="16" stroke-width="1.5"/>`;
-    b += `<circle class="dv-ink-fill" cx="${x0 + 30}" cy="${y0 + 28}" r="13"/>`;
-    b += `<text x="${x0 + 30}" y="${y0 + 33}" text-anchor="middle" class="dv-text-strong" style="fill:light-dark(#ffffff,#1f2430)">${n}</text>`;
-    b += `<text class="dv-text-strong" x="${x0 + 52}" y="${y0 + 33}" style="font-size:17px">${esc(title)}</text>`;
-    items.forEach(([glyph, label], i) => {
-      const r = Math.floor(i / perRow); const c = i % perRow;
-      const inRow = Math.min(perRow, items.length - r * perRow);
-      const left = x0 + (CARD_W - inRow * cell) / 2;
-      const cx = left + c * cell + cell / 2;
-      const y = y0 + 52 + r * rowH;
-      b += `<rect class="dv-tile" x="${cx - 40}" y="${y}" width="80" height="80" rx="14" stroke-width="1.5"/>`;
-      b += place(glyph, cx - 28, y + 8, 56, `sheet-${n}-${glyph}`);
-      const labelLines = wrap(label, Math.floor(cell / 7.5));
-      labelLines.forEach((ln, k) => {
-        b += `<text class="dv-text" x="${cx}" y="${y + 98 + k * 15}" text-anchor="middle">${esc(ln)}</text>`;
-      });
-      if (NOTES[glyph]) wrap(NOTES[glyph], Math.floor(cell / 6)).forEach((ln, k) => {
-        b += `<text class="dv-text-small" x="${cx}" y="${y + 104 + labelLines.length * 15 + k * 13}" text-anchor="middle">${esc(ln)}</text>`;
-      });
-    });
-    if (axis) b += arrowRow(x0 + 24, x0 + CARD_W - 24, y0 + 52 + rows * rowH + 14, axis);
-    return { b, h };
-  };
-
-  const header = (W) =>
-    `<text class="dv-text-strong" x="24" y="44" style="font-size:26px">Dashboard design cheatsheet</text>` +
-    `<text class="dv-text-small" x="${W - 24}" y="44" text-anchor="end" style="font-size:12px">Adapted from Bach et al., Dashboard Design Patterns (IEEE VIS 2022)</text>`;
-
-  // Compact: 1–4 on the left, 5–8 on the right
-  {
-    const W = CARD_W * 2 + 24 * 3;
-    let body = header(W);
-    const ys = [72, 72];
-    ORDER.forEach((key, i) => {
-      const col = i < 4 ? 0 : 1;
-      const { b, h } = card(i + 1, key, 24 + col * (CARD_W + 24), ys[col]);
-      body += b; ys[col] += h + 20;
-    });
-    out('figures/cheatsheet-compact.svg', svg(W, Math.max(...ys) + 4, body, 'Dashboard design cheatsheet, compact: the eight pattern groups in two columns'));
+    y += 12;
+    body += text('dvs-note', M, y, SOURCE) + text('dvs-note', W - M, y, `${TOTAL} patterns in eight groups`, 'end');
+    out('figures/cheatsheet-compact.svg', sheet(W, y + 20, body, 'Dashboard patterns cheatsheet, wide', DESC));
   }
-  // Vertical: one column
+
+  // Tall: one column. Each group's question is beside its patterns, and the patterns line up down the page
   {
-    const W = CARD_W + 48;
-    let body =
-      `<text class="dv-text-strong" x="24" y="44" style="font-size:26px">Dashboard design cheatsheet</text>` +
-      `<text class="dv-text-small" x="24" y="66" style="font-size:12px">Adapted from Bach et al., Dashboard Design Patterns (IEEE VIS 2022)</text>`;
-    let y = 88;
-    ORDER.forEach((key, i) => {
-      const { b, h } = card(i + 1, key, 24, y);
-      body += b; y += h + 20;
+    const W = 1060; const GAP = 12; const HERO = 146; const SIDE = 218; const w = W - M * 2;
+    const cell = (w - SIDE - 16) / 6;
+    let y = M + HERO + GAP;
+    let body = hero(w, HERO);
+    PATTERN_GROUPS.forEach(({ id, name, question, scale: ends, patterns }, n) => {
+      const note = id === 'interactions';
+      // Six across. Four patterns with notes spread out to the same edges
+      const rows = [];
+      for (let i = 0; i < patterns.length; i += 6) rows.push(patterns.slice(i, i + 6));
+      const heights = rows.map((row) => 64 + 26 + (note ? 32 : row.some((p) => nameLines(p.name, cell).length > 1) ? 17 : 0));
+      const h = 32 + heights.reduce((sum, v) => sum + v, (rows.length - 1) * 14) + (ends ? 28 : 0);
+      body += panel(M, y, w, h) + badge(M + 32, y + 32, n + 1) + text('dvs-name', M + 56, y + 38, name);
+      lines(question, SIDE - 66, 7).forEach((words, k) => (body += text('dvs-question', M + 56, y + 60 + k * 18, words)));
+      const left = M + SIDE;
+      let top = y + 16;
+      rows.forEach((row, r) => {
+        const step = note ? (cell * 5) / 3 : cell;
+        row.forEach((p, i) => (body += pattern(p, left + cell / 2 + step * i, top, { tile: 64, width: step, note, id: `tall-${n}` })));
+        top += heights[r] + 14;
+      });
+      const edge = (cell - 64) / 2;
+      if (ends) body += scale(left + edge, left + cell * Math.min(patterns.length, 6) - edge, y + h - 20, ends);
+      y += h + GAP;
     });
-    out('figures/cheatsheet-vertical.svg', svg(W, y + 4, body, 'Dashboard design cheatsheet, vertical: the eight pattern groups in one column'));
+    y += 12;
+    body += text('dvs-note', M, y, SOURCE) + text('dvs-note', W - M, y, `${TOTAL} patterns in eight groups`, 'end');
+    out('figures/cheatsheet-vertical.svg', sheet(W, y + 20, body, 'Dashboard patterns cheatsheet, tall', DESC));
   }
 }
 
@@ -538,9 +634,9 @@ for (const [key, { title, body }] of Object.entries(TYPES)) out(`types/${key}.sv
   // Four parameters on the corners of a square, every pair linked both ways.
   const W = 560; const H = 370;
   const nodes = {
-    screenspace: { x: 30, y: 24, label: 'Screenspace', glyph: 'space-screenfit' },
-    pages: { x: 390, y: 24, label: 'Number of pages', glyph: 'space-pages' },
-    abstraction: { x: 30, y: 210, label: 'Abstraction', glyph: 'data-aggregated' },
+    screenspace: { x: 30, y: 24, label: 'Space', glyph: 'space-screenfit' },
+    pages: { x: 390, y: 24, label: 'Pages', glyph: 'space-pages' },
+    abstraction: { x: 30, y: 210, label: 'Summarizing', glyph: 'data-aggregated' },
     interaction: { x: 390, y: 210, label: 'Interaction', glyph: 'int-exploration' },
   };
   let body = '';
@@ -561,8 +657,8 @@ for (const [key, { title, body }] of Object.entries(TYPES)) out(`types/${key}.sv
     body += `<text class="dv-text-strong" x="${n.x + 70}" y="${n.y + 78}" text-anchor="middle">${n.label}</text>`;
   }
   body += `<rect class="dv-mark" x="70" y="326" width="420" height="32" rx="10" stroke-width="1.5"/>`;
-  body += `<text class="dv-text" x="280" y="347" text-anchor="middle">Decrease one parameter, and one or more others increase</text>`;
-  out('figures/tradeoffs-parameters.svg', svg(W, H, body, 'The four dashboard design parameters: screenspace, number of pages, abstraction and interaction. Decreasing one requires increasing one or more of the others.'));
+  body += `<text class="dv-text" x="280" y="347" text-anchor="middle">Less of one means more of the others</text>`;
+  out('figures/tradeoffs-parameters.svg', svg(W, H, body, 'Space, pages, summarizing and interaction, with arrows between all four. Less of one means more of the others.'));
 
   // Balancing: decreasing screenspace pushes the other three up.
   const sliders = [['Screenspace', 0.25, 'down'], ['Pages', 0.7, 'up'], ['Abstraction', 0.62, 'up'], ['Interaction', 0.75, 'up']];

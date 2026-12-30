@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 56" width="132" height="56">
-  <title>Four bars, each a different color</title>
-  <path d="M1 53H131" style="fill:none;stroke:light-dark(#d7dbe2,#4a4c54);stroke-width:1;stroke-linejoin:round;stroke-linecap:round"/><rect x="8" y="17.8" width="22" height="35.2" rx="2" style="fill:light-dark(#2f5ea8,#8fb3ee)"/><rect x="39" y="15.6" width="22" height="37.4" rx="2" style="fill:light-dark(#6e56cf,#b4a5f5)"/><rect x="70" y="12.7" width="22" height="40.3" rx="2" style="fill:light-dark(#1f7f8b,#7fd6df)"/><rect x="101" y="9.5" width="22" height="43.5" rx="2" style="fill:light-dark(#c2347f,#f19cc9)"/>
-</svg>

@@ -1,0 +1,50 @@
+diff --git a/frontend/docs/.vitepress/theme/Layout.vue b/frontend/docs/.vitepress/theme/Layout.vue
+index 82a7071637c3b5182b8d8c3eb8877c7b3d4877b1..fe3d94ed93f1522981914227e3feecd18ee37d13 100644
+--- a/frontend/docs/.vitepress/theme/Layout.vue
++++ b/frontend/docs/.vitepress/theme/Layout.vue
+@@ -1,8 +1,15 @@
+ <script setup>
+ import { useData, Content } from 'vitepress'
+ import DefaultTheme from 'vitepress/theme'
+-import { onMounted, onBeforeUnmount, ref } from 'vue'
++import { defineAsyncComponent, onMounted, onBeforeUnmount, ref } from 'vue'
++import { useDesignBlocks } from './design-blocks/install.js'
++import DocHero from './design-blocks/DocHero.vue'
++import DocRelated from './design-blocks/DocRelated.vue'
++import DocBreadcrumbs from './design-blocks/DocBreadcrumbs.vue'
++import DocFeedback from './design-blocks/DocFeedback.vue'
+ 
++// Loaded only when needed: it knows about every page of the site
++const DocNotFound = defineAsyncComponent(() => import('./DocNotFound.vue'))
+ const { Layout: DefaultLayout } = DefaultTheme
+ useDesignBlocks()
+ const { frontmatter } = useData()
+@@ -194,7 +201,13 @@ onMounted(() => {
+ </script>
+ 
+ <template>
+-  <DefaultLayout v-if="!isEmbedded" />
++  <DefaultLayout v-if="!isEmbedded">
++    <template #not-found><DocNotFound /></template>
++    <template #doc-before><DocBreadcrumbs /><DocHero /></template>
++    <template #doc-footer-before><p v-if="frontmatter.hero" class="doc-keep-going">Keep going</p></template>
++    <template #doc-after><DocFeedback /></template>
++    <template #aside-outline-after><DocRelated /></template>
++  </DefaultLayout>
+   <div v-else class="vp-embedded-content">
+     <Content />
+   </div>
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 097566089ef1ec70d48a57a1afef4ec8831df2a9..bb4b61c94297bee4264713cfdd8237b652b9f5a9 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -74,6 +74,9 @@
+     "src/components/getting-started/StrayButton.vue",
+     "src/components/getting-started/ThemeRow.vue",
+     "src/components/gradient/GradientPreview.vue",
++    "src/components/not-found/MissingAddress.vue",
++    "src/components/not-found/NotFoundHelp.vue",
++    "src/components/not-found/PageTile.vue",
+     "src/components/ui/GuideSection.vue",
+     "src/components/ui/UiPageList.vue",
+     "src/components/ui/PageAside.vue",

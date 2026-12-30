@@ -90,6 +90,15 @@ Most people stop after the first page. Make it count.
 - Extras | Your guide, tasks and raw numbers
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Use real headings and lists | Screen readers use them to move around[^relations]
+- {eye} Put what a chart shows in words | “6 of 8 people looked in the wrong place”[^nontx]
+- {languages} Put captions on every clip | And say what’s on the screen if nobody says it[^cap]
+- {accessibility} Say who you didn’t hear from | If nobody used a screen reader, write that down
+:::
+
 ## Before you share it
 
 ::: checklist Research reports checklist
@@ -121,4 +130,13 @@ Most people stop after the first page. Make it count.
   {accessed 2026-12-30}
 [^s508]: U.S. Access Board, "Revised 508 Standards".
   https://www.access-board.gov/ict/
+  {accessed 2026-12-30}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^nontx]: W3C, "Understanding SC 1.1.1: Non-text Content".
+  https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+  {accessed 2026-12-30}
+[^cap]: W3C, "Understanding SC 1.2.2: Captions (Prerecorded)".
+  https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
   {accessed 2026-12-30}

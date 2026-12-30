@@ -110,6 +110,15 @@ Autocomplete lets the browser fill in what it knows.[^purpose]
        aria-describedby="phone-help">
 ```
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Tie choices to their question | Use `fieldset` and `legend`, so each choice is heard with its question[^relations]
+- {hand} Make the label pressable too | Join it to its box, and there’s more to aim for
+- {focus} Don’t move people by surprise | Choosing an answer shouldn’t open a new page or jump ahead[^oninput]
+- {languages} Say “optional” or “required” in words | Not everyone knows what a star means[^label]
+:::
+
 ## Before you ship
 
 ::: checklist Form checklist
@@ -153,4 +162,13 @@ Autocomplete lets the browser fill in what it knows.[^purpose]
   {accessed 2026-12-30}
 [^status]: W3C, "Understanding SC 4.1.3: Status Messages".
   https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^relations]: W3C, "Understanding SC 1.3.1: Info and Relationships".
+  https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
+  {accessed 2026-12-30}
+[^oninput]: W3C, "Understanding SC 3.2.2: On Input".
+  https://www.w3.org/WAI/WCAG22/Understanding/on-input.html
+  {accessed 2026-12-30}
+[^label]: W3C, "Understanding SC 3.3.2: Labels or Instructions".
+  https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
   {accessed 2026-12-30}

@@ -73,6 +73,15 @@ Offer real examples people can click and change.
 Leave an empty box that could do anything.
 :::
 
+## Make it work for everyone
+
+::: everyone
+- {volume-2} Say when it’s ready, not every word | “Your answer is ready.” Then let people read it at their own speed[^status2]
+- {keyboard} Reach every button by keyboard | Stop, Edit, the sources and the feedback buttons[^keyboard]
+- {circle-pause} Let people turn off word-by-word writing | Some would rather see the whole answer at once[^pause]
+- {eye} Check what the AI makes, too | Headings in order, and words for every picture[^nontx]
+:::
+
 ## Before you ship
 
 ::: checklist Designing for generative AI checklist
@@ -105,3 +114,15 @@ Leave an empty box that could do anything.
 [^status]: W3C, WCAG 2.2, "Understanding 4.1.3: Status Messages".
   https://www.w3.org/WAI/WCAG22/Understanding/status-messages
   {accessed 2026-12-29}
+[^status2]: W3C, "Understanding SC 4.1.3: Status Messages".
+  https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+  {accessed 2026-12-30}
+[^keyboard]: W3C, "Understanding SC 2.1.1: Keyboard".
+  https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+  {accessed 2026-12-30}
+[^pause]: W3C, "Understanding SC 2.2.2: Pause, Stop, Hide".
+  https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+  {accessed 2026-12-30}
+[^nontx]: W3C, "Understanding SC 1.1.1: Non-text Content".
+  https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+  {accessed 2026-12-30}

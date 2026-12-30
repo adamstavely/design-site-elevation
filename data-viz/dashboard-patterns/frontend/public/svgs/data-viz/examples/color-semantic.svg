@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 56" width="132" height="56">
-  <title>A green tick and a red cross</title>
-  <circle cx="19" cy="28" r="16" style="fill:light-dark(#1f7a45,#6fd39a)"/><path d="M11 28.5l6 6 10-11" style="fill:none;stroke:light-dark(#fff,#16161a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/><circle cx="59" cy="28" r="16" style="fill:light-dark(#c03a3a,#f08a8a)"/><path d="M53 22l12 12M65 22l-12 12" style="fill:none;stroke:light-dark(#fff,#16161a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
-</svg>
