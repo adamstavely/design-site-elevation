@@ -33,7 +33,8 @@ keeps its own design.
 
 **Where a board and the code differ, follow the code.** The boards draw
 simplified controls and a few icons the app doesn't have. The code uses the
-app's own.
+app's own. The boards also say "Every page, A to Z". That heading is now "In this
+section".
 
 ## Steps
 

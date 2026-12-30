@@ -12,7 +12,7 @@
         </div>
       </PageSection>
 
-      <PageSection :title="pagesTitle || (few ? 'Every page' : 'Every page, A to Z')" class="overview-section">
+      <PageSection :title="pagesTitle" class="overview-section">
         <ul v-if="few" class="cards">
           <li v-for="page in pages" :key="page.title"><OverviewCard :page="page" /></li>
         </ul>
@@ -54,7 +54,7 @@ const props = defineProps({
   parts: { type: Array, required: true },
   /** Every page in the section: { title, to }. With six or fewer, cards that also need { body, spot } */
   pages: { type: Array, required: true },
-  pagesTitle: { type: String, default: '' },
+  pagesTitle: { type: String, default: 'In this section' },
   related: { type: Array, required: true },
   relatedText: { type: String, required: true },
   /** As PageShell's */

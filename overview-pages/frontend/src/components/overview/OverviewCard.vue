@@ -12,7 +12,7 @@
 import { SpotArt } from '../ui';
 import OverviewLink from './OverviewLink.vue';
 
-/** A page with its illustration and a sentence, for sections too small for an A to Z: { title, body, spot } and where it goes (OverviewLink) */
+/** A page with its illustration and a sentence, for sections with six pages or fewer: { title, body, spot } and where it goes (OverviewLink) */
 defineProps({
   page: { type: Object, required: true },
 });

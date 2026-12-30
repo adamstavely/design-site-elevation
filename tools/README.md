@@ -17,6 +17,7 @@ A new layout for the first four comes later, once these are in: see [its guide](
 
 **Also in this folder,** each with its own guide. The steps below don't apply to them:
 
+- [Tool references](references/README.md): new layouts for JAWS commands, Penpot for beginners and Units of measure.
 - [Toolcraft](toolcraft/README.md): 27 creative tools for the Tools page.
 - [Gradient generator](gradient-generator/README.md): the same new layout, as design boards and a guide.
 - [Photosensitivity analysis](photosensitivity/README.md): catches flashing the tool misses today, and shows when it happens. One patch.

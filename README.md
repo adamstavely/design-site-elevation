@@ -9,7 +9,7 @@ gradient generator.
 
 ## Developers: start here
 
-There are eleven numbered pieces of work, then six more that follow them. Each has its own folder or guide.
+There are eleven numbered pieces of work, then the pieces that follow them. Each has its own folder or guide.
 
 **First, check your version.** The style guide, the homepage and the Markdown
 blocks are built for `cautious-lamp` `main` at commit `758416f`:
@@ -43,7 +43,9 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **After that. Anatomy of** | [`anatomy-of/README.md`](anatomy-of/README.md) | One name and one design for the section that names the parts of something. Copy one folder, apply one small patch. Needs Make it work for everyone. |
 | **After that. The Data viz guides' new layout** | [`data-viz-guides/README.md`](data-viz-guides/README.md) | The blue hero, "On this page" and the gray Related box on all five guides, with one Sources section. Apply one patch, copy two tests. Needs Anatomy of and the page not found page. |
 | **After that. The code patterns and Pattern status** | [`patterns/code-and-status/README.md`](patterns/code-and-status/README.md) | Six code patterns in one layout, a read-only status page, and a fifth status, Sunsetting. Copy one folder, apply one patch. Release the server and the app together. Needs everything above. |
-| **Last. The dashboard guides** | [`dashboard-guides/README.md`](dashboard-guides/README.md) | New layouts for the four dashboard guides, and the Markdown blocks they need. Copy one folder, apply one patch. Needs everything above. |
+| **After that. The dashboard guides** | [`dashboard-guides/README.md`](dashboard-guides/README.md) | New layouts for the four dashboard guides, and the Markdown blocks they need. Copy one folder, apply one patch. Needs everything above. |
+| **After that. Component pages, Component status and Loupe** | [`components/README.md`](components/README.md) | One template for every component page, with Text input as the example, a read-only status page, and a new Loupe page. Also renames the list on every overview page to "In this section". Copy one folder, apply one patch. Needs everything above. |
+| **Last. The tool references** | [`tools/references/README.md`](tools/references/README.md) | New layouts for JAWS commands, Penpot for beginners and Units of measure, in Markdown, with the blocks to put your content in. Copy one folder, apply one patch. Needs everything above. |
 | **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 | **After 11. The overview pages** | [`overview-pages/README.md`](overview-pages/README.md) | The overview page for nine sections: the approved design boards and the finished code. Copy one folder, apply one small patch. Needs jobs 1 and 11. |
 
@@ -89,7 +91,8 @@ existing files are three small ones in [`app/vitepress-wiring.patch`](app/vitepr
 | [`data-viz-guides/`](data-viz-guides) | The guidance layout for the five Data viz guides, and how to add it. |
 | [`dashboard-guides/`](dashboard-guides) | The four dashboard guides: a board for each, the code, and how to add it. |
 | [`not-found/`](not-found) | The page not found page: its board, the code, and how to add it. |
-| [`components/`](components) | The Components section. So far, [a keyboard fix for Loupe](components/LOUPE_KEYBOARD.md). |
+| [`components/`](components) | The component page template and [how to add a page](components/COMPONENT_TEMPLATE_GUIDE.md), Component status, and the Loupe page: boards, the code, and how to add it. Also [a keyboard fix for Loupe](components/LOUPE_KEYBOARD.md). |
+| [`tools/references/`](tools/references) | JAWS commands, Penpot for beginners and Units of measure: a board for each, the code, and how to add your content. |
 | [`removals/`](removals) | Twelve app pages and seven documentation pages to take out, and how. |
 | [`overview-pages/`](overview-pages) | The overview page for nine sections: a board for each, the code, and how to add it. |
 | [`tools/`](tools) | Five data tools, one folder each, with steps for each. Also the [new layout for the gradient generator](tools/gradient-generator) and [fixes for the photosensitivity tool](tools/photosensitivity). |

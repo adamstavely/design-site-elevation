@@ -21,7 +21,7 @@ Every part of a screen has a page behind it. Start from the part you're working 
 7. Media: [Multimedia](/guidelines/multimedia-animation), [Flashing](/guidelines/flashing), [Text in graphics](/guidelines/text-graphics)
 :::
 
-## Every page, A to Z
+## In this section
 
 ::: page-list Every guideline, A to Z
 - [Accessibility](/accessibility)

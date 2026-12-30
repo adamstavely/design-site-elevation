@@ -17,7 +17,7 @@ boards and finished code. **Getting started keeps its own design.**
 2. **Find it from the picture.** A drawing of something people in this section
    work on, on a grid panel, with numbered markers. Beside it, a numbered list:
    what each part is, then links to its pages.
-3. **Every page, A to Z.** Names only, in three columns. With six pages or
+3. **In this section.** Every page, A to Z. Names only, in three columns. With six pages or
    fewer, use cards with a sentence each instead.
 4. **Anything only this section has,** such as the live patterns library. Skip
    this if there's nothing.
@@ -45,7 +45,7 @@ boards and finished code. **Getting started keeps its own design.**
 | The whole page | | `OverviewPage`, which puts these together |
 | Hero | `::: hero` | `PageHeroPanel` |
 | Picture and numbered list | `::: annotated` | `PictureWindow` and `PictureMark` for the picture, `OverviewParts` for the list |
-| A to Z | `::: page-list` | `OverviewIndex`, or `OverviewCard` with six pages or fewer |
+| In this section | `::: page-list` | `OverviewIndex`, or `OverviewCard` with six pages or fewer |
 | Related sections | `::: related` | `UiCard` in a `PageSection` |
 
 Guidelines is a Markdown page. The other section overviews are Vue pages in

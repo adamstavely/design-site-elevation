@@ -1,0 +1,382 @@
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index 4f3a6ea..e53df36 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1170,9 +1170,9 @@ const toolGroups = computed(() => ({
+     { text: 'CSS Animation Generator', link: '/tools/css-animation', icon: 'wand-sparkles' }
+   ],
+   references: [
+-    { text: 'JAWS Commands', link: '/tools/references/jaws-commands', icon: 'keyboard' },
+-    { text: 'Penpot for Beginners', link: '/tools/references/penpot-for-beginners', icon: 'brush' },
+-    { text: 'Units of Measure', link: '/tools/references/units-of-measure', icon: 'ruler' }
++    { text: 'JAWS commands', link: '/tools/references/jaws-commands', icon: 'keyboard' },
++    { text: 'Penpot for beginners', link: '/tools/references/penpot-for-beginners', icon: 'brush' },
++    { text: 'Units of measure', link: '/tools/references/units-of-measure', icon: 'ruler' }
+   ]
+ }));
+ 
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index 8f4033b..1efbf31 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -172,14 +172,9 @@ export default defineConfig({
+       {
+         text: 'Tools',
+         items: [
+-          {
+-            text: 'References',
+-            items: [
+-              { text: 'JAWS Commands', link: '/tools/references/jaws-commands' },
+-              { text: 'Penpot for Beginners', link: '/tools/references/penpot-for-beginners' },
+-              { text: 'Units of Measure', link: '/tools/references/units-of-measure' }
+-            ]
+-          }
++          { text: 'JAWS commands', link: '/tools/references/jaws-commands' },
++          { text: 'Penpot for beginners', link: '/tools/references/penpot-for-beginners' },
++          { text: 'Units of measure', link: '/tools/references/units-of-measure' }
+         ]
+       }
+     ],
+diff --git a/frontend/docs/.vitepress/design-blocks/guide-blocks.js b/frontend/docs/.vitepress/design-blocks/guide-blocks.js
+index 7681ef4..0d4b1de 100644
+--- a/frontend/docs/.vitepress/design-blocks/guide-blocks.js
++++ b/frontend/docs/.vitepress/design-blocks/guide-blocks.js
+@@ -36,6 +36,9 @@ export const verdict = (value, inlineHtml = esc) => {
+ };
+ const KEY_NAMES = { '↑': 'Up arrow', '↓': 'Down arrow', '←': 'Left arrow', '→': 'Right arrow', '/': 'Slash', '?': 'Question mark' };
+ export const keyCap = (k) => `<kbd class="md-kbd">${KEY_NAMES[k] ? `<span aria-hidden="true">${k}</span><span class="md-sr-only">${KEY_NAMES[k]}</span>` : esc(k)}</kbd>`;
++/** "Insert Space then H" → keys, with the small words between them as text. Caps Lock, Num Pad + and the like are one key */
++const KEY = /Caps Lock|Num Pad \S+|Page (?:Up|Down)|\S+/g;
++const keyCaps = (text) => (text.match(KEY) ?? []).map((k) => (/^(then|to|or)$/.test(k) ? `<span class="md-keyword">${k}</span>` : keyCap(k))).join(' ');
+ /** A section that starts with a picture (<ACard />) → [picture, the rest] */
+ const pictureFirst = (body) => body.match(/^(<[A-Z]\w*[^\n]*\/>)\s*([\s\S]*)$/)?.slice(1) ?? ['', body];
+ const quiet = (text) => `<span class="md-sr-only">${text}</span>`;
+@@ -149,6 +152,7 @@ export function guideContainers(options) {
+      *
+      * "::: cards 2 heads" puts the icon beside the title, with "### Title {icon} | success: Text" as a badge at the end and lines
+      * between list items. A picture first goes under the title. "::: cards 2 beside" puts the icon, or the card's number, to the left of the title and text.
++     * There, text after a line of --- goes across the bottom of the card, and an arrow in it is drawn as an icon.
+      * "::: cards 3 badges" makes the title itself the badge: "### Remember {check} | success".
+      * Add "checks" for a check before each list item, "fit" for pictures as tall as what's in them, and "wide" to give an odd
+      * last card the whole row.
+@@ -175,7 +179,11 @@ export function guideContainers(options) {
+           };
+           const card = (inner) => `<li class="md-card">${layout === 'heads' ? '' : top}<div class="md-card__body">${inner}</div></li>`;
+           if (layout === 'heads') return card(`<div class="md-card__head">${tileOf}<h3>${h.inline(title)}</h3>${mark}</div>${picture}${words()}`);
+-          if (layout === 'beside') return card(`${tileOf || pin(i + 1)}<div class="md-card__text"><h3>${h.inline(title)}</h3>${h.block(text)}</div>`);
++          if (layout === 'beside') {
++            const [words, foot] = text.split(/^---$/m);
++            const arrows = (html) => html.replace(/ → /g, ` ${icon('arrow-right')} `);
++            return card(`${tileOf || pin(i + 1)}<div class="md-card__text"><h3>${h.inline(title)}</h3>${h.block(words.trim())}</div>${foot ? `<p class="md-card__foot">${arrows(h.inline(foot.trim()))}</p>` : ''}`);
++          }
+           if (layout === 'badges') return card(`<h3><span class="md-badge md-badge--${TONES[note] ?? 'neutral'}">${s.icon ? icon(s.icon) : ''}${esc(title)}</span></h3>${h.block(text)}`);
+           const label = note && !mark ? `<p class="md-card__label"><span class="md-badge md-badge--${strong ? 'accent' : 'neutral'}">${esc(strong ? note.slice(1, -1) : note)}</span></p>` : '';
+           return card(`${label}${tiles ? tileOf : ''}<h3>${!art && !tiles && s.icon ? icon(s.icon) : ''}${h.inline(title)}${mark}</h3>${h.block(text)}`);
+@@ -304,11 +312,11 @@ export function guideContainers(options) {
+      * One thing followed from start to end: "### A note" sections, each with a picture of it at that point (<ExampleCard … />) and a line of text.
+      * "### 10s | They drift off" shows that time in place of the step's number. "::: story when The clock" is for times
+      * that are words ("### They leave | Keep it for them").
++     * "::: story grid" puts each picture on the blueprint grid.
+      */
+     story(args, body, h) {
+-      const when = /^when\b/.test(args);
+-      const label = args.replace(/^when\b\s*/, '');
+-      return `<ol class="md-block md-story${when ? ' md-story--when' : ''}"${label ? ` aria-label="${esc(label)}"` : ''}>${sections(body)
++      const [, kind = '', label] = args.match(/^(when|grid)?\b\s*(.*)$/) ?? [null, '', args];
++      return `<ol class="md-block md-story${kind ? ` md-story--${kind}` : ''}"${label ? ` aria-label="${esc(label)}"` : ''}>${sections(body)
+         .map((s, i) => {
+           const [picture, text] = pictureFirst(s.body);
+           const [title, name] = cells(s.title);
+@@ -317,6 +325,20 @@ export function guideContainers(options) {
+         .join('')}</ol>`;
+     },
+ 
++    /**
++     * Keyboard commands to search, in groups: "::: commands Find a command | Desktop | Laptop", then "### Read" and
++     * "- Read the title | Insert T | Caps Lock T". The last column can be left out when both layouts use the same keys.
++     * enhance.js does the searching and switches the layout. With scripts off, every command shows, with the first layout's keys.
++     */
++    commands(args, body, h) {
++      const [find = 'Find a command', ...layouts] = cells(args);
++      const id = h.uid('md-commands');
++      const pick = layouts.map((name, i) => `<label><input type="radio" name="${id}" value="${i}"${i ? '' : ' checked'}><span>${esc(name)}</span></label>`).join('');
++      const row = ([name, ...keys]) => `<li><span>${h.inline(name)}</span>${(layouts.length ? layouts : ['']).map((_, i) => `<span class="md-commands__keys" data-layout="${i}"${i ? ' hidden' : ''}>${keyCaps(keys[i] ?? keys[0] ?? '')}</span>`).join('')}</li>`;
++      const groups = sections(body).map((s) => `<section class="md-commands__group" aria-label="${esc(s.title)}"><h3>${h.inline(s.title)}</h3><ul>${listItems(s.body).map(cells).map(row).join('')}</ul></section>`).join('');
++      return `<div class="md-block md-commands" data-md-commands><div class="md-commands__find"><label class="md-commands__search">${icon('search')}<span class="md-sr-only">${esc(find)}</span><input type="search" placeholder="${esc(find)}" autocomplete="off" spellcheck="false"></label>${layouts.length ? `<fieldset><legend class="md-sr-only">Keyboard layout</legend>${pick}</fieldset>` : ''}</div><p class="md-sr-only" role="status" data-found></p>${groups}<p class="md-commands__none" hidden>No commands match. Try another word, such as “heading”.</p></div>`;
++    },
++
+     /** What leads to what, with the columns' names after the block's: "::: pairs First | Then", then "- Analytics: half leave | Usability test: why" */
+     pairs(args, body, h) {
+       const [from = 'First', to = 'Then'] = cells(args);
+@@ -393,7 +415,7 @@ export function guideContainers(options) {
+ 
+ /** Inline: :key[Esc] is a key, and :check[Yes] or :cross[No] an icon with its word */
+ export const GUIDE_INLINE = /^:(key|check|cross)\[([^\]\n]+)\]/;
+-export const renderGuideInline = (kind, text) => (kind === 'key' ? text.trim().split(/\s+/).map(keyCap).join(' ') : verdict(`${kind === 'check' ? 'pass' : 'fail'} ${text}`));
++export const renderGuideInline = (kind, text) => (kind === 'key' ? keyCaps(text) : verdict(`${kind === 'check' ? 'pass' : 'fail'} ${text}`));
+ 
+ const TERM = { ok: 'ok', err: 'err', warn: 'warn', dim: 'dim', path: 'path', sel: 'sel' };
+ 
+diff --git a/frontend/docs/.vitepress/theme/design-blocks/enhance.js b/frontend/docs/.vitepress/theme/design-blocks/enhance.js
+index 94f892a..9f2a2d9 100644
+--- a/frontend/docs/.vitepress/theme/design-blocks/enhance.js
++++ b/frontend/docs/.vitepress/theme/design-blocks/enhance.js
+@@ -117,6 +117,35 @@ export function enhanceBlocks(root) {
+     if (panel) copy(panel.textContent, button);
+   });
+ 
++  // Commands: search by what they do or their keys, and pick a keyboard layout
++  for (const block of root.querySelectorAll('[data-md-commands]')) {
++    const search = block.querySelector('input[type=search]');
++    const found = block.querySelector('[data-found]');
++    const layout = () => block.querySelector('input[type=radio]:checked')?.value ?? '0';
++    const filter = () => {
++      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
++      let count = 0;
++      for (const group of block.querySelectorAll('.md-commands__group')) {
++        const title = group.querySelector('h3').textContent;
++        const rows = [...group.querySelectorAll('li')];
++        for (const row of rows) {
++          const text = `${title} ${row.firstElementChild.textContent} ${row.querySelector(`[data-layout="${layout()}"]`).textContent}`.toLowerCase();
++          row.hidden = !words.every((word) => text.includes(word));
++          if (!row.hidden) count++;
++        }
++        group.hidden = rows.every((row) => row.hidden);
++      }
++      block.querySelector('.md-commands__none').hidden = count > 0;
++      found.textContent = words.length ? `${count} ${count === 1 ? 'command' : 'commands'}` : '';
++    };
++    on(search, 'input', filter);
++    on(block, 'change', (e) => {
++      if (e.target.type !== 'radio') return;
++      for (const keys of block.querySelectorAll('[data-layout]')) keys.hidden = keys.dataset.layout !== layout();
++      filter();
++    });
++  }
++
+   // Code tabs: one language for the whole site, remembered
+   const tabSets = [...root.querySelectorAll('[data-md-codetabs]')];
+   const selectLang = (set, lang, focus) => {
+diff --git a/frontend/docs/.vitepress/theme/design-blocks/guide-blocks.css b/frontend/docs/.vitepress/theme/design-blocks/guide-blocks.css
+index e65da83..81729fd 100644
+--- a/frontend/docs/.vitepress/theme/design-blocks/guide-blocks.css
++++ b/frontend/docs/.vitepress/theme/design-blocks/guide-blocks.css
+@@ -580,6 +580,8 @@
+     .md-card__body { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; }
+     .md-tile { margin: 0; }
+     .md-card__text p { margin: 0; font-size: 13px; line-height: 1.5; }
++    .md-card__body:has(> .md-card__foot) { flex-wrap: wrap; padding: 18px; .md-card__text { flex: 1; } }
++    .md-card__foot { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 6px 10px; margin: 2px 0 0; padding-top: 14px; border-top: 1px solid var(--md-line); color: var(--tc-text-primary); }
+   }
+   .md-cards--badges {
+     .md-badge { margin: 0; font-size: 13px; .md-app-icon { font-size: 14px; } }
+@@ -789,6 +791,41 @@
+     @media (max-width: 767px) { li { grid-template-columns: minmax(0, 1fr); } li > .md-demo { grid-column: 1; } }
+   }
+ 
++  .md-story--grid {
++    li { grid-template-columns: auto minmax(0, 1fr) minmax(0, 270px); }
++    .md-pin { width: 28px; height: 28px; font-size: 13px; }
++    li > .md-demo { padding: 14px; border: 1px solid var(--app-accent-border); border-radius: var(--app-radius-xl); background-color: var(--tc-accent-subtle); background-image: var(--md-grid); background-size: 24px 24px; }
++    @media (max-width: 767px) { li { grid-template-columns: auto minmax(0, 1fr); } }
++  }
++
++  /* Keyboard commands to search */
++  .md-keyword { font-size: 13px; color: var(--tc-text-secondary); }
++  .md-commands {
++    display: grid;
++    gap: 12px;
++    [hidden] { display: none; }
++    :is(.md-commands__find, .md-commands__group, .md-commands__none) { border: 1px solid var(--md-line); border-radius: var(--app-radius-xl); background: var(--md-card); }
++    .md-commands__find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; }
++    .md-commands__search { position: relative; flex: 1 1 240px; .md-app-icon { position: absolute; left: 12px; top: 10px; font-size: 16px; color: var(--tc-text-secondary); } }
++    input[type='search'] { width: 100%; height: 36px; box-sizing: border-box; padding: 0 12px 0 36px; border: 1px solid var(--tc-border-control); border-radius: var(--app-radius-field); background: var(--md-card); font: inherit; color: var(--tc-text-primary); }
++    input[type='search']::placeholder { color: var(--tc-text-secondary); opacity: 1; }
++    input[type='search']:focus-visible { outline: 2px solid var(--tc-focus-ring); outline-offset: 2px; }
++    fieldset { display: flex; gap: 2px; margin: 0; padding: 4px; border: 0; border-radius: var(--app-radius-field); background: var(--tc-fill-default); }
++    fieldset label { position: relative; }
++    fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
++    fieldset span { display: block; padding: 0 12px; border-radius: var(--app-radius-md); font-size: 13px; line-height: 28px; font-weight: 500; color: var(--tc-text-secondary); }
++    fieldset input:checked + span { background: var(--md-card); box-shadow: inset 0 0 0 1px var(--tc-border-control); font-weight: 600; color: var(--tc-accent-text); }
++    fieldset input:focus-visible + span { outline: 2px solid var(--tc-focus-ring); outline-offset: 2px; }
++    .md-commands__group { overflow: hidden; }
++    h3 { padding: 11px 16px; border-bottom: 1px solid var(--md-line); background: var(--tc-surface-sunken); font-size: 14px; line-height: 20px; }
++    ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
++    /* Each draws its own top and left hairlines, and the outer ones sit under the edge, so any of them can be hidden */
++    li, li + li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 52px; box-sizing: border-box; margin: -1px 0 0 -1px; padding: 11px 16px; border: 0 solid var(--md-line); border-width: 1px 0 0 1px; color: var(--tc-text-primary); }
++    .md-commands__none { padding: 16px; color: var(--tc-text-secondary); }
++    @media (max-width: 640px) { ul { grid-template-columns: minmax(0, 1fr); } }
++    @media (scripting: none) { .md-commands__find { display: none; } }
++  }
++
+   /* Things to say */
+   .md-phrases {
+     display: flex;
+diff --git a/frontend/docs/README.md b/frontend/docs/README.md
+index 7e6f473..02076d3 100644
+--- a/frontend/docs/README.md
++++ b/frontend/docs/README.md
+@@ -84,7 +84,8 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with
+ | `::: message` | `- danger \| Words \| What this part is \| why`: one message in colored parts. Also `success`, `info` |
+ | ```` ```lanes Name ```` | `\| Step \| Step`, then `Person {user} \| what they do \| …` for each row. `*Research* {search}` is the row to look at: with one, the other rows are quieter and the columns have no numbers |
+ | `::: swaps words` | `- Old wording \| Better wording`, under "Instead of" and "Write". `::: swaps words Ask` renames "Write". `- Old wording \| Why \| Better wording` adds a "Why" column |
+-| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number. `::: story when Name` is for times that are words, like `### They leave \| Title` |
++| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number. `::: story when Name` is for times that are words, like `### They leave \| Title`. `::: story grid Name` puts the pictures on the blueprint grid |
++| `::: commands Find a command \| Desktop \| Laptop` | Keyboard commands people can search, in `### Group` sections: `- What it does \| Insert T \| Caps Lock T`. Leave out the last part when both layouts use the same keys |
+ | `::: pairs First \| Then` | `- This \| That`: what leads to what, with a name over each side |
+ | `::: phrases Name` | `- “Tell me more.”`: short things to say, side by side |
+ | `::: swaps` | `- {icon} Old way \| Better way`. `::: swaps cards` shows them as cards |
+@@ -97,7 +98,7 @@ Pages are Markdown. No page needs HTML, a class or a style. Start each one with
+ | ```` ```tool contrast-checker ```` | `text: accent-text, app-link` and `background: accent-subtle, app-action` as menus. With one color each, people type their own |
+ | `::: faq plain Name` | `### Question? {Topic}` sections with no title bar or feedback buttons, and the first one open |
+ | `:badge[success: Easy]` | A badge in a color: `accent`, `success`, `warning` or `danger` |
+-| `:key[Ctrl K]`, `:check[Yes]`, `:cross[No]` | In a sentence or a table: keys, and a result with its icon |
++| `:key[Ctrl K]`, `:check[Yes]`, `:cross[No]` | In a sentence or a table: keys, and a result with its icon. Caps Lock and Num Pad + are one key, and `then`, `to` and `or` between keys are plain text |
+ 
+ **Make it work for everyone.** Every page of guidance has this section. Write `## Make it work for everyone`, then `::: everyone`, just before the checklist (or before Sources if there isn't one). Don't give it another name. Say what's special about this page, not rules that belong on every page. More detail, like code or a table of what gets read out, goes under the block. The app's own pages use `EveryoneSection` from `src/components/ui`. Pages that are all about accessibility don't need it: Accessibility, Color contrast, Focus, Flashing, and Keyboard and gestures. A test checks the rest.
+ 
+@@ -109,6 +110,8 @@ In `::: related`, an item is a path (`- /colors`: title, text and picture come f
+ 
+ **Links to the app.** Write `app:/tokens` for a page of the app outside this site. It uses this site's address when built and `http://localhost:5174` in development. Set `DOCS_APP_URL` if the app is somewhere else.
+ 
++**A line across the bottom of a card.** In `::: cards 2 beside`, text after a line of `---` goes across the bottom. An arrow (`→`) in it is drawn as an icon.
++
+ **Pictures.** A `.vue` file in `.vitepress/theme/design-blocks/demos/` can be used in a page by its name: `<SpaceCard />`. Wrap it in `DocDemo` with a `label` that says what it shows. It's read as one image, and the keyboard skips it. Add `plain` to leave out the grid panel behind it. Number its parts with `<DocPin n="1" />`. Use tokens only.
+ 
+ **AI examples.** `<ExampleCard title="Send this?" text="You can’t unsend it." :actions="['Send', 'No']" />` draws a small message, question or field, and describes itself to screen readers from its own words. The props are listed in `demos/ExampleCard.vue`. Bigger screens are built from `AppPicture`, `PictureFrame`, `ChatField`, `ChatBubble`, `ScreenCard`, `IconLine` and `AiLabel`.
+diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
+index 84f2410..aa20122 100644
+--- a/frontend/src/components/ui/icons.js
++++ b/frontend/src/components/ui/icons.js
+@@ -323,6 +323,15 @@ import {
+   Hammer,
+   Languages,
+   DoorOpen,
++  KeyRound,
++  MonitorCheck,
++  FilePlus,
++  Monitor,
++  Rows3,
++  Frame,
++  Component,
++  Mountain,
++  MousePointer2,
+ } from 'lucide-vue-next';
+ 
+ export const ICONS = {
+@@ -411,6 +420,7 @@ export const ICONS = {
+   'code-xml': CodeXml,
+   'coins': Coins,
+   'compass': Compass,
++  'component': Component,
+   'contrast': Contrast,
+   'copy': Copy,
+   'corner-down-right': CornerDownRight,
+@@ -433,6 +443,7 @@ export const ICONS = {
+   'file-output': FileOutput,
+   'file-pen': FilePen,
+   'file-pen-line': FilePenLine,
++  'file-plus': FilePlus,
+   'file-search': FileSearch,
+   'file-text': FileText,
+   'file-up': FileUp,
+@@ -448,6 +459,7 @@ export const ICONS = {
+   'folder-lock': FolderLock,
+   'folder-open': FolderOpen,
+   'footprints': Footprints,
++  'frame': Frame,
+   'funnel': Funnel,
+   'gauge': Gauge,
+   'gavel': Gavel,
+@@ -477,6 +489,7 @@ export const ICONS = {
+   'inbox': Inbox,
+   'info': Info,
+   'key': Key,
++  'key-round': KeyRound,
+   'keyboard': Keyboard,
+   'landmark': Landmark,
+   'layers': Layers,
+@@ -513,8 +526,12 @@ export const ICONS = {
+   'minimize': Minimize,
+   'minimize-2': Minimize2,
+   'minus': Minus,
++  'monitor': Monitor,
++  'monitor-check': MonitorCheck,
+   'monitor-smartphone': MonitorSmartphone,
+   'moon': Moon,
++  'mountain': Mountain,
++  'mouse-pointer-2': MousePointer2,
+   'move-horizontal': MoveHorizontal,
+   'move-right': MoveRight,
+   'move-vertical': MoveVertical,
+@@ -557,6 +574,7 @@ export const ICONS = {
+   'rotate-ccw-key': RotateCcwKey,
+   'route': Route,
+   'rows-2': Rows2,
++  'rows-3': Rows3,
+   'ruler': Ruler,
+   'save': Save,
+   'scale': Scale,
+diff --git a/frontend/tests/guideBlocks.test.js b/frontend/tests/guideBlocks.test.js
+index e25bcd0..dc05733 100644
+--- a/frontend/tests/guideBlocks.test.js
++++ b/frontend/tests/guideBlocks.test.js
+@@ -5,6 +5,7 @@ import { createMarkdownRenderer } from 'vitepress';
+ import { beforeAll, describe, expect, it, vi } from 'vitest';
+ import { designBlocks } from '../docs/.vitepress/design-blocks/plugin.js';
+ import { pagesFrom } from '../docs/.vitepress/design-blocks/pages.js';
++import { ICONS } from '../src/components/ui/icons.js';
+ 
+ // The Markdown blocks behind the guideline pages (docs/README.md)
+ const docs = path.resolve('docs');
+@@ -14,7 +15,8 @@ const GUIDES = ['color-contrast', 'content-organization-navigation', 'css-grid-l
+ const AI = ['designing-for-generative-ai', 'designing-for-agentic-experiences', 'designing-for-mcp-ui', 'human-machine-teaming', 'agent-roles-mental-models', 'identity-persona',
+   'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states'];
+ const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'empty-loading-states', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration'];
+-const PAGES = [...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
++const TOOLS = ['jaws-commands', 'penpot-for-beginners', 'units-of-measure'].map((name) => `tools/references/${name}`);
++const PAGES = [...TOOLS, ...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
+ const HCD = ['principles', 'process', 'research', 'research-methods', 'recruiting-users', 'conducting-interviews', 'research-reports'];
+ // Every page of guidance says how to make it work for everyone, except the overview and the pages that are all about that
+ const ALL_ABOUT_IT = ['index', 'accessibility', 'guidelines/color-contrast', 'guidelines/flashing', 'guidelines/focus', 'guidelines/keyboard-gestures'];
+@@ -41,6 +43,10 @@ describe.each(PAGES)('%s', (name) => {
+     expect(html).not.toContain('app:/');
+     expect(onWarning).not.toHaveBeenCalled();
+   });
++  it('names only icons the app has', () => {
++    const { html } = render(src);
++    for (const [, icon] of html.matchAll(/<AppIcon name="([^"]+)"/g)) expect(ICONS, icon).toHaveProperty(icon);
++  });
+   it('is Markdown, with no HTML styles or classes of its own', () => {
+     const prose = src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '');
+     expect(prose).not.toMatch(/\sstyle=|\sclass=|<div|<span|<script/);
+@@ -63,7 +69,7 @@ describe.each(GUIDANCE)('%s', (name) => {
+ });
+ 
+ // Pages about something you can draw and point at name its parts, always as "Anatomy of" a numbered picture
+-const ANATOMY = ['colors', 'spacing', 'typography', 'tui-guidance',
++const ANATOMY = [...TOOLS, 'colors', 'spacing', 'typography', 'tui-guidance',
+   ...['content-organization-navigation', 'css-grid-layout', 'focus', 'iconography', 'metadata-seo', 'multimedia-animation', 'time'].map((name) => `guidelines/${name}`),
+   ...AI.filter((name) => name !== 'human-machine-teaming').map((name) => `ai/${name}`),
+   ...PATTERNS.map((name) => `patterns/${name}`),
+@@ -344,4 +350,20 @@ describe('AI page blocks', () => {
+   it('colors a badge by its tone', () => {
+     expect(render(':badge[danger: Can’t be]').html).toContain('<span class="md-badge md-badge--danger">Can’t be</span>');
+   });
++  it('draws whole names as one key, and small words between keys as text', () => {
++    expect(render(':key[Caps Lock Space then H]').html.match(/<kbd[^>]*>.*?<\/kbd>|md-keyword">\w+/g)).toEqual(['<kbd class="md-kbd">Caps Lock</kbd>', '<kbd class="md-kbd">Space</kbd>', 'md-keyword">then', '<kbd class="md-kbd">H</kbd>']);
++    expect(render(':key[Num Pad +]').html).toContain('>Num Pad +</kbd>');
++  });
++  it('lists commands to search, with the keys for each layout', () => {
++    const { html } = render('::: commands Find a command | Desktop | Laptop\n### Read\n- Read the title | Insert T | Caps Lock T\n- Stop | Ctrl\n:::');
++    expect(html).toContain('<section class="md-commands__group" aria-label="Read"><h3>Read</h3>');
++    expect(html).toMatch(/data-layout="0"><kbd class="md-kbd">Insert<\/kbd> <kbd class="md-kbd">T<\/kbd><\/span><span class="md-commands__keys" data-layout="1" hidden><kbd class="md-kbd">Caps Lock/);
++    // No second set of keys: both layouts use the same ones
++    expect(html.match(/>Ctrl<\/kbd>/g)).toHaveLength(2);
++    expect(render('::: commands Find a command\n### Read\n- Stop | Ctrl\n:::').html).not.toContain('<fieldset>');
++  });
++  it('puts a line across the bottom of a card, and a story’s pictures on the grid', () => {
++    expect(render('::: cards 2 beside\n### Reading {book-open}\nLetters move you\n\n---\n:key[H] → The next heading\n:::').html).toMatch(/<p>Letters move you<\/p>\s*<\/div><p class="md-card__foot"><kbd class="md-kbd">H<\/kbd> <AppIcon name="arrow-right"/);
++    expect(render('::: story grid Make a card\n### Draw\n<A />\n\nPress B\n:::').html).toContain('md-story md-story--grid" aria-label="Make a card"');
++  });
+ });
