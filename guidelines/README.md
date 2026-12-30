@@ -27,6 +27,9 @@ Addresses are on the documentation site (VitePress).
 | Accessibility | `/guidelines/accessibility` | [Board](artboards/accessibility.png) | `accessibility.md` |
 | Terminal UI | `/guidelines/tui-guidance` | [Board](artboards/terminal-ui.png) | `tui-guidance.md` |
 
+**Accessibility is moving** to Getting started → Foundations. Add it here first,
+then follow [Move Accessibility](../getting-started/MOVE_ACCESSIBILITY.md).
+
 **Where a board and the code differ, follow the code.** The boards show each
 page's content across the full width. The code puts it in the page frame below,
 so some side-by-side parts stack.

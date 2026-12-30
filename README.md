@@ -35,6 +35,7 @@ git merge-base --is-ancestor 758416f HEAD 2>/dev/null && echo "Up to date" || ec
 | **10. The photosensitivity tool** | [`tools/photosensitivity/README.md`](tools/photosensitivity/README.md) | Apply one patch, then deploy the backend and frontend together. The server needs FFmpeg, which the Docker image includes. |
 | **11. The Getting started section** | [`getting-started/README.md`](getting-started/README.md) | All 19 pages: the chosen design boards and the finished code. Copy one folder, apply one small patch. Needs job 1. |
 | **After 11. The Guidelines section** | [`guidelines/README.md`](guidelines/README.md) | Eight Markdown pages: the chosen design boards and the finished code. Copy one folder. Needs job 1, and includes job 3. |
+| **Then: move Accessibility** | [`getting-started/MOVE_ACCESSIBILITY.md`](getting-started/MOVE_ACCESSIBILITY.md) | The page moves from Guidelines to Getting started → Foundations. Small edits to seven files, and one new one. |
 
 ## The Markdown blocks
 

@@ -37,6 +37,9 @@ type sizes and dark code blocks.
 text and draw simplified controls. The code keeps the full text and uses the
 app's own components.
 
+**Accessibility is moving here** from Guidelines, as a sixth foundation. See
+[Move Accessibility](MOVE_ACCESSIBILITY.md).
+
 ## Steps
 
 Run these from the root of `cautious-lamp`, on a new branch, with this repo
