@@ -1,0 +1,77 @@
+diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
+index f0a4c98..a7ccb6d 100644
+--- a/frontend/docs/.vitepress/config.js
++++ b/frontend/docs/.vitepress/config.js
+@@ -135,13 +135,17 @@ export default defineConfig({
+         items: [
+-          { text: 'Layout Patterns', link: '/patterns' },
+-          { text: 'Navigation', link: '/patterns/navigation' },
+-          { text: 'Data Display', link: '/patterns/data-display' },
+-          { text: 'Agent-Oriented Onboarding', link: '/patterns/agent-oriented-onboarding' },
+-          { text: 'AI Disengagement Timeout Error', link: '/patterns/ai-disengagement-timeout-error' },
+-          { text: 'AI Thinking States', link: '/patterns/ai-thinking-states' },
+-          { text: 'Data Visualization', link: '/patterns/data-visualization' },
+-          { text: 'Empty Loading States', link: '/patterns/empty-loading-states' },
+-          { text: 'Error Handling', link: '/patterns/error-handling' },
+-          { text: 'Multi-Agent Orchestration', link: '/patterns/multi-agent-orchestration' },
+-          { text: 'New Features Experiences', link: '/patterns/new-features-experiences' }
++          { text: 'Patterns overview', link: '/patterns' },
++          { text: 'Layout patterns', link: '/patterns/layout' },
++          { text: 'Navigation patterns', link: '/patterns/navigation' },
++          { text: 'Data display patterns', link: '/patterns/data-display' },
++          { text: 'Form patterns', link: '/patterns/forms' },
++          { text: 'Feedback patterns', link: '/patterns/feedback' },
++          { text: 'Notification patterns', link: '/patterns/notifications' },
++          { text: 'Empty and loading states', link: '/patterns/empty-loading-states' },
++          { text: 'Error handling', link: '/patterns/error-handling' },
++          { text: 'Introducing new features', link: '/patterns/new-features-experiences' },
++          { text: 'Data visualization', link: '/patterns/data-visualization' },
++          { text: 'Agent-oriented onboarding', link: '/patterns/agent-oriented-onboarding' },
++          { text: 'AI thinking states', link: '/patterns/ai-thinking-states' },
++          { text: 'AI timeouts and disengagement', link: '/patterns/ai-disengagement-timeout-error' },
++          { text: 'Multi-agent orchestration', link: '/patterns/multi-agent-orchestration' }
+         ]
+diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
+index 180b0d4..c2be06e 100644
+--- a/frontend/src/components/ui/icons.js
++++ b/frontend/src/components/ui/icons.js
+@@ -69,2 +69,3 @@ import {
+   CloudOff,
++  Coffee,
+   Columns2,
+@@ -191,2 +192,3 @@ import {
+   Moon,
++  MoveHorizontal,
+   MoveRight,
+@@ -258,2 +260,3 @@ import {
+   Star,
++  Store,
+   Subtitles,
+@@ -272,2 +275,3 @@ import {
+   Ticket,
++  Timer,
+   TimerOff,
+@@ -292,2 +296,3 @@ import {
+   Video,
++  Volume2,
+   WandSparkles,
+@@ -379,2 +384,3 @@ export const ICONS = {
+   'cloud-off': CloudOff,
++  'coffee': Coffee,
+   'columns-2': Columns2,
+@@ -502,2 +508,3 @@ export const ICONS = {
+   'moon': Moon,
++  'move-horizontal': MoveHorizontal,
+   'move-right': MoveRight,
+@@ -569,2 +576,3 @@ export const ICONS = {
+   'star': Star,
++  'store': Store,
+   'subtitles': Subtitles,
+@@ -583,2 +591,3 @@ export const ICONS = {
+   'ticket': Ticket,
++  'timer': Timer,
+   'timer-off': TimerOff,
+@@ -603,2 +612,3 @@ export const ICONS = {
+   'video': Video,
++  'volume-2': Volume2,
+   'wand-sparkles': WandSparkles,
