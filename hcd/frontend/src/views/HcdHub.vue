@@ -23,9 +23,9 @@ import { SECTIONS } from '../data/sections.js';
 const parts = [
   ['The question', 'User research', 'HCD principles', 'HCD process'],
   ['The method', 'Research methods'],
-  ['The people', 'Recruiting users'],
+  ['The people', 'Recruiting users', 'Sample size'],
   ['The session', 'Conducting interviews', 'Session replay'],
-  ['The score', 'System Usability Scale', 'NASA-TLX', 'Heuristic evaluation', 'Measuring success'],
+  ['The score', 'Task success and ease', 'System Usability Scale', 'NASA-TLX', 'Heuristic evaluation', 'Measuring success'],
   ['A finding', 'Research reports', 'Laws of UX'],
   ['Sharing it', 'Research repository'],
 ];
@@ -42,6 +42,8 @@ const pages = [
   { title: 'Measuring success', to: '/hcd/measuring-success' },
   { title: 'Research repository', to: '/research' },
   { title: 'Session replay', to: '/hcd/session-replay' },
+  { title: 'Sample size', to: '/hcd/sample-size' },
+  { title: 'Task success and ease', to: '/hcd/task-success' },
   { title: 'NASA-TLX', to: '/tools/nasa-tlx' },
   { title: 'System Usability Scale', to: '/tools/sus' },
   { title: 'Heuristic evaluation', to: '/tools/heuristic-evaluation' },

@@ -20,11 +20,45 @@ index f28a1c5b796167568806bc381e3ebc8578845a53..4b1e1e73ba2ea4988545787b545e1339
          ]
        }
      ],
+diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
+index 445dda66dbc8f4021a3f0bf54041a653d6e3d9f4..1bdba96b710b9bf053a17d27f5a3235694aa336f 100644
+--- a/frontend/scripts/reskinned.json
++++ b/frontend/scripts/reskinned.json
+@@ -314,6 +314,9 @@
+     "src/views/TokenStudio.vue",
+     "src/views/TokenSync.vue",
+     "src/views/Tokens.vue",
++    "src/views/PlainLanguageChecker.vue",
++    "src/components/language-checker/CheckerEditor.vue",
++    "src/components/language-checker/CheckerPanel.vue",
+     "src/views/Tools.vue",
+     "src/views/USGSeals.vue",
+     "src/views/Usability.vue",
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 0e455f941c9bf0adedb7e2b389dc9c4b8a2823fb..1532211c5257acb24107c05ac1fb91a7c06580ba 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -94,6 +94,7 @@ const crumbs = computed(() => {
+     '/guidelines/patterns/new-features-experiences': 'New Features Experiences',
+     '/fonts': 'Fonts',
+     '/design-assets/font-library': 'Font Library',
++    '/tools/plain-language': 'Plain-language checker',
+     '/tools/font-scale': 'Font Scale',
+     '/tools/font-stack': 'Font Stack & Subsetting',
+     '/design-assets': 'Design Assets',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 7ca38abc35cc63cdf54fff7ac12842a134299f09..7f2825c563652b4b2ee539d09d842094050fe431 100644
+index cfb0aaa2cc900d2a57bde6cfb6c966d4bc752654..c66a48569323389ddb21fb1ef42ca8f128f585a4 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1178,9 +1178,9 @@ const toolGroups = computed(() => ({
+@@ -1156,6 +1156,7 @@ const toolGroups = computed(() => ({
+     { text: 'APCA Calculator', link: '/tools/apca-calculator', icon: 'calculator' }
+   ],
+   text: [
++    { text: 'Plain-language checker', link: '/tools/plain-language', icon: 'spell-check' },
+     { text: 'Lorem Ipsum Generator', link: '/tools/lorem-ipsum', icon: 'text-initial' },
+     { text: 'SEO Tagging Generator', link: '/tools/seo-tagging', icon: 'hash' },
+     { text: 'Font Scale', link: '/tools/font-scale', icon: 'a-large-small' },
+@@ -1178,9 +1179,9 @@ const toolGroups = computed(() => ({
      { text: 'CSS Animation Generator', link: '/tools/css-animation', icon: 'wand-sparkles' }
    ],
    references: [
@@ -37,3 +71,30 @@ index 7ca38abc35cc63cdf54fff7ac12842a134299f09..7f2825c563652b4b2ee539d09d842094
    ]
  }));
  
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index 00231539a351f9af7caf46811f19997352a93085..c61ba35d9df28462dface3443f69359fd4eb68cd 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -497,6 +497,10 @@ const router = createRouter({
+       path: '/tools/nasa-tlx',
+       component: () => import('./views/NASA-TLX.vue'),
+     },
++    {
++      path: '/tools/plain-language',
++      component: () => import('./views/PlainLanguageChecker.vue'),
++    },
+     {
+       path: '/tools/sus',
+       component: () => import('./views/SystemUsabilityScale.vue'),
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 37ab944d75cec6182e5121257b733f5feea97779..a8ccfa9712ee059686ea512204edf5806c5f5845 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -58,6 +58,7 @@ export const PAGES = {
+   '/design-assets/company-logos': { title: 'Company logos', description: 'Company and organization logos for partnership and collaboration materials', category: 'Design assets', icon: 'building-2', tags: ['logos', 'company', 'organizations', 'assets'] },
+   '/tools/color-converter': { title: 'Color converter', description: 'Convert colors between different formats (HEX, RGB, HSL, etc.)', category: 'Tools', icon: 'palette', tags: ['color', 'converter', 'tool'] },
+   '/tools/nasa-tlx': { title: 'NASA-TLX', description: 'Assess task workload across six dimensions for usability analysis', category: 'Tools', icon: 'brain', tags: ['usability', 'workload', 'assessment', 'nasa-tlx'] },
++  '/tools/plain-language': { title: 'Plain-language checker', description: 'Check how hard your words are to read, and fix wording that breaks our rules', category: 'Tools', icon: 'spell-check', tags: ['plain-language', 'reading-level', 'writing', 'voice', 'words', 'grade'] },
+   '/tools/sus': { title: 'System usability scale', description: 'Quick and reliable tool for measuring system usability', category: 'Tools', icon: 'brain', tags: ['usability', 'sus', 'assessment', 'scale'] },
+   '/tools/heuristic-evaluation': { title: 'Heuristic evaluation', description: 'Evaluate interfaces using Nielsen\'s 10 Usability Heuristics', category: 'Tools', icon: 'list-checks', tags: ['usability', 'heuristics', 'nielsen', 'evaluation', 'checklist'] },
+   '/hcd/sample-size': { title: 'Sample size', description: 'Find out how many people to test with', category: 'HCD', icon: 'users', tags: ['sample-size', 'participants', 'usability', 'research', 'testing'] },
