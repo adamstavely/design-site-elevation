@@ -1,6 +1,6 @@
 # Artificial intelligence
 
-The AI overview page in the app, and 11 Markdown pages on the guidance site.
+The AI overview page in the app, and 12 Markdown pages on the guidance site.
 
 **Do [Page not found](../not-found/README.md) first.** The [main guide](../README.md) has the full order.
 
@@ -19,6 +19,7 @@ The AI overview page in the app, and 11 Markdown pages on the guidance site.
 | Memory and personalization | `/guidelines/ai/memory-personalization` | [Board](artboards/memory-personalization.png) | `memory-personalization.md` |
 | Feedback and observability | `/guidelines/ai/feedback-observability` | [Board](artboards/feedback-observability.png) | `feedback-observability.md` |
 | Safe exploration | `/guidelines/ai/safe-exploration` | [Board](artboards/safe-exploration.png) | `safe-exploration.md` |
+| AI safety and quality | `/guidelines/ai/ai-safety-quality` | [Board](artboards/ai-safety-quality.png) | `ai-safety-quality.md` |
 | Fallback and error states | `/guidelines/ai/fallback-error-states` | [Board](artboards/fallback-error-states.png) | `fallback-error-states.md` |
 
 The Markdown files are in `frontend/docs/ai/`.
@@ -29,13 +30,13 @@ The Markdown files are in `frontend/docs/ai/`.
 
 Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces the 12 pages and adds their pictures.
+**1. Copy the files.** This replaces 12 pages, and adds AI safety and quality and the pictures.
 
 ```bash
 cp -R ../design-site-elevation/ai/frontend .
 ```
 
-**2. Connect them.** This puts the pages in order in the side menu, with their proper names.
+**2. Connect them.** This puts the pages in order in the side menu, with their proper names. It also puts AI safety and quality in the app's menu and search.
 
 ```bash
 git apply --3way ../design-site-elevation/ai/changes.patch
@@ -59,6 +60,7 @@ npm run docs:dev --prefix frontend
 
 ## Before you publish
 
+- **Ask your security team to read AI safety and quality.** It covers tricks hidden in text, and what not to paste into AI tools.
 - **Read the examples.** The travel, permit and report assistants are made up,
   and so are their numbers and times.
 - **Check the rules that change.** The MCP and federal policy pages cite their

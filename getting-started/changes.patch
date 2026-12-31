@@ -1,5 +1,5 @@
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 0a66695f363a805fd19a3a33eefb33d3b762cdae..097566089ef1ec70d48a57a1afef4ec8831df2a9 100644
+index 0a66695f363a805fd19a3a33eefb33d3b762cdae..396991703af8c8da345ef9832fcfa2dcf2d0af1f 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
 @@ -48,6 +48,31 @@
@@ -34,11 +34,3 @@ index 0a66695f363a805fd19a3a33eefb33d3b762cdae..097566089ef1ec70d48a57a1afef4ec8
      "src/components/gradient/GradientPreview.vue",
      "src/components/ui/GuideSection.vue",
      "src/components/ui/UiPageList.vue",
-@@ -290,6 +315,7 @@
-     "src/views/WorkspaceDetail.vue",
-     "src/views/WorkspaceManagement.vue",
-     "src/views/WritingContent.vue",
-+    "src/components/data-viz/GuideCite.vue",
-     "src/components/patterns/AnatomyNotes.vue"
-   ]
- }

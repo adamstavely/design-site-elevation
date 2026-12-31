@@ -118,10 +118,10 @@ describe('MarkdownViewer', () => {
   const viewer = (docPath, props = {}) => ({ render: () => h(MarkdownViewer, { docPath, ...props }) });
 
   it('drops the document\'s own h1 under a hero and keeps it out of the TOC', async () => {
-    page = await mountView(viewer('/data-viz/dashboard-design'));
+    page = await mountView(viewer('/tui-guidance'));
     await flush();
     const h1s = [...document.querySelectorAll('h1')];
-    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Dashboard design process']);
+    expect(h1s.map((el) => el.textContent.trim())).toEqual(['Terminal UI (TUI) Guidance']);
     expect(document.querySelector('.md-prose h1')).toBeNull();
     const tocLinks = [...document.querySelectorAll('.page-aside-link')].map((a) => a.textContent.trim());
     expect(tocLinks).toEqual(['Choosing a type', 'Layout']);
@@ -135,7 +135,7 @@ describe('MarkdownViewer', () => {
   });
 
   it('moves focus to the heading a TOC link points to', async () => {
-    page = await mountView(viewer('/data-viz/dashboard-design'));
+    page = await mountView(viewer('/tui-guidance'));
     await flush();
     const link = [...document.querySelectorAll('.page-aside-link')].find((a) => a.textContent.trim() === 'Layout');
     link.click();
@@ -146,7 +146,7 @@ describe('MarkdownViewer', () => {
   });
 
   it('wraps tables in a named, focusable scroll region', async () => {
-    page = await mountView(viewer('/data-viz/dashboard-design'));
+    page = await mountView(viewer('/tui-guidance'));
     await flush();
     const region = document.querySelector('.md-prose .md-table-scroll');
     expect(region.getAttribute('role')).toBe('region');

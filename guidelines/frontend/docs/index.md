@@ -36,6 +36,7 @@ Every part of a screen has a page behind it. Start from the part you're working 
 - [Keyboard and gestures](/guidelines/keyboard-gestures)
 - [Metadata and SEO](/guidelines/metadata-seo)
 - [Multimedia and animation](/guidelines/multimedia-animation)
+- [Privacy and sensitive data](/guidelines/privacy)
 - [Shadows](/shadows)
 - [Spacing](/spacing)
 - [Terminal UI guidance](/tui-guidance)

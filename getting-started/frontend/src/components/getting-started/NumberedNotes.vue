@@ -1,10 +1,10 @@
 <template>
-  <ol class="notes" :class="{ 'notes-columns': columns, 'notes-flush': flush }">
+  <ol class="notes" :class="{ 'notes-columns': columns }">
     <li v-for="(note, index) in notes" :key="note.title" class="note">
       <UiNumber size="sm">{{ index + 1 }}</UiNumber>
       <div class="min-w-0">
         <h3 class="note-title">{{ note.title }}</h3>
-        <p class="note-body">{{ note.body }}<UiCite v-if="note.cite" :number="note.cite" /><GuideCite v-if="note.source" :source="note.source" /></p>
+        <p class="note-body">{{ note.body }}<UiCite v-if="note.cite" :number="note.cite" /></p>
         <p v-if="note.here" class="note-here"><strong>Here:</strong> {{ note.here }}</p>
       </div>
     </li>
@@ -12,16 +12,13 @@
 </template>
 
 <script setup>
-import GuideCite from '../data-viz/GuideCite.vue';
 import { UiCite, UiNumber } from '../ui';
 
-/** The notes beside an annotated drawing. Each { title, body, here, cite } matches the marker with its number; `here` says how the drawing does it, `cite` is a source's number, or `source` its name in a Markdown guide. */
+/** The notes beside an annotated drawing. Each { title, body, here, cite } matches the marker with its number; `here` says how the drawing does it, `cite` is a source's number. */
 defineProps({
   notes: { type: Array, required: true },
   /** Two columns, for under a picture */
   columns: { type: Boolean, default: false },
-  /** No edges of its own, for inside a card */
-  flush: { type: Boolean, default: false },
 });
 </script>
 
@@ -34,9 +31,6 @@ defineProps({
 }
 .notes-columns .note:nth-child(even) {
   @apply sm:border-l;
-}
-.notes-flush {
-  @apply rounded-none border-0;
 }
 .notes-columns .note-title {
   @apply text-base;

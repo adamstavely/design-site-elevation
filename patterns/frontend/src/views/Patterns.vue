@@ -107,8 +107,8 @@ const { patterns, loadingPatterns, patternsError, loadPatterns } = useComponentP
 const parts = [
   ['Moving around', 'Navigation patterns', 'Responsive navigation'],
   ['Page layout', 'Layout patterns'],
-  ['Records', 'Data display patterns', 'Sortable data table'],
-  ['Filling things in', 'Form patterns', 'Form validation', 'Login form'],
+  ['Records', 'Data display patterns', 'Search and filtering', 'Sortable data table', 'Delete and undo'],
+  ['Filling things in', 'Form patterns', 'File upload', 'Form validation', 'Login form'],
   ['Nothing here, or a problem', 'Empty and loading states', 'Error handling'],
   ['Telling people', 'Feedback patterns', 'Notification patterns', 'Toast notification', 'Accessible modal'],
   ['Something new', 'Introducing new features'],

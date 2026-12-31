@@ -216,6 +216,13 @@ export function guideContainers(options) {
         .join('')}</ol>`;
     },
 
+    /** Questions to ask in order, with both answers side by side: "1. Can it be put back? | Yes: use Undo | No: go on" */
+    questions: (args, body, h) =>
+      `<ol class="md-block md-rows md-rows--questions"${args ? ` aria-label="${esc(args)}"` : ''}>${listItems(body)
+        .map(cells)
+        .map(([question, ...answers], i) => `<li>${pin(i + 1)}<strong>${h.inline(question)}</strong>${answers.map((answer) => `<p>${h.inline(answer)}</p>`).join('')}</li>`)
+        .join('')}</ol>`,
+
     /** "- {bell} A blinking alert | A color, an icon and a sentence": what to stop, and what to do instead. "::: swaps cards" for a grid,
      * and "::: swaps words" for wording: "- Ask me anything! | Ask about a permit" under Instead of and Write ("::: swaps words Say" renames Write).
      * With three parts, the middle one says why: "- Invalid date | It doesn’t say what’s wrong | Pick a date after today" */

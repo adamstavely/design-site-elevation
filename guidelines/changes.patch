@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8049cdd65 100644
+index aca0e2ea96bf440179bf61cc058ab11ab6b31106..2b7b8f37a4b84c838ce6766d13ce336a840faec3 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -79,7 +79,7 @@ export default defineConfig({
+@@ -85,7 +85,7 @@ export default defineConfig({
        {
          text: 'Getting Started',
          items: [
@@ -11,7 +11,7 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8
            { text: 'Design Principles', link: '/principles' }
          ]
        },
-@@ -89,7 +89,8 @@ export default defineConfig({
+@@ -95,7 +95,8 @@ export default defineConfig({
            { text: 'Colors', link: '/colors' },
            { text: 'Typography', link: '/typography' },
            { text: 'Spacing', link: '/spacing' },
@@ -21,7 +21,7 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8
          ]
        },
        {
-@@ -136,18 +137,20 @@ export default defineConfig({
+@@ -142,18 +143,21 @@ export default defineConfig({
        {
          text: 'Guidelines',
          items: [
@@ -46,8 +46,45 @@ index d342f5ea74ed624460cfd688dacfbc8c69e3be8b..34279ef3c00477b0e8a5e447a46da7a8
 +          { text: 'Keyboard and gestures', link: '/guidelines/keyboard-gestures' },
 +          { text: 'Metadata and SEO', link: '/guidelines/metadata-seo' },
 +          { text: 'Multimedia and animation', link: '/guidelines/multimedia-animation' },
++          { text: 'Privacy and sensitive data', link: '/guidelines/privacy' },
 +          { text: 'Text in graphics', link: '/guidelines/text-graphics' },
 +          { text: 'Time limits', link: '/guidelines/time' },
            { text: 'Typography', link: '/guidelines/typography' }
          ]
        },
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index 37acb28e16b6b676c07a2da38f4885aedf902da1..2a9d4bf64871e2e18ba448e6080e90678847f6b6 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1074,6 +1074,7 @@ const guidelines = [
+   { text: 'Keyboard Gestures', link: '/guidelines/keyboard-gestures', icon: 'keyboard' },
+   { text: 'Metadata SEO', link: '/guidelines/metadata-seo', icon: 'search' },
+   { text: 'Multimedia Animation', link: '/guidelines/multimedia-animation', icon: 'wand-sparkles' },
++  { text: 'Privacy and Sensitive Data', link: '/guidelines/privacy', icon: 'lock' },
+   { text: 'Text Graphics', link: '/guidelines/text-graphics', icon: 'type' },
+   { text: 'Time', link: '/guidelines/time', icon: 'clock' }
+ ];
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+index 0084823163ec6a1dfbf815604454553af47000c3..c56401118b8c6f8f0286402a68048920ce926494 100644
+--- a/frontend/src/data/guidancePages.js
++++ b/frontend/src/data/guidancePages.js
+@@ -3,6 +3,7 @@
+  * Each is the address the app's menus, search and cards use, and the page it opens there.
+  */
+ export const GUIDANCE_PAGES = {
++  '/guidelines/privacy': '/guidelines/privacy',
+ };
+ 
+ /** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 41c796af425b75d2a7e3a907438f8e4b1b02d8e8..287641d173974ef36ff935600f079879b5eede8f 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -189,6 +189,7 @@ export const PAGES = {
+   '/guidelines/keyboard-gestures': { title: 'Keyboard gestures', description: 'Guidelines for keyboard gestures and shortcuts', category: 'Guidelines', icon: 'keyboard', tags: ['guidelines', 'keyboard', 'gestures', 'shortcuts', 'accessibility', 'a11y'] },
+   '/guidelines/metadata-seo': { title: 'Metadata SEO', description: 'Guidelines for metadata and SEO best practices', category: 'Guidelines', icon: 'search', tags: ['guidelines', 'metadata', 'seo', 'search', 'optimization'] },
+   '/guidelines/multimedia-animation': { title: 'Multimedia animation', description: 'Guidelines for multimedia and animation in design', category: 'Guidelines', icon: 'wand-sparkles', tags: ['guidelines', 'multimedia', 'animation', 'video', 'motion'] },
++  '/guidelines/privacy': { title: 'Privacy and sensitive data', description: 'What to ask for, consent, hiding details on screen, and how long to keep them', category: 'Guidelines', icon: 'lock', tags: ['guidelines', 'privacy', 'pii', 'consent', 'masking', 'retention', 'sensitive'] },
+   '/guidelines/text-graphics': { title: 'Text graphics', description: 'Guidelines for combining text and graphics in design', category: 'Guidelines', icon: 'type', tags: ['guidelines', 'text', 'graphics', 'typography', 'visual'] },
+   '/guidelines/time': { title: 'Time', description: 'Guidelines for time-based interactions and displays', category: 'Guidelines', icon: 'clock', tags: ['guidelines', 'time', 'temporal', 'interactions', 'display'] },
+ };

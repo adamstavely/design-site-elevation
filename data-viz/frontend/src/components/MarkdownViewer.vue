@@ -22,31 +22,10 @@
         <div class="md-page">
           <UiLoading v-if="loading" label="Loading content…" variant="text" />
           <UiCallout v-else-if="error" tone="danger" title="This page didn't load">{{ error }}</UiCallout>
-          <!-- A guide has the guidance site's layout: the blue hero, with "On this page" and Related beside it -->
-          <component :is="isGuide ? PageAside : 'div'" v-else v-bind="isGuide ? { sections, related, reading: activeHeading } : {}">
-            <PageHeroPanel v-if="hero" :eyebrow="hero.eyebrow" :title="hero.title" :lead="hero.description" :spot="hero.spot">
-              <template v-if="hero.minutes" #actions><PageReadingTime :minutes="hero.minutes" /></template>
-            </PageHeroPanel>
-            <div ref="markdownContentRef" class="markdown-content">
-              <template v-for="(part, index) in contentParts" :key="index">
-                <PageKeyPoints v-if="part.points" :points="part.points" />
-                <EveryoneRows v-else-if="part.rows" v-slot="{ item }" :items="part.rows"><GuideText :text="item.body" /></EveryoneRows>
-                <AnnotatedScreen v-else-if="part.notes" :notes="part.notes" :description="part.description" :bare="part.picture === 'DashboardAnatomy'" stacked><component :is="PICTURES[part.picture]" /></AnnotatedScreen>
-                <div v-else-if="part.rules" class="md-rules">
-                  <UiDoDont v-for="rule in part.rules" :key="rule.text" :tone="rule.tone">
-                    <template #example><component :is="PICTURES[rule.picture]" v-bind="rule.props" /></template>
-                    <GuideText :text="rule.text" />
-                  </UiDoDont>
-                </div>
-                <LinkRows v-else-if="part.links" :rows="part.links" />
-                <CheckCards v-else-if="part.cards" :cards="part.cards" />
-                <ShipList v-else-if="part.checklist" :items="part.checklist" />
-                <component :is="PICTURES[part.picture]" v-else-if="part.picture" v-bind="part.props" />
-                <div v-else class="md-prose" v-html="part.html"></div>
-              </template>
-              <PageSources v-if="sources.length" :sources="sources" :cited="cited" guide />
-            </div>
-            <PagePager v-if="hero?.next" class="mt-14" :previous="hero.previous" :next="hero.next" />
+          <!-- A guide has the guidance site's layout: the blue hero, with "On this page" beside it -->
+          <component :is="isGuide ? PageAside : 'div'" v-else v-bind="isGuide ? { sections, reading: activeHeading } : {}">
+            <PageHeroPanel v-if="hero" :eyebrow="hero.eyebrow" :title="hero.title" :lead="hero.description" :spot="hero.spot" />
+            <div ref="markdownContentRef" class="md-prose markdown-content" v-html="renderedMarkdown"></div>
 
             <footer class="md-footer">
               <UiLink :href="editPageUrl" external>Edit this page</UiLink>
@@ -78,31 +57,9 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, provide } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { marked } from 'marked';
-import ChartAnatomy from './data-viz/ChartAnatomy.vue';
-import CheckCards from './data-viz/CheckCards.vue';
-import DashboardAnatomy from './data-viz/DashboardAnatomy.vue';
-import DashboardChoices from './data-viz/DashboardChoices.vue';
-import DashboardPlan from './data-viz/DashboardPlan.vue';
-import DashboardSituations from './data-viz/DashboardSituations.vue';
-import FinishedDashboard from './data-viz/FinishedDashboard.vue';
-import GiveUpTable from './data-viz/GiveUpTable.vue';
-import GuideFigure from './data-viz/GuideFigure.vue';
-import GuideText from './data-viz/GuideText.vue';
-import LinkRows from './data-viz/LinkRows.vue';
-import PatternCheatsheets from './data-viz/PatternCheatsheets.vue';
-import PatternPairs from './data-viz/PatternPairs.vue';
-import PatternQuestions from './data-viz/PatternQuestions.vue';
-import RuleExample from './data-viz/RuleExample.vue';
-import SketchAndAsk from './data-viz/SketchAndAsk.vue';
-import TypeAnatomy from './data-viz/TypeAnatomy.vue';
-import TypeChooser from './data-viz/TypeChooser.vue';
-import TypeFamilies from './data-viz/TypeFamilies.vue';
-import TypeMatrix from './data-viz/TypeMatrix.vue';
-import AnnotatedScreen from './getting-started/AnnotatedScreen.vue';
-import ShipList from './patterns/ShipList.vue';
-import { EveryoneRows, PageAside, PageHeroPanel, PageKeyPoints, PagePager, PageReadingTime, PageSources, UiCallout, UiDoDont, UiLink, UiLoading, UiSpinner } from './ui';
+import { PageAside, PageHeroPanel, UiCallout, UiLink, UiLoading, UiSpinner } from './ui';
 
 const props = defineProps({
   docPath: {
@@ -225,51 +182,6 @@ const foundationHeroCards = {
     description: 'Design standards for Terminal User Interfaces (TUIs) across command-line and console-based applications. Ensure consistency, accessibility, and scriptability in all terminal interfaces.',
     spot: 'foundations/tui-guidance'
   },
-  '/data-viz/charts': {
-    eyebrow: 'Data viz',
-    title: 'Choosing and designing charts',
-    description: 'Pick a chart that answers the question, make it clear and honest, and make it work for everyone.',
-    spot: 'patterns/data-visualization',
-    minutes: 3,
-    previous: { to: '/data-viz', label: 'Data viz overview' },
-    next: { to: '/data-viz/types-of-dashboards', label: 'Types of dashboards' },
-  },
-  '/data-viz/types-of-dashboards': {
-    eyebrow: 'Data viz',
-    title: 'Types of dashboards',
-    description: 'Open each type up, and see what it’s made of.',
-    spot: 'foundations/dashboard-types',
-    minutes: 5,
-    previous: { to: '/data-viz/charts', label: 'Choosing and designing charts' },
-    next: { to: '/data-viz/dashboard-patterns', label: 'Dashboard patterns' },
-  },
-  '/data-viz/dashboard-design': {
-    eyebrow: 'Data viz',
-    title: 'Dashboard design process',
-    description: 'Plan it on one page, then follow one dashboard from start to finish.',
-    spot: 'foundations/dashboard-process',
-    minutes: 6,
-    previous: { to: '/data-viz/dashboard-patterns', label: 'Dashboard patterns' },
-    next: { to: '/data-viz/dashboard-tradeoffs', label: 'Dashboard design tradeoffs' },
-  },
-  '/data-viz/dashboard-tradeoffs': {
-    eyebrow: 'Data viz',
-    title: 'Dashboard design tradeoffs',
-    description: 'Find your situation, and see what to give up.',
-    spot: 'foundations/dashboard-tradeoffs',
-    minutes: 3,
-    previous: { to: '/data-viz/dashboard-design', label: 'Dashboard design process' },
-    next: { to: '/data-viz', label: 'Data viz overview' },
-  },
-  '/data-viz/dashboard-patterns': {
-    eyebrow: 'Data viz',
-    title: 'Dashboard patterns',
-    description: 'Eight questions that lead you to the right ones.',
-    spot: 'foundations/dashboard-patterns',
-    minutes: 4,
-    previous: { to: '/data-viz/types-of-dashboards', label: 'Types of dashboards' },
-    next: { to: '/data-viz/dashboard-design', label: 'Dashboard design process' },
-  }
 };
 
 const isFoundationPage = computed(() => {
@@ -479,91 +391,6 @@ const loadSvgFiles = async () => {
   }
 };
 
-// Some of the guidelines site's blocks, written the same way here:
-// `::: key-points`, with one `- point` a line, straight after the title
-// `::: annotated What it shows`, with a picture and one `1. Part: text` a line, for "Anatomy of"
-// `::: do` and `::: dont`, one after the other, each with a picture and a line of text
-// `::: rows`, with one `- Title | text | [Link](/page)` a line
-// `::: cards 2 checks`, with `### Title` sections of things to do
-// `::: everyone`, with one `- {icon} What to do | text` a line, for "Make it work for everyone"
-// `::: checklist`, with one `- [ ] Thing to check` a line
-// `<Picture />` on a line of its own is one of the PICTURES below, with any `name="value"` it needs
-const BLOCK = /^::: (key-points|annotated|dont|do|rows|cards|everyone|checklist)[ \t]*(.*)\n([\s\S]*?)^:::[ \t]*$|^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>[ \t]*$/gm;
-const BLOCK_SLOT = '<div data-block></div>';
-/** What a guide can show, as `<ChartAnatomy />` */
-const PICTURES = { ChartAnatomy, DashboardAnatomy, DashboardChoices, DashboardPlan, DashboardSituations, FinishedDashboard, GiveUpTable, GuideFigure, PatternCheatsheets, PatternPairs, PatternQuestions, RuleExample, SketchAndAsk, TypeAnatomy, TypeChooser, TypeFamilies, TypeMatrix };
-
-const PICTURE = /^<([A-Z]\w+)((?: [\w-]+="[^"]*")*) \/>$/m;
-const readPicture = ([, picture, attributes]) => ({ picture, props: Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value])) });
-const lines = (body, pattern) => [...body.matchAll(pattern)].map(([, ...parts]) => parts);
-
-const READ = {
-  'key-points': (body) => ({ points: lines(body, /^- (.+)$/gm).map(([point]) => point) }),
-  annotated: (body, label) => ({
-    picture: body.match(PICTURE)?.[1],
-    description: label,
-    notes: lines(body, /^\d+\. (.+?): (.+)$/gm).map(([title, text]) => ({ title, body: text })),
-  }),
-  do: (body) => ({ rules: [{ tone: 'do', ...readPicture(body.match(PICTURE)), text: body.replace(PICTURE, '').trim() }] }),
-  dont: (body) => ({ rules: [{ tone: 'dont', ...readPicture(body.match(PICTURE)), text: body.replace(PICTURE, '').trim() }] }),
-  rows: (body) => ({ links: lines(body, /^- (.+?) \| (.+?) \| \[(.+?)\]\((.+?)\)$/gm).map(([title, text, label, to]) => ({ title, body: text, link: { label, to: to.startsWith('#') ? { hash: to } : to } })) }),
-  cards: (body) => ({ cards: body.split(/^### /m).slice(1).map((card) => ({ title: card.split('\n')[0], items: lines(card, /^- (.+)$/gm).map(([item]) => item) })) }),
-  everyone: (body) => ({ rows: lines(body, /^- \{([\w-]+)\} (.+?) \| (.+)$/gm).map(([icon, title, text]) => ({ icon, title, body: text })) }),
-  checklist: (body) => ({ checklist: lines(body, /^- \[ \] (.+)$/gm).map(([item]) => item) }),
-};
-
-const readBlock = ([, name, label, body, ...picture]) => (name ? READ[name](body, label) : readPicture([null, ...picture]));
-
-/**
- * The guide's sources, written as on the guidelines site, and numbered in that order:
- *   [^types]: Dashboard Design Patterns project, "Dashboard Design Patterns: Types".
- *     https://example.com/types.md
- *     {adapted, accessed 2026-12-30}
- * `[^types]` in the text is its number. They show in one Sources section at the end.
- */
-const SOURCE = /^\[\^([\w-]+)\]:[ \t]*(.+?), "(.+)"\.\n[ \t]+(https?:\/\/\S+)\n[ \t]+\{(.+)\}[ \t]*\n?/gm;
-const sources = computed(() =>
-  lines(markdownContent.value, SOURCE).map(([id, publisher, title, url, notes]) => ({
-    id,
-    publisher,
-    title,
-    url,
-    use: /\badapted\b/.test(notes) ? 'This page is adapted from it' : '',
-    checked: notes.match(/accessed (\d{4}-\d{2}-\d{2})/)?.[1],
-  }))
-);
-provide('guide-sources', sources);
-/** Each source is cited somewhere on the page, so it can link back to there */
-const cited = ref(false);
-
-/** `[^types]` in running text becomes its number, linked to the source */
-const withCites = (markdown) =>
-  markdown.replace(/\[\^([\w-]+)\]/g, (_, id) => {
-    const number = sources.value.findIndex((source) => source.id === id) + 1;
-    return number ? `<sup class="md-cite"><a href="#source-${number}"><span class="sr-only">Source </span>${number}</a></sup>` : '';
-  });
-
-/** Each source links back to the first place it's cited, skipping tabs and rows that can be closed */
-const linkBacks = () => {
-  const page = markdownContentRef.value;
-  if (!page || !sources.value.length) return;
-  page.querySelectorAll('[id^="cite-"]').forEach((link) => link.removeAttribute('id'));
-  const firsts = sources.value.map((_, index) => {
-    const links = [...page.querySelectorAll(`a[href="#source-${index + 1}"]`)];
-    return links.find((link) => !link.closest('details, [role="tabpanel"]')) ?? links[0];
-  });
-  firsts.forEach((link, index) => link && (link.id = `cite-${index + 1}`));
-  cited.value = firsts.every(Boolean);
-};
-
-// `::: related aside`, with one `- [Page](/path)` a line, for the gray Related box
-const RELATED = /^::: related aside[ \t]*\n([\s\S]*?)^:::[ \t]*$/m;
-const related = computed(() =>
-  [...(markdownContent.value.match(RELATED)?.[1] ?? '').matchAll(/^- \[(.+?)\]\((\/[^)]*)\)$/gm)].map(([, label, to]) => ({ to, label }))
-);
-
-const blocks = computed(() => [...markdownContent.value.matchAll(BLOCK)].map(readBlock));
-
 const renderedMarkdown = computed(() => {
   if (!markdownContent.value) return '';
   headings.length = 0; // Clear previous headings
@@ -572,7 +399,7 @@ const renderedMarkdown = computed(() => {
   const _ = svgCacheVersion.value;
   
   // Parse markdown - marked should preserve HTML img tags
-  let parsedMarkdown = marked.parse(withCites(markdownContent.value.replace(SOURCE, '').replace(RELATED, '').replace(BLOCK, BLOCK_SLOT)));
+  let parsedMarkdown = marked.parse(markdownContent.value);
   
   // Process SVG img tags - embed cached SVGs directly, keep img tags for uncached ones
   parsedMarkdown = processSvgImages(parsedMarkdown);
@@ -583,19 +410,6 @@ const renderedMarkdown = computed(() => {
 
   return wrapTables(parsedMarkdown);
 });
-
-/** The document in order: HTML, with each block between. A do and the don't after it are one pair, so pairs share a grid */
-const contentParts = computed(() =>
-  renderedMarkdown.value
-    .split(BLOCK_SLOT)
-    .flatMap((html, index) => (index ? [blocks.value[index - 1], { html }] : [{ html }]))
-    .filter((part) => part.html === undefined || part.html.trim())
-    .reduce((parts, part) => {
-      const before = parts.at(-1);
-      if (part.rules && before?.rules) return [...parts.slice(0, -1), { rules: [...before.rules, ...part.rules] }];
-      return [...parts, part];
-    }, [])
-);
 
 // Watch for markdown content changes to load SVG files
 watch(markdownContent, async () => {
@@ -619,8 +433,6 @@ watch(renderedMarkdown, async () => {
   toc.value = headings
     .map((item) => (item.level === 1 && hasOwnHero.value ? { ...item, level: 2 } : item))
     .filter((item) => item.level > 1 && document.getElementById(item.id));
-  if (sources.value.length) toc.value.push({ text: 'Sources', level: 2, id: 'sources' });
-  linkBacks();
   // "On this page" moves the keyboard to the section too
   if (isGuide.value) for (const { id } of sections.value) document.getElementById(id).tabIndex = -1;
   updateActiveHeading();
@@ -641,7 +453,6 @@ const isVitePressPagePath = (docPath) => {
     '/hcd/principles', '/hcd/research', '/hcd/accessibility',
     '/patterns', '/patterns/navigation', '/patterns/data-display', '/patterns/layout', '/patterns/forms', '/patterns/feedback',
     '/guidelines/tui-guidance', '/tui-guidance',
-    '/data-viz/types-of-dashboards', '/data-viz/dashboard-patterns', '/data-viz/dashboard-design',
     '/'
   ];
   
@@ -724,11 +535,6 @@ const getFilePath = (docPath) => {
     '/patterns/feedback': '/docs/patterns/feedback.md',
     '/guidelines/tui-guidance': '/docs/guidelines/tui-guidance.md',
     '/tui-guidance': '/docs/guidelines/tui-guidance.md',
-    '/data-viz/charts': '/docs/data-viz/charts.md',
-    '/data-viz/types-of-dashboards': '/docs/data-viz/types-of-dashboards.md',
-    '/data-viz/dashboard-patterns': '/docs/data-viz/dashboard-patterns.md',
-    '/data-viz/dashboard-design': '/docs/data-viz/dashboard-design.md',
-    '/data-viz/dashboard-tradeoffs': '/docs/data-viz/dashboard-tradeoffs.md',
     '/': '/docs/index.md'
   };
   
@@ -774,18 +580,12 @@ const getFilePath = (docPath) => {
     return `/docs${docPath.replace('/guidelines', '/guidelines')}.md`;
   }
   
-  // Handle data-viz paths: /data-viz/xyz -> /docs/data-viz/xyz.md
-  if (docPath.startsWith('/data-viz/')) {
-    return `/docs${docPath}.md`;
-  }
-  
   // Handle guideline pages that don't have /guidelines/ prefix
   // These are pages like /color-contrast, /iconography, etc. that should map to /docs/guidelines/
   // Check if it's not a known foundation path, AI path, pattern path, etc.
   if (!docPath.startsWith('/ai/') && 
       !docPath.startsWith('/patterns/') && 
       !docPath.startsWith('/tools/') && 
-      !docPath.startsWith('/data-viz/') && 
       !docPath.startsWith('/hcd/') &&
       !docPath.startsWith('/guidelines/') &&
       docPath !== '/colors' &&
@@ -992,7 +792,7 @@ onBeforeUnmount(() => {
 .md-viewer-embedded .md-page {
   @apply max-w-3xl mx-0 px-0 pt-10 pb-0;
 }
-.md-viewer-embedded .md-prose:first-child :deep(h2:first-child) {
+.md-viewer-embedded .md-prose :deep(h2:first-child) {
   @apply mt-0 pt-0 border-t-0;
 }
 .md-overlay {
@@ -1020,7 +820,7 @@ onBeforeUnmount(() => {
 .md-viewer-guide .md-prose :deep(hr:has(+ h2)) {
   @apply hidden;
 }
-.md-viewer-guide .md-prose:first-child :deep(h2:first-child) {
+.md-viewer-guide .md-prose :deep(h2:first-child) {
   @apply mt-0 pt-9 border-t-0;
 }
 
@@ -1066,28 +866,6 @@ onBeforeUnmount(() => {
 }
 .md-prose :deep(p) {
   @apply my-4;
-}
-/* A line that leads into a block, like a GuideSection's description */
-.md-viewer-guide .md-prose :deep(h2 + p:last-child) {
-  @apply -mt-1 mb-4 text-md;
-}
-.md-prose :deep(.md-cite) {
-  @apply text-xs font-semibold leading-none;
-}
-.md-prose :deep(.md-cite a) {
-  @apply px-0.5 scroll-mt-24 rounded-control no-underline hover:underline focus-visible:outline focus-visible:outline-2 outline-focus;
-}
-.md-rules {
-  @apply grid sm:grid-cols-2 gap-4;
-}
-/* The words start level in each pair, however long they are */
-@media (min-width: 640px) {
-  .md-rules > * {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
 }
 .md-prose :deep(ul),
 .md-prose :deep(ol) {

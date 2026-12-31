@@ -1,6 +1,6 @@
 # Guidelines
 
-20 pages of the Guidelines section, in Markdown, on the guidance site.
+21 pages of the Guidelines section, in Markdown, on the guidance site.
 
 **Do [Getting started](../getting-started/README.md) first.** The [main guide](../README.md) has the full order.
 
@@ -13,6 +13,7 @@
 | Colors | `/guidelines/colors` | [Board](artboards/colors.png) | `colors.md` |
 | Typography | `/guidelines/typography` | [Board](artboards/typography.png) | `typography.md` |
 | Spacing | `/guidelines/spacing` | [Board](artboards/spacing.png) | `spacing.md` |
+| Privacy and sensitive data | `/guidelines/guidelines/privacy` | [Board](artboards/privacy.png) | `guidelines/privacy.md` |
 | Shadows | `/guidelines/shadows` | [Board](artboards/shadows.png) | `shadows.md` |
 | Accessibility | `/guidelines/accessibility` | [Board](artboards/accessibility.png) | `accessibility.md` |
 | Terminal UI | `/guidelines/tui-guidance` | [Board](artboards/terminal-ui.png) | `tui-guidance.md` |
@@ -43,13 +44,13 @@ Every page with a `::: hero` gets the same frame:
 
 Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces 17 pages and adds the rest, with their pictures.
+**1. Copy the files.** This replaces 17 pages and adds the rest, with their pictures. It also replaces `Guidelines.vue`, the app's own overview.
 
 ```bash
 cp -R ../design-site-elevation/guidelines/frontend .
 ```
 
-**2. Connect them.** This puts the pages in the side menu.
+**2. Connect them.** This puts the pages in the side menu, and Privacy in the app's menu and search.
 
 ```bash
 git apply --3way ../design-site-elevation/guidelines/changes.patch
@@ -78,6 +79,7 @@ Pages are Markdown only: no HTML layout, classes or styles. The blocks are in
 
 ## Before you publish
 
+- **Ask your privacy and records people to read Privacy and sensitive data.** It cites the Privacy Act and NIST, but the wording is ours.
 - **Decide how people get here.** The app's own Guidelines menu still opens its
   old pages, and nothing publishes this documentation site yet.
 - **Fix the top bar on tablets.** Between 768px and about 945px wide, the

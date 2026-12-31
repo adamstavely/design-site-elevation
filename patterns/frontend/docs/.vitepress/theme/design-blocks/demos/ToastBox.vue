@@ -1,10 +1,10 @@
 <template>
-  <p class="toast"><AppIcon name="circle-check" /><span class="words">{{ text }} <slot /></span><span v-if="action" class="action">{{ action }}</span><AppIcon name="x" /></p>
+  <p class="toast"><AppIcon :name="icon" /><span class="words">{{ text }} <slot /></span><span v-if="action" class="action">{{ action }}</span><AppIcon name="x" /></p>
 </template>
 
 <script setup>
 /** A short message at the edge of the screen. The slot holds a pin */
-defineProps({ text: { type: String, required: true }, action: { type: String, default: '' } });
+defineProps({ text: { type: String, required: true }, action: { type: String, default: '' }, icon: { type: String, default: 'circle-check' } });
 </script>
 
 <style scoped>

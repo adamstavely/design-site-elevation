@@ -35,7 +35,7 @@ const parts = [
   ['While it works', 'AI patterns', 'Designing for agentic experiences', 'Human-machine teaming'],
   ['The answer', 'Content and microcopy', 'Feedback and observability'],
   ['Something to act on', 'Designing for MCP UI', 'AI components'],
-  ['Changing your mind', 'Safe exploration', 'Fallback and error states'],
+  ['Changing your mind', 'Safe exploration', 'AI safety and quality', 'Fallback and error states'],
   ['What it remembers', 'Memory and personalization'],
   ['AI colors', 'AI tokens'],
 ];
@@ -55,6 +55,7 @@ const pages = [
   { title: 'Feedback and observability', to: '/guidelines/ai/feedback-observability' },
   { title: 'Fallback and error states', to: '/guidelines/ai/fallback-error-states' },
   { title: 'Safe exploration', to: '/guidelines/ai/safe-exploration' },
+  { title: 'AI safety and quality', to: '/guidelines/ai/ai-safety-quality' },
   { title: 'AI suggestions', to: '/ai-suggestions' },
   { title: 'Alt text generator', to: '/tools/alt-text-generator' },
 ];

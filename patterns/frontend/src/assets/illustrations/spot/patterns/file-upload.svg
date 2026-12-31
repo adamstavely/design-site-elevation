@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-patterns-file-upload">
+  <title>File Upload</title>
+  <defs>
+    <filter id="tcs-patterns-file-upload-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-patterns-file-upload:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-patterns-file-upload{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-patterns-file-upload{color-scheme:light}
+    .tcs-patterns-file-upload .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-patterns-file-upload .line{stroke:light-dark(#e6e9ee,#44464d)}
+    .tcs-patterns-file-upload .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-patterns-file-upload .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-patterns-file-upload .ink-fill{fill:light-dark(#2f5ea8,#cfdffb);stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-patterns-file-upload .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="156" rx="50" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-patterns-file-upload-glow)"/>
+  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <path class="mark" d="M78 56 H108 L124 72 V122 A6 6 0 0 1 118 128 H78 A6 6 0 0 1 72 122 V62 A6 6 0 0 1 78 56 Z" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="mark" d="M108 56 V72 H124" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" d="M98 114 V88 M87 98 L98 87 L109 98" fill="none" stroke="#2f5ea8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="line" d="M46 118 V130 A8 8 0 0 0 54 138 H142 A8 8 0 0 0 150 130 V118" fill="none" stroke="#e6e9ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

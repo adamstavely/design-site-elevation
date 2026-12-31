@@ -182,12 +182,15 @@ index f07c8cb113d63042ba4e89e11a3ddee791987d8b..d7fd122a43fe672286e9fdcd5c803f9c
  
  ## Colours and sizes from data
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c69e3be8b 100644
+index f30c0614709ec712965fc0997d48d0997e2c9970..aca0e2ea96bf440179bf61cc058ab11ab6b31106 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -1,5 +1,14 @@
+@@ -1,5 +1,16 @@
  import { fileURLToPath } from 'node:url'
- import { defineConfig } from 'vitepress'
+-import { defineConfig } from 'vitepress'
++import autoprefixer from 'autoprefixer'
++import tailwindcss from 'tailwindcss'
++import { defineConfig, postcssIsolateStyles } from 'vitepress'
 +import codeTheme from './design-blocks/code-theme.js'
 +import { designBlocks } from './design-blocks/plugin.js'
 +import { pagesFrom } from './design-blocks/pages.js'
@@ -200,7 +203,7 @@ index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c
  
  // The pages' illustrations live in the app's public/svgs, which the app serves too
  const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
-@@ -7,7 +16,21 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
+@@ -7,7 +18,21 @@ const sharedSvgs = fileURLToPath(new URL('../../public/svgs/', import.meta.url))
  export default defineConfig({
    title: 'Design System Guidelines',
    description: 'Design guidelines, best practices, and usage documentation',
@@ -223,7 +226,18 @@ index f30c0614709ec712965fc0997d48d0997e2c9970..d342f5ea74ed624460cfd688dacfbc8c
    // The folder's own README is for contributors, not a page of the site
    srcExclude: ['README.md'],
    
-@@ -35,6 +58,11 @@ export default defineConfig({
+@@ -19,6 +44,10 @@ export default defineConfig({
+   
+   // Vite configuration
+   vite: {
++    css: {
++      // Pictures made with the app's kit sit in .vp-raw, where VitePress's text styles don't apply
++      postcss: { plugins: [tailwindcss({ config: fileURLToPath(new URL('../../tailwind.config.js', import.meta.url)) }), autoprefixer(), postcssIsolateStyles({ includeFiles: [/vp-doc\.css/] })] },
++    },
+     resolve: {
+       // Pages reference them as /svgs/..., so they build as hashed assets under the site's base
+       alias: [{ find: /^\/svgs\//, replacement: sharedSvgs }]
+@@ -35,6 +64,11 @@ export default defineConfig({
    },
    
    themeConfig: {
@@ -286,10 +300,10 @@ index 042d3ae1b8866802b8779eebf019ae9827c9bb2f..0c16873a0b542cd52fbbebf716ce6d68
      
      // Check if embedded
 diff --git a/frontend/docs/README.md b/frontend/docs/README.md
-index e847dc730f6694a98182573d9d90bc07925d440e..02076d32829a3739c55f8043c354a4f9f85c25b4 100644
+index e847dc730f6694a98182573d9d90bc07925d440e..c5bb60a78c876c6ff0c38991b5fb7a7a6281c45e 100644
 --- a/frontend/docs/README.md
 +++ b/frontend/docs/README.md
-@@ -32,19 +32,96 @@ npm run docs:preview
+@@ -32,19 +32,104 @@ npm run docs:preview
  
  ## Structure
  
@@ -339,6 +353,8 @@ index e847dc730f6694a98182573d9d90bc07925d440e..02076d32829a3739c55f8043c354a4f9
 +| ```` ```space-scale ````, ```` ```corners ```` | Spacing steps and corner sizes |
 +| `::: rows Name` | `1. Title \| text \| Yes: go to 2 \| No: it’s safe`. The answers are optional |
 +| `::: rows Name` with bullets | `- {icon} Title \| text \| when to use it` |
++| `::: questions Name` | `1. Question? \| Yes: what to do \| No: what to do`: questions to ask in order, with both answers side by side |
++| `::: info {landmark} Title` | Any callout, with one of the app’s icons in place of its own |
 +| `::: everyone` | The accessibility section. `- {icon} What to do \| text`, three to five times |
 +| `::: facts` | `- Name \| What it means` |
 +| `::: beliefs` | `- What people think \| What’s true \| How to close the gap` |
@@ -377,16 +393,22 @@ index e847dc730f6694a98182573d9d90bc07925d440e..02076d32829a3739c55f8043c354a4f9
 +
 +**Pictures.** A `.vue` file in `.vitepress/theme/design-blocks/demos/` can be used in a page by its name: `<SpaceCard />`. Wrap it in `DocDemo` with a `label` that says what it shows. It's read as one image, and the keyboard skips it. Add `plain` to leave out the grid panel behind it. Number its parts with `<DocPin n="1" />`. Use tokens only.
 +
-+**AI examples.** `<ExampleCard title="Send this?" text="You can’t unsend it." :actions="['Send', 'No']" />` draws a small message, question or field, and describes itself to screen readers from its own words. The props are listed in `demos/ExampleCard.vue`. Bigger screens are built from `AppPicture`, `PictureFrame`, `ChatField`, `ChatBubble`, `ScreenCard`, `IconLine` and `AiLabel`.
++**AI examples.** `<ExampleCard title="Send this?" text="You can’t unsend it." :actions="['Send', 'No']" />` draws a small message, question or field, and describes itself to screen readers from its own words. The props are listed in `demos/ExampleCard.vue`. `:ticks="[[true, 'Open', 3]]"` adds checkboxes. Bigger screens are built from `AppPicture`, `PictureFrame`, `ChatField`, `ChatBubble`, `ScreenCard`, `IconLine` and `AiLabel`.
 +
-+**Interface examples.** `<MessageExample kind="toast" title="Permit saved" action="Undo" />` draws a toast, a dialog (`kind="dialog"`) or an alert (`info`, `success`, `warning`, `danger`), and describes itself. Pictures with pins are built from the same parts: `AlertBox`, `ToastBox`, `DialogBox` and `FieldBox`.
++**Interface examples.** `<MessageExample kind="toast" title="Permit saved" action="Undo" />` draws a toast, a dialog (`kind="dialog"`) or an alert (`info`, `success`, `warning`, `danger`), and describes itself. Pictures with pins are built from the same parts: `AlertBox`, `ToastBox`, `DialogBox` and `FieldBox`. Files are `FileRow`, or `<FileExample />` for one on its own.
 +
 +**Sources.** Cite with `[^id]`, and define `[^id]: Publisher, Title. URL {accessed YYYY-MM-DD}` at the end of the file. Put `## Sources` where the list should go.
 +
  ## Integration
  
 -This site is standalone: the main app doesn't embed it. The app's Guidelines pages render their own copies of these topics from `public/docs` with `MarkdownViewer`. The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
-+This site is standalone: the main app doesn't embed it, and `MarkdownViewer` doesn't render the blocks. The app's Guidelines pages render their own copies of these topics from `public/docs` with `MarkdownViewer`. It does know some of them: `::: key-points`, `::: annotated`, `::: do`, `::: dont`, `::: rows` (with a link at the end of each), `::: cards 2 checks`, `::: everyone`, `::: checklist` and `::: related aside`, and `[^id]` for sources. The list is above `BLOCK` in `MarkdownViewer.vue`. Its pages with a hero (the Data viz guides) have this site's layout: the blue hero, "On this page" and the gray Related box. Bigger parts, like the eight questions, are components in `src/components/data-viz`, written as `<PatternQuestions />`. Sourcing goes in one Sources section at the end, made from the `[^id]:` lines. The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
++**New guides live only here.** VitePress renders them, and the app's menus, search and cards open them on this site. Add each one's address to `src/data/guidancePages.js`. Don't make a copy in `public/docs`, and don't teach `MarkdownViewer` anything new.
++
++This site is standalone: the main app doesn't embed it. The app still shows its own older copies of some topics from `public/docs` with `MarkdownViewer`, which reads plain Markdown and none of these blocks.
++
++**The Data viz guides** have bigger pictures, like the eight questions. They're in `.vitepress/theme/design-blocks/data-viz`, made with the app's own kit, and written as `<PatternQuestions />`. Each sits in `.vp-raw`, where VitePress's text styles don't apply. One that cites a source says which: `<PatternPairs cites="process" />`.
++
++The illustrations under `/svgs/` are shared: the site resolves them from the app's `public/svgs` (see the alias in `.vitepress/config.js`).
  
  CI runs `npm run docs:build`, which fails on dead links and missing images.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
@@ -479,6 +501,27 @@ index 007648706b3bd7e549c7fbc53275d6c4b38942d3..6339b16405446894f0f7ab10a055750c
  
  const statusFill = (status) => STATUS[status]?.fill || 'fill-chart-neutral';
  const statusBg = (status) => STATUS[status]?.bg || 'bg-chart-neutral';
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index f707a20ad64a2dcf8fa4f5ff7c4d67bd70399e48..37acb28e16b6b676c07a2da38f4885aedf902da1 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -945,6 +945,7 @@ import { useRoute, useRouter, RouterLink } from 'vue-router';
+ import { Pipette, ScanEye, Captions, Tag, TextInitial, SwatchBook, FolderKanban } from 'lucide-vue-next';
+ import { getFeatureFlagForRoute } from '../router/featureFlagGuards';
+ import { flagCache, getUserContext } from '../composables/useFeatureFlags';
++import { GUIDANCE_PAGES } from '../data/guidancePages.js';
+ 
+ const props = defineProps({
+   isOpen: {
+@@ -988,7 +989,7 @@ const toggle = () => {
+ 
+ const navigateToDoc = (link) => {
+   // Handle standalone component routes that should navigate directly
+-  const standaloneRoutes = ['/guidelines/voice-and-tone', '/guidelines/tui-guidance'];
++  const standaloneRoutes = ['/guidelines/voice-and-tone', '/guidelines/tui-guidance', ...Object.keys(GUIDANCE_PAGES)];
+   if (standaloneRoutes.includes(link)) {
+     router.push(link);
+     return;
 diff --git a/frontend/src/components/ui/PageShell.vue b/frontend/src/components/ui/PageShell.vue
 index fa72dc15b43bfad78b9ac45d417f65aff8867ce6..a7a68a29f53d74dfe0778e86918231ca70b893ac 100644
 --- a/frontend/src/components/ui/PageShell.vue
@@ -589,7 +632,7 @@ index cafe82514f713359f43023508a5372874b877348..0541e0313512f6973a934399da96e675
 +}
  </style>
 diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
-index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e105ad0c7e3 100644
+index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a944af43f 100644
 --- a/frontend/src/components/ui/icons.js
 +++ b/frontend/src/components/ui/icons.js
 @@ -21,6 +21,7 @@ import {
@@ -799,7 +842,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    WandSparkles,
    Waypoints,
    Webhook,
-@@ -280,6 +319,19 @@ import {
+@@ -280,6 +319,29 @@ import {
    CalendarClock,
    ScanSearch,
    CircleGauge,
@@ -816,10 +859,20 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
 +  Component,
 +  Mountain,
 +  MousePointer2,
++  ClipboardPaste,
++  CopyCheck,
++  ShieldAlert,
++  VenetianMask,
++  Quote,
++  Swords,
++  SquareMousePointer,
++  Ghost,
++  MapPinOff,
++  CornerDownLeft,
  } from 'lucide-vue-next';
  
  export const ICONS = {
-@@ -300,6 +352,7 @@ export const ICONS = {
+@@ -300,6 +362,7 @@ export const ICONS = {
    'arrow-up-down': ArrowUpDown,
    'audio-lines': AudioLines,
    'award': Award,
@@ -827,7 +880,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'badge-alert': BadgeAlert,
    'badge-check': BadgeCheck,
    'ban': Ban,
-@@ -318,12 +371,14 @@ export const ICONS = {
+@@ -318,12 +381,14 @@ export const ICONS = {
    'brush': Brush,
    'bug': Bug,
    'building-2': Building2,
@@ -842,7 +895,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'chart-area': ChartArea,
    'chart-bar-stacked': ChartBarStacked,
    'chart-candlestick': ChartCandlestick,
-@@ -343,6 +398,8 @@ export const ICONS = {
+@@ -343,6 +408,8 @@ export const ICONS = {
    'chevron-right': ChevronRight,
    'chevron-up': ChevronUp,
    'chevrons-left': ChevronsLeft,
@@ -851,7 +904,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'columns-2': Columns2,
    'chevrons-up-down': ChevronsUpDown,
    'circle': Circle,
-@@ -352,6 +409,7 @@ export const ICONS = {
+@@ -352,6 +419,7 @@ export const ICONS = {
    'circle-help': CircleHelp,
    'circle-minus': CircleMinus,
    'circle-play': CirclePlay,
@@ -859,7 +912,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'circle-plus': CirclePlus,
    'circle-x': CircleX,
    'clapperboard': Clapperboard,
-@@ -362,9 +420,13 @@ export const ICONS = {
+@@ -362,9 +430,13 @@ export const ICONS = {
    'code-xml': CodeXml,
    'coins': Coins,
    'compass': Compass,
@@ -873,7 +926,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'database': Database,
    'dices': Dices,
    'diff': Diff,
-@@ -374,27 +436,34 @@ export const ICONS = {
+@@ -374,27 +446,34 @@ export const ICONS = {
    'external-link': ExternalLink,
    'eye': Eye,
    'eye-off': EyeOff,
@@ -908,7 +961,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'git-commit-horizontal': GitCommitHorizontal,
    'git-compare': GitCompare,
    'git-pull-request': GitPullRequest,
-@@ -411,14 +480,18 @@ export const ICONS = {
+@@ -411,14 +490,18 @@ export const ICONS = {
    'headset': Headset,
    'heart': Heart,
    'history': History,
@@ -927,7 +980,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'layers': Layers,
    'layout-dashboard': LayoutDashboard,
    'layout-grid': LayoutGrid,
-@@ -431,6 +504,7 @@ export const ICONS = {
+@@ -431,6 +514,7 @@ export const ICONS = {
    'list-checks': ListChecks,
    'list-chevrons-up-down': ListChevronsUpDown,
    'list-filter': ListFilter,
@@ -935,7 +988,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'loader-circle': LoaderCircle,
    'lock': Lock,
    'lock-open': LockOpen,
-@@ -450,10 +524,17 @@ export const ICONS = {
+@@ -450,10 +534,17 @@ export const ICONS = {
    'messages-square': MessagesSquare,
    'mic': Mic,
    'minimize': Minimize,
@@ -953,7 +1006,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'navigation': Navigation,
    'network': Network,
    'newspaper': Newspaper,
-@@ -470,7 +551,9 @@ export const ICONS = {
+@@ -470,7 +561,9 @@ export const ICONS = {
    'pen-tool': PenTool,
    'pencil': Pencil,
    'pencil-line': PencilLine,
@@ -963,7 +1016,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'piggy-bank': PiggyBank,
    'pipette': Pipette,
    'play': Play,
-@@ -491,57 +574,75 @@ export const ICONS = {
+@@ -491,57 +584,75 @@ export const ICONS = {
    'rotate-ccw-key': RotateCcwKey,
    'route': Route,
    'rows-2': Rows2,
@@ -1039,13 +1092,23 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..aa20122b549ba91e9a4716bf7dfc1e10
    'wand-sparkles': WandSparkles,
    'waypoints': Waypoints,
    'webhook': Webhook,
-@@ -560,6 +661,9 @@ export const ICONS = {
+@@ -560,6 +671,19 @@ export const ICONS = {
    'calendar-clock': CalendarClock,
    'scan-search': ScanSearch,
    'circle-gauge': CircleGauge,
 +  'git-merge': GitMerge,
 +  'hammer': Hammer,
 +  'languages': Languages,
++  'clipboard-paste': ClipboardPaste,
++  'copy-check': CopyCheck,
++  'shield-alert': ShieldAlert,
++  'venetian-mask': VenetianMask,
++  'quote': Quote,
++  'swords': Swords,
++  'square-mouse-pointer': SquareMousePointer,
++  'ghost': Ghost,
++  'map-pin-off': MapPinOff,
++  'corner-down-left': CornerDownLeft,
  };
  
  /**
@@ -1140,11 +1203,45 @@ index 15c9564d70f9fea1e553b62ad638b01ad1c23870..930f922356c222aed66fdc364b953285
  ];
  
  export const STATUS_OPTIONS = STATUSES.map(({ value, label }) => ({ value, label }));
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..0084823163ec6a1dfbf815604454553af47000c3
+--- /dev/null
++++ b/frontend/src/data/guidancePages.js
+@@ -0,0 +1,20 @@
++/**
++ * Guides that live only on the guidance site, which VitePress renders from docs/.
++ * Each is the address the app's menus, search and cards use, and the page it opens there.
++ */
++export const GUIDANCE_PAGES = {
++};
++
++/** The guidance site's address for a page. In development it runs on its own port (npm run docs:dev). */
++export const guidanceUrl = (page, dev = import.meta.env.DEV) => (dev ? `http://localhost:5175/guidelines${page}` : `/guidelines${page}.html`);
++
++/** A route for each: it leaves the app for the guidance site. Opened directly, it takes the app's place, so Back works. */
++export const guidanceRoutes = (site = window.location) =>
++  Object.entries(GUIDANCE_PAGES).map(([path, page]) => ({
++    path,
++    component: { render: () => null },
++    beforeEnter: (to, from) => {
++      site[from.matched.length ? 'assign' : 'replace'](guidanceUrl(page) + to.hash);
++      return false;
++    },
++  }));
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..296824a423ecafb675e2262c931fcf8a30ef5e18 100644
+index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..d66747968ac5b57fb698822ddbb45cd70a7d8a45 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -68,7 +68,8 @@ const router = createRouter({
+@@ -14,6 +14,7 @@ import { createRouter, createWebHistory } from 'vue-router';
+ import { setPageTitle, titleFromPath } from './utils/pageTitle.js';
+ import App from './App.vue';
+ import AppIcon from './components/ui/AppIcon.vue';
++import { guidanceRoutes } from './data/guidancePages.js';
+ import '@fontsource-variable/inter';
+ import './style.css';
+ import './styles/tokens.css';
+@@ -68,7 +69,8 @@ const router = createRouter({
    // A new page starts at the top; back/forward restores where you were; #links go to their heading
    scrollBehavior(to, from, savedPosition) {
      if (savedPosition) return savedPosition;
@@ -1154,6 +1251,14 @@ index b0236acfae572b62ed4fc1a40cfbd33c41f4832d..296824a423ecafb675e2262c931fcf8a
      if (to.path !== from.path) return { top: 0 };
      return false;
    },
+@@ -434,6 +436,7 @@ const router = createRouter({
+       path: '/patterns/feedback',
+       component: () => import('./views/PatternDetail.vue'),
+     },
++    ...guidanceRoutes(),
+     {
+       path: '/patterns/form-validation',
+       component: () => import('./views/PatternCodeSnippet.vue'),
 diff --git a/frontend/src/views/ComponentDependencyGraph.vue b/frontend/src/views/ComponentDependencyGraph.vue
 index 8b94e46776ee20ffd39d22c4edf3dca290a37aa4..78a641403d0f8a7736d59f4d9611765f1b51414d 100644
 --- a/frontend/src/views/ComponentDependencyGraph.vue
@@ -1271,6 +1376,44 @@ index 1bb0a0b9ee82f6021f52782e7bbff4f504c28c49..c58092ee0d7942005a36e2bfe62ff5e9
      expect([...document.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/patterns/form-validation');
      page.unmount();
  
+diff --git a/frontend/tests/helpers/appRoutes.js b/frontend/tests/helpers/appRoutes.js
+index d1916785afb25595dfa50c36e29b1ab0258ade71..a7dd43b1aca21b74e288410b23eaed07bd22ada1 100644
+--- a/frontend/tests/helpers/appRoutes.js
++++ b/frontend/tests/helpers/appRoutes.js
+@@ -1,6 +1,7 @@
+ import { existsSync, readFileSync } from 'node:fs';
+ import path from 'node:path';
+ import { createMemoryHistory, createRouter } from 'vue-router';
++import { GUIDANCE_PAGES } from '../../src/data/guidancePages.js';
+ 
+ const root = path.resolve(__dirname, '../..');
+ export const readSource = (file) => readFileSync(path.join(root, file), 'utf8');
+@@ -23,6 +24,8 @@ export function appRouter() {
+       meta: { bare: /bare: true/.test(meta), public: /public: true/.test(meta), title: /title: '([^']*)'/.exec(meta)?.[1] },
+     };
+   });
++  // Before the catch-alls, as main.js has them
++  routes.unshift(...Object.keys(GUIDANCE_PAGES).map((path) => ({ path, component: { render: () => null }, meta: {} })));
+   // The same path can appear twice (aliases); the router keeps the last one
+   return createRouter({ history: createMemoryHistory(), routes });
+ }
+@@ -32,6 +35,8 @@ export function appRouter() {
+  * Mirrors MarkdownViewer's mapping for the paths links use.
+  */
+ export function docFileFor(link) {
++  // Shown by the guidance site, from docs/
++  if (GUIDANCE_PAGES[link]) return `docs${GUIDANCE_PAGES[link]}.md`;
+   const candidates = [];
+   const rest = (prefix) => link.slice(prefix.length);
+   if (link.startsWith('/guidelines/ai/')) candidates.push(`docs/ai/${rest('/guidelines/ai/')}`);
+@@ -52,6 +57,6 @@ export function brokenLinkReason(router, link) {
+   const record = matched[matched.length - 1];
+   if (!record || record.path === '/:pathMatch(.*)*') return 'no route';
+   if (record.redirect) return 'redirect';
+-  if (DOC_ROUTES.includes(record.path) && !docFileFor(link)) return 'no document';
++  if ((DOC_ROUTES.includes(record.path) || GUIDANCE_PAGES[link]) && !docFileFor(link)) return 'no document';
+   return null;
+ }
 diff --git a/mcp-server/src/tools/components.tool.ts b/mcp-server/src/tools/components.tool.ts
 index 17935619162ac60e1d0fcfa3fcf5b5a84160e845..d675b22b34adbf22f6b4c435751e17576a13c7c2 100644
 --- a/mcp-server/src/tools/components.tool.ts

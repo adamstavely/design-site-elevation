@@ -11,12 +11,13 @@ import { ICONS } from '../src/components/ui/icons.js';
 const docs = path.resolve('docs');
 const TOP = ['index', 'voice-and-tone', 'colors', 'typography', 'spacing', 'shadows', 'accessibility', 'tui-guidance'];
 const GUIDES = ['color-contrast', 'content-organization-navigation', 'css-grid-layout', 'flashing', 'focus', 'iconography', 'information-architecture',
-  'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time'];
+  'keyboard-gestures', 'metadata-seo', 'multimedia-animation', 'text-graphics', 'time', 'privacy'];
 const AI = ['designing-for-generative-ai', 'designing-for-agentic-experiences', 'designing-for-mcp-ui', 'human-machine-teaming', 'agent-roles-mental-models', 'identity-persona',
-  'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states'];
-const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'empty-loading-states', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration'];
+  'content-microcopy', 'memory-personalization', 'feedback-observability', 'safe-exploration', 'fallback-error-states', 'ai-safety-quality'];
+const PATTERNS = ['layout', 'navigation', 'data-display', 'forms', 'feedback', 'notifications', 'empty-loading-states', 'error-handling', 'new-features-experiences', 'agent-oriented-onboarding', 'ai-thinking-states', 'ai-disengagement-timeout-error', 'multi-agent-orchestration', 'search-filtering', 'file-upload', 'delete-undo'];
 const TOOLS = ['jaws-commands', 'penpot-for-beginners', 'units-of-measure'].map((name) => `tools/references/${name}`);
-const PAGES = [...TOOLS, ...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
+const DATA_VIZ = ['charts', 'types-of-dashboards', 'dashboard-patterns', 'dashboard-design', 'dashboard-tradeoffs'].map((name) => `data-viz/${name}`);
+const PAGES = [...TOOLS, ...DATA_VIZ, ...TOP, ...GUIDES.map((name) => `guidelines/${name}`), ...AI.map((name) => `ai/${name}`), ...PATTERNS.map((name) => `patterns/${name}`)];
 const HCD = ['principles', 'process', 'research', 'research-methods', 'recruiting-users', 'conducting-interviews', 'research-reports'];
 // Every page of guidance says how to make it work for everyone, except the overview and the pages that are all about that
 const ALL_ABOUT_IT = ['index', 'accessibility', 'guidelines/color-contrast', 'guidelines/flashing', 'guidelines/focus', 'guidelines/keyboard-gestures'];
@@ -59,7 +60,7 @@ describe.each(GUIDANCE)('%s', (name) => {
     const titles = [...src.matchAll(/^## (.+)$/gm)].map(([, title]) => title);
     const after = titles.slice(titles.indexOf('Make it work for everyone') + 1);
     expect(titles.filter((title) => title === 'Make it work for everyone')).toHaveLength(1);
-    expect(after.every((title) => /^(Before you|Check your project|Sources)/.test(title)), after.join(', ')).toBe(true);
+    expect(after.every((title) => /^(Before you|Take it with you|Check your project|Sources)/.test(title)), after.join(', ')).toBe(true);
     const blocks = [...src.matchAll(/^## Make it work for everyone\n\n(?:[^#:\n].*\n\n)?::: everyone\n((?:- \{[\w-]+\} .+ \| .+\n)+):::$/gm)];
     expect(blocks).toHaveLength(1);
     expect(blocks[0][1].trim().split('\n').length).toBeGreaterThanOrEqual(3);
@@ -70,7 +71,7 @@ describe.each(GUIDANCE)('%s', (name) => {
 
 // Pages about something you can draw and point at name its parts, always as "Anatomy of" a numbered picture
 const ANATOMY = [...TOOLS, 'colors', 'spacing', 'typography', 'tui-guidance',
-  ...['content-organization-navigation', 'css-grid-layout', 'focus', 'iconography', 'metadata-seo', 'multimedia-animation', 'time'].map((name) => `guidelines/${name}`),
+  ...['content-organization-navigation', 'css-grid-layout', 'focus', 'iconography', 'metadata-seo', 'multimedia-animation', 'time', 'privacy'].map((name) => `guidelines/${name}`),
   ...AI.filter((name) => name !== 'human-machine-teaming').map((name) => `ai/${name}`),
   ...PATTERNS.map((name) => `patterns/${name}`),
   ...['process', 'research', 'recruiting-users', 'conducting-interviews', 'research-reports'].map((name) => `hcd/${name}`)];
@@ -365,5 +366,25 @@ describe('AI page blocks', () => {
   it('puts a line across the bottom of a card, and a story’s pictures on the grid', () => {
     expect(render('::: cards 2 beside\n### Reading {book-open}\nLetters move you\n\n---\n:key[H] → The next heading\n:::').html).toMatch(/<p>Letters move you<\/p>\s*<\/div><p class="md-card__foot"><kbd class="md-kbd">H<\/kbd> <AppIcon name="arrow-right"/);
     expect(render('::: story grid Make a card\n### Draw\n<A />\n\nPress B\n:::').html).toContain('md-story md-story--grid" aria-label="Make a card"');
+  });
+});
+
+describe('questions, ticks and callout icons', () => {
+  it('numbers each question, with what to do for each answer beside it', () => {
+    const { html } = render('::: questions\n1. Do we need it? | Yes: go on | No: don’t ask\n2. Do we have it? | Yes: show it | No: go on\n:::');
+    expect(html).toMatch(/<ol[^>]*md-rows--questions/);
+    expect(html.match(/<li/g)).toHaveLength(2);
+    expect(html).toContain('No: don’t ask');
+    expect(html).not.toContain('|');
+  });
+  it('shows ticks and crosses in cards, never their code', () => {
+    const { html } = render('::: cards 2 heads checks\n### Ask for it when\n- The law needs it\n\n### Don’t, when\n- {x} You already have it\n:::');
+    expect(html).toContain('md-checks');
+    expect(html).not.toContain('{x}');
+  });
+  it('takes an icon on a callout', () => {
+    const { html } = render('::: info {life-buoy} Not everyone can upload\nSay how to mail it.\n:::');
+    expect(html).toContain('Not everyone can upload');
+    expect(html).not.toContain('{life-buoy}');
   });
 });

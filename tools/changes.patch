@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4..1efbf31674b670757301549b1f8d9951be97f486 100644
+index 047d83eb5cfad4b05f5f5cf9491b42728df7297a..72fa8f692550ec18791adb0220788443d589c32b 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -172,14 +172,9 @@ export default defineConfig({
+@@ -193,14 +193,9 @@ export default defineConfig({
        {
          text: 'Tools',
          items: [
@@ -21,7 +21,7 @@ index 8f4033bbeda2a7b7a5d9b4d6e53c36f58703d5e4..1efbf31674b670757301549b1f8d9951
        }
      ],
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 42954d04325a17d21470092cfa5502f968fd16b3..96772fc5f4fb722afe7d783fb50ae9d4a841c28a 100644
+index 445dda66dbc8f4021a3f0bf54041a653d6e3d9f4..1bdba96b710b9bf053a17d27f5a3235694aa336f 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
 @@ -314,6 +314,9 @@
@@ -47,10 +47,10 @@ index 0e455f941c9bf0adedb7e2b389dc9c4b8a2823fb..1532211c5257acb24107c05ac1fb91a7
      '/tools/font-stack': 'Font Stack & Subsetting',
      '/design-assets': 'Design Assets',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index b7d8b0b08070905bda369e497579c3b218214a84..574d80665ff5e82d2ab1f4ba37103d22dc48b124 100644
+index c009179ae5a1a4f8c1f9161a3914f65ec01ffca2..3a5ca2d9a9b8bc29e91153967062f36a0578e2b2 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1148,6 +1148,7 @@ const toolGroups = computed(() => ({
+@@ -1150,6 +1150,7 @@ const toolGroups = computed(() => ({
      { text: 'APCA Calculator', link: '/tools/apca-calculator', icon: 'calculator' }
    ],
    text: [
@@ -58,7 +58,7 @@ index b7d8b0b08070905bda369e497579c3b218214a84..574d80665ff5e82d2ab1f4ba37103d22
      { text: 'Lorem Ipsum Generator', link: '/tools/lorem-ipsum', icon: 'text-initial' },
      { text: 'SEO Tagging Generator', link: '/tools/seo-tagging', icon: 'hash' },
      { text: 'Font Scale', link: '/tools/font-scale', icon: 'a-large-small' },
-@@ -1170,9 +1171,9 @@ const toolGroups = computed(() => ({
+@@ -1172,9 +1173,9 @@ const toolGroups = computed(() => ({
      { text: 'CSS Animation Generator', link: '/tools/css-animation', icon: 'wand-sparkles' }
    ],
    references: [
@@ -72,10 +72,10 @@ index b7d8b0b08070905bda369e497579c3b218214a84..574d80665ff5e82d2ab1f4ba37103d22
  }));
  
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index 93c6d1ee2a866730da203847c1062c83863b9715..3a8a788df4527e976df71aef72e29b264cc8d140 100644
+index 00231539a351f9af7caf46811f19997352a93085..c61ba35d9df28462dface3443f69359fd4eb68cd 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -499,6 +499,10 @@ const router = createRouter({
+@@ -497,6 +497,10 @@ const router = createRouter({
        path: '/tools/nasa-tlx',
        component: () => import('./views/NASA-TLX.vue'),
      },
@@ -87,10 +87,10 @@ index 93c6d1ee2a866730da203847c1062c83863b9715..3a8a788df4527e976df71aef72e29b26
        path: '/tools/sus',
        component: () => import('./views/SystemUsabilityScale.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 37fda0b436b19ff8816c18ee60146de6bc399653..84cdeac4efe3492dfbbfdfd625c807873e3981f3 100644
+index 7f1cf9d83fc1c7a1630a8f5cc464b9d17b1497df..62d27a5140b82589c6b3b583078daf294f0516f2 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
-@@ -55,6 +55,7 @@ export const PAGES = {
+@@ -58,6 +58,7 @@ export const PAGES = {
    '/design-assets/company-logos': { title: 'Company logos', description: 'Company and organization logos for partnership and collaboration materials', category: 'Design assets', icon: 'building-2', tags: ['logos', 'company', 'organizations', 'assets'] },
    '/tools/color-converter': { title: 'Color converter', description: 'Convert colors between different formats (HEX, RGB, HSL, etc.)', category: 'Tools', icon: 'palette', tags: ['color', 'converter', 'tool'] },
    '/tools/nasa-tlx': { title: 'NASA-TLX', description: 'Assess task workload across six dimensions for usability analysis', category: 'Tools', icon: 'brain', tags: ['usability', 'workload', 'assessment', 'nasa-tlx'] },

@@ -9,6 +9,7 @@ import PatternCodeSnippet from '../src/views/PatternCodeSnippet.vue';
 import PatternDetail from '../src/views/PatternDetail.vue';
 import PatternNotifications from '../src/views/PatternNotifications.vue';
 import Patterns from '../src/views/Patterns.vue';
+import { GUIDANCE_PAGES } from '../src/data/guidancePages.js';
 import { EXPERIENCE_PATTERNS, PATTERN_GUIDES, experiencePatternForSlug, guideForSlug, relatedCards } from '../src/data/patternGuides.js';
 import { patternPages } from '../src/data/patternPages.js';
 import { FRAMEWORKS, patternSnippets, snippetForSlug } from '../src/data/patternSnippets.js';
@@ -221,7 +222,7 @@ describe('Pattern content', () => {
   });
 
   it('has a document with no h1 or leftover hero markup for every guide and experience pattern', () => {
-    for (const { slug } of [...PATTERN_GUIDES.filter((g) => g.slug !== 'notifications'), ...EXPERIENCE_PATTERNS]) {
+    for (const { slug } of [...PATTERN_GUIDES.filter((g) => g.slug !== 'notifications' && !GUIDANCE_PAGES[g.to]), ...EXPERIENCE_PATTERNS]) {
       const markdown = readFileSync(doc(slug), 'utf8');
       expect(markdown, slug).not.toMatch(/^# /m);
       expect(markdown, slug).not.toContain('class=');

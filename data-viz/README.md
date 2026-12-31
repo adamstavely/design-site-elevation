@@ -1,6 +1,7 @@
 # Data visualization
 
-The Data viz overview, and the five guides to charts and dashboards. All are in the app.
+The Data viz overview, which is in the app, and the five guides to charts and dashboards. **VitePress renders the guides**, like every other guide.
+The app's menus, search and cards open them there.
 
 The chart, map, timeline and table tools are in [Tools](../tools/README.md).
 
@@ -8,7 +9,7 @@ The chart, map, timeline and table tools are in [Tools](../tools/README.md).
 
 ## The pages
 
-| Page | Address | Board |
+| Page | Address in the app | Board |
 | --- | --- | --- |
 | Data viz overview | `/data-viz` | [Board](artboards/overview.png) |
 | Choosing and designing charts | `/data-viz/charts` | No board. It follows the other guides |
@@ -27,13 +28,13 @@ The chart, map, timeline and table tools are in [Tools](../tools/README.md).
 
 Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces the overview and the four dashboard guides, and adds the charts guide. It also replaces `MarkdownViewer.vue`, which draws them.
+**1. Copy the files.** This replaces the overview, and adds the five guides with their pictures.
 
 ```bash
 cp -R ../design-site-elevation/data-viz/frontend .
 ```
 
-**2. Connect them.** This adds the charts guide to the menu and search. It also removes the old Data visualization pattern page, and sends its address to the charts guide.
+**2. Connect them.** This takes the guides out of the app's own Markdown reader, and points the menus and search at the VitePress pages. It also removes the old Data visualization pattern page, and sends its address to the charts guide.
 
 ```bash
 git apply --3way ../design-site-elevation/data-viz/changes.patch
@@ -49,10 +50,14 @@ npm test --prefix frontend
 npm run check:styles --prefix frontend && npm run check:icons --prefix frontend && npm run check:sfc --prefix frontend && npm run build --prefix frontend && npm run docs:build --prefix frontend
 ```
 
-**4. Look at it.** Then open `/data-viz`:
+**4. Look at it.** Run each in its own terminal, then open `/data-viz` in the app:
 
 ```bash
 VITE_USE_MOCKS=true npm run dev --prefix frontend
+```
+
+```bash
+npm run docs:dev --prefix frontend
 ```
 
 ## The cheatsheets
@@ -65,7 +70,7 @@ VITE_USE_MOCKS=true npm run dev --prefix frontend
 | [Tall](frontend/public/svgs/data-viz/figures/cheatsheet-vertical.svg) | `cheatsheet-vertical.svg` | One portrait page |
 
 **Don't edit the SVGs.** Their groups, questions and names come from
-`src/data/dashboardPatterns.js`, the same list the page uses. After you change it, draw them again:
+`docs/.vitepress/theme/design-blocks/data-viz/data/dashboardPatterns.js`, the same list the page uses. After you change it, draw them again:
 
 ```bash
 node frontend/scripts/build-dashboard-illustrations.mjs
@@ -75,20 +80,11 @@ node frontend/scripts/build-dashboard-illustrations.mjs
 
 ## How to change a guide
 
-The guides are Markdown, in `frontend/public/docs/data-viz`. They now use more of the
-guidelines site's blocks, written the same way:
+The guides are Markdown, in `frontend/docs/data-viz`, and use the same [blocks](../common/BLOCKS.md) as every other guide.
+The hero, reading time and Related box are blocks too.
 
-| Block | What it's for |
-| --- | --- |
-| `::: key-points` | The box under the hero |
-| `::: do` then `::: dont` | A pair, each with a picture and a line of text |
-| `::: rows` | `- Title \| text \| [Link](/page)` |
-| `::: cards 2 checks` | `### Title` sections of things to do |
-| `::: checklist` | `- [ ] Thing to check` |
-| `[^name]` | The number of a source. List the sources at the end, in the order they appear |
-
-The bigger parts are components in `src/components/data-viz`, written on a line of
-their own, like `<PatternQuestions />`. Their words are in `src/data`:
+The bigger pictures are in `docs/.vitepress/theme/design-blocks/data-viz`. Write one on a line of its own, like
+`<PatternQuestions />`. If it cites a source, name it: `<PatternPairs cites="process" />`. Their words are in its `data` folder:
 
 | File | Has |
 | --- | --- |
@@ -96,9 +92,6 @@ their own, like `<PatternQuestions />`. Their words are in `src/data`:
 | `dashboardPatterns.js` | The 44 patterns, by question. Two guides use it |
 | `dashboardProcess.js` | The plan, and the six choices |
 | `dashboardTradeoffs.js` | The three situations, and what to give up |
-
-The hero, reading time and next page are in `foundationHeroCards` in
-`MarkdownViewer.vue`.
 
 Links to a pattern group still work, like `/data-viz/dashboard-patterns#structure`. They
 open that question. Links to a type work too, like `/data-viz/types-of-dashboards#magazine`.

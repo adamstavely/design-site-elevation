@@ -227,13 +227,13 @@ index 7cbd415d50f859dbc57f74e28473e92d4c755635..88d31577600728c66749a00fd76b2e41
 -- [ ] Checks pass
 +Then look at the page in light and dark and on a small screen, and use it with only the keyboard.
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index 24a3ef3832719d61021b62d5780f76e96af1a57f..a19018419a7045feed992b9474bc7cab68245075 100644
+index 4e15a0da0117ad82aac442613d017b664db224e8..38e923caa1e9c0da36432d1b7561bae69e1904dc 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
-@@ -330,6 +330,19 @@
+@@ -329,6 +329,19 @@
+     "src/views/WorkspaceDetail.vue",
      "src/views/WorkspaceManagement.vue",
      "src/views/WritingContent.vue",
-     "src/components/data-viz/GuideCite.vue",
 +    "src/views/ComponentDetail.vue",
 +    "src/components/component-page/ComponentChanges.vue",
 +    "src/components/component-page/ComponentFiles.vue",
@@ -263,10 +263,10 @@ index f190a4e43f0dafece389b47283e79f8fc5ead34c..fcf890b6aa507527de0b3b9ba4c93a13
      '/components/forms': 'Forms',
      '/components/cards': 'Cards',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index f56b2969aa241412ba18d69dc4ead347b6aafe15..4e53aa80f9416eff6d620f7da69a6a5ca5de40a8 100644
+index 23932e860449ab2c81d5b1f1d3f1b6a9862cca3c..0fde4197364f98e89abf36acb14e6ef93e7a6952 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1205,6 +1205,7 @@ const componentUtilities = [
+@@ -1211,6 +1211,7 @@ const componentUtilities = [
  const componentItems = [
    { text: 'Component Scaffolding Wizard', link: '/components/scaffold', icon: 'wand-sparkles' },
    { text: 'Buttons', link: '/components/buttons', icon: 'rectangle-horizontal' },
@@ -288,10 +288,10 @@ index 930f922356c222aed66fdc364b953285b33aa3fa..fc058a354a07bb7ffeae659e065e0455
    'navigation',
    'notifications',
 diff --git a/frontend/src/main.js b/frontend/src/main.js
-index 48acd2615636018802f7c76ebcc6e95635fd3418..095d52a7811f5bac620b8e465704acf58452e359 100644
+index 001ba738f4c0daff2608f08fa9df186c2b3f26e7..3d74c9b00a0ba3c5d52d8642a51ff751948a29e8 100644
 --- a/frontend/src/main.js
 +++ b/frontend/src/main.js
-@@ -189,6 +189,10 @@ const router = createRouter({
+@@ -190,6 +190,10 @@ const router = createRouter({
        path: '/components/export',
        component: () => import('./views/ComponentLibraryExport.vue'),
      },
@@ -303,7 +303,7 @@ index 48acd2615636018802f7c76ebcc6e95635fd3418..095d52a7811f5bac620b8e465704acf5
        path: '/components/color-picker',
        component: () => import('./views/ComponentColorPicker.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index e98289024dba530d27c44babe329be01f585466a..dca3ae0083902ef58756afaa328351c41fb658fd 100644
+index dd22d8618d56825569f509c4c842b75e9a2068d0..3777ad2055a61b1b5fe96bec762cd5a6690966d9 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
 @@ -25,6 +25,7 @@ export const PAGES = {

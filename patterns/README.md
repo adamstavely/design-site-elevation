@@ -1,6 +1,6 @@
 # Patterns
 
-The Patterns overview, six code patterns and Pattern status in the app, and 13 Markdown pages on the guidance site.
+The Patterns overview, six code patterns and Pattern status in the app, and 16 Markdown pages on the guidance site.
 
 **Do [Human-centered design](../hcd/README.md) first.** The [main guide](../README.md) has the full order.
 
@@ -13,8 +13,11 @@ The Patterns overview, six code patterns and Pattern status in the app, and 13 M
 | Layout patterns | `/guidelines/patterns/layout` | [Board](artboards/layout.png) | `layout.md` (new) |
 | Navigation patterns | `/guidelines/patterns/navigation` | [Board](artboards/navigation.png) | `navigation.md` |
 | Data display patterns | `/guidelines/patterns/data-display` | [Board](artboards/data-display.png) | `data-display.md` |
+| Search and filtering | `/guidelines/patterns/search-filtering` | [Board](artboards/search-filtering.png) | `search-filtering.md` (new) |
 | Form patterns | `/guidelines/patterns/forms` | [Board](artboards/forms.png) | `forms.md` (new) |
+| File upload | `/guidelines/patterns/file-upload` | [Board](artboards/file-upload.png) | `file-upload.md` (new) |
 | Feedback patterns | `/guidelines/patterns/feedback` | [Board](artboards/feedback.png) | `feedback.md` (new) |
+| Delete and undo | `/guidelines/patterns/delete-undo` | [Board](artboards/delete-undo.png) | `delete-undo.md` (new) |
 | Notification patterns | `/guidelines/patterns/notifications` | [Board](artboards/notifications.png) | `notifications.md` (new) |
 | Empty and loading states | `/guidelines/patterns/empty-loading-states` | [Board](artboards/empty-loading-states.png) | `empty-loading-states.md` |
 | Error handling | `/guidelines/patterns/error-handling` | [Board](artboards/error-handling.png) | `error-handling.md` |
@@ -49,7 +52,7 @@ Run these from the root of `cautious-lamp`, on a new branch, with this repo clon
 cp -R ../design-site-elevation/patterns/frontend .
 ```
 
-**2. Connect them.** This puts the pages in the side menu, and updates one test.
+**2. Connect them.** This puts the pages in the side menu, and updates one test. It also adds the app's addresses, menu and search for the three new patterns.
 
 ```bash
 git apply --3way ../design-site-elevation/patterns/changes.patch
@@ -103,6 +106,7 @@ The code patterns are in the app, at `/patterns`.
 
 ## Before you publish
 
+- **Ask your records people to read Delete and undo.** Federal records can't be deleted without an approved schedule.
 - **Decide what happens to the app's own pages.** The app still has older versions of
   these at `/patterns/layout`, `/patterns/forms` and so on, and its menu still opens them.
 - **Some numbers are rules of thumb, with no source.** They are "about seven" pages or

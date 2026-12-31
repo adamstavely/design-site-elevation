@@ -15,7 +15,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PATTERN_GROUPS } from '../src/data/dashboardPatterns.js';
+import { PATTERN_GROUPS } from '../docs/.vitepress/theme/design-blocks/data-viz/data/dashboardPatterns.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'public/svgs/data-viz');
@@ -353,7 +353,7 @@ for (const [group, { items }] of Object.entries(GROUPS)) {
 
 /* ------------------------------------------------------------- cheatsheets
  * Every pattern on one page, to download: wide (landscape) and tall (portrait).
- * The groups, questions, names and numbers come from src/data/dashboardPatterns.js,
+ * The groups, questions, names and numbers come from docs/.vitepress/theme/design-blocks/data-viz/data/dashboardPatterns.js,
  * so they always match the Dashboard patterns page. Run this script after changing it.
  */
 {

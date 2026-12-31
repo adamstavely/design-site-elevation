@@ -52,27 +52,25 @@ is all about this already. Overview pages don't have it either.
 
 ![The Anatomy of a chart section](images/anatomy-of-a-chart.png)
 
-In Markdown, on the guidelines site or in the app's Data viz guides:
+In Markdown, on the guidelines site:
 
 ```markdown
 ## Anatomy of a chart
 
 ::: annotated A line chart. Online rises, phone falls
-<ChartAnatomy />
+<AnatomyPicture name="chart" />
 
 1. Title: Says what the chart shows, not only what it's about.
 2. Unit: What's being counted, and how often.
 :::
 ```
 
-- The words after `annotated` name the picture for people who can't see it. In
-  the app, they're its whole description, so say what it shows
-- Pictures are Vue components. On the guidelines site they're in
-  `.vitepress/theme/design-blocks/demos/`. In the app, add them to `PICTURES`
-  in `MarkdownViewer.vue`
+- The words after `annotated` name the picture for people who can't see it. The
+  picture's own `label` describes it, so say there what it shows
+- Pictures are Vue components, in `.vitepress/theme/design-blocks/demos/`
 - Vue pages in the app use `AnnotatedScreen`
 
-Tests in `guideBlocks.test.js` and `everyoneBlock.test.js` fail if one of these
+Tests in `guideBlocks.test.js` fail if one of these
 Markdown pages loses its section.
 
 **Pages without one, on purpose:** pages about a choice, a process or a set of rules, like Research methods or Flashing.
