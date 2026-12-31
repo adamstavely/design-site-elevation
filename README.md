@@ -23,10 +23,10 @@ git clone https://github.com/adamstavely/design-site-elevation ../design-site-el
 | --- | --- | --- |
 | 1 | [Shared parts](common/README.md) | The style guide, shared components and Markdown blocks |
 | 2 | [Getting started](getting-started/README.md) | 19 pages |
-| 3 | [Guidelines](guidelines/README.md) | 21 pages |
+| 3 | [Guidelines](guidelines/README.md) | 26 pages |
 | 4 | [Page not found](not-found/README.md) | One page, for every missing address |
 | 5 | [Artificial intelligence](ai/README.md) | Overview and 12 pages |
-| 6 | [Human-centered design](hcd/README.md) | Overview, 7 pages, the Laws of UX and 2 study tools |
+| 6 | [Human-centered design](hcd/README.md) | Overview, 8 pages, the Laws of UX and 2 study tools |
 | 7 | [Patterns](patterns/README.md) | Overview, 16 pages, 6 code patterns and Pattern status |
 | 8 | [Components](components/README.md) | Overview, the component page template, Component status and Loupe |
 | 9 | [Data visualization](data-viz/README.md) | Overview and 5 guides, with cheatsheets to download |

@@ -1,6 +1,6 @@
 # Human-centered design
 
-The HCD overview, two tools for usability tests, the Laws of UX and all 30 laws in the app, and seven Markdown pages on the
+The HCD overview, two tools for usability tests, the Laws of UX and all 30 laws in the app, and eight Markdown pages on the
 guidance site.
 
 **Do [Artificial intelligence](../ai/README.md) first.** The [main guide](../README.md) has the full order.
@@ -18,6 +18,7 @@ guidance site.
 | Recruiting users | `/guidelines/hcd/recruiting-users` | [Board](artboards/recruiting-users.png) | `recruiting-users.md` |
 | Conducting interviews | `/guidelines/hcd/conducting-interviews` | [Board](artboards/conducting-interviews.png) | `conducting-interviews.md` |
 | Research reports | `/guidelines/hcd/research-reports` | [Board](artboards/research-reports.png) | `research-reports.md` |
+| Measuring success | `/guidelines/hcd/measuring-success` | [Board](artboards/measuring-success.png) | `measuring-success.md` |
 
 **In the app**, in Vue:
 
@@ -41,7 +42,8 @@ Run these from the root of `cautious-lamp`, on a new branch, with this repo clon
 cp -R ../design-site-elevation/hcd/frontend .
 ```
 
-**2. Connect them.** This adds the HCD group to the side menu, adds the two tools to the menus and search, and updates one test.
+**2. Connect them.** This adds the HCD group to the side menu, adds Measuring success and the two tools to the menus and search,
+and updates one test.
 
 ```bash
 git apply --3way ../design-site-elevation/hcd/changes.patch

@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 0e7642fba45d73505063cdeb68a3b6a60ba4d9ee..827ea55e540584662270b8132ca0fcc920671665 100644
+index c6af7bde8f16b8b463a401ff2745538cc31d760b..4a708cb53c0ec1e24b856ede03a6dc415f4e9374 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -125,6 +125,18 @@ export default defineConfig({
+@@ -125,6 +125,19 @@ export default defineConfig({
            { text: 'Fallback and error states', link: '/ai/fallback-error-states' }
          ]
        },
@@ -15,7 +15,8 @@ index 0e7642fba45d73505063cdeb68a3b6a60ba4d9ee..827ea55e540584662270b8132ca0fcc9
 +          { text: 'Research methods', link: '/hcd/research-methods' },
 +          { text: 'Recruiting users', link: '/hcd/recruiting-users' },
 +          { text: 'Conducting interviews', link: '/hcd/conducting-interviews' },
-+          { text: 'Research reports', link: '/hcd/research-reports' }
++          { text: 'Research reports', link: '/hcd/research-reports' },
++          { text: 'Measuring success', link: '/hcd/measuring-success' }
 +        ]
 +      },
        {
@@ -64,10 +65,18 @@ index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..f190a4e43f0dafece389b47283e79f8f
      '/tools': 'Tools',
      '/data-viz/dashboard-design': 'Dashboard Design Process',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index c2f56b7e4415e86f9e1692e55d41b2fe5867b527..684260a6ea3afc50a640d256550eee2f2aead7b3 100644
+index 695f16b9e5a21bb667e86387a12b37e9d13586e3..e46964dfb54363f31212adef6859e3482f53cd5f 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1267,6 +1267,8 @@ const researchArtifacts = [
+@@ -1059,6 +1059,7 @@ const humanCenteredDesign = [
+   { text: 'Research Methods', link: '/hcd/research-methods', icon: 'flask-conical' },
+   { text: 'Recruiting Users', link: '/hcd/recruiting-users', icon: 'user-plus' },
+   { text: 'Conducting Interviews', link: '/hcd/conducting-interviews', icon: 'speech' },
++  { text: 'Measuring Success', link: '/hcd/measuring-success', icon: 'chart-column' },
+   { text: 'Laws of UX', link: '/hcd/laws-of-ux', icon: 'list-checks' }
+ ];
+ 
+@@ -1272,6 +1273,8 @@ const researchArtifacts = [
  
  const uxResearchTools = [
    { text: 'User Persona Generator', link: '/research/user-personas', icon: 'user' },
@@ -76,6 +85,18 @@ index c2f56b7e4415e86f9e1692e55d41b2fe5867b527..684260a6ea3afc50a640d256550eee2f
    { text: 'NASA-TLX', link: '/tools/nasa-tlx', icon: 'brain' },
    { text: 'System Usability Scale', link: '/tools/sus', icon: 'brain' },
    { text: 'Heuristic Evaluation', link: '/tools/heuristic-evaluation', icon: 'list-checks' },
+diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
+index 384591323b2a9e2186bf581541ab86e4d5edacfd..c9bcb13856e1387c20b9a5c276e53136663ae5f1 100644
+--- a/frontend/src/data/guidancePages.js
++++ b/frontend/src/data/guidancePages.js
+@@ -9,6 +9,7 @@ export const GUIDANCE_PAGES = {
+   '/guidelines/email': '/guidelines/email',
+   '/guidelines/print': '/guidelines/print',
+   '/guidelines/performance': '/guidelines/performance',
++  '/hcd/measuring-success': '/hcd/measuring-success',
+   '/guidelines/ai/ai-safety-quality': '/ai/ai-safety-quality',
+ };
+ 
 diff --git a/frontend/src/main.js b/frontend/src/main.js
 index d66747968ac5b57fb698822ddbb45cd70a7d8a45..001ba738f4c0daff2608f08fa9df186c2b3f26e7 100644
 --- a/frontend/src/main.js
@@ -96,7 +117,7 @@ index d66747968ac5b57fb698822ddbb45cd70a7d8a45..001ba738f4c0daff2608f08fa9df186c
        path: '/hcd/session-replay/:id/sessions/:sessionId',
        component: () => import('./views/SessionReplayViewer.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 290dbf002ef115d706a1d502547fe26faa106f95..2138b7b420da924e5b164f423945768d3058dede 100644
+index f0e6215e59833f927b5e5cc04ba51e1a9d0b7166..2e7b513d8501beb3491e145f232b1b8dc95ed387 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
 @@ -56,6 +56,8 @@ export const PAGES = {
@@ -108,11 +129,19 @@ index 290dbf002ef115d706a1d502547fe26faa106f95..2138b7b420da924e5b164f423945768d
    '/research/user-personas': { title: 'User persona generator', description: 'Create detailed user personas from research data to inform design decisions', category: 'HCD', icon: 'user', tags: ['persona', 'user-research', 'research', 'user-profile', 'archetype', 'hcd'] },
    '/tools/png-to-ico': { title: 'PNG to ICO converter', description: 'Convert PNG images to ICO format for favicons and app icons', category: 'Tools', icon: 'image', tags: ['image', 'converter', 'ico', 'favicon', 'icon'] },
    '/tools/alt-text-generator': { title: 'Alt text generator', description: 'Generate accessible, descriptive alt text for images to improve web accessibility and SEO', category: 'Tools', icon: 'type', tags: ['alt-text', 'accessibility', 'images', 'seo', 'a11y'] },
+@@ -194,6 +196,7 @@ export const PAGES = {
+   '/guidelines/email': { title: 'Email', description: 'Subjects, layout and wording for each kind of email', category: 'Guidelines', icon: 'mail', tags: ['guidelines', 'email', 'subject', 'newsletter', 'receipt', 'reminder', 'phishing'] },
+   '/guidelines/print': { title: 'Print and PDF', description: 'Make pages work on paper, and know when to use a PDF', category: 'Guidelines', icon: 'printer', tags: ['guidelines', 'print', 'pdf', 'paper', 'page break', 'css'] },
+   '/guidelines/performance': { title: 'Speed and loading', description: 'What to show for each length of wait, and what makes a page slow', category: 'Guidelines', icon: 'gauge', tags: ['guidelines', 'performance', 'speed', 'loading', 'skeleton', 'spinner', 'web vitals'] },
++  '/hcd/measuring-success': { title: 'Measuring success', description: 'Set a goal, pick a number, and check if things got better', category: 'HCD', icon: 'chart-column', tags: ['hcd', 'measuring', 'success', 'metrics', 'heart', 'goals', 'survey'] },
+   '/guidelines/privacy': { title: 'Privacy and sensitive data', description: 'What to ask for, consent, hiding details on screen, and how long to keep them', category: 'Guidelines', icon: 'lock', tags: ['guidelines', 'privacy', 'pii', 'consent', 'masking', 'retention', 'sensitive'] },
+   '/guidelines/ai/ai-safety-quality': { title: 'AI safety and quality', description: 'Prompt injection, what not to paste into AI, and testing answers before launch', category: 'AI', icon: 'shield-check', tags: ['ai', 'safety', 'quality', 'prompt-injection', 'testing', 'red-team'] },
+   '/guidelines/text-graphics': { title: 'Text graphics', description: 'Guidelines for combining text and graphics in design', category: 'Guidelines', icon: 'type', tags: ['guidelines', 'text', 'graphics', 'typography', 'visual'] },
 diff --git a/frontend/tests/researchLanding.test.js b/frontend/tests/researchLanding.test.js
-index 5bd3ab381e4c18cf889612f485bf4469472fa588..c91d2d58ed29cf9d7b5eda7a969980f0964774f4 100644
+index 96d31a4962c6a06893b58d25179a8478e5fdf6db..f6c66b5969469dd29507680ecdee42099921507a 100644
 --- a/frontend/tests/researchLanding.test.js
 +++ b/frontend/tests/researchLanding.test.js
-@@ -111,7 +111,7 @@ describe('laws of UX', () => {
+@@ -112,7 +112,7 @@ describe('laws of UX', () => {
      await flush();
      const el = page.vm.$el.parentElement;
      expect(el.querySelector('h1').textContent).toBe(lawsOfUXData['hick-law'].name);

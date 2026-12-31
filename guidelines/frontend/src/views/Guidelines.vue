@@ -69,9 +69,12 @@ const foundations = [
 ];
 
 const guidelinePages = [
+  { title: 'Classification and CUI markings', to: '/guidelines/markings', art: 'guidelines/markings' },
+  { title: 'Cognitive accessibility', to: '/guidelines/cognitive-accessibility', art: 'guidelines/cognitive' },
   { title: 'Color contrast', to: '/guidelines/color-contrast', art: 'guidelines/color-contrast' },
   { title: 'Content organization and navigation', to: '/guidelines/content-organization-navigation', art: 'guidelines/content-organization-navigation' },
   { title: 'CSS grid layout', to: '/guidelines/css-grid-layout', art: 'guidelines/css-grid-layout' },
+  { title: 'Email', to: '/guidelines/email', art: 'guidelines/email' },
   { title: 'Flashing', to: '/guidelines/flashing', art: 'guidelines/flashing' },
   { title: 'Focus', to: '/guidelines/focus', art: 'guidelines/focus' },
   { title: 'Iconography', to: '/guidelines/iconography', art: 'guidelines/iconography' },
@@ -79,7 +82,9 @@ const guidelinePages = [
   { title: 'Keyboard and gestures', to: '/guidelines/keyboard-gestures', art: 'guidelines/keyboard-gestures' },
   { title: 'Metadata and SEO', to: '/guidelines/metadata-seo', art: 'guidelines/metadata-seo' },
   { title: 'Multimedia and animation', to: '/guidelines/multimedia-animation', art: 'guidelines/multimedia-animation' },
+  { title: 'Print and PDF', to: '/guidelines/print', art: 'guidelines/print' },
   { title: 'Privacy and sensitive data', to: '/guidelines/privacy', art: 'guidelines/privacy' },
+  { title: 'Speed and loading', to: '/guidelines/performance', art: 'guidelines/performance' },
   { title: 'Text in graphics', to: '/guidelines/text-graphics', art: 'guidelines/text-graphics' },
   { title: 'Time limits', to: '/guidelines/time', art: 'guidelines/time' },
 ];

@@ -332,6 +332,15 @@ export function enhanceBlocks(root) {
           .map((r) => `<span class="md-ratio md-ratio--${r >= 4.5 ? 'pass' : r >= 3 ? 'large' : 'fail'}">${ratioText(r)}<span aria-hidden="true"> ${r >= 4.5 ? '✓' : r >= 3 ? '◐' : '✕'}</span><span class="md-sr-only"> ${r >= 4.5 ? 'passes AA' : r >= 3 ? 'passes AA for large text only' : 'fails AA'}</span></span>`)
           .join('<span aria-hidden="true"> / </span>');
     }
+    // Classification and CUI markings: the banner's color, and how well its words stand out
+    for (const el of root.querySelectorAll('[data-md-marking]')) {
+      const style = getComputedStyle(el.querySelector('.md-marking'));
+      const back = toRgba(style.backgroundColor);
+      const words = toRgba(style.color);
+      if (!back || !words) continue;
+      el.querySelector('[data-value]').textContent = hex(back);
+      el.querySelector('[data-contrast]').textContent = `${words[0] > 127 ? 'White' : 'Black'} words, ${ratioLabel(contrast(words, back))}`;
+    }
     // A shadow's value as the browser resolves it, so light-dark() reads as a plain color
     for (const el of root.querySelectorAll('[data-md-shadow-value]')) {
       const p = probe(el, 'light');

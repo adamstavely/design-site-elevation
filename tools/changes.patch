@@ -1,8 +1,8 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index 047d83eb5cfad4b05f5f5cf9491b42728df7297a..72fa8f692550ec18791adb0220788443d589c32b 100644
+index f28a1c5b796167568806bc381e3ebc8578845a53..4b1e1e73ba2ea4988545787b545e13398bfb5e02 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
-@@ -193,14 +193,9 @@ export default defineConfig({
+@@ -199,14 +199,9 @@ export default defineConfig({
        {
          text: 'Tools',
          items: [
@@ -47,10 +47,10 @@ index 0e455f941c9bf0adedb7e2b389dc9c4b8a2823fb..1532211c5257acb24107c05ac1fb91a7
      '/tools/font-stack': 'Font Stack & Subsetting',
      '/design-assets': 'Design Assets',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index c009179ae5a1a4f8c1f9161a3914f65ec01ffca2..3a5ca2d9a9b8bc29e91153967062f36a0578e2b2 100644
+index cfb0aaa2cc900d2a57bde6cfb6c966d4bc752654..c66a48569323389ddb21fb1ef42ca8f128f585a4 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
-@@ -1150,6 +1150,7 @@ const toolGroups = computed(() => ({
+@@ -1156,6 +1156,7 @@ const toolGroups = computed(() => ({
      { text: 'APCA Calculator', link: '/tools/apca-calculator', icon: 'calculator' }
    ],
    text: [
@@ -58,7 +58,7 @@ index c009179ae5a1a4f8c1f9161a3914f65ec01ffca2..3a5ca2d9a9b8bc29e91153967062f36a
      { text: 'Lorem Ipsum Generator', link: '/tools/lorem-ipsum', icon: 'text-initial' },
      { text: 'SEO Tagging Generator', link: '/tools/seo-tagging', icon: 'hash' },
      { text: 'Font Scale', link: '/tools/font-scale', icon: 'a-large-small' },
-@@ -1172,9 +1173,9 @@ const toolGroups = computed(() => ({
+@@ -1178,9 +1179,9 @@ const toolGroups = computed(() => ({
      { text: 'CSS Animation Generator', link: '/tools/css-animation', icon: 'wand-sparkles' }
    ],
    references: [
@@ -87,7 +87,7 @@ index 00231539a351f9af7caf46811f19997352a93085..c61ba35d9df28462dface3443f69359f
        path: '/tools/sus',
        component: () => import('./views/SystemUsabilityScale.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 7f1cf9d83fc1c7a1630a8f5cc464b9d17b1497df..62d27a5140b82589c6b3b583078daf294f0516f2 100644
+index 37ab944d75cec6182e5121257b733f5feea97779..a8ccfa9712ee059686ea512204edf5806c5f5845 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
 @@ -58,6 +58,7 @@ export const PAGES = {

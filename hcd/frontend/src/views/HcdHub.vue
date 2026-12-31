@@ -25,7 +25,7 @@ const parts = [
   ['The method', 'Research methods'],
   ['The people', 'Recruiting users', 'Sample size'],
   ['The session', 'Conducting interviews', 'Session replay'],
-  ['The score', 'Task success and ease', 'System Usability Scale', 'NASA-TLX', 'Heuristic evaluation'],
+  ['The score', 'Task success and ease', 'System Usability Scale', 'NASA-TLX', 'Heuristic evaluation', 'Measuring success'],
   ['A finding', 'Research reports', 'Laws of UX'],
   ['Sharing it', 'Research repository'],
 ];
@@ -39,6 +39,7 @@ const pages = [
   { title: 'Recruiting users', to: '/hcd/recruiting-users' },
   { title: 'Conducting interviews', to: '/hcd/conducting-interviews' },
   { title: 'Research reports', to: '/hcd/research-reports' },
+  { title: 'Measuring success', to: '/hcd/measuring-success' },
   { title: 'Research repository', to: '/research' },
   { title: 'Session replay', to: '/hcd/session-replay' },
   { title: 'Sample size', to: '/hcd/sample-size' },

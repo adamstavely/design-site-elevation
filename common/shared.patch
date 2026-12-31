@@ -300,10 +300,10 @@ index 042d3ae1b8866802b8779eebf019ae9827c9bb2f..0c16873a0b542cd52fbbebf716ce6d68
      
      // Check if embedded
 diff --git a/frontend/docs/README.md b/frontend/docs/README.md
-index e847dc730f6694a98182573d9d90bc07925d440e..c5bb60a78c876c6ff0c38991b5fb7a7a6281c45e 100644
+index e847dc730f6694a98182573d9d90bc07925d440e..e1e6c3986e568999fa0642c5e81298df36b94915 100644
 --- a/frontend/docs/README.md
 +++ b/frontend/docs/README.md
-@@ -32,19 +32,104 @@ npm run docs:preview
+@@ -32,19 +32,106 @@ npm run docs:preview
  
  ## Structure
  
@@ -331,13 +331,14 @@ index e847dc730f6694a98182573d9d90bc07925d440e..c5bb60a78c876c6ff0c38991b5fb7a7a
 +| --- | --- |
 +| `::: related aside` | Related pages in the side nav, under "On this page". Screens under 1280px have no side nav, so they get cards at the end. Without `aside`: a row of cards |
 +| `::: annotated` | A picture or a `terminal`, then `1. Title: text` for each numbered pin. `1. Title {token}: text` adds the token's light and dark values. `- 8px: text` shows a bar that wide. `::: annotated side` puts the list beside the picture |
-+| `::: tabs` | `### Title {icon}` sections as tabs. A numbered list becomes numbered rows. A picture first goes beside the text, and a line of bold text after it is the heading |
++| `::: tabs` | `### Title {icon}` sections as tabs. A numbered list becomes numbered rows. A picture first goes beside the text, and a line of bold text after it is the heading. `### Title \| open` is the tab to start on. `::: tabs checks Name` puts a check before each list item |
 +| `::: tone-picker` | `### Moment {icon}` sections: a line of text, `> example`, `- Tone: 0 to 100`, `- Where it appears: a, b` |
 +| `::: cards 3` | `### Title {icon}` sections as cards, in 2, 3 or 4 columns. `::: cards art` gives the icon a picture area. `::: cards tiles` puts it on a tile. A section can start with a picture, `<ACard />`. `### Title \| Label` adds a label above the title (`\| *Label*` in blue), and `\| pass` or `\| fail` a result beside it |
 +| `::: cards 2 heads` | The icon beside the title, `### Title {icon} \| success: Text` for a badge at the end (`accent`, `success`, `warning`, `danger`), and lines between list items. `::: cards 2 heads plain` has dots before list items instead, and shows `*a last line*` as quiet text. A picture first in a section goes under its title |
 +| `::: cards 2 beside` | The icon, or the card's number, to the left of its title and text. Good with a picture first |
 +| `::: cards 2 heads checks` | A check before each list item. `- {x} text` gets a cross |
 +| `::: cards 2 fit wide` | `fit`: pictures as tall as what’s in them. `wide`: an odd last card fills the row |
++| `::: cards 2 heads figures` | A first line of bold text as a large number, then what it counts |
 +| `::: points` | Short points in a box: `- a point` |
 +| `::: beside` | A picture first, then `**Use it when**`, `- when to use it` and `- {x} when not to` beside it |
 +| `::: cards 3 badges` | The title as a colored badge: `### Remember {check} \| success`, a list, then a line of text |
@@ -363,7 +364,7 @@ index e847dc730f6694a98182573d9d90bc07925d440e..c5bb60a78c876c6ff0c38991b5fb7a7a
 +| `::: message` | `- danger \| Words \| What this part is \| why`: one message in colored parts. Also `success`, `info` |
 +| ```` ```lanes Name ```` | `\| Step \| Step`, then `Person {user} \| what they do \| …` for each row. `*Research* {search}` is the row to look at: with one, the other rows are quieter and the columns have no numbers |
 +| `::: swaps words` | `- Old wording \| Better wording`, under "Instead of" and "Write". `::: swaps words Ask` renames "Write". `- Old wording \| Why \| Better wording` adds a "Why" column |
-+| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number. `::: story when Name` is for times that are words, like `### They leave \| Title`. `::: story grid Name` puts the pictures on the blueprint grid |
++| `::: story Name` | `### Title` sections from start to end: a picture of the thing at that point, then a line of text. `### 10s \| Title` shows a time in place of the number. `::: story when Name` is for times that are words, like `### They leave \| Title`. `::: story grid Name` puts the pictures on the blueprint grid. `::: story times Name` is for lengths of time: `### 1 second \| What it feels like`, a small picture, then what to do |
 +| `::: commands Find a command \| Desktop \| Laptop` | Keyboard commands people can search, in `### Group` sections: `- What it does \| Insert T \| Caps Lock T`. Leave out the last part when both layouts use the same keys |
 +| `::: pairs First \| Then` | `- This \| That`: what leads to what, with a name over each side |
 +| `::: phrases Name` | `- “Tell me more.”`: short things to say, side by side |
@@ -372,6 +373,7 @@ index e847dc730f6694a98182573d9d90bc07925d440e..c5bb60a78c876c6ff0c38991b5fb7a7a
 +| `::: groups Name \| fail Why` | `- Group: Item, Item`. Use `pass` or `fail`, with a reason |
 +| `::: compare` | `### Title \| pass` sections side by side: a picture, then `- {icon} text`. `::: compare lists` is for two plain lists |
 +| `::: try [Label](/page) {icon}` | A picture of a tool, with a button that opens it |
++| ```` ```markings Name ```` | Classification and CUI markings as banners: `secret \| SECRET \| Red \| What it means`. Also `unclassified`, `cui`, `confidential`, `top-secret` and `sci`. The color’s code and contrast fill themselves in. To change the colors, edit `--md-mark-…` in `guide-blocks.css` |
 +| ```` ```icon-set ```` | `Group \| icon-name Label, icon-name Label` |
 +| ```` ```contrast-pairs Name ```` | `On \| White surface-raised \| Navy app-action`, then `Link \| app-link` for each row. Ratios are measured in the browser, in the light theme |
 +| ```` ```tool contrast-checker ```` | `text: accent-text, app-link` and `background: accent-subtle, app-action` as menus. With one color each, people type their own |
@@ -632,10 +634,18 @@ index cafe82514f713359f43023508a5372874b877348..0541e0313512f6973a934399da96e675
 +}
  </style>
 diff --git a/frontend/src/components/ui/icons.js b/frontend/src/components/ui/icons.js
-index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a944af43f 100644
+index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..6e798c0599f9bd9443601ddf25ffd2e2bbe15616 100644
 --- a/frontend/src/components/ui/icons.js
 +++ b/frontend/src/components/ui/icons.js
-@@ -21,6 +21,7 @@ import {
+@@ -13,6 +13,7 @@ import {
+   Archive,
+   ArchiveRestore,
+   ArrowDown,
++  ArrowDownToLine,
+   ArrowLeft,
+   ArrowLeftRight,
+   ArrowRight,
+@@ -21,12 +22,14 @@ import {
    ArrowUpDown,
    AudioLines,
    Award,
@@ -643,7 +653,14 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    BadgeAlert,
    BadgeCheck,
    Ban,
-@@ -39,12 +40,14 @@ import {
+   Baseline,
+   Bell,
+   BellOff,
++  BellRing,
+   Blend,
+   Blocks,
+   Bold,
+@@ -39,12 +42,14 @@ import {
    Brush,
    Bug,
    Building2,
@@ -658,16 +675,17 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    ChartArea,
    ChartBarStacked,
    ChartCandlestick,
-@@ -64,6 +67,8 @@ import {
+@@ -64,6 +69,9 @@ import {
    ChevronRight,
    ChevronUp,
    ChevronsLeft,
 +  CloudOff,
++  CloudRain,
 +  Coffee,
    Columns2,
    ChevronsUpDown,
    Circle,
-@@ -73,6 +78,7 @@ import {
+@@ -73,6 +81,7 @@ import {
    CircleHelp,
    CircleMinus,
    CirclePlay,
@@ -675,7 +693,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    CirclePlus,
    CircleX,
    Clapperboard,
-@@ -85,7 +91,10 @@ import {
+@@ -85,7 +94,10 @@ import {
    Compass,
    Contrast,
    Copy,
@@ -686,10 +704,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    Database,
    Dices,
    Diff,
-@@ -95,18 +104,22 @@ import {
+@@ -95,18 +107,23 @@ import {
    ExternalLink,
    Eye,
    EyeOff,
++  FastForward,
 +  FileCheck,
    FileCode,
    FileCode2,
@@ -709,7 +728,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    FoldVertical,
    Folder,
    FolderKanban,
-@@ -115,6 +128,7 @@ import {
+@@ -115,6 +132,7 @@ import {
    Funnel,
    Gauge,
    Gavel,
@@ -717,7 +736,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    GitCommitHorizontal,
    GitCompare,
    GitPullRequest,
-@@ -131,14 +145,17 @@ import {
+@@ -128,17 +146,23 @@ import {
+   Handshake,
+   HardDrive,
+   Hash,
++  Heading,
    Headset,
    Heart,
    History,
@@ -726,16 +749,18 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    House,
    IdCard,
    Image,
++  ImageOff,
    Images,
 +  Inbox,
    Info,
    Key,
    Keyboard,
 +  Landmark,
++  Laptop,
    Layers,
    LayoutDashboard,
    LayoutGrid,
-@@ -151,6 +168,7 @@ import {
+@@ -151,6 +175,7 @@ import {
    ListChecks,
    ListChevronsUpDown,
    ListFilter,
@@ -743,7 +768,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    LoaderCircle,
    Lock,
    LockOpen,
-@@ -170,10 +188,13 @@ import {
+@@ -170,10 +195,13 @@ import {
    MessagesSquare,
    Mic,
    Minimize,
@@ -757,7 +782,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    Navigation,
    Network,
    Newspaper,
-@@ -187,10 +208,12 @@ import {
+@@ -187,10 +215,12 @@ import {
    PanelLeftClose,
    PanelLeftOpen,
    Pause,
@@ -770,7 +795,18 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    PiggyBank,
    Pipette,
    Play,
-@@ -213,46 +236,60 @@ import {
+@@ -198,8 +228,10 @@ import {
+   Pointer,
+   Power,
+   Presentation,
++  Printer,
+   Puzzle,
+   Radar,
++  Receipt,
+   RectangleHorizontal,
+   RefreshCcw,
+   RefreshCw,
+@@ -213,46 +245,62 @@ import {
    Rows2,
    Ruler,
    Save,
@@ -781,6 +817,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    SearchX,
    Send,
 +  Server,
++  ServerOff,
    Settings,
    Shapes,
    Share2,
@@ -814,6 +851,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    Terminal,
 +  TestTube,
    TextCursorInput,
++  TextQuote,
 +  ThumbsDown,
    ThumbsUp,
 +  Ticket,
@@ -831,7 +869,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    Type,
    Undo2,
    Upload,
-@@ -260,8 +297,10 @@ import {
+@@ -260,11 +308,14 @@ import {
    UserCog,
    UserPlus,
    Users,
@@ -842,7 +880,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    WandSparkles,
    Waypoints,
    Webhook,
-@@ -280,6 +319,29 @@ import {
++  Wifi,
+   Workflow,
+   Wrench,
+   X,
+@@ -280,6 +331,29 @@ import {
    CalendarClock,
    ScanSearch,
    CircleGauge,
@@ -872,7 +914,15 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
  } from 'lucide-vue-next';
  
  export const ICONS = {
-@@ -300,6 +362,7 @@ export const ICONS = {
+@@ -292,6 +366,7 @@ export const ICONS = {
+   'archive': Archive,
+   'archive-restore': ArchiveRestore,
+   'arrow-down': ArrowDown,
++  'arrow-down-to-line': ArrowDownToLine,
+   'arrow-left': ArrowLeft,
+   'arrow-left-right': ArrowLeftRight,
+   'arrow-right': ArrowRight,
+@@ -300,12 +375,14 @@ export const ICONS = {
    'arrow-up-down': ArrowUpDown,
    'audio-lines': AudioLines,
    'award': Award,
@@ -880,7 +930,14 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'badge-alert': BadgeAlert,
    'badge-check': BadgeCheck,
    'ban': Ban,
-@@ -318,12 +381,14 @@ export const ICONS = {
+   'baseline': Baseline,
+   'bell': Bell,
+   'bell-off': BellOff,
++  'bell-ring': BellRing,
+   'blend': Blend,
+   'blocks': Blocks,
+   'bold': Bold,
+@@ -318,12 +395,14 @@ export const ICONS = {
    'brush': Brush,
    'bug': Bug,
    'building-2': Building2,
@@ -895,16 +952,17 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'chart-area': ChartArea,
    'chart-bar-stacked': ChartBarStacked,
    'chart-candlestick': ChartCandlestick,
-@@ -343,6 +408,8 @@ export const ICONS = {
+@@ -343,6 +422,9 @@ export const ICONS = {
    'chevron-right': ChevronRight,
    'chevron-up': ChevronUp,
    'chevrons-left': ChevronsLeft,
 +  'cloud-off': CloudOff,
++  'cloud-rain': CloudRain,
 +  'coffee': Coffee,
    'columns-2': Columns2,
    'chevrons-up-down': ChevronsUpDown,
    'circle': Circle,
-@@ -352,6 +419,7 @@ export const ICONS = {
+@@ -352,6 +434,7 @@ export const ICONS = {
    'circle-help': CircleHelp,
    'circle-minus': CircleMinus,
    'circle-play': CirclePlay,
@@ -912,7 +970,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'circle-plus': CirclePlus,
    'circle-x': CircleX,
    'clapperboard': Clapperboard,
-@@ -362,9 +430,13 @@ export const ICONS = {
+@@ -362,9 +445,13 @@ export const ICONS = {
    'code-xml': CodeXml,
    'coins': Coins,
    'compass': Compass,
@@ -926,10 +984,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'database': Database,
    'dices': Dices,
    'diff': Diff,
-@@ -374,27 +446,34 @@ export const ICONS = {
+@@ -374,27 +461,35 @@ export const ICONS = {
    'external-link': ExternalLink,
    'eye': Eye,
    'eye-off': EyeOff,
++  'fast-forward': FastForward,
 +  'file-check': FileCheck,
    'file-code': FileCode,
    'file-code-2': FileCode2,
@@ -961,7 +1020,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'git-commit-horizontal': GitCommitHorizontal,
    'git-compare': GitCompare,
    'git-pull-request': GitPullRequest,
-@@ -411,14 +490,18 @@ export const ICONS = {
+@@ -408,17 +503,24 @@ export const ICONS = {
+   'handshake': Handshake,
+   'hard-drive': HardDrive,
+   'hash': Hash,
++  'heading': Heading,
    'headset': Headset,
    'heart': Heart,
    'history': History,
@@ -970,6 +1033,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'house': House,
    'id-card': IdCard,
    'image': Image,
++  'image-off': ImageOff,
    'images': Images,
 +  'inbox': Inbox,
    'info': Info,
@@ -977,10 +1041,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
 +  'key-round': KeyRound,
    'keyboard': Keyboard,
 +  'landmark': Landmark,
++  'laptop': Laptop,
    'layers': Layers,
    'layout-dashboard': LayoutDashboard,
    'layout-grid': LayoutGrid,
-@@ -431,6 +514,7 @@ export const ICONS = {
+@@ -431,6 +533,7 @@ export const ICONS = {
    'list-checks': ListChecks,
    'list-chevrons-up-down': ListChevronsUpDown,
    'list-filter': ListFilter,
@@ -988,7 +1053,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'loader-circle': LoaderCircle,
    'lock': Lock,
    'lock-open': LockOpen,
-@@ -450,10 +534,17 @@ export const ICONS = {
+@@ -450,10 +553,17 @@ export const ICONS = {
    'messages-square': MessagesSquare,
    'mic': Mic,
    'minimize': Minimize,
@@ -1006,7 +1071,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'navigation': Navigation,
    'network': Network,
    'newspaper': Newspaper,
-@@ -470,7 +561,9 @@ export const ICONS = {
+@@ -470,7 +580,9 @@ export const ICONS = {
    'pen-tool': PenTool,
    'pencil': Pencil,
    'pencil-line': PencilLine,
@@ -1016,7 +1081,18 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'piggy-bank': PiggyBank,
    'pipette': Pipette,
    'play': Play,
-@@ -491,57 +584,75 @@ export const ICONS = {
+@@ -478,8 +590,10 @@ export const ICONS = {
+   'pointer': Pointer,
+   'power': Power,
+   'presentation': Presentation,
++  'printer': Printer,
+   'puzzle': Puzzle,
+   'radar': Radar,
++  'receipt': Receipt,
+   'rectangle-horizontal': RectangleHorizontal,
+   'refresh-ccw': RefreshCcw,
+   'refresh-cw': RefreshCw,
+@@ -491,60 +605,81 @@ export const ICONS = {
    'rotate-ccw-key': RotateCcwKey,
    'route': Route,
    'rows-2': Rows2,
@@ -1030,6 +1106,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'search-x': SearchX,
    'send': Send,
 +  'server': Server,
++  'server-off': ServerOff,
    'settings': Settings,
    'shapes': Shapes,
    'share-2': Share2,
@@ -1064,6 +1141,7 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'terminal': Terminal,
 +  'test-tube': TestTube,
    'text-cursor-input': TextCursorInput,
++  'text-quote': TextQuote,
 +  'thumbs-down': ThumbsDown,
    'thumbs-up': ThumbsUp,
 +  'ticket': Ticket,
@@ -1092,7 +1170,11 @@ index 243e009dbf8cfb1d9558560fc4d767ece520a5c5..8fabdd2c987aadb43a542c700c7f173a
    'wand-sparkles': WandSparkles,
    'waypoints': Waypoints,
    'webhook': Webhook,
-@@ -560,6 +671,19 @@ export const ICONS = {
++  'wifi': Wifi,
+   'workflow': Workflow,
+   'wrench': Wrench,
+   'x': X,
+@@ -560,6 +695,19 @@ export const ICONS = {
    'calendar-clock': CalendarClock,
    'scan-search': ScanSearch,
    'circle-gauge': CircleGauge,

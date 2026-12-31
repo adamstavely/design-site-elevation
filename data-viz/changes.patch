@@ -1,5 +1,5 @@
 diff --git a/frontend/docs/.vitepress/config.js b/frontend/docs/.vitepress/config.js
-index d317da3313c3e8ee5bd4e795bec56e250376c906..047d83eb5cfad4b05f5f5cf9491b42728df7297a 100644
+index 55a3193776649bfa5f2376310c7123e484e3afd4..f28a1c5b796167568806bc381e3ebc8578845a53 100644
 --- a/frontend/docs/.vitepress/config.js
 +++ b/frontend/docs/.vitepress/config.js
 @@ -125,6 +125,16 @@ export default defineConfig({
@@ -1013,7 +1013,7 @@ index fcf890b6aa507527de0b3b9ba4c93a13b7f58c90..0e455f941c9bf0adedb7e2b389dc9c4b
      '/data-viz/dashboard-tradeoffs': 'Dashboard Design Tradeoffs',
      '/tools/gradient-generator': 'Gradient Generator',
 diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
-index 0fde4197364f98e89abf36acb14e6ef93e7a6952..c009179ae5a1a4f8c1f9161a3914f65ec01ffca2 100644
+index d3f0894f261d68d0eda9c78630094cccf84cbeff..cfb0aaa2cc900d2a57bde6cfb6c966d4bc752654 100644
 --- a/frontend/src/components/DocumentationDrawer.vue
 +++ b/frontend/src/components/DocumentationDrawer.vue
 @@ -997,11 +997,7 @@ const navigateToDoc = (link) => {
@@ -1029,7 +1029,7 @@ index 0fde4197364f98e89abf36acb14e6ef93e7a6952..c009179ae5a1a4f8c1f9161a3914f65e
      // For reference pages, navigate directly to the specific page
      // This keeps the drawer in Tools mode (showTools will be true)
      router.push(link);
-@@ -1307,6 +1303,7 @@ const dataVizUtilities = [
+@@ -1313,6 +1309,7 @@ const dataVizUtilities = [
  ];
  
  const dataVizGuidance = [
@@ -1038,10 +1038,10 @@ index 0fde4197364f98e89abf36acb14e6ef93e7a6952..c009179ae5a1a4f8c1f9161a3914f65e
    { text: 'Dashboard Patterns', link: '/data-viz/dashboard-patterns', icon: 'layout-template' },
    { text: 'Dashboard Design', link: '/data-viz/dashboard-design', icon: 'layout-panel-left' }
 diff --git a/frontend/src/data/guidancePages.js b/frontend/src/data/guidancePages.js
-index 61d2147b84b68fe0cf5e16f4e013bb14ff14f618..ece8f29b9347e25e44da9695a25c00824fc55cad 100644
+index c4a7b8aa1f44f4a03285674db5ced620c1d1e00b..884a80181e592f64b2afed401cec9516aa5a6163 100644
 --- a/frontend/src/data/guidancePages.js
 +++ b/frontend/src/data/guidancePages.js
-@@ -8,6 +8,11 @@ export const GUIDANCE_PAGES = {
+@@ -14,6 +14,11 @@ export const GUIDANCE_PAGES = {
    '/patterns/search-filtering': '/patterns/search-filtering',
    '/patterns/file-upload': '/patterns/file-upload',
    '/patterns/delete-undo': '/patterns/delete-undo',
@@ -1080,7 +1080,7 @@ index 3d74c9b00a0ba3c5d52d8642a51ff751948a29e8..00231539a351f9af7caf46811f199973
        path: '/guidelines/patterns/:pathMatch(.*)*', // Catch-all for pattern pages under guidelines
        component: () => import('./views/Patterns.vue'),
 diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
-index 3777ad2055a61b1b5fe96bec762cd5a6690966d9..7f1cf9d83fc1c7a1630a8f5cc464b9d17b1497df 100644
+index 77ec08ed350713daef0d7900c81a924a1d866dcd..37ab944d75cec6182e5121257b733f5feea97779 100644
 --- a/frontend/src/router/searchIndex.js
 +++ b/frontend/src/router/searchIndex.js
 @@ -99,10 +99,11 @@ export const PAGES = {
