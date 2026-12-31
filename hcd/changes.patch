@@ -22,7 +22,7 @@ index 0e7642fba45d73505063cdeb68a3b6a60ba4d9ee..827ea55e540584662270b8132ca0fcc9
          text: 'Patterns',
          items: [
 diff --git a/frontend/scripts/reskinned.json b/frontend/scripts/reskinned.json
-index c85d7daaebcb0c547f82c3dad718a32f833c0d6e..f05f93163ba9cc891d85ed9ebdc7dd45e48e2d72 100644
+index c85d7daaebcb0c547f82c3dad718a32f833c0d6e..4e15a0da0117ad82aac442613d017b664db224e8 100644
 --- a/frontend/scripts/reskinned.json
 +++ b/frontend/scripts/reskinned.json
 @@ -77,6 +77,11 @@
@@ -37,6 +37,77 @@ index c85d7daaebcb0c547f82c3dad718a32f833c0d6e..f05f93163ba9cc891d85ed9ebdc7dd45
      "src/components/ui/GuideSection.vue",
      "src/components/ui/UiPageList.vue",
      "src/components/ui/PageAside.vue",
+@@ -221,6 +226,12 @@
+     "src/views/HarmonyPalette.vue",
+     "src/views/HcdAccessibility.vue",
+     "src/views/HcdCouncil.vue",
++    "src/views/SampleSize.vue",
++    "src/views/TaskSuccess.vue",
++    "src/components/study/EaseQuestion.vue",
++    "src/components/study/SampleSizeResult.vue",
++    "src/components/study/TaskRecord.vue",
++    "src/components/study/TaskResults.vue",
+     "src/views/HcdHub.vue",
+     "src/views/HcdPrinciples.vue",
+     "src/views/HcdProcess.vue",
+diff --git a/frontend/src/components/Breadcrumbs.vue b/frontend/src/components/Breadcrumbs.vue
+index 4c93e66e0e5e2cd0dad224d2f87723331385eef9..f190a4e43f0dafece389b47283e79f8fc5ead34c 100644
+--- a/frontend/src/components/Breadcrumbs.vue
++++ b/frontend/src/components/Breadcrumbs.vue
+@@ -99,6 +99,8 @@ const crumbs = computed(() => {
+     '/review': 'Review',
+     '/research': 'Research',
+     '/hcd': 'HCD',
++    '/hcd/sample-size': 'Sample size',
++    '/hcd/task-success': 'Task success and ease',
+     '/hcd/session-replay': 'Session Replay',
+     '/tools': 'Tools',
+     '/data-viz/dashboard-design': 'Dashboard Design Process',
+diff --git a/frontend/src/components/DocumentationDrawer.vue b/frontend/src/components/DocumentationDrawer.vue
+index c2f56b7e4415e86f9e1692e55d41b2fe5867b527..684260a6ea3afc50a640d256550eee2f2aead7b3 100644
+--- a/frontend/src/components/DocumentationDrawer.vue
++++ b/frontend/src/components/DocumentationDrawer.vue
+@@ -1267,6 +1267,8 @@ const researchArtifacts = [
+ 
+ const uxResearchTools = [
+   { text: 'User Persona Generator', link: '/research/user-personas', icon: 'user' },
++  { text: 'Sample size', link: '/hcd/sample-size', icon: 'users' },
++  { text: 'Task success and ease', link: '/hcd/task-success', icon: 'target' },
+   { text: 'NASA-TLX', link: '/tools/nasa-tlx', icon: 'brain' },
+   { text: 'System Usability Scale', link: '/tools/sus', icon: 'brain' },
+   { text: 'Heuristic Evaluation', link: '/tools/heuristic-evaluation', icon: 'list-checks' },
+diff --git a/frontend/src/main.js b/frontend/src/main.js
+index d66747968ac5b57fb698822ddbb45cd70a7d8a45..001ba738f4c0daff2608f08fa9df186c2b3f26e7 100644
+--- a/frontend/src/main.js
++++ b/frontend/src/main.js
+@@ -533,6 +533,14 @@ const router = createRouter({
+       path: '/tools/visual-regression/:id/runs/:runId',
+       component: () => import('./views/VisualRegressionResults.vue'),
+     },
++    {
++      path: '/hcd/sample-size',
++      component: () => import('./views/SampleSize.vue'),
++    },
++    {
++      path: '/hcd/task-success',
++      component: () => import('./views/TaskSuccess.vue'),
++    },
+     {
+       path: '/hcd/session-replay/:id/sessions/:sessionId',
+       component: () => import('./views/SessionReplayViewer.vue'),
+diff --git a/frontend/src/router/searchIndex.js b/frontend/src/router/searchIndex.js
+index 290dbf002ef115d706a1d502547fe26faa106f95..2138b7b420da924e5b164f423945768d3058dede 100644
+--- a/frontend/src/router/searchIndex.js
++++ b/frontend/src/router/searchIndex.js
+@@ -56,6 +56,8 @@ export const PAGES = {
+   '/tools/nasa-tlx': { title: 'NASA-TLX', description: 'Assess task workload across six dimensions for usability analysis', category: 'Tools', icon: 'brain', tags: ['usability', 'workload', 'assessment', 'nasa-tlx'] },
+   '/tools/sus': { title: 'System usability scale', description: 'Quick and reliable tool for measuring system usability', category: 'Tools', icon: 'brain', tags: ['usability', 'sus', 'assessment', 'scale'] },
+   '/tools/heuristic-evaluation': { title: 'Heuristic evaluation', description: 'Evaluate interfaces using Nielsen\'s 10 Usability Heuristics', category: 'Tools', icon: 'list-checks', tags: ['usability', 'heuristics', 'nielsen', 'evaluation', 'checklist'] },
++  '/hcd/sample-size': { title: 'Sample size', description: 'Find out how many people to test with', category: 'HCD', icon: 'users', tags: ['sample-size', 'participants', 'usability', 'research', 'testing'] },
++  '/hcd/task-success': { title: 'Task success and ease', description: 'Record how each task went in a usability test, and see which to fix first', category: 'HCD', icon: 'target', tags: ['task-success', 'seq', 'single-ease-question', 'completion-rate', 'usability', 'testing'] },
+   '/research/user-personas': { title: 'User persona generator', description: 'Create detailed user personas from research data to inform design decisions', category: 'HCD', icon: 'user', tags: ['persona', 'user-research', 'research', 'user-profile', 'archetype', 'hcd'] },
+   '/tools/png-to-ico': { title: 'PNG to ICO converter', description: 'Convert PNG images to ICO format for favicons and app icons', category: 'Tools', icon: 'image', tags: ['image', 'converter', 'ico', 'favicon', 'icon'] },
+   '/tools/alt-text-generator': { title: 'Alt text generator', description: 'Generate accessible, descriptive alt text for images to improve web accessibility and SEO', category: 'Tools', icon: 'type', tags: ['alt-text', 'accessibility', 'images', 'seo', 'a11y'] },
 diff --git a/frontend/tests/researchLanding.test.js b/frontend/tests/researchLanding.test.js
 index 5bd3ab381e4c18cf889612f485bf4469472fa588..c91d2d58ed29cf9d7b5eda7a969980f0964774f4 100644
 --- a/frontend/tests/researchLanding.test.js

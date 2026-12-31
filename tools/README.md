@@ -1,6 +1,7 @@
 # Tools
 
-The Tools overview in the app, three reference pages on the guidance site, and work on some of the tools.
+The Tools overview and the Plain-language checker in the app, three reference pages on the guidance site, and work on some of
+the other tools.
 
 **Do [Data visualization](../data-viz/README.md) first.** The [main guide](../README.md) has the full order.
 
@@ -9,6 +10,7 @@ The Tools overview in the app, three reference pages on the guidance site, and w
 | Page | Address | Board |
 | --- | --- | --- |
 | Tools overview, in the app | `/tools` | [Board](artboards/overview.png) |
+| Plain-language checker, in the app | `/tools/plain-language` | [Board](artboards/plain-language-checker.png) |
 | JAWS commands | `/guidelines/tools/references/jaws-commands` | [Board](artboards/jaws-commands.png) |
 | Penpot for beginners | `/guidelines/tools/references/penpot-for-beginners` | [Board](artboards/penpot-for-beginners.png) |
 | Units of measure | `/guidelines/tools/references/units-of-measure` | [Board](artboards/units-of-measure.png) |
@@ -22,13 +24,13 @@ the app's Markdown viewer doesn't know these blocks. To show the new pages from 
 
 Run these from the root of `cautious-lamp`, on a new branch, with this repo cloned next to it.
 
-**1. Copy the files.** This replaces the four pages and adds the pictures.
+**1. Copy the files.** This replaces the overview and the three references, and adds the checker and the pictures.
 
 ```bash
 cp -R ../design-site-elevation/tools/frontend .
 ```
 
-**2. Connect them.** This changes the pages' names in the menus.
+**2. Connect them.** This adds the checker to the menus and search, and changes the references' names in the menus.
 
 ```bash
 git apply --3way ../design-site-elevation/tools/changes.patch
@@ -50,7 +52,24 @@ npm run check:styles --prefix frontend && npm run check:icons --prefix frontend 
 npm run docs:dev --prefix frontend
 ```
 
-The overview is in the app, at `/tools`.
+The overview and the checker are in the app, at `/tools` and `/tools/plain-language`.
+
+## Change what the checker looks for
+
+The rules are data, in `frontend/src/utils/plainLanguage.js`:
+
+| To change | Edit |
+| --- | --- |
+| Words to swap, such as "utilize" for "use" | `SWAPS`, one line each |
+| Any other wording rule | `PHRASES` |
+| Short forms that don't need spelling out | `KNOWN_SHORT_FORMS` |
+| The limits: grade 8, and 25 words in a sentence | `TARGET_GRADE` and `MAX_SENTENCE` |
+
+**Check the word list and the two limits before you publish.** Your guidance gives the rules, but most of the words, and both
+limits, are a starting point. Every rule links to the page it comes from.
+
+The checker runs in the browser. Nothing people type is sent or saved. It matches words, not meaning, so people can ignore a
+rule that's wrong for their text.
 
 ## Work on the tools themselves
 

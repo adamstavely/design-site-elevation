@@ -65,7 +65,7 @@ watch(
 // Each part of the picture, then the pages about it
 const parts = [
   ['Color', 'Palette builder', 'Gradient generator', 'Color scale generator', 'Color converter'],
-  ['Can people read it?', 'Color contrast checker', 'APCA calculator'],
+  ['Can people read it?', 'Color contrast checker', 'APCA calculator', 'Plain-language checker'],
   ['Stand-in words', 'Lorem ipsum generator', 'SVG placeholder text'],
   ['Images', 'Alt text generator', 'Image compressor', 'Image converter'],
   ['Video and motion', 'Photosensitivity analysis', 'CSS animation generator'],
@@ -78,6 +78,7 @@ const pages = [
   { title: 'Gradient generator', to: '/tools/gradient-generator' },
   { title: 'Palette builder', to: '/palette-builder' },
   { title: 'Lorem ipsum generator', to: '/tools/lorem-ipsum' },
+  { title: 'Plain-language checker', to: '/tools/plain-language' },
   { title: 'SVG placeholder text', to: '/tools/svg-placeholder-text' },
   { title: 'SEO tagging generator', to: '/tools/seo-tagging' },
   { title: 'Color scale generator', to: '/tools/color-scale' },
